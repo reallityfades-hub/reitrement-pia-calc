@@ -655,13 +655,157 @@
       </table>
     </div>
 
+    <div class="card">
+      <h2>5. Auxiliary, Survivor &amp; Family Maximum Projections</h2>
+      <div class="grid-3" style="margin-bottom: 0.9rem;">
+        <div>
+          <label for="spouseOwnPia">Spouse's Own PIA ($/mo, Optional)</label>
+          <input type="number" id="spouseOwnPia" inputmode="numeric" value="0" min="0" step="10" />
+          <span class="hint">Dual entitlement: net spousal = max(0, spousal &minus; own PIA).</span>
+        </div>
+        <div>
+          <label for="spouseStatus">Spousal Relationship (RS 00615.742)</label>
+          <select id="spouseStatus">
+            <option value="current" selected>Current Spouse (Counts in FMAX Pool)</option>
+            <option value="divorced">Independently Entitled Divorced (Excluded from FMAX)</option>
+          </select>
+          <span class="hint">Divorced spouses generally do not reduce family pool.</span>
+        </div>
+        <div>
+          <label for="survFmaxPct">Survivor FMAX / Combined FMAX</label>
+          <select id="survFmaxPct">
+            <option value="150">150% Floor (Conservative)</option>
+            <option value="175" selected>175% Typical High-PIA Band</option>
+            <option value="180">180% Upper Band</option>
+            <option value="bend">Bend-Point FMAX (Clamped 150%–188%)</option>
+          </select>
+          <span class="hint">Models survivor/combined FMAX separately.</span>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div>
+          <label for="spousalClaimAge">Spouse Claiming Age</label>
+          <select id="spousalClaimAge">
+            <option value="62">62 (Early Reduction)</option>
+            <option value="63">63</option>
+            <option value="64">64</option>
+            <option value="65">65</option>
+            <option value="66">66</option>
+            <option value="67" selected>67 (FRA)</option>
+          </select>
+          <span class="hint">Up to 50% of PIA at spousal FRA.</span>
+        </div>
+        <div>
+          <label for="auxChildrenCount">Eligible Minor / Disabled Children</label>
+          <input type="number" id="auxChildrenCount" inputmode="numeric" value="0" min="0" max="6" />
+          <span class="hint">50% of PIA each (subject to FMAX).</span>
+        </div>
+        <div>
+          <label for="survivorClaimAge">Survivor Claiming Age</label>
+          <select id="survivorClaimAge">
+            <option value="60">60 (Earliest Widow/er)</option>
+            <option value="62">62</option>
+            <option value="65">65</option>
+            <option value="67" selected>67 (Survivor FRA)</option>
+          </select>
+          <span class="hint">Up to 100% of worker PIA (incl. DRCs).</span>
+        </div>
+        <div>
+          <label for="survivorChildrenCount">Surviving Minor Children</label>
+          <input type="number" id="survivorChildrenCount" inputmode="numeric" value="0" min="0" max="6" />
+          <span class="hint">75% of PIA each (subject to FMAX).</span>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="k-label">Retirement Family Max (FMAX)</div>
+          <div class="k-val" id="kpiRetFmax">$0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="k-label">Spousal Check (Net / Dual)</div>
+          <div class="k-val" id="kpiSpousalAmt">$0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="k-label">Survivor Check (RIB-LIM Capped)</div>
+          <div class="k-val" id="kpiSurvivorAmt">$0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="k-label">Survivor FMAX Cap</div>
+          <div class="k-val" id="kpiSurvFmax">$0</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Benefit Type</th>
+            <th class="num">Base / Uncapped</th>
+            <th class="num">Projected at Claim</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Retirement Family Maximum (Bend-Point FMAX)</td>
+            <td class="num" id="tblRetFmaxBase">$0.00</td>
+            <td class="num" id="tblRetFmaxProj">$0.00</td>
+          </tr>
+          <tr>
+            <td>Spousal Benefit (Gross Auxiliary on Living Record)</td>
+            <td class="num" id="tblSpousalBase">$0.00</td>
+            <td class="num" id="tblSpousalProj">$0.00</td>
+          </tr>
+          <tr>
+            <td>Spousal Top-Up (After Spouse Own PIA Dual Entitlement)</td>
+            <td class="num" id="tblSpousalNetBase">$0.00</td>
+            <td class="num" id="tblSpousalNetProj">$0.00</td>
+          </tr>
+          <tr>
+            <td>Total Auxiliaries (Spousal Top-Up + Children, FMAX-Capped)</td>
+            <td class="num" id="tblAuxPoolBase">$0.00</td>
+            <td class="num" id="tblAuxPoolProj">$0.00</td>
+          </tr>
+          <tr>
+            <td>Survivor Benefit (Widow/er, RIB-LIM Capped)</td>
+            <td class="num" id="tblSurvBase">$0.00</td>
+            <td class="num" id="tblSurvProj">$0.00</td>
+          </tr>
+          <tr>
+            <td>Survivor Family Maximum (Modeled Band)</td>
+            <td class="num" id="tblSurvFmaxBase">$0.00</td>
+            <td class="num" id="tblSurvFmaxProj">$0.00</td>
+          </tr>
+          <tr>
+            <td>Survivor Family Total (Widow/er + Children, FMAX-Capped)</td>
+            <td class="num" id="tblSurvPoolBase">$0.00</td>
+            <td class="num" id="tblSurvPoolProj">$0.00</td>
+          </tr>
+          <tr>
+            <td>FMAX Reduction Factor (Auxiliaries / Survivors)</td>
+            <td class="num" id="tblAuxRedFactor">100.0%</td>
+            <td class="num" id="tblSurvRedFactor">100.0%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note-box">
+        <strong>POMS Modeling Notes &amp; Unmodeled Scenario Disclaimers:</strong> PIA/benefit rounding follows SSA truncation rules (dime truncation on PIA/components; monthly checks rounded down to the whole dollar). Auxiliary pools apply proportional FMAX scaling across included claimants (RS 00615.742), while independently entitled divorced spouses are excluded from the family cap. Early-retirement RIB-LIM (RS 00605.205) caps widow(er) checks when the worker claimed before FRA.
+        <ul style="margin: 0.5rem 0 0; padding-left: 1.25rem;">
+          <li><strong>Child-in-Care &amp; Aging-Out:</strong> Child counts are static and do not model age-18/19 termination, student extensions, or loss of child-in-care status.</li>
+          <li><strong>Simultaneous / Dual Entitlement &amp; Recomputation Ordering:</strong> Does not simulate year-by-year POMS sequencing, AERO/earnings recomputations, or separate spouse/survivor entitlement dates.</li>
+          <li><strong>Combined RIB/DIB Family Maximums &amp; Special Rules:</strong> Multi-record household caps, combined RIB/DIB maximums, and WEP/GPO/Windfall-era exceptions are not adjudicated here and require manual verification.</li>
+        </ul>
+      </div>
+    </div>
+
     <div class="kofi-card">
       <p>These calculators are completely free to use. If they helped you navigate Social Security rules, optional tips are always appreciated to help keep these tools updated.</p>
       <a class="kofi-btn" href="https://ko-fi.com/perfectfifths" target="_blank" rel="noopener noreferrer">&#9749; Support on Ko-fi (Optional)</a>
     </div>
 
     <div class="disclaimer">
-      <strong>Disclaimer:</strong> This calculator is an informational tool only and may not match official Social Security Administration (SSA) computations, AnyPIA outputs, WEP/GPO/Social Security Fairness Act adjustments, or final benefit determinations. Published bend-point and COLA tables cover 2000–2027; later years use user-supplied growth projections.
+      <strong>Disclaimer:</strong> This calculator is an informational tool only and may not match official Social Security Administration (SSA) computations, AnyPIA outputs, WEP/GPO/Social Security Fairness Act adjustments, or final benefit determinations. Published bend-point and COLA tables cover 2000–2027; later years use user-supplied growth projections. It also does not adjudicate (1) child-in-care or age-18/19 aging-out transitions, (2) simultaneous/dual-entitlement recomputation ordering, or (3) combined RIB/DIB family maximums.
     </div>
   </div>
 
@@ -676,6 +820,19 @@
         2007: [680, 4100],  2006: [656, 3955],  2005: [627, 3779],  2004: [612, 3689],
         2003: [606, 3653],  2002: [592, 3567],  2001: [561, 3381],  2000: [531, 3202]
       }
+
+      const FAM_MAX_BP = {
+        2027: [1712, 2472, 3224], 2026: [1643, 2373, 3094], 2025: [1567, 2262, 2950],
+        2024: [1500, 2166, 2825], 2023: [1425, 2057, 2682], 2022: [1308, 1889, 2463],
+        2021: [1273, 1839, 2397], 2020: [1226, 1772, 2310], 2019: [1184, 1710, 2229],
+        2018: [1144, 1653, 2155], 2017: [1131, 1633, 2130], 2016: [1094, 1580, 2060],
+        2015: [1056, 1525, 1989], 2014: [1043, 1506, 1964], 2013: [1011, 1460, 1904],
+        2012: [980, 1415, 1846],  2011: [957, 1382, 1802],  2010: [972, 1404, 1831],
+        2009: [956, 1380, 1800],  2008: [909, 1313, 1712],  2007: [869, 1255, 1637],
+        2006: [838, 1211, 1579],  2005: [801, 1157, 1509],  2004: [782, 1129, 1473],
+        2003: [774, 1118, 1458],  2002: [756, 1092, 1424],  2001: [717, 1035, 1350],
+        2000: [679, 980, 1278]
+      };
 
       const COLAS = {
         2000: 0.035, 2001: 0.026, 2002: 0.014, 2003: 0.021, 2004: 0.027,
@@ -745,6 +902,8 @@
       function fmt(n) { return "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
       function fmtWhole(n) { return "$" + Math.round(Number(n || 0)).toLocaleString("en-US"); }
       function truncDime(n) { return Math.floor(n * 10 + 1e-9) / 10; }
+      function truncDollar(n) { return Math.floor(Number(n || 0) + 1e-9); }
+      function roundDownDollar(n) { return Math.floor(Number(n || 0) + 1e-9); }
 
       function getFraMonths(birthYear) {
         if (birthYear <= 1937) return 65 * 12;
@@ -945,6 +1104,45 @@
         return null;
       }
 
+      function getRetirementFmax(pia, eligYear, bendGrowth) {
+        var fb = FAM_MAX_BP[eligYear];
+        if (!fb) {
+          var base = FAM_MAX_BP[2027];
+          var mult = Math.pow(1 + bendGrowth, Math.max(0, eligYear - 2027));
+          fb = [Math.round(base[0] * mult), Math.round(base[1] * mult), Math.round(base[2] * mult)];
+        }
+        var f1 = Math.min(pia, fb[0]) * 1.50;
+        var f2 = Math.max(0, Math.min(pia, fb[1]) - fb[0]) * 2.72;
+        var f3 = Math.max(0, Math.min(pia, fb[2]) - fb[1]) * 1.34;
+        var f4 = Math.max(0, pia - fb[2]) * 1.75;
+        return truncDime(f1 + f2 + f3 + f4);
+      }
+
+      function getSurvivorFmax(pia, eligYear, bendGrowth, mode) {
+        if (mode === "150") return truncDime(pia * 1.50);
+        if (mode === "180") return truncDime(pia * 1.80);
+        if (mode === "bend") {
+          var rawBend = getRetirementFmax(pia, eligYear, bendGrowth);
+          return Math.min(truncDime(pia * 1.88), Math.max(truncDime(pia * 1.50), rawBend));
+        }
+        return truncDime(pia * 1.75);
+      }
+
+      function getSpousalFactor(claimAge) {
+        if (claimAge >= 67) return 0.50;
+        var monthsEarly = (67 - claimAge) * 12;
+        var first36 = Math.min(36, monthsEarly);
+        var beyond36 = Math.max(0, monthsEarly - 36);
+        return Math.max(0.325, 0.50 - (first36 * (25 / 3600)) - (beyond36 * (5 / 1200)));
+      }
+
+      function getSurvivorFactor(claimAge) {
+        if (claimAge >= 67) return 1.00;
+        var monthsEarly = (67 - claimAge) * 12;
+        var reduction = monthsEarly * (0.285 / 84);
+        return Math.max(0.715, 1 - reduction);
+      }
+
       function calcRetirement() {
         var birthYear = parseInt($("birthYear").value, 10) || 1962;
         var eligYear = parseInt($("eligYear").value, 10) || 2024;
@@ -1072,6 +1270,70 @@
         $("tblFactor").textContent = (claimFactor * 100).toFixed(1) + "%";
         $("tblFinal").textContent = fmt(finalCheck);
 
+        var spouseOwnPia = Math.max(0, parseFloat($("spouseOwnPia").value) || 0);
+        var spouseStatus = $("spouseStatus") ? $("spouseStatus").value : "current";
+        var survFmaxMode = $("survFmaxPct") ? $("survFmaxPct").value : "175";
+        var spousalClaimAge = parseInt($("spousalClaimAge").value, 10) || 67;
+        var auxChildrenCount = Math.max(0, parseInt($("auxChildrenCount").value, 10) || 0);
+        var survivorClaimAge = parseInt($("survivorClaimAge").value, 10) || 67;
+        var survivorChildrenCount = Math.max(0, parseInt($("survivorChildrenCount").value, 10) || 0);
+
+        var retFmaxBase = getRetirementFmax(fraPia, eligYear, bendGrowth);
+        var auxPoolCapBase = Math.max(0, retFmaxBase - fraPia);
+        var spousalBase = truncDime(fraPia * getSpousalFactor(spousalClaimAge));
+        var spousalNetBase = truncDime(Math.max(0, spousalBase - spouseOwnPia));
+        var childAuxBase = truncDime(fraPia * 0.50);
+        var pooledSpousalBase = spouseStatus === "divorced" ? 0 : spousalNetBase;
+        var rawAuxPoolBase = pooledSpousalBase + (auxChildrenCount * childAuxBase);
+        var auxRedFactor = rawAuxPoolBase > 0 ? Math.min(1, auxPoolCapBase / rawAuxPoolBase) : 1;
+        var auxPoolBase = truncDollar(Math.min(auxPoolCapBase, rawAuxPoolBase) + (spouseStatus === "divorced" ? spousalNetBase : 0));
+
+        var drcEnhancedPia = truncDime(fraPia * Math.max(1, getClaimFactor(birthYear, claimAgeYears)));
+        var rawSurvBase = truncDime(drcEnhancedPia * getSurvivorFactor(survivorClaimAge));
+        var ribLimCapBase = claimFactor < 1 ? truncDime(Math.max(monthlyAtClaim, fraPia * 0.825)) : drcEnhancedPia;
+        var survBase = Math.min(rawSurvBase, ribLimCapBase);
+        var survFmaxBase = getSurvivorFmax(fraPia, eligYear, bendGrowth, survFmaxMode);
+        var survChildBase = truncDime(fraPia * 0.75);
+        var rawSurvPoolBase = survBase + (survivorChildrenCount * survChildBase);
+        var survRedFactor = rawSurvPoolBase > 0 ? Math.min(1, survFmaxBase / rawSurvPoolBase) : 1;
+        var survPoolBase = truncDollar(Math.min(survFmaxBase, rawSurvPoolBase));
+
+        $("tblAuxRedFactor").textContent = (auxRedFactor * 100).toFixed(1) + "%";
+        $("tblSurvRedFactor").textContent = (survRedFactor * 100).toFixed(1) + "%";
+
+        var projDeflator = displayBasis === "real" ? deflator : 1;
+        var projColaMult = Math.pow(1 + effectiveColaForProj, yearsUntilClaim);
+        var toProj = function (val) { return (val * projColaMult) / projDeflator; };
+
+        var retFmaxProj = toProj(retFmaxBase);
+        var spousalProj = toProj(spousalBase);
+        var spousalNetProj = toProj(spousalNetBase);
+        var auxPoolProj = toProj(auxPoolBase);
+        var survProj = toProj(survBase);
+        var survFmaxProj = toProj(survFmaxBase);
+        var survPoolProj = toProj(survPoolBase);
+
+        $("kpiRetFmax").textContent = fmtWhole(retFmaxProj) + "/mo";
+        $("kpiSpousalAmt").textContent = fmtWhole(spousalNetProj) + "/mo";
+        $("kpiSurvivorAmt").textContent = fmtWhole(survProj) + "/mo";
+        $("kpiSurvFmax").textContent = fmtWhole(survFmaxProj) + "/mo";
+
+        $("tblRetFmaxBase").textContent = fmt(retFmaxBase);
+        $("tblRetFmaxProj").textContent = fmt(retFmaxProj);
+        $("tblSpousalBase").textContent = fmt(spousalBase);
+        $("tblSpousalProj").textContent = fmt(spousalProj);
+        $("tblSpousalNetBase").textContent = fmt(spousalNetBase);
+        $("tblSpousalNetProj").textContent = fmt(spousalNetProj);
+        $("tblAuxPoolBase").textContent = fmt(auxPoolBase);
+        $("tblAuxPoolProj").textContent = fmt(auxPoolProj);
+        $("tblSurvBase").textContent = fmt(survBase);
+        $("tblSurvProj").textContent = fmt(survProj);
+        $("tblSurvFmaxBase").textContent = fmt(survFmaxBase);
+        $("tblSurvFmaxProj").textContent = fmt(survFmaxProj);
+        $("tblSurvPoolBase").textContent = fmt(survPoolBase);
+        $("tblSurvPoolProj").textContent = fmt(survPoolProj);
+
+
         $("cmp62Factor").textContent = (f62 * 100).toFixed(1) + "%";
         $("cmp62Amt").textContent = fmt(Math.floor(m62));
         $("cmp62Cum").textContent = fmtWhole(cum62);
@@ -1120,7 +1382,7 @@
         indexingYearTouched = true;
         calcRetirement();
       });
-      ["birthYear", "claimAgeYears", "colaMode", "projStartYear", "projEndYear", "projBaseEarnings", "projWageGrowth", "projColaRate", "projBendGrowth", "horizonAge", "displayBasis"]
+      ["birthYear", "claimAgeYears", "colaMode", "projStartYear", "projEndYear", "projBaseEarnings", "projWageGrowth", "projColaRate", "projBendGrowth", "horizonAge", "displayBasis", "spousalClaimAge", "auxChildrenCount", "survivorClaimAge", "survivorChildrenCount", "spouseOwnPia", "spouseStatus", "survFmaxPct"]
         .forEach(function (id) {
           $(id).addEventListener("input", calcRetirement);
           $(id).addEventListener("change", calcRetirement);
