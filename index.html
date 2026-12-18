@@ -1162,9 +1162,7 @@
       const text = $('pasteInput').value.trim();
       const replace = $('pasteReplace').checked;
       const parsed = [];
-      text.split(/
-?
-/).forEach(line => {
+      text.split(/\r?\n/).forEach(line => {
         const clean = line.replace(/[$,]/g, ' ').trim();
         const parts = clean.split(/[\s	]+/).filter(Boolean);
         if (parts.length >= 2) {
