@@ -468,7 +468,7 @@
         <div>
           <label for="colaMode">COLA Adjustment</label>
           <select id="colaMode">
-            <option value="with">With COLAs (Compounded Through 2027)</option>
+            <option value="with">With COLAs (Compounded Through 2028, incl. 3.6% for 2027)</option>
             <option value="without">Without COLAs (Base Eligibility-Year PIA)</option>
           </select>
         </div>
@@ -480,12 +480,12 @@
       <div class="grid-4">
         <div>
           <label for="projStartYear">Project From Year</label>
-          <input type="number" id="projStartYear" inputmode="numeric" value="2026" min="2026" max="2055" />
+          <input type="number" id="projStartYear" inputmode="numeric" value="2028" min="2028" max="2060" />
           <span class="hint">First future year to model.</span>
         </div>
         <div>
           <label for="projEndYear">Project Through Year</label>
-          <input type="number" id="projEndYear" inputmode="numeric" value="2029" min="2026" max="2060" />
+          <input type="number" id="projEndYear" inputmode="numeric" value="2035" min="2028" max="2065" />
           <span class="hint">Last projected work year.</span>
         </div>
         <div>
@@ -500,16 +500,37 @@
         </div>
       </div>
 
-      <div class="grid-3" style="margin-top: 1rem;">
+      <div class="grid-2" style="margin-top: 1rem;">
         <div>
           <label for="projColaRate">Future Annual COLA (%)</label>
           <input type="number" id="projColaRate" inputmode="decimal" value="2.4" min="0" max="10" step="0.1" />
-          <span class="hint">Compounded after 2026 COLA.</span>
+          <span class="hint">Compounded after confirmed 2027 COLA (3.6%).</span>
         </div>
         <div>
           <label for="projBendGrowth">Future Bend-Point Growth (%)</label>
-          <input type="number" id="projBendGrowth" inputmode="decimal" value="2.5" min="0" max="10" step="0.1" />
+          <input type="number" id="projBendGrowth" inputmode="decimal" value="3.6" min="0" max="10" step="0.1" />
           <span class="hint">Used if eligibility year &gt; 2027.</span>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 1rem;">
+        <div>
+          <label for="projPreset">Assumption Preset</label>
+          <select id="projPreset">
+            <option value="custom">Custom (Manual Rates)</option>
+            <option value="low">Low-Cost / Soft Wage Growth (2.3% / 1.8%)</option>
+            <option value="intermediate" selected>2026 Trustees Intermediate (3.6% / 2.4%)</option>
+            <option value="high">High-Cost / Hotter Inflation (4.8% / 3.0%)</option>
+          </select>
+          <span class="hint">Seeds wage growth &amp; future COLA from 2026 Trustees bands.</span>
+        </div>
+        <div>
+          <label for="displayBasis">Display Basis</label>
+          <select id="displayBasis">
+            <option value="nominal" selected>Nominal Dollars (Future Face Value)</option>
+            <option value="real">Real Dollars (Inflation-Adjusted to Today)</option>
+          </select>
+          <span class="hint">Deflates future checks by your COLA/CPI assumption.</span>
         </div>
         <div>
           <label for="horizonAge">Lifetime Projection Age</label>
@@ -662,7 +683,7 @@
         2010: 0.000, 2011: 0.036, 2012: 0.017, 2013: 0.015, 2014: 0.017,
         2015: 0.000, 2016: 0.003, 2017: 0.020, 2018: 0.028, 2019: 0.016,
         2020: 0.013, 2021: 0.059, 2022: 0.087, 2023: 0.032, 2024: 0.025,
-        2025: 0.028, 2026: 0.028
+        2025: 0.028, 2026: 0.028, 2027: 0.036
       }
 
       const AWI = {
@@ -703,6 +724,22 @@
       }
 
       var indexingYearTouched = false;
+
+      var PRESETS = {
+        low: { wage: 2.3, cola: 1.8, bend: 2.3 },
+        intermediate: { wage: 3.6, cola: 2.4, bend: 3.6 },
+        high: { wage: 4.8, cola: 3.0, bend: 4.8 }
+      };
+
+      function applyPreset() {
+        var key = $("projPreset").value;
+        if (!PRESETS[key]) return;
+        $("projWageGrowth").value = String(PRESETS[key].wage);
+        $("projColaRate").value = String(PRESETS[key].cola);
+        $("projBendGrowth").value = String(PRESETS[key].bend);
+        calcRetirement();
+      }
+
 
       function $(id) { return document.getElementById(id); }
       function fmt(n) { return "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
@@ -842,7 +879,7 @@
       }
 
       function applyProjectedRows() {
-        var startYr = Math.max(2026, parseInt($("projStartYear").value, 10) || 2026);
+        var startYr = Math.max(2028, parseInt($("projStartYear").value, 10) || 2028);
         var endYr = Math.max(startYr, Math.min(2060, parseInt($("projEndYear").value, 10) || startYr));
         var baseEarn = Math.max(0, parseFloat($("projBaseEarnings").value) || 0);
         var wageGrowth = (parseFloat($("projWageGrowth").value) || 0) / 100;
@@ -991,7 +1028,7 @@
 
         var colaMult = 1;
         if (colaMode === "with") {
-          for (var y = eligYear; y <= 2026; y++) {
+          for (var y = eligYear; y <= 2027; y++) {
             if (COLAS[y]) colaMult *= (1 + COLAS[y]);
           }
         }
@@ -1000,19 +1037,23 @@
         var monthlyAtClaim = truncDime(fraPia * claimFactor);
         var finalCheck = Math.floor(monthlyAtClaim);
 
-        var yearsUntilClaim = Math.max(0, (birthYear + claimAgeYears) - 2027);
+        var yearsUntilClaim = Math.max(0, (birthYear + claimAgeYears) - 2028);
         var effectiveColaForProj = colaMode === "with" ? projColaRate : 0;
-        var projClaimMonthly = monthlyAtClaim * Math.pow(1 + effectiveColaForProj, yearsUntilClaim);
+        var displayBasis = $("displayBasis") ? $("displayBasis").value : "nominal";
+        var rawProjClaimMonthly = monthlyAtClaim * Math.pow(1 + effectiveColaForProj, yearsUntilClaim);
+        var deflator = displayBasis === "real" ? Math.pow(1 + Math.max(0.0001, projColaRate), yearsUntilClaim) : 1;
+        var projClaimMonthly = rawProjClaimMonthly / deflator;
 
         var f62 = getClaimFactor(birthYear, 62);
         var f70 = getClaimFactor(birthYear, 70);
         var m62 = truncDime(fraPia * f62);
         var m70 = truncDime(fraPia * f70);
 
-        var cum62 = calcCumulativeBenefit(birthYear, 62, m62, effectiveColaForProj, horizonAge);
-        var cumFra = calcCumulativeBenefit(birthYear, fraYears, fraPia, effectiveColaForProj, horizonAge);
-        var cum70 = calcCumulativeBenefit(birthYear, 70, m70, effectiveColaForProj, horizonAge);
-        var cumSelected = calcCumulativeBenefit(birthYear, claimAgeYears, monthlyAtClaim, effectiveColaForProj, horizonAge);
+        var realRate = displayBasis === "real" ? Math.max(0, effectiveColaForProj - projColaRate) : effectiveColaForProj;
+        var cum62 = calcCumulativeBenefit(birthYear, 62, m62, realRate, horizonAge);
+        var cumFra = calcCumulativeBenefit(birthYear, fraYears, fraPia, realRate, horizonAge);
+        var cum70 = calcCumulativeBenefit(birthYear, 70, m70, realRate, horizonAge);
+        var cumSelected = calcCumulativeBenefit(birthYear, claimAgeYears, monthlyAtClaim, realRate, horizonAge);
 
         var breakEvenAge = computeBreakEvenAge(birthYear, fraPia, effectiveColaForProj);
 
@@ -1048,9 +1089,11 @@
 
         milestones.forEach(function (age) {
           var yr = birthYear + age;
-          var yrsFromBase = Math.max(0, yr - 2027);
-          var moCheck = monthlyAtClaim * Math.pow(1 + effectiveColaForProj, yrsFromBase);
-          var cum = calcCumulativeBenefit(birthYear, claimAgeYears, monthlyAtClaim, effectiveColaForProj, age);
+          var yrsFromBase = Math.max(0, yr - 2028);
+          var rawMo = monthlyAtClaim * Math.pow(1 + effectiveColaForProj, yrsFromBase);
+          var moDef = displayBasis === "real" ? Math.pow(1 + Math.max(0.0001, projColaRate), yrsFromBase) : 1;
+          var moCheck = rawMo / moDef;
+          var cum = calcCumulativeBenefit(birthYear, claimAgeYears, monthlyAtClaim, realRate, age);
           var tr = document.createElement("tr");
           tr.innerHTML = "<td>Age " + age + "</td><td>" + yr + "</td><td class='num'>" + fmt(moCheck) + "</td><td class='num'>" + fmtWhole(cum) + "</td>";
           tbody.appendChild(tr);
@@ -1062,6 +1105,10 @@
       $("btnAutofill35").addEventListener("click", autofill35Years);
       $("btnApplyProjRows").addEventListener("click", applyProjectedRows);
       $("btnClearProjRows").addEventListener("click", clearProjectedRows);
+      $("projPreset").addEventListener("change", applyPreset);
+      ["projWageGrowth", "projColaRate", "projBendGrowth"].forEach(function (id) {
+        $(id).addEventListener("input", function () { $("projPreset").value = "custom"; });
+      });
 
       $("eligYear").addEventListener("change", function () {
         if (!indexingYearTouched) {
@@ -1073,7 +1120,7 @@
         indexingYearTouched = true;
         calcRetirement();
       });
-      ["birthYear", "claimAgeYears", "colaMode", "projStartYear", "projEndYear", "projBaseEarnings", "projWageGrowth", "projColaRate", "projBendGrowth", "horizonAge"]
+      ["birthYear", "claimAgeYears", "colaMode", "projStartYear", "projEndYear", "projBaseEarnings", "projWageGrowth", "projColaRate", "projBendGrowth", "horizonAge", "displayBasis"]
         .forEach(function (id) {
           $(id).addEventListener("input", calcRetirement);
           $(id).addEventListener("change", calcRetirement);
