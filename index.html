@@ -1089,11 +1089,12 @@
       $(id).addEventListener('change', calculate);
     });
 
-    $('earningsBody').addEventListener('input', e => {
-      const idx = e.target.getAttribute('data-idx');
+    $('earningsBody').addEventListener('change', e => {
+      const idx = parseInt(e.target.getAttribute('data-idx'), 10);
       const field = e.target.getAttribute('data-field');
-      if (idx !== null && field) {
-        rows[idx][field] = parseFloat(e.target.value) || 0;
+      if (!Number.isNaN(idx) && field && rows[idx]) {
+        const val = parseFloat(e.target.value);
+        rows[idx][field] = field === 'year' ? (parseInt(e.target.value, 10) || rows[idx].year) : (Number.isFinite(val) ? Math.max(0, val) : 0);
         calculate();
       }
     });
@@ -1106,9 +1107,17 @@
     });
 
     $('btnAddRow').addEventListener('click', () => {
-      const maxY = rows.length ? Math.max(...rows.map(r => r.year)) : 2026;
-      rows.push({ year: maxY + 1, earnings: 0, projected: false });
+      const existingYears = new Set(rows.map(r => parseInt(r.year, 10)).filter(Boolean));
+      let nextYear = existingYears.size ? Math.max(...existingYears) + 1 : 2027;
+      while (existingYears.has(nextYear)) nextYear += 1;
+      rows.push({ year: nextYear, earnings: 0, projected: false });
       calculate();
+      const target = $('earningsBody').querySelector(`input.year[value="${nextYear}"]`);
+      if (target) {
+        target.scrollIntoView({ block: 'nearest' });
+        target.focus();
+        target.select();
+      }
     });
 
     $('btnClearRows').addEventListener('click', () => {
