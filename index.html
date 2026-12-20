@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Social Security PIA &amp; Claiming Optimizer v28</title>
+  <title>Social Security PIA &amp; Claiming Optimizer v29</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -207,6 +207,7 @@
           </table>
         </div>
 
+        <div id="piaWarnings" class="note" style="margin-top:8px;"></div>
         <div class="kpis" id="piaKpis"></div>
       </div>
 
@@ -318,11 +319,42 @@
           </table>
         </div>
       </div>
+
+      <div class="card" id="survivorCard">
+        <h2>Widow / Widower (Survivor) &amp; RIB-LIM Modeling</h2>
+        <div class="note">Models 60–67 survivor reduction (71.5%–100%), disabled widow (71.5%), mother/father (75%), deceased DRC pass-through, and RIB-LIM floor.</div>
+        <div class="grid" style="margin-top:12px;">
+          <div>
+            <label for="survClaimAge">Survivor Claim Age</label>
+            <input type="number" id="survClaimAge" value="67" min="50" max="75" step="0.5" />
+          </div>
+          <div>
+            <label for="deceasedClaimMonths">Deceased Claim Age (Months)</label>
+            <input type="number" id="deceasedClaimMonths" value="804" min="744" max="840" />
+          </div>
+          <div>
+            <label for="survCategory">Survivor Category</label>
+            <select id="survCategory">
+              <option value="aged">Aged Widow(er) (60+)</option>
+              <option value="disabled">Disabled Widow(er) (50–59, 71.5%)</option>
+              <option value="child_in_care">Mother/Father Caring for Child (75%)</option>
+            </select>
+          </div>
+          <div>
+            <label for="survSequence">Switching Sequence</label>
+            <select id="survSequence">
+              <option value="own_to_surv">Own Early → Survivor at FRA</option>
+              <option value="surv_to_own">Survivor First → Own at 70</option>
+            </select>
+          </div>
+        </div>
+        <div class="kpis" id="survivorKpis"></div>
+      </div>
     </section>
   </main>
 
   <dialog id="howToUseDialog">
-    <h2 style="margin-top:0;">How to Use v28</h2>
+    <h2 style="margin-top:0;">How to Use v29</h2>
     <ol>
       <li><strong>Tab 1 (PIA &amp; Earnings):</strong> Add/edit Year + Earnings rows with <strong>+ Add Year</strong> or <strong>+ Add Next Year</strong>, or paste comma-separated earnings. Click <strong>Use PIA in Optimizer</strong> to copy the PIA into Spouse A.</li>
       <li><strong>Tab 2 (Claiming Optimizer):</strong> Click <strong>Baseline Parity Preset</strong> first to turn off stress tests (trust cuts, flat taxes, IRMAA, extra caps) and establish a baseline. Click <strong>Run Two-Stage Optimizer</strong> to compare top claiming pairs and survivor switching modes.</li>
@@ -375,11 +407,95 @@
       return 1 + diff * drcRate;
     }
 
+
+    const AWI_2026 = 71000;
+    const AWI_TABLE = {
+      1992: 22935, 1995: 24705, 2000: 32154, 2005: 36952, 2010: 41673,
+      2015: 48098, 2020: 55628, 2021: 60575, 2022: 63795, 2023: 66621,
+      2024: 69000, 2025: 70000, 2026: 71000
+    };
+    const TAX_MAX_TABLE = {
+      2024: 168600, 2025: 176100, 2026: 184500, 2027: 192300
+    };
+
+    function getTaxMaxForYear(year) {
+      if (TAX_MAX_TABLE[year]) return TAX_MAX_TABLE[year];
+      return year >= 2027 ? 192300 : 168600;
+    }
+
+    function getAwiIndexFactor(year, birthYear) {
+      const ageAtYear = year - birthYear;
+      if (ageAtYear >= 60) return 1;
+      const awiYear = AWI_TABLE[year] || AWI_2026;
+      const baseYear = birthYear + 60 - 2;
+      const awiBase = AWI_TABLE[baseYear] || AWI_2026;
+      return Math.max(1, awiBase / awiYear);
+    }
+
+    function calcSurvivorBenefit(piaDeceased, deceasedClaimMonths, fraMonths, survAge, category) {
+      const deceasedFactor = calcFactor(deceasedClaimMonths, fraMonths);
+      const deceasedBenefit = truncDime(piaDeceased * deceasedFactor);
+      const ribLim = truncDime(Math.max(deceasedBenefit, piaDeceased * 0.825));
+
+      let survFactor = 1;
+      if (category === "disabled") {
+        survFactor = 0.715;
+      } else if (category === "child_in_care") {
+        survFactor = 0.75;
+      } else {
+        const survFra = 67;
+        if (survAge <= 60) {
+          survFactor = 0.715;
+        } else if (survAge < survFra) {
+          const monthsEarly = Math.round((survFra - survAge) * 12);
+          const totalMonths = 84;
+          survFactor = Math.max(0.715, 1 - 0.285 * (monthsEarly / totalMonths));
+        } else {
+          survFactor = 1;
+        }
+      }
+      const monthly = truncDime(Math.min(ribLim, truncDime(piaDeceased * survFactor)));
+      return { monthly, ribLim, deceasedBenefit };
+    }
+
+    function renderSurvivor() {
+      const piaA = parseFloat(document.getElementById("piaA").value) || 0;
+      const piaB = parseFloat(document.getElementById("piaB").value) || 0;
+      const by = parseInt(document.getElementById("birthYear").value, 10) || 1964;
+      const fraMonths = getFraMonths(by);
+      const survAge = parseFloat(document.getElementById("survClaimAge").value) || 67;
+      const decMonths = parseInt(document.getElementById("deceasedClaimMonths").value, 10) || fraMonths;
+      const cat = document.getElementById("survCategory").value;
+      const seq = document.getElementById("survSequence").value;
+
+      const s = calcSurvivorBenefit(piaA, decMonths, fraMonths, survAge, cat);
+      const ownAt70 = truncDollar(piaB * calcFactor(840, fraMonths));
+      const seqNote = seq === "surv_to_own" ? "Survivor → Own (70)" : "Own → Survivor (FRA)";
+
+      document.getElementById("survivorKpis").innerHTML = `
+        <div class="kpi"><div class="note">Survivor Benefit / mo</div><div class="val">$${s.monthly.toFixed(2)}</div></div>
+        <div class="kpi"><div class="note">RIB-LIM Ceiling</div><div class="val">$${s.ribLim.toFixed(2)}</div></div>
+        <div class="kpi"><div class="note">Own Benefit @ 70</div><div class="val">$${ownAt70.toLocaleString()}</div></div>
+        <div class="kpi"><div class="note">Sequence</div><div class="val">${seqNote}</div></div>
+      `;
+    }
+
     function calcPiaFromRows(birthYear, claimMonths, rows) {
-      const vals = rows
-        .map(r => parseFloat(r.earnings))
-        .filter(n => !Number.isNaN(n) && n >= 0);
-      const top = vals.sort((a, b) => b - a).slice(0, 35);
+      const seenYears = new Set();
+      let dupYears = 0;
+      const indexed = [];
+      for (const r of rows) {
+        const yr = parseInt(r.year, 10) || 2000;
+        if (seenYears.has(yr)) dupYears++;
+        seenYears.add(yr);
+        const raw = parseFloat(r.earnings);
+        if (Number.isNaN(raw) || raw < 0) continue;
+        const capped = Math.min(raw, getTaxMaxForYear(yr));
+        const idxEarnings = capped * getAwiIndexFactor(yr, birthYear);
+        indexed.push(idxEarnings);
+      }
+      const top = indexed.sort((a, b) => b - a).slice(0, 35);
+      const zeroYearsIn35 = Math.max(0, 35 - top.length);
       const sum = top.reduce((acc, v) => acc + v, 0);
       const aime = truncDollar(sum / 420);
       const b1 = 1286, b2 = 7749;
@@ -389,7 +505,7 @@
       pia = truncDime(pia);
       const fraMonths = getFraMonths(birthYear);
       const factor = calcFactor(claimMonths, fraMonths);
-      return { aime, pia, fraMonths, adjBenefit: truncDollar(pia * factor) };
+      return { aime, pia, fraMonths, adjBenefit: truncDollar(pia * factor), dupYears, zeroYearsIn35 };
     }
 
     function renderEarningsTable() {
@@ -572,7 +688,7 @@
       const mode = document.getElementById("fmaxMode").value;
 
       const fmax = enabled ? calcFamilyMax(pia, mode) : 0;
-      const auxFactor = calcFactor(auxMonths, fraMonths);
+      const auxFactor = calcFactor(Math.min(auxMonths, fraMonths), fraMonths);
       const rawAuxPerPerson = enabled ? truncDime(pia * 0.5 * Math.min(1, auxFactor)) : 0;
       const rawAuxTotal = (spouses + children) * rawAuxPerPerson;
       const maxAuxPool = enabled ? Math.max(0, truncDime(fmax - pia)) : 0;
@@ -598,7 +714,12 @@
         <div class="kpi"><div class="note">FRA (Months)</div><div class="val">${res.fraMonths}</div></div>
         <div class="kpi"><div class="note">Adj. Benefit</div><div class="val">$${res.adjBenefit.toLocaleString()}</div></div>
       `;
+      const warnParts = [];
+      if (res.dupYears > 0) warnParts.push(`Duplicate years detected (${res.dupYears}) — review ledger.`);
+      if (res.zeroYearsIn35 > 0) warnParts.push(`${res.zeroYearsIn35} zero-earnings year(s) averaged into 35-year AIME.`);
+      document.getElementById("piaWarnings").textContent = warnParts.join(" · ");
       renderAuxAndFmax(res.pia, res.fraMonths);
+      renderSurvivor();
     }
 
     function switchTab(tabId) {
@@ -667,8 +788,13 @@
     });
 
     renderEarningsTable();
+    ["survClaimAge", "deceasedClaimMonths", "survCategory", "survSequence", "piaA", "piaB"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderSurvivor);
+      document.getElementById(id).addEventListener("change", renderSurvivor);
+    });
     renderPia();
     runOptimizer();
+    renderSurvivor();
   </script>
 </body>
 </html>
