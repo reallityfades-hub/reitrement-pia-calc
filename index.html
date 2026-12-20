@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Social Security PIA &amp; Claiming Optimizer v22</title>
+  <title>Social Security PIA &amp; Claiming Optimizer v25</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -14,7 +14,7 @@
       --accent: #38bdf8;
       --accent-2: #34d399;
       --border: #334155;
-      --warn: #fbbf24;
+      --danger: #f87171;
     }
     * { box-sizing: border-box; }
     body {
@@ -53,6 +53,13 @@
     button.parity {
       background: var(--accent-2);
       color: #06281e;
+    }
+    button.danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      padding: 4px 10px;
+      font-size: 0.82rem;
     }
     .tabs {
       display: flex;
@@ -94,6 +101,13 @@
       background: var(--panel-2);
       color: var(--text);
     }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 14px 0;
+    }
     .checkbox-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
     .checkbox-row label { display: inline-flex; align-items: center; gap: 6px; color: var(--text); cursor: pointer; }
     .checkbox-row input { width: auto; }
@@ -103,6 +117,7 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--muted); font-weight: 600; }
+    .table-wrap { max-height: 360px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
     details { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
     summary { cursor: pointer; font-weight: 600; }
     dialog {
@@ -116,18 +131,28 @@
     }
     dialog::backdrop { background: rgba(2, 6, 23, 0.72); }
     .note { color: var(--muted); font-size: 0.88rem; }
+    .legend {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .legend strong { color: var(--text); }
     .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; background: rgba(56, 189, 248, 0.15); color: var(--accent); }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>Social Security PIA &amp; Claiming Optimizer <span class="badge">v22 · MMSS Parity</span></h1>
-      <div class="note">Client-side modeling · Unified SSA truncation · Clamped DRC · 2-stage switching search</div>
+      <h1>Social Security PIA &amp; Claiming Optimizer <span class="badge">v25 · Baseline Parity</span></h1>
+      <div class="note">Client-side modeling · Year &amp; earnings ledger · Clear survivor labels · 2-stage switching search</div>
     </div>
     <div class="header-actions">
       <button type="button" class="secondary" id="openHowToUseBtn">How to Use</button>
-      <button type="button" class="parity" id="applyParityBtn">MMSS Parity Preset</button>
+      <button type="button" class="parity" id="applyParityBtn">Baseline Parity Preset</button>
     </div>
   </header>
 
@@ -140,9 +165,10 @@
   <main>
     <section id="tab-pia" class="tab-panel active">
       <details>
-        <summary>Quick Guidance: PIA &amp; Earnings</summary>
-        <p class="note">Enter your birth year, top 35 indexed annual earnings (comma-separated for a quick estimate), and COLA/indexing mode. PIA uses 2027 bend points with SSA dime/dollar truncation.</p>
+        <summary>Quick Guidance: PIA &amp; Earnings Ledger</summary>
+        <p class="note">Add individual year + earnings rows with <strong>+ Add Year</strong> or <strong>+ Add Next Year</strong>, load a sample history, or paste comma-separated earnings. Click <strong>Use PIA in Optimizer</strong> to send the calculated PIA to Spouse A on Tab 2.</p>
       </details>
+
       <div class="card">
         <h2>Primary Insurance Amount (PIA) Estimator</h2>
         <div class="grid">
@@ -155,18 +181,42 @@
             <input type="number" id="claimAgeMonths" value="804" min="744" max="840" />
           </div>
           <div>
-            <label for="earningsInput">Sample Annual Earnings (USD, comma-separated)</label>
-            <input type="text" id="earningsInput" value="65000, 72000, 80000, 85000, 90000" />
+            <label for="quickEarningsInput">Quick Paste Earnings (comma-separated USD)</label>
+            <input type="text" id="quickEarningsInput" placeholder="e.g. 65000, 72000, 80000" />
           </div>
         </div>
+
+        <div class="toolbar">
+          <button type="button" id="addYearBtn">+ Add Year</button>
+          <button type="button" id="addNextYearBtn" class="secondary">+ Add Next Year</button>
+          <button type="button" id="applyQuickPasteBtn" class="secondary">Apply Quick Paste</button>
+          <button type="button" id="loadSampleBtn" class="secondary">Load Sample History</button>
+          <button type="button" id="clearRowsBtn" class="danger">Clear Rows</button>
+          <button type="button" id="sendPiaToOptBtn" class="parity">Use PIA in Optimizer</button>
+          <span class="note" id="rowCountNote">0 rows</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:140px;">Year</th>
+                <th>Annual Earnings (USD)</th>
+                <th style="width:110px;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="earningsTableBody"></tbody>
+          </table>
+        </div>
+
         <div class="kpis" id="piaKpis"></div>
       </div>
     </section>
 
     <section id="tab-opt" class="tab-panel">
       <details>
-        <summary>Quick Guidance: MMSS Parity &amp; Two-Stage Optimizer</summary>
-        <p class="note">Click <strong>MMSS Parity Preset</strong> first to disable stress tests (trust cuts, flat taxes, IRMAA, extra caps) and establish a clean baseline. Then run the optimizer to evaluate top claiming pairs and survivor switching.</p>
+        <summary>Quick Guidance: Baseline Parity &amp; Two-Stage Optimizer</summary>
+        <p class="note">Click <strong>Baseline Parity Preset</strong> first to disable stress tests (trust cuts, flat taxes, IRMAA, extra caps) and establish a clean baseline. Then run the optimizer to evaluate top claiming pairs and survivor switching.</p>
       </details>
       <div class="card">
         <h2>Claiming Strategy &amp; Parity Controls</h2>
@@ -212,6 +262,12 @@
 
       <div class="card">
         <h3>Top Candidate Strategies (Grid + Switching Refinement)</h3>
+        <div class="legend">
+          <strong>Switching Mode Guide (Simplified Approximations):</strong><br />
+          • <strong>Standard (No Switch):</strong> Each spouse keeps their own retirement check (plus spousal top-up when eligible).<br />
+          • <strong>Survivor Floor — B Steps Up to A (formerly <code>surv_then_own</code>):</strong> If Spouse A dies first, Spouse B's monthly check steps up to at least Spouse A's PIA floor (100% PIA proxy, not full RIB-LIM/DRC adjudication).<br />
+          • <strong>Survivor Floor — A Steps Up to B (formerly <code>own_then_surv</code>):</strong> If Spouse B dies first, Spouse A's monthly check is floored at an 85% proxy of Spouse B's PIA.
+        </div>
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -219,7 +275,7 @@
                 <th>Rank</th>
                 <th>Claim A (Age)</th>
                 <th>Claim B (Age)</th>
-                <th>Switch Mode</th>
+                <th>Switching Strategy</th>
                 <th>Lifetime PV ($)</th>
               </tr>
             </thead>
@@ -260,13 +316,13 @@
   </main>
 
   <dialog id="howToUseDialog">
-    <h2 style="margin-top:0;">How to Use v22</h2>
+    <h2 style="margin-top:0;">How to Use v25</h2>
     <ol>
-      <li><strong>Tab 1 (PIA &amp; Earnings):</strong> Enter birth year, claim age in months, and sample earnings to preview AIME, PIA, FRA, and clamped monthly reduction/DRC factors.</li>
-      <li><strong>Tab 2 (Claiming Optimizer):</strong> Click <strong>MMSS Parity Preset</strong> first to turn off stress tests (trust cuts, flat taxes, IRMAA, extra caps) and establish a baseline. Click <strong>Run Two-Stage Optimizer</strong> to compare top claiming pairs and survivor switching modes.</li>
+      <li><strong>Tab 1 (PIA &amp; Earnings):</strong> Add/edit Year + Earnings rows with <strong>+ Add Year</strong> or <strong>+ Add Next Year</strong>, or paste comma-separated earnings. Click <strong>Use PIA in Optimizer</strong> to copy the PIA into Spouse A.</li>
+      <li><strong>Tab 2 (Claiming Optimizer):</strong> Click <strong>Baseline Parity Preset</strong> first to turn off stress tests (trust cuts, flat taxes, IRMAA, extra caps) and establish a baseline. Click <strong>Run Two-Stage Optimizer</strong> to compare top claiming pairs and survivor switching modes.</li>
       <li><strong>Tab 3 (CDR &amp; Insured Status):</strong> Verify 40-quarter fully insured status, 20/40 recent disability quarters, and diary-cycle guidance.</li>
     </ol>
-    <p class="note">Tip: Compare both lifetime PV and recommended claiming months when benchmarking against MMSS.</p>
+    <p class="note">Tip: Compare both lifetime PV and recommended claiming months when benchmarking against baseline parity.</p>
     <button type="button" id="closeHowToUseBtn">Close</button>
   </dialog>
 
@@ -274,6 +330,21 @@
     const truncDime = v => Math.floor(v * 10) / 10;
     const truncDollar = v => Math.floor(v);
     const truncBenefitComponent = v => truncDime(Math.max(0, v));
+
+    const SWITCH_LABELS = {
+      standard: "Standard (No Switch)",
+      surv_then_own: "Survivor Floor — B Steps Up to A",
+      own_then_surv: "Survivor Floor — A Steps Up to B"
+    };
+
+    let earningsRows = [
+      { year: 2022, earnings: 65000 },
+      { year: 2023, earnings: 72000 },
+      { year: 2024, earnings: 80000 },
+      { year: 2025, earnings: 85000 },
+      { year: 2026, earnings: 90000 }
+    ];
+    let latestCalculatedPia = 2850;
 
     function getFraMonths(birthYear) {
       if (birthYear <= 1954) return 780;
@@ -299,12 +370,13 @@
       return 1 + diff * drcRate;
     }
 
-    function calcPiaFromEarnings(birthYear, claimMonths, rawEarnings) {
-      const vals = rawEarnings.split(",").map(s => parseFloat(s.trim())).filter(n => !Number.isNaN(n) && n >= 0);
+    function calcPiaFromRows(birthYear, claimMonths, rows) {
+      const vals = rows
+        .map(r => parseFloat(r.earnings))
+        .filter(n => !Number.isNaN(n) && n >= 0);
       const top = vals.sort((a, b) => b - a).slice(0, 35);
       const sum = top.reduce((acc, v) => acc + v, 0);
       const aime = truncDollar(sum / 420);
-      // 2027 bend points reference approximation
       const b1 = 1286, b2 = 7749;
       let pia = 0.9 * Math.min(aime, b1);
       if (aime > b1) pia += 0.32 * (Math.min(aime, b2) - b1);
@@ -313,6 +385,42 @@
       const fraMonths = getFraMonths(birthYear);
       const factor = calcFactor(claimMonths, fraMonths);
       return { aime, pia, fraMonths, adjBenefit: truncDollar(pia * factor) };
+    }
+
+    function renderEarningsTable() {
+      const tbody = document.getElementById("earningsTableBody");
+      tbody.innerHTML = earningsRows.map((row, idx) => `
+        <tr>
+          <td><input type="number" class="row-year" data-idx="${idx}" value="${row.year}" min="1950" max="2035" /></td>
+          <td><input type="number" class="row-earnings" data-idx="${idx}" value="${row.earnings}" min="0" step="500" /></td>
+          <td><button type="button" class="danger del-row-btn" data-idx="${idx}">Remove</button></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("rowCountNote").textContent = `${earningsRows.length} year row${earningsRows.length === 1 ? "" : "s"}`;
+
+      tbody.querySelectorAll(".row-year").forEach(inp => {
+        inp.addEventListener("input", e => {
+          const i = parseInt(e.target.dataset.idx, 10);
+          earningsRows[i].year = parseInt(e.target.value, 10) || 2000;
+          renderPia();
+        });
+      });
+      tbody.querySelectorAll(".row-earnings").forEach(inp => {
+        inp.addEventListener("input", e => {
+          const i = parseInt(e.target.dataset.idx, 10);
+          earningsRows[i].earnings = parseFloat(e.target.value) || 0;
+          renderPia();
+        });
+      });
+      tbody.querySelectorAll(".del-row-btn").forEach(btn => {
+        btn.addEventListener("click", e => {
+          const i = parseInt(e.target.dataset.idx, 10);
+          earningsRows.splice(i, 1);
+          renderEarningsTable();
+          renderPia();
+        });
+      });
     }
 
     function calcRetWithholdingFactor(retEarnings, aeroMode, claimMonthsA, fraMonthsA) {
@@ -361,9 +469,11 @@
         }
 
         if (switchMode === "surv_then_own" && !aliveA && aliveB) {
-          compB = Math.max(compB, truncBenefitComponent(cfg.piaA * 1.0));
+          const survivorFloorB = truncBenefitComponent(cfg.piaA * 1.0);
+          compB = Math.max(compB, survivorFloorB);
         } else if (switchMode === "own_then_surv" && !aliveB && aliveA) {
-          compA = Math.max(compA, truncBenefitComponent(cfg.piaB * 0.85));
+          const survivorFloorA = truncBenefitComponent(cfg.piaB * 0.85);
+          compA = Math.max(compA, survivorFloorA);
         }
 
         const annual = (compA + compB) * 12 * haircut;
@@ -388,7 +498,6 @@
         aeroMode: document.getElementById("optAeroMode").checked
       };
 
-      // Stage 1: Coarse grid
       const candidates = [];
       for (let a = 62; a <= 70; a++) {
         for (let b = 62; b <= 70; b++) {
@@ -398,7 +507,6 @@
       }
       candidates.sort((x, y) => y.pv - x.pv);
 
-      // Stage 2: Evaluate switching variants on top 40 pairs
       const refined = [];
       const topN = candidates.slice(0, 40);
       const modes = ["standard", "surv_then_own", "own_then_surv"];
@@ -413,7 +521,7 @@
       document.getElementById("optKpis").innerHTML = `
         <div class="kpi"><div class="note">Best Lifetime PV</div><div class="val">$${best.pv.toLocaleString()}</div></div>
         <div class="kpi"><div class="note">Recommended Claim Ages</div><div class="val">${best.a} / ${best.b}</div></div>
-        <div class="kpi"><div class="note">Switching Mode</div><div class="val">${best.mode}</div></div>
+        <div class="kpi"><div class="note">Switching Strategy</div><div class="val">${SWITCH_LABELS[best.mode] || best.mode}</div></div>
       `;
 
       document.getElementById("optTableBody").innerHTML = refined.slice(0, 8).map((row, idx) => `
@@ -421,7 +529,7 @@
           <td>#${idx + 1}</td>
           <td>Age ${row.a}</td>
           <td>Age ${row.b}</td>
-          <td>${row.mode}</td>
+          <td>${SWITCH_LABELS[row.mode] || row.mode}</td>
           <td>$${row.pv.toLocaleString()}</td>
         </tr>
       `).join("");
@@ -433,15 +541,15 @@
       document.getElementById("optIrmaa").checked = false;
       document.getElementById("optExtraCaps").checked = false;
       document.getElementById("realDiscount").value = "1.0";
-      document.getElementById("parityStatus").textContent = "Mode: MMSS Parity (stress tests OFF)";
+      document.getElementById("parityStatus").textContent = "Mode: Baseline Parity (stress tests OFF)";
       runOptimizer();
     }
 
     function renderPia() {
       const by = parseInt(document.getElementById("birthYear").value, 10) || 1964;
       const cm = parseInt(document.getElementById("claimAgeMonths").value, 10) || 804;
-      const raw = document.getElementById("earningsInput").value || "";
-      const res = calcPiaFromEarnings(by, cm, raw);
+      const res = calcPiaFromRows(by, cm, earningsRows);
+      latestCalculatedPia = res.pia;
       document.getElementById("piaKpis").innerHTML = `
         <div class="kpi"><div class="note">Estimated AIME</div><div class="val">$${res.aime.toLocaleString()}</div></div>
         <div class="kpi"><div class="note">Estimated PIA</div><div class="val">$${res.pia.toFixed(2)}</div></div>
@@ -464,13 +572,59 @@
       `;
     }
 
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === tabId));
+    }
+
     document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("addYearBtn").addEventListener("click", () => {
+      const by = parseInt(document.getElementById("birthYear").value, 10) || 1964;
+      earningsRows.push({ year: by + 18, earnings: 0 });
+      renderEarningsTable();
+      renderPia();
+    });
+
+    document.getElementById("addNextYearBtn").addEventListener("click", () => {
+      const lastYear = earningsRows.length ? Math.max(...earningsRows.map(r => r.year)) : 2026;
+      const lastEarn = earningsRows.length ? earningsRows[earningsRows.length - 1].earnings : 0;
+      earningsRows.push({ year: lastYear + 1, earnings: lastEarn });
+      renderEarningsTable();
+      renderPia();
+    });
+
+    document.getElementById("applyQuickPasteBtn").addEventListener("click", () => {
+      const raw = document.getElementById("quickEarningsInput").value || "";
+      const nums = raw.split(",").map(s => parseFloat(s.trim())).filter(n => !Number.isNaN(n) && n >= 0);
+      if (!nums.length) return;
+      const startYear = 2027 - nums.length;
+      earningsRows = nums.map((earnings, i) => ({ year: startYear + i, earnings }));
+      renderEarningsTable();
+      renderPia();
+    });
+
+    document.getElementById("loadSampleBtn").addEventListener("click", () => {
+      earningsRows = Array.from({ length: 35 }, (_, i) => ({
+        year: 1992 + i,
+        earnings: Math.round(28000 + i * 2100)
+      }));
+      renderEarningsTable();
+      renderPia();
+    });
+
+    document.getElementById("clearRowsBtn").addEventListener("click", () => {
+      earningsRows = [];
+      renderEarningsTable();
+      renderPia();
+    });
+
+    document.getElementById("sendPiaToOptBtn").addEventListener("click", () => {
+      document.getElementById("piaA").value = Math.round(latestCalculatedPia);
+      runOptimizer();
+      switchTab("tab-opt");
     });
 
     const dlg = document.getElementById("howToUseDialog");
@@ -478,13 +632,14 @@
     document.getElementById("closeHowToUseBtn").addEventListener("click", () => dlg.close());
     document.getElementById("applyParityBtn").addEventListener("click", applyParityPreset);
     document.getElementById("runOptBtn").addEventListener("click", runOptimizer);
-    ["birthYear", "claimAgeMonths", "earningsInput"].forEach(id => {
+    ["birthYear", "claimAgeMonths"].forEach(id => {
       document.getElementById(id).addEventListener("input", renderPia);
     });
     ["qcTotal", "qcRecent", "cdrCategory"].forEach(id => {
       document.getElementById(id).addEventListener("input", renderCdr);
     });
 
+    renderEarningsTable();
     renderPia();
     renderCdr();
     runOptimizer();
