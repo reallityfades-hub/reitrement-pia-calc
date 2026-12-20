@@ -644,9 +644,9 @@
           <div><label for="piaA">Spouse A Base Benefit — PIA ($/mo)</label><input type="number" id="piaA" value="2850" step="10" /></div>
           <div><label for="piaB">Spouse B Base Benefit — PIA ($/mo)</label><input type="number" id="piaB" value="1450" step="10" /></div>
           <div><label for="lifeA">Spouse A Life Expectancy</label><input type="number" id="lifeA" value="88" min="65" max="105" /></div>
-          <div><label for="lifeB">Spouse B Life Expectancy</label><input type="number" id="lifeB" value="92" min="65" max="105" /></div>
+          <div><label for="lifeB">Spouse B Life Expectancy</label><input type="number" id="lifeB" value="92" min="65" max="105" /></div><div><label for="birthYearB">Spouse B Birth Year</label><input type="number" id="birthYearB" value="1966" min="1929" max="2015" /></div>
           <div><label for="realDiscount">Inflation-Adjusted Return Rate (%)</label><input type="number" id="realDiscount" value="1.0" step="0.1" /></div>
-          <div><label for="retEarnings">Annual Work Earnings (Earnings Test)</label><input type="number" id="retEarnings" value="0" step="1000" /></div>
+          <div><label for="retEarnings">Annual Work Earnings (Earnings Test)</label><input type="number" id="retEarnings" value="0" step="1000" /></div><div><label for="retEarningsB">Spouse B Work Earnings (Earnings Test)</label><input type="number" id="retEarningsB" value="0" step="1000" /></div>
           <div>
             <label for="aetTaxYear">Earnings Test Limit Year</label>
             <select id="aetTaxYear">
@@ -663,19 +663,44 @@
             <label for="graceYearMonths">Months Not Working Over Limit (Year 1)</label>
             <input type="number" id="graceYearMonths" value="6" min="0" max="12" />
           </div>
+          <div>
+            <label for="deemingCohort">Deeming Rule Cohort</label>
+            <select id="deemingCohort">
+              <option value="post_1954" selected>Post-1954 (Deemed Filing Enforced)</option>
+              <option value="pre_1954">Pre-1954 (Restricted App Eligible)</option>
+            </select>
+          </div>
+          <div>
+            <label for="spousalRelationship">Spousal Claim Basis</label>
+            <select id="spousalRelationship">
+              <option value="married" selected>Current Spouse (Needs Worker Filing)</option>
+              <option value="divorced">Divorced Spouse (2+ Yrs, Independent)</option>
+              <option value="child_in_care">Child-in-Care Spousal Exception</option>
+            </select>
+          </div>
+          <div>
+            <label for="spousalTopUpBase">Spousal Top-Up Comparison</label>
+            <select id="spousalTopUpBase">
+              <option value="pia_before_drc" selected>Own PIA (Before Delayed Credits)</option>
+              <option value="reduced_benefit">Reduced Claiming Benefit</option>
+            </select>
+          </div>
         </div>
         <div class="checkbox-row" style="margin-top:0.5rem;">
           <label><input type="checkbox" id="optGraceYear" /> First-Year Monthly Earnings Rule</label>
           <label><input type="checkbox" id="optFraTierAet" /> Full Retirement Age Year Rule (1/3 withheld over higher limit)</label>
         </div>
-        <div class="hint" style="margin-top:0.85rem;margin-bottom:0.25rem;font-weight:600;color:var(--text);">Do any of the following apply?</div>
-        <div class="checkbox-row" style="margin-top:0.25rem;">
-          <label><input type="checkbox" id="optTrustCut" /> Projected Trust Fund Shortfall Cut</label>
-          <label><input type="checkbox" id="optFlatTax" /> Estimated Income Tax on Benefits</label>
-          <label><input type="checkbox" id="optIrmaa" /> Higher-Income Medicare Surcharge (IRMAA)</label>
-          <label><input type="checkbox" id="optExtraCaps" /> Extra Family Cap Limits</label>
-          <label><input type="checkbox" id="optAeroMode" /> Recalculation Boost at Full Retirement Age (ARF)</label>
-        </div>
+        <fieldset style="margin-top:0.9rem;border:1px solid var(--border);border-radius:8px;padding:0.75rem 0.9rem;">
+          <legend style="font-weight:700;color:var(--primary);padding:0 0.4rem;">Do any of the following apply?</legend>
+          <div class="checkbox-row" style="margin-top:0.25rem;">
+            <label><input type="checkbox" id="optTrustCut" /> Projected Trust Fund Shortfall Cut</label>
+            <label><input type="checkbox" id="optFlatTax" /> Estimated Income Tax on Benefits</label>
+            <label><input type="checkbox" id="optIrmaa" /> Higher-Income Medicare Surcharge (IRMAA)</label>
+            <label><input type="checkbox" id="optExtraCaps" /> Extra Family Cap Limits</label>
+            <label><input type="checkbox" id="optAeroMode" /> Recalculation Boost at Full Retirement Age (ARF)</label>
+            <label><input type="checkbox" id="optMfbCap" checked /> Enforce Family Maximum (MFB) Cap in Optimizer</label>
+          </div>
+        </fieldset>
         <div class="earnings-toolbar">
           <button type="button" class="btn-primary" id="runOptBtn">Find Best Claiming Ages</button>
           <span class="hint" id="parityStatus" style="margin:0;">Mode: Custom</span>
@@ -687,7 +712,7 @@
       <div class="card">
         <h3>Top Claiming Age Combinations</h3>
         <div class="legend">
-          Claiming options: Standard (no switch), Survivor Floor — Spouse B steps up to Spouse A (100% base benefit estimate), or Survivor Floor — Spouse A steps up to Spouse B (85% base benefit estimate).
+          Claiming options: Standard (no switch, post-1954 deemed filing enforced — no restricted applications), Survivor Floor — Spouse B steps up to Spouse A (100% base benefit estimate), or Survivor Floor — Spouse A steps up to Spouse B (85% base benefit estimate). Spousal top-ups require Spouse A to have filed and apply separate spousal reduction factors (25/36 of 1% per month up to 36 months, 5/12 of 1% thereafter).
         </div>
         <table>
           <thead>
@@ -833,6 +858,16 @@
       return 1 + diff * drcRate;
     }
 
+    function calcSpousalFactor(claimMonths, fraMonths) {
+      const clamped = Math.min(840, Math.max(744, claimMonths));
+      const diff = clamped - fraMonths;
+      if (diff >= 0) return 1;
+      const m = Math.abs(diff);
+      const first36 = Math.min(36, m);
+      const rest = Math.max(0, m - 36);
+      return Math.max(0.65, 1 - (first36 * (25 / 3600) + rest * (5 / 1200)));
+    }
+
 
 
     
@@ -927,12 +962,16 @@
 
     function evalStrategy(ageA, ageB, switchMode, cfg) {
       const fraA = getFraMonths(cfg.birthYear);
-      const fraB = getFraMonths(cfg.birthYear);
+      const fraB = getFraMonths(cfg.birthYearB || cfg.birthYear);
       const fraAgeA = fraA / 12;
+      const fraAgeB = fraB / 12;
       const mA = ageA * 12;
       const mB = ageB * 12;
       const fA = calcFactor(mA, fraA);
       const fB = calcFactor(mB, fraB);
+      const isPre1954 = cfg.deemingCohort === "pre_1954";
+      const rel = cfg.spousalRelationship || "married";
+      const topUpBase = cfg.spousalTopUpBase || "pia_before_drc";
 
       let haircut = 1;
       if (cfg.trustCut) haircut *= 0.83;
@@ -944,9 +983,16 @@
       const years = Math.max(cfg.lifeA, cfg.lifeB) - 62;
       let pv = 0;
       let totalWithheld = 0;
-      let totalMonthsWithheld = 0;
+      let totalMonthsWithheldA = 0;
+      let totalMonthsWithheldB = 0;
       let arfCredit = 0;
       const rulesSeen = new Set();
+      const drcRateA = fraA >= 804 ? (8 / 1200) : (7.5 / 1200);
+      const drcRateB = fraB >= 804 ? (8 / 1200) : (7.5 / 1200);
+      const calcMfb = (pia, ageRef) => {
+        const rough = Math.max(pia, Math.min(pia * 1.5, truncDimeOpt(pia * 1.15)));
+        return cfg.extraCaps ? truncDimeOpt(rough * 0.96) : rough;
+      };
 
       for (let y = 0; y < years; y++) {
         const ageNow = 62 + y;
@@ -954,39 +1000,99 @@
         const aliveB = ageNow <= cfg.lifeB;
         if (!aliveA && !aliveB) break;
 
+        // Base own-benefit components (pre-1954 restricted app can delay own RIB until 70 for DRCs)
+        let ownBActive = aliveB && ageNow >= ageB;
+        if (isPre1954 && switchMode === "surv_then_own" && ageNow < 70) {
+          ownBActive = false;
+        }
+        const fBEffective = (isPre1954 && switchMode === "surv_then_own") ? calcFactor(840, fraB) : fB;
         let compA = aliveA && ageNow >= ageA ? truncBenefitComponent(cfg.piaA * fA) : 0;
-        let compB = aliveB && ageNow >= ageB ? truncBenefitComponent(cfg.piaB * fB) : 0;
+        let compB = ownBActive ? truncBenefitComponent(cfg.piaB * fBEffective) : 0;
 
         let withheldAnnualA = 0;
         if (aliveA && ageNow >= ageA) {
-          const aet = calcAetForYear(ageNow, ageA, fraAgeA, cfg);
-          withheldAnnualA = Math.min(compA * 12, aet.withheldAnnual);
+          const aetA = calcAetForYear(ageNow, ageA, fraAgeA, { ...cfg, retEarnings: cfg.retEarnings, piaA: cfg.piaA });
+          withheldAnnualA = Math.min(compA * 12, aetA.withheldAnnual);
           totalWithheld += withheldAnnualA;
-          totalMonthsWithheld += aet.monthsWithheld;
-          rulesSeen.add(aet.ruleUsed);
+          totalMonthsWithheldA += aetA.monthsWithheld;
+          rulesSeen.add(aetA.ruleUsed);
         }
 
-        if (aliveA && ageNow >= fraAgeA && cfg.aeroMode && totalMonthsWithheld > 0) {
-          const restorationMult = Math.min(1.24, 1 + Math.min(0.12, totalMonthsWithheld * (5 / 1200)));
-          const boosted = truncBenefitComponent(compA * restorationMult);
-          arfCredit += Math.max(0, (boosted - compA) * 12);
-          compA = boosted;
+        let withheldAnnualB = 0;
+        if (ownBActive && ageNow >= ageB) {
+          const aetB = calcAetForYear(ageNow, ageB, fraAgeB, { ...cfg, retEarnings: cfg.retEarningsB, piaA: cfg.piaB });
+          withheldAnnualB = Math.min(compB * 12, aetB.withheldAnnual);
+          totalWithheld += withheldAnnualB;
+          totalMonthsWithheldB += aetB.monthsWithheld;
         }
 
-        if (aliveA && aliveB && ageNow >= Math.max(ageA, ageB)) {
-          const spousalTop = Math.max(0, truncBenefitComponent(cfg.piaA * 0.5 - compB));
+        if (aliveA && ageNow >= fraAgeA && cfg.aeroMode && totalMonthsWithheldA > 0) {
+          const exactDrcMultA = 1 + Math.min(0.24, totalMonthsWithheldA * drcRateA);
+          const boostedA = truncBenefitComponent(compA * exactDrcMultA);
+          arfCredit += Math.max(0, (boostedA - compA) * 12);
+          compA = boostedA;
+        }
+
+        if (ownBActive && ageNow >= fraAgeB && cfg.aeroMode && totalMonthsWithheldB > 0) {
+          const exactDrcMultB = 1 + Math.min(0.24, totalMonthsWithheldB * drcRateB);
+          const boostedB = truncBenefitComponent(compB * exactDrcMultB);
+          arfCredit += Math.max(0, (boostedB - compB) * 12);
+          compB = boostedB;
+        }
+
+        // Spousal top-up: dual-entitlement compares against own PIA (before DRCs) or reduced own benefit,
+        // applies spousal reduction on the excess when deemed at max(ageB, ageA) (unless child-in-care).
+        const workerGate = (rel === "divorced") || (aliveA && ageNow >= ageA) || (isPre1954 && switchMode === "surv_then_own");
+        if (aliveB && ageNow >= ageB && workerGate) {
+          const effectiveSpouseMonths = (rel === "child_in_care") ? fraB : Math.min(fraB, Math.max(mB, mA));
+          const spousalFactor = (rel === "child_in_care") ? 1 : calcSpousalFactor(effectiveSpouseMonths, fraB);
+          const rawSpousalExcess = Math.max(0, cfg.piaA * 0.5 - cfg.piaB);
+          const reducedExcess = truncBenefitComponent(rawSpousalExcess * spousalFactor);
+          const spousalEntitlement = truncBenefitComponent(cfg.piaA * 0.5 * spousalFactor);
+          const compareBase = (topUpBase === "pia_before_drc") ? truncBenefitComponent(cfg.piaB * Math.min(1, fB)) : compB;
+          const spousalTop = (topUpBase === "pia_before_drc")
+            ? Math.max(reducedExcess, truncBenefitComponent(spousalEntitlement - compareBase))
+            : Math.max(0, truncBenefitComponent(spousalEntitlement - compareBase));
           compB = truncBenefitComponent(compB + spousalTop);
         }
 
-        if (switchMode === "surv_then_own" && !aliveA && aliveB) {
-          const survivorFloorB = truncBenefitComponent(cfg.piaA * 1.0);
-          compB = Math.max(compB, survivorFloorB);
-        } else if (switchMode === "own_then_surv" && !aliveB && aliveA) {
-          const survivorFloorA = truncBenefitComponent(cfg.piaB * 0.85);
-          compA = Math.max(compA, survivorFloorA);
+        // Survivor switching sequences (survivor benefits are exempt from deemed filing; RIB-LIM enforced)
+        if (!aliveA && aliveB) {
+          const survAgeB = Math.max(60, ageNow);
+          const survCalcB = calcSurvivorBenefit(cfg.piaA, mA, fraA, survAgeB, "aged");
+          const ribLimB = survCalcB.ribLim;
+          if (switchMode === "surv_then_own") {
+            const survPhase = ageNow < 70 ? survCalcB.monthly : 0;
+            const own70Phase = ageNow >= 70 ? truncBenefitComponent(cfg.piaB * calcFactor(840, fraB)) : 0;
+            compB = Math.max(survPhase, own70Phase);
+          } else if (switchMode === "own_then_surv") {
+            const ownPhase = ageNow < fraAgeB ? compB : 0;
+            const survPhase = ageNow >= fraAgeB ? Math.max(compB, survCalcB.monthly) : 0;
+            compB = Math.max(ownPhase, survPhase);
+          } else {
+            compB = Math.max(compB, Math.min(ribLimB, survCalcB.monthly));
+          }
+        } else if (!aliveB && aliveA) {
+          const survAgeA = Math.max(60, ageNow);
+          const survCalcA = calcSurvivorBenefit(cfg.piaB, mB, fraB, survAgeA, "aged");
+          const ribLimA = survCalcA.ribLim;
+          if (switchMode === "own_then_surv") {
+            compA = Math.max(compA, survCalcA.monthly);
+          } else {
+            compA = Math.max(compA, Math.min(ribLimA, survCalcA.monthly));
+          }
         }
 
-        const annual = Math.max(0, (compA + compB) * 12 - withheldAnnualA) * haircut;
+        let grossMonthly = compA + compB;
+        if (cfg.mfbCap && aliveA && aliveB && rel !== "divorced") {
+          const primaryPia = Math.max(cfg.piaA, cfg.piaB);
+          const mfbCap = calcMfb(primaryPia, ageNow);
+          const ownFloor = compA + truncBenefitComponent(cfg.piaB * Math.min(1, fB));
+          if (grossMonthly > mfbCap) {
+            grossMonthly = Math.max(ownFloor, mfbCap);
+          }
+        }
+        const annual = Math.max(0, grossMonthly * 12 - withheldAnnualA - withheldAnnualB) * haircut;
         pv += annual / Math.pow(1 + r, y);
       }
       return {
@@ -1002,20 +1108,26 @@
         birthYear: parseInt(document.getElementById("birthYear").value, 10) || 1964,
         piaA: parseFloat(document.getElementById("piaA").value) || 0,
         piaB: parseFloat(document.getElementById("piaB").value) || 0,
+        birthYearB: (document.getElementById("birthYearB") && parseInt(document.getElementById("birthYearB").value, 10)) || (parseInt(document.getElementById("birthYear").value, 10) || 1964),
         lifeA: parseInt(document.getElementById("lifeA").value, 10) || 88,
         lifeB: parseInt(document.getElementById("lifeB").value, 10) || 92,
         realDiscount: parseFloat(document.getElementById("realDiscount").value) || 0,
         retEarnings: parseFloat(document.getElementById("retEarnings").value) || 0,
+        retEarningsB: (document.getElementById("retEarningsB") && parseFloat(document.getElementById("retEarningsB").value)) || 0,
         aetTaxYear: parseInt(document.getElementById("aetTaxYear").value, 10) || 2027,
         graceYear: document.getElementById("optGraceYear").checked,
         fraTierAet: document.getElementById("optFraTierAet").checked,
         graceYearPostMonths: parseFloat(document.getElementById("graceYearPostMonths").value) || 0,
         graceYearMonths: parseInt(document.getElementById("graceYearMonths").value, 10) || 6,
+        deemingCohort: (document.getElementById("deemingCohort") && document.getElementById("deemingCohort").value) || "post_1954",
+        spousalRelationship: (document.getElementById("spousalRelationship") && document.getElementById("spousalRelationship").value) || "married",
+        spousalTopUpBase: (document.getElementById("spousalTopUpBase") && document.getElementById("spousalTopUpBase").value) || "pia_before_drc",
         trustCut: document.getElementById("optTrustCut").checked,
         flatTax: document.getElementById("optFlatTax").checked,
         irmaa: document.getElementById("optIrmaa").checked,
         extraCaps: document.getElementById("optExtraCaps").checked,
-        aeroMode: document.getElementById("optAeroMode").checked
+        aeroMode: document.getElementById("optAeroMode").checked,
+        mfbCap: document.getElementById("optMfbCap") ? document.getElementById("optMfbCap").checked : true
       };
 
       const candidates = [];
@@ -1394,9 +1506,10 @@
             el.addEventListener("change", calcPIA);
           });
 
-        ["piaA", "piaB", "lifeA", "lifeB", "realDiscount", "retEarnings", "aetTaxYear",
-         "graceYearPostMonths", "graceYearMonths", "optGraceYear", "optFraTierAet",
-         "optTrustCut", "optFlatTax", "optIrmaa", "optExtraCaps", "optAeroMode",
+        ["piaA", "piaB", "birthYearB", "lifeA", "lifeB", "realDiscount", "retEarnings", "retEarningsB", "aetTaxYear",
+         "graceYearPostMonths", "graceYearMonths", "deemingCohort", "spousalRelationship", "spousalTopUpBase",
+         "optGraceYear", "optFraTierAet",
+         "optTrustCut", "optFlatTax", "optIrmaa", "optExtraCaps", "optAeroMode", "optMfbCap",
          "survClaimAge", "deceasedClaimMonths", "survCategory", "survSequence"].forEach(function (id) {
           var el = $(id);
           if (!el) return;
