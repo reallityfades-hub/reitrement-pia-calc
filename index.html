@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Social Security Base Benefit &amp; Claiming Optimizer</title>
+  <title>Social Security Base Benefit &amp; Claiming Optimizer v44</title>
   <style>
     :root {
       --primary: #1e3a8a;
@@ -448,7 +448,7 @@
 <body>
   <header>
     <h1>Social Security Base Benefit &amp; Claiming Optimizer</h1>
-    <p>Estimate your monthly SSDI benefit, check family caps, and compare couple claiming ages.</p>
+    <p>Estimate your monthly retirement benefit, check family caps, and compare couple claiming ages.</p>
     <div style="margin-top:0.75rem;display:flex;justify-content:center;gap:0.5rem;flex-wrap:wrap;">
       <button type="button" class="btn-secondary" id="applyParityBtn" title="Turns off benefit-cut, tax, IRMAA, and extra cap scenarios and sets the real discount rate to 1.0%.">Reset to Standard Assumptions</button><div class="hint" style="width:100%;color:#e2e8f0;margin-top:0.25rem;">Turns off benefit-cut, tax, IRMAA, and extra cap scenarios and sets the real discount rate to 1.0%.</div>
     </div>
@@ -462,7 +462,7 @@
   <div class="container">
     <section id="tab-pia" class="tab-panel active">
       <div class="mode-toggle" role="tablist">
-        <button type="button" class="mode-btn active" id="tab-full">Full Disability Calculation (Year-by-Year)</button>
+        <button type="button" class="mode-btn active" id="tab-full">Full Retirement Calculation (Year-by-Year)</button>
         <button type="button" class="mode-btn" id="tab-quick">Quick Estimate (From Known Average Earnings)</button>
       </div>
 
@@ -470,15 +470,15 @@
         <h2>1. Eligibility Year, Cost-of-Living Adjustments &amp; Brackets</h2>
         <div class="grid-2">
           <div>
-            <label for="onsetYear">Year of Disability Eligibility / Onset Year</label>
+            <label for="onsetYear">Year You Turn 62 (Benefit Eligibility Year)</label>
             <select id="onsetYear"></select>
-            <span class="hint">Social Security locks benefit formula brackets to the year you first become disabled or turn 62.</span>
+            <span class="hint">Social Security locks benefit formula brackets to the year you turn 62 (your eligibility year).</span>
           </div>
           <div>
             <label for="colaMode">Cost-of-Living Increases (COLA)</label>
             <select id="colaMode">
               <option value="with">With Cost-of-Living Increases (Through 2027)</option>
-              <option value="without">Without Cost-of-Living Increases (Base Eligibility-Year Amount)</option>
+              <option value="without">Without Cost-of-Living Increases (Age-62 Base Amount)</option>
             </select>
             <span class="hint">Choose Without Cost-of-Living Increases to compare against an unadjusted eligibility-year amount.</span>
           </div>
@@ -491,14 +491,14 @@
       </div>
 
       <div class="card" id="fullEarningsCard">
-        <h2>2. Averaged Benefit Years &amp; Year-by-Year Earnings</h2>
+        <h2>2. 35-Year Earnings Average &amp; Year-by-Year Earnings</h2>
         <div class="grid-3">
           <div>
             <label for="birthYear">Worker's Birth Year</label>
-            <input type="number" id="birthYear" inputmode="numeric" value="1984" min="1929" max="2015">
+            <input type="number" id="birthYear" inputmode="numeric" value="1964" min="1929" max="2015">
           </div>
           <div>
-            <label for="childCareDropout">Child-Care Dropped Years (0–3)</label>
+            <label for="childCareDropout">Child-Care / Special Dropped Years (0–3)</label>
             <input type="number" id="childCareDropout" inputmode="numeric" value="0" min="0" max="3">
             <span class="hint">Years with $0 earnings caring for a child under 3.</span>
           </div>
@@ -532,14 +532,14 @@
         <div id="earnings-rows" class="earnings-rows"></div>
 
         <div class="note-box">
-          Note on Wage Indexing: Enter your annual Social Security-taxed earnings from your statement. Earlier years are automatically adjusted to match wage growth up to your indexing year.
+          Note on Wage Indexing: Enter your annual Social Security-taxed earnings from your statement. Retirement PIAs average your highest 35 indexed years (years before age 60 are wage-indexed).
         </div>
       </div>
 
       <div class="card">
-        <h2>3. Estimated Disability Benefit Result</h2>
+        <h2>3. Estimated Retirement Benefit Result</h2>
         <div class="result-box">
-          <div class="label" id="outLabel">Estimated 2027 Monthly Disability Check (With COLA)</div>
+          <div class="label" id="outLabel">Estimated 2027 Monthly Retirement Check (With COLA)</div>
           <div class="amount" id="outFinal">$1,483.00</div>
           <div style="font-size: 0.85rem; color: #065f46;" id="outSub">Base Benefit (PIA): $1,443.40 • AIME: $2,180 • Family Maximum: $1,904.80</div>
         </div>
@@ -553,7 +553,7 @@
             <tr><td id="tblBp3Label">15% Over Second Bend Point</td><td class="num" id="tblBp3">$0.00</td></tr>
             <tr><td>Base Monthly Benefit (PIA, Truncated to Dime)</td><td class="num" id="tblBasePia">$0.00</td></tr>
             <tr><td>Cost-of-Living Multiplier</td><td class="num" id="tblCola">1.0000x</td></tr>
-            <tr><td>Final Estimated Monthly Disability Benefit</td><td class="num" id="tblFinal">$0.00</td></tr>
+            <tr><td>Final Estimated Monthly Retirement Benefit</td><td class="num" id="tblFinal">$0.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -1119,12 +1119,11 @@
         if (mode === "quick") {
           aime = Math.max(0, Math.floor(parseFloat($("manualAime").value) || 0));
         } else {
-          var birthYear = parseInt($("birthYear").value, 10) || 1984;
+          var birthYear = parseInt($("birthYear").value, 10) || 1964;
           var childCare = Math.min(3, Math.max(0, parseInt($("childCareDropout").value, 10) || 0));
-          var elapsedYears = Math.max(2, (onsetYear - 1) - (birthYear + 21));
-          var regDropout = Math.min(5, Math.floor(elapsedYears / 5));
-          var totalDropout = Math.min(Math.max(0, elapsedYears - 2), regDropout + childCare);
-          var compYears = Math.max(2, elapsedYears - totalDropout);
+          var elapsedYears = Math.max(35, (onsetYear - 1) - (birthYear + 21));
+          var totalDropout = childCare;
+          var compYears = 35;
 
           var rowEntries = [];
           Array.prototype.forEach.call(document.querySelectorAll("#earnings-rows .earnings-row"), function (row, idx) {
@@ -1174,7 +1173,7 @@
         var mfb = truncDime(baseMfb * colaMult);
         var finalCheck = Math.floor(appliedPia);
 
-        $("outLabel").textContent = colaMode === "without" ? "Estimated Base Disability Benefit (Without COLA)" : "Estimated 2027 Monthly Disability Check (With COLA)";
+        $("outLabel").textContent = colaMode === "without" ? "Estimated Base Retirement Benefit (Without COLA)" : "Estimated 2027 Monthly Retirement Check (With COLA)";
         $("outFinal").textContent = fmt(finalCheck);
         $("outSub").textContent = (colaMode === "without" ? "Un-COLA'd Base Benefit (PIA): " : "Base Benefit (PIA): ") + fmt(basePia) + " • AIME: $" + aime.toLocaleString() + " • Family Maximum: " + fmt(mfb);
 
@@ -1277,7 +1276,7 @@
         });
         if ($("runOptBtn")) $("runOptBtn").addEventListener("click", runOptimizer);
 
-        [[2018, 42000], [2019, 45500], [2020, 48000], [2021, 51000], [2022, 39500], [2023, 44000], [2024, 46200], [2025, 49000]]
+        [[2017, 42000], [2018, 45500], [2019, 48000], [2020, 51000], [2021, 39500], [2022, 44000], [2023, 46200], [2024, 49000]]
           .forEach(function (pair) { addYearRow(pair[0], pair[1]); });
         setMode("full");
         runOptimizer();
