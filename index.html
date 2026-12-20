@@ -488,9 +488,8 @@
 <body>
   <header>
     <h1>Social Security PIA &amp; Claiming Optimizer</h1>
-    <p>Earnings history, family maximums, and spousal claiming planner</p>
+    <p>Estimate your monthly benefit, check family caps, and compare couple claiming ages.</p>
     <div class="header-actions">
-      <button type="button" class="btn-secondary" id="openHowToUseBtn">How to Use</button>
       <button type="button" class="btn-accent" id="applyParityBtn">Baseline Parity Preset</button>
     </div>
   </header>
@@ -503,11 +502,11 @@
   <div class="container">
     <section id="tab-pia" class="tab-panel active">
       <details class="guide" open>
-        <summary>How to Use Page 1: PIA, Earnings Ledger &amp; Aux/FMAX</summary>
+        <summary>Quick guide for PIA, earnings, and family caps</summary>
         <ol class="hint" style="font-size:0.86rem; margin:0.5rem 0 0 1.25rem; padding:0;">
-          <li><strong>Set Eligibility &amp; Indexing:</strong> Choose your <strong>Eligibility / Onset Year</strong>, <strong>COLA Adjustment</strong>, <strong>Birth Year</strong>, <strong>Child-Care Dropout Years (0–3)</strong>, and optional <strong>Indexing Year</strong> override.</li>
-          <li><strong>Enter Earnings:</strong> Add rows with <strong>+ Add Year</strong> / <strong>+ Add Next Year</strong>, paste comma-separated USD and click <strong>Apply Quick Paste</strong>, or load sample history. Rows are capped at the OASDI wage base and indexed by AWI.</li>
-          <li><strong>Review Result &amp; Transfer:</strong> Check the green <strong>Estimated SSDI Result</strong> card, bend-point math, and <strong>Auxiliary Benefits &amp; Family Maximum</strong>, then click <strong>Use PIA in Optimizer</strong> to copy your PIA into Spouse A.</li>
+          <li>Set Eligibility &amp; Indexing: Choose your Eligibility / Onset Year, COLA Adjustment, Birth Year, Child-Care Dropout Years (0–3), and optional Indexing Year override.</li>
+          <li>Enter Earnings: Add rows with + Add Year / + Add Next Year, paste comma-separated USD and click Apply Quick Paste, or load sample history. Rows are capped at the OASDI wage base and indexed by AWI.</li>
+          <li>Review Result &amp; Transfer: Check the green Estimated SSDI Result card, bend-point math, and Auxiliary Benefits &amp; Family Maximum, then click Use PIA in Optimizer to copy your PIA into Spouse A.</li>
         </ol>
       </details>
 
@@ -613,7 +612,7 @@
             <tr><td id="tblBp3Label">15% Over Second Bend Point</td><td class="num" id="tblBp3">$0.00</td></tr>
             <tr><td>Base PIA (Truncated to Dime)</td><td class="num" id="tblBasePia">$0.00</td></tr>
             <tr><td>COLA Multiplier Applied</td><td class="num" id="tblCola">1.0000x</td></tr>
-            <tr><td><strong>Final Estimated Monthly PIA</strong></td><td class="num" id="tblFinal">$0.00</td></tr>
+            <tr><td>Final Estimated Monthly PIA</td><td class="num" id="tblFinal">$0.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -651,11 +650,11 @@
 
     <section id="tab-opt" class="tab-panel">
       <details class="guide" open>
-        <summary>How to Use Page 2: Claiming Optimizer &amp; Survivor/RIB-LIM</summary>
+        <summary>Quick guide for couple claiming and survivor benefits</summary>
         <ol class="hint" style="font-size:0.86rem; margin:0.5rem 0 0 1.25rem; padding:0;">
-          <li><strong>Baseline Parity:</strong> Click <strong>Baseline Parity Preset</strong> in the header to disable stress tests and lock a clean 1.0% real discount rate.</li>
-          <li><strong>Couple &amp; RET Inputs:</strong> Enter Spouse A/B PIAs, life expectancies, discount rate, and RET earnings, then click <strong>Run Two-Stage Optimizer</strong>.</li>
-          <li><strong>Survivor Modeling:</strong> Adjust the <strong>Widow / Widower (Survivor) &amp; RIB-LIM Modeling</strong> card below to test claiming ages, categories, and switching sequences.</li>
+          <li>Baseline Parity: Click Baseline Parity Preset in the header to disable stress tests and lock a clean 1.0% real discount rate.</li>
+          <li>Couple &amp; RET Inputs: Enter Spouse A/B PIAs, life expectancies, discount rate, and RET earnings, then click Find Best Claiming Ages.</li>
+          <li>Survivor Modeling: Adjust the Survivor Benefits &amp; Limits card below to test claiming ages, categories, and switching sequences.</li>
         </ol>
       </details>
 
@@ -690,23 +689,23 @@
           <label><input type="checkbox" id="optFraTierAet" /> Use FRA Attainment-Year Tier (1/3 over higher limit)</label>
         </div>
         <div class="checkbox-row">
-          <label><input type="checkbox" id="optTrustCut" /> Trust-Fund Cut Stress</label>
-          <label><input type="checkbox" id="optFlatTax" /> Flat Tax Haircut</label>
-          <label><input type="checkbox" id="optIrmaa" /> IRMAA Tier Haircut</label>
-          <label><input type="checkbox" id="optExtraCaps" /> Extra FMAX/Child Toggles</label>
-          <label><input type="checkbox" id="optAeroMode" /> AERO/ARF Restoration</label>
+          <label><input type="checkbox" id="optTrustCut" /> Possible Benefit Cut Scenario</label>
+          <label><input type="checkbox" id="optFlatTax" /> Estimated Benefit Tax</label>
+          <label><input type="checkbox" id="optIrmaa" /> Medicare Surcharge Estimate</label>
+          <label><input type="checkbox" id="optExtraCaps" /> Extra Family Cap Adjustments</label>
+          <label><input type="checkbox" id="optAeroMode" /> Earnings-Test Payback Boost</label>
         </div>
         <div class="earnings-toolbar">
-          <button type="button" class="btn-primary" id="runOptBtn">Run Two-Stage Optimizer</button>
+          <button type="button" class="btn-primary" id="runOptBtn">Find Best Claiming Ages</button>
           <span class="hint" id="parityStatus" style="margin:0;">Mode: Custom</span>
         </div>
         <div class="kpis" id="optKpis"></div>
       </div>
 
       <div class="card">
-        <h3>Top Candidate Strategies (Grid + Switching Refinement)</h3>
+        <h3>Top Claiming Age Combinations</h3>
         <div class="legend">
-          <strong>Switching Mode Guide:</strong> Standard (no switch), Survivor Floor — B Steps Up to A (100% PIA proxy), Survivor Floor — A Steps Up to B (85% PIA proxy).
+          Claiming options: Standard (no switch), Survivor Floor — Spouse B steps up to Spouse A (100% PIA estimate), or Survivor Floor — Spouse A steps up to Spouse B (85% PIA estimate).
         </div>
         <table>
           <thead>
@@ -717,7 +716,7 @@
       </div>
 
       <div class="card" id="survivorCard">
-        <h2>Widow / Widower (Survivor) &amp; RIB-LIM Modeling</h2>
+        <h2>Survivor Benefits &amp; Limits</h2>
         <div class="grid-2">
           <div><label for="survClaimAge">Survivor Claim Age</label><input type="number" id="survClaimAge" value="67" min="50" max="75" step="0.5" /></div>
           <div><label for="deceasedClaimMonths">Deceased Claim Age (Months)</label><input type="number" id="deceasedClaimMonths" value="804" min="744" max="840" /></div>
@@ -742,18 +741,9 @@
     </section>
 
     <div class="disclaimer">
-      <strong>Disclaimer:</strong> Informational estimate only; does not replace official SSA determinations or AnyPIA runs.
+      Disclaimer: For planning only. Official Social Security statements and rulings may differ.
     </div>
   </div>
-
-  <dialog id="howToUseDialog">
-    <h2 style="margin-top:0; color:var(--primary);">How to Use v36</h2>
-    <ol>
-      <li><strong>Page 1 (PIA &amp; Earnings):</strong> Configure onset/eligibility year, COLA mode, indexing year, and child-care dropouts; add or quick-paste earnings; review the green PIA card and Aux/FMAX preview; click <strong>Use PIA in Optimizer</strong>.</li>
-      <li><strong>Page 2 (Claiming Optimizer &amp; Survivor):</strong> Click <strong>Baseline Parity Preset</strong>, run the Two-Stage Optimizer, and inspect Survivor/RIB-LIM floors.</li>
-    </ol>
-    <button type="button" class="btn-primary" id="closeHowToUseBtn">Close</button>
-  </dialog>
 
   <script>
     const truncDime = v => Math.floor(v * 10) / 10;
@@ -1216,10 +1206,6 @@
       runOptimizer();
       switchTab("tab-opt");
     });
-
-    const dlg = document.getElementById("howToUseDialog");
-    document.getElementById("openHowToUseBtn").addEventListener("click", () => dlg.showModal());
-    document.getElementById("closeHowToUseBtn").addEventListener("click", () => dlg.close());
     document.getElementById("applyParityBtn").addEventListener("click", applyParityPreset);
     document.getElementById("runOptBtn").addEventListener("click", runOptimizer);
     ["birthYear", "claimAgeMonths", "eligibilityYear", "applyPost62Cola", "indexingYear", "childCareDropouts", "auxEnabled", "auxSpouseCount", "auxChildCount", "auxClaimMonths", "fmaxMode"].forEach(id => {
@@ -1279,7 +1265,7 @@
             <input type="number" class="row-earnings" data-idx="${idx}" value="${row.earnings}" min="0" step="500" />
             <div style="text-align:center;"><span class="comp-badge ${audit.used ? "is-comp" : "not-comp"}">${audit.used ? "N Yr (Used)" : "Excluded"}</span></div>
             <div class="num-cell capped-cell">$${Math.round(audit.capped).toLocaleString()}</div>
-            <div class="num-cell"><strong>$${Math.round(audit.idxEarnings).toLocaleString()}</strong></div>
+            <div class="num-cell">$${Math.round(audit.idxEarnings).toLocaleString()}</div>
             <button type="button" class="btn-danger del-row-btn" data-idx="${idx}">×</button>
           </div>
         `;
