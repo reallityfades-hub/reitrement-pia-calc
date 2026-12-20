@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Social Security Base Benefit &amp; Claiming Optimizer v44</title>
+  <title>Social Security Base Benefit &amp; Claiming Optimizer v46</title>
   <style>
     :root {
       --primary: #1e3a8a;
@@ -467,6 +467,18 @@
       </div>
 
       <div class="card">
+        <h2>Try a Sample Retiree Scenario</h2>
+        <span class="hint" style="margin-bottom:0.65rem;">Load realistic example earnings and benefit settings to see how the calculator responds before entering your own.</span>
+        <div class="earnings-actions">
+          <button type="button" class="btn-secondary" data-pia-preset="mid_career">Steady Mid-Career ($45k–$65k)</button>
+          <button type="button" class="btn-secondary" data-pia-preset="gap_years">Career Gap / Part-Time</button>
+          <button type="button" class="btn-secondary" data-pia-preset="high_earner">Near Wage Cap Earner</button>
+          <button type="button" class="btn-secondary" data-pia-preset="family_cap">Couple + Child Family Cap</button>
+        </div>
+        <div class="hint" id="piaPresetStatus" style="margin-top:0.5rem;">Loaded: Default sample earnings</div>
+      </div>
+
+      <div class="card">
         <h2>1. Eligibility Year, Cost-of-Living Adjustments &amp; Brackets</h2>
         <div class="grid-2">
           <div>
@@ -615,6 +627,18 @@
       </details>
 
       <div class="card">
+        <h2>Try a Sample Couple Scenario</h2>
+        <span class="hint" style="margin-bottom:0.65rem;">Test how different income gaps, longevity spreads, and working-in-retirement rules change the recommended strategy.</span>
+        <div class="earnings-actions">
+          <button type="button" class="btn-secondary" data-opt-preset="big_gap">Big Income Gap (Survivor Floor)</button>
+          <button type="button" class="btn-secondary" data-opt-preset="similar_pia">Similar Benefits (Dual Earners)</button>
+          <button type="button" class="btn-secondary" data-opt-preset="working_65">Still Working at 65 (Earnings Test)</button>
+          <button type="button" class="btn-secondary" data-opt-preset="longevity_95">Longer Life Expectancy (94 / 97)</button>
+        </div>
+        <div class="hint" id="optPresetStatus" style="margin-top:0.5rem;">Loaded: Default couple scenario</div>
+      </div>
+
+      <div class="card">
         <h2>Claiming Strategy &amp; Scenario Controls</h2>
         <div class="grid-3">
           <div><label for="piaA">Spouse A Base Benefit — PIA ($/mo)</label><input type="number" id="piaA" value="2850" step="10" /></div>
@@ -655,6 +679,7 @@
           <button type="button" class="btn-primary" id="runOptBtn">Find Best Claiming Ages</button>
           <span class="hint" id="parityStatus" style="margin:0;">Mode: Custom</span>
         </div>
+        <div id="recommendedBanner" class="result-box" style="text-align:left;margin-top:0.9rem;padding:0.95rem 1.15rem;"><div class="label" style="font-size:0.78rem;letter-spacing:0.05em;">Recommended Strategy</div><div id="recommendedHeadline" style="font-size:1.15rem;font-weight:800;color:var(--success);margin:0.15rem 0 0.25rem;">—</div><div id="recommendedDetail" style="font-size:0.86rem;color:#065f46;">—</div></div>
         <div class="kpis" id="optKpis"></div>
       </div>
 
@@ -1013,16 +1038,26 @@
       refined.sort((x, y) => y.pv - x.pv);
 
       const best = refined[0];
+      const bestLabel = SWITCH_LABELS[best.mode] || best.mode;
+      const bannerHeadline = document.getElementById("recommendedHeadline");
+      const bannerDetail = document.getElementById("recommendedDetail");
+      if (bannerHeadline) {
+        bannerHeadline.textContent = `Claim at Age ${best.a} (Spouse A) & Age ${best.b} (Spouse B) — ${bestLabel}`;
+      }
+      if (bannerDetail) {
+        bannerDetail.textContent = `Highest estimated lifetime value: $${best.pv.toLocaleString()} (today's $) • Earnings-test rule: ${best.ruleSummary}`;
+      }
+
       document.getElementById("optKpis").innerHTML = `
+        <div class="kpi"><div class="note">Recommended Strategy</div><div class="val" style="font-size:0.95rem;">Age ${best.a} / ${best.b} · ${bestLabel}</div></div>
         <div class="kpi"><div class="note">Lifetime Value (Today's $)</div><div class="val">$${best.pv.toLocaleString()}</div></div>
-        <div class="kpi"><div class="note">Recommended Claim Ages</div><div class="val">${best.a} / ${best.b}</div></div>
-        <div class="kpi"><div class="note">Switching Strategy</div><div class="val">${SWITCH_LABELS[best.mode] || best.mode}</div></div>
+        <div class="kpi"><div class="note">Switching Strategy</div><div class="val">${bestLabel}</div></div>
         <div class="kpi"><div class="note">Earnings Test Rule</div><div class="val" style="font-size:0.92rem;">${best.ruleSummary}</div></div>
       `;
 
       document.getElementById("optTableBody").innerHTML = refined.slice(0, 8).map((row, idx) => `
-        <tr>
-          <td>#${idx + 1}</td>
+        <tr style="${idx === 0 ? "background:#ecfdf5;font-weight:700;" : ""}">
+          <td>#${idx + 1}${idx === 0 ? ' <span class="comp-badge is-comp" style="margin-left:0.35rem;">Recommended Strategy</span>' : ""}</td>
           <td>Age ${row.a}</td>
           <td>Age ${row.b}</td>
           <td>${SWITCH_LABELS[row.mode] || row.mode}</td>
@@ -1034,6 +1069,97 @@
     }
 
     
+
+      const PIA_PRESETS = {
+        mid_career: {
+          label: "Steady Mid-Career ($45k–$65k)",
+          birthYear: 1964, onsetYear: "2026", indexingYear: 2024, childCareDropout: 0, colaMode: "with",
+          auxSpouses: 0, auxChildren: 0, divorcedSpouses: 0, spouseOwnBenefit: 0, spouseFactor: "1",
+          rows: [[2016,46000],[2017,48500],[2018,50000],[2019,52500],[2020,54000],[2021,57500],[2022,60000],[2023,62500],[2024,65000]]
+        },
+        gap_years: {
+          label: "Career Gap / Part-Time",
+          birthYear: 1964, onsetYear: "2026", indexingYear: 2024, childCareDropout: 2, colaMode: "with",
+          auxSpouses: 0, auxChildren: 0, divorcedSpouses: 0, spouseOwnBenefit: 0, spouseFactor: "1",
+          rows: [[2015,18000],[2016,0],[2017,0],[2018,22000],[2019,26000],[2020,24000],[2021,31000],[2022,33000],[2023,35000],[2024,36500]]
+        },
+        high_earner: {
+          label: "Near Wage Cap Earner",
+          birthYear: 1964, onsetYear: "2026", indexingYear: 2024, childCareDropout: 0, colaMode: "with",
+          auxSpouses: 0, auxChildren: 0, divorcedSpouses: 0, spouseOwnBenefit: 0, spouseFactor: "1",
+          rows: [[2017,125000],[2018,128400],[2019,132900],[2020,137700],[2021,142800],[2022,147000],[2023,160200],[2024,168600]]
+        },
+        family_cap: {
+          label: "Couple + Child Family Cap",
+          birthYear: 1964, onsetYear: "2026", indexingYear: 2024, childCareDropout: 0, colaMode: "with",
+          auxSpouses: 1, auxChildren: 1, divorcedSpouses: 0, spouseOwnBenefit: 550, spouseFactor: "1",
+          rows: [[2018,44000],[2019,46000],[2020,48000],[2021,50000],[2022,52000],[2023,54000],[2024,56000]]
+        }
+      };
+
+      const OPT_PRESETS = {
+        big_gap: {
+          label: "Big Income Gap (Survivor Floor)",
+          piaA: 3400, piaB: 1100, lifeA: 86, lifeB: 94, realDiscount: 1.0, retEarnings: 0,
+          optGraceYear: false, optFraTierAet: false, optTrustCut: false, optFlatTax: false, optIrmaa: false, optExtraCaps: false, optAeroMode: false
+        },
+        similar_pia: {
+          label: "Similar Benefits (Dual Earners)",
+          piaA: 2550, piaB: 2350, lifeA: 89, lifeB: 91, realDiscount: 1.0, retEarnings: 0,
+          optGraceYear: false, optFraTierAet: false, optTrustCut: false, optFlatTax: false, optIrmaa: false, optExtraCaps: false, optAeroMode: false
+        },
+        working_65: {
+          label: "Still Working at 65 (Earnings Test)",
+          piaA: 2900, piaB: 1600, lifeA: 88, lifeB: 92, realDiscount: 1.0, retEarnings: 52000,
+          optGraceYear: false, optFraTierAet: false, optTrustCut: false, optFlatTax: false, optIrmaa: false, optExtraCaps: false, optAeroMode: true
+        },
+        longevity_95: {
+          label: "Longer Life Expectancy (94 / 97)",
+          piaA: 3100, piaB: 1550, lifeA: 94, lifeB: 97, realDiscount: 1.0, retEarnings: 0,
+          optGraceYear: false, optFraTierAet: false, optTrustCut: false, optFlatTax: false, optIrmaa: false, optExtraCaps: false, optAeroMode: false
+        }
+      };
+
+      function applyPiaPreset(key) {
+        var p = PIA_PRESETS[key];
+        if (!p) return;
+        setMode("full");
+        if ($("birthYear")) $("birthYear").value = String(p.birthYear);
+        if ($("onsetYear")) $("onsetYear").value = String(p.onsetYear);
+        if ($("indexingYear")) { $("indexingYear").value = String(p.indexingYear); indexingYearTouched = true; }
+        if ($("childCareDropout")) $("childCareDropout").value = String(p.childCareDropout);
+        if ($("colaMode")) $("colaMode").value = p.colaMode;
+        if ($("auxSpouses")) $("auxSpouses").value = String(p.auxSpouses);
+        if ($("auxChildren")) $("auxChildren").value = String(p.auxChildren);
+        if ($("divorcedSpouses")) $("divorcedSpouses").value = String(p.divorcedSpouses);
+        if ($("spouseOwnBenefit")) $("spouseOwnBenefit").value = String(p.spouseOwnBenefit);
+        if ($("spouseFactor")) $("spouseFactor").value = p.spouseFactor;
+        var container = $("earnings-rows");
+        if (container) {
+          container.innerHTML = "";
+          p.rows.forEach(function (pair) { addYearRow(pair[0], pair[1]); });
+        }
+        if ($("piaPresetStatus")) $("piaPresetStatus").textContent = "Loaded sample: " + p.label;
+        calcPIA();
+      }
+
+      function applyOptPreset(key) {
+        var p = OPT_PRESETS[key];
+        if (!p) return;
+        [["piaA", p.piaA], ["piaB", p.piaB], ["lifeA", p.lifeA], ["lifeB", p.lifeB],
+         ["realDiscount", p.realDiscount], ["retEarnings", p.retEarnings]].forEach(function (pair) {
+          if ($(pair[0])) $(pair[0]).value = String(pair[1]);
+        });
+        [["optGraceYear", p.optGraceYear], ["optFraTierAet", p.optFraTierAet], ["optTrustCut", p.optTrustCut],
+         ["optFlatTax", p.optFlatTax], ["optIrmaa", p.optIrmaa], ["optExtraCaps", p.optExtraCaps],
+         ["optAeroMode", p.optAeroMode]].forEach(function (pair) {
+          if ($(pair[0])) $(pair[0]).checked = !!pair[1];
+        });
+        if ($("parityStatus")) $("parityStatus").textContent = "Mode: Sample (" + p.label + ")";
+        if ($("optPresetStatus")) $("optPresetStatus").textContent = "Loaded sample: " + p.label;
+        runOptimizer();
+        renderSurvivor();
+      }
 
       function populateOnsetYears() {
         var sel = $("onsetYear");
@@ -1241,6 +1367,8 @@
         else if (btn.id === "tab-full") { setMode("full"); }
         else if (btn.id === "tab-quick") { setMode("quick"); }
         else if (btn.id === "applyParityBtn") { applyParityPreset(); }
+        else if (btn.hasAttribute("data-pia-preset")) { applyPiaPreset(btn.getAttribute("data-pia-preset")); }
+        else if (btn.hasAttribute("data-opt-preset")) { applyOptPreset(btn.getAttribute("data-opt-preset")); }
         else if (btn.hasAttribute("data-tab")) { switchMainTab(btn.getAttribute("data-tab")); }
       });
 
