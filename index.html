@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Social Security PIA &amp; Claiming Optimizer</title>
+  <title>Social Security PIA &amp; Claiming Optimizer v40</title>
   <style>
     :root {
       --primary: #1e3a8a;
@@ -531,6 +531,20 @@
             </select>
             <span class="hint">Use "Without COLAs" to compare directly against a base PIA.</span>
           </div>
+          <div>
+            <label for="ssdiFreezeYears">Disability Freeze Years (20 CFR 404.211(e))</label>
+            <input type="number" id="ssdiFreezeYears" value="0" min="0" max="15" />
+            <span class="hint">Excluded low-earning years during a period of disability.</span>
+          </div>
+          <div>
+            <label for="ssdiInsuredCheck">Recent Work / Insured Status Note</label>
+            <select id="ssdiInsuredCheck">
+              <option value="met">20/40 Quarters Met (Standard SSDI)</option>
+              <option value="blind">Statutory Blindness (Special Rule)</option>
+              <option value="young">Young Worker (&lt;20/40 Rule)</option>
+            </select>
+            <span class="hint">For informational context; does not alter PIA bend points.</span>
+          </div>
           <div id="quickAimeWrap" class="hidden">
             <label for="manualAime">Average Indexed Monthly Earnings (AIME) ($)</label>
             <input type="number" id="manualAime" value="3200" min="0" step="1" />
@@ -612,6 +626,8 @@
             <tr><td id="tblBp3Label">15% Over Second Bend Point</td><td class="num" id="tblBp3">$0.00</td></tr>
             <tr><td>Base PIA (Truncated to Dime)</td><td class="num" id="tblBasePia">$0.00</td></tr>
             <tr><td>COLA Multiplier Applied</td><td class="num" id="tblCola">1.0000x</td></tr>
+            <tr><td>Disability Freeze Years Applied</td><td class="num" id="tblFreeze">0 yrs</td></tr>
+            <tr><td>SSDI Family Max Cap (85% AIME / 150% PIA)</td><td class="num" id="tblSsdiFmax">$0.00</td></tr>
             <tr><td>Final Estimated Monthly PIA</td><td class="num" id="tblFinal">$0.00</td></tr>
           </tbody>
         </table>
@@ -645,6 +661,15 @@
           </div>
         </div>
         <div class="kpis" id="auxKpis"></div>
+        <table>
+          <tbody>
+            <tr><td>Available Family Pool (MFB minus Worker Benefit)</td><td class="num" id="auxPool">$0.00</td></tr>
+            <tr><td>Gross Auxiliary Claims Before Family Cap</td><td class="num" id="auxGross">$0.00</td></tr>
+            <tr><td>Family Cap Reduction Factor</td><td class="num" id="auxCapFactor">100.0%</td></tr>
+            <tr><td>Payable Auxiliary Total</td><td class="num" id="auxPayable">$0.00</td></tr>
+            <tr><td>Total Combined Household Benefit on Record</td><td class="num" id="auxTotalCombined">$0.00</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -1143,12 +1168,22 @@
       const payableAux = enabled ? Math.min(rawAuxTotal, maxAuxPool) : 0;
       const householdTotal = truncDime(pia + payableAux);
 
+      const capFactor = rawAuxTotal > 0 ? Math.min(1, payableAux / rawAuxTotal) : 1;
+      const capFactorPct = (capFactor * 100).toFixed(1) + "%";
+
       document.getElementById("auxKpis").innerHTML = `
         <div class="kpi"><div class="note">Family Max (FMAX)</div><div class="val">${enabled ? "$" + fmax.toFixed(2) : "Off"}</div></div>
         <div class="kpi"><div class="note">Aux Pool Above PIA</div><div class="val">${enabled ? "$" + maxAuxPool.toFixed(2) : "Off"}</div></div>
         <div class="kpi"><div class="note">Payable Aux Total</div><div class="val">${enabled ? "$" + payableAux.toFixed(2) : "Off"}</div></div>
         <div class="kpi"><div class="note">PIA + Aux Preview</div><div class="val">$${householdTotal.toFixed(2)}</div></div>
       `;
+
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setText("auxPool", "$" + maxAuxPool.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      setText("auxGross", "$" + rawAuxTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      setText("auxCapFactor", capFactorPct);
+      setText("auxPayable", "$" + payableAux.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      setText("auxTotalCombined", "$" + householdTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
     }
 
     
@@ -1254,7 +1289,9 @@
       const colaMode = colaVal === "without" ? "none" : "cola2026";
       const idxYear = parseInt(document.getElementById("indexingYear").value, 10) || (eligYear - 2);
       const dropouts = parseInt(document.getElementById("childCareDropout").value, 10) || 0;
-      const res = calcPiaFromRows(by, cm, earningsRows, eligYear, colaMode, idxYear, dropouts);
+      const freezeYrs = Math.max(0, Math.min(15, parseInt(document.getElementById("ssdiFreezeYears")?.value, 10) || 0));
+      const effectiveDropouts = Math.min(15, dropouts + freezeYrs);
+      const res = calcPiaFromRows(by, cm, earningsRows, eligYear, colaMode, idxYear, effectiveDropouts);
 
       const container = document.getElementById("earnings-rows");
       container.innerHTML = earningsRows.map((row, idx) => {
@@ -1308,6 +1345,14 @@
       document.getElementById("tblBp3").textContent = "$" + res.part3.toFixed(2);
       document.getElementById("tblBasePia").textContent = "$" + res.basePia.toFixed(2);
       document.getElementById("tblCola").textContent = res.colaMult.toFixed(4) + "x";
+      const freezeEl = document.getElementById("tblFreeze");
+      if (freezeEl) freezeEl.textContent = `${freezeYrs} yrs`;
+      const ssdiFmaxEl = document.getElementById("tblSsdiFmax");
+      if (ssdiFmaxEl) {
+        const cap85 = truncDime(res.aime * 0.85);
+        const cap150 = truncDime(res.pia * 1.5);
+        ssdiFmaxEl.textContent = "$" + Math.min(cap85, cap150).toFixed(2);
+      }
       document.getElementById("tblFinal").textContent = "$" + res.pia.toFixed(2);
 
       const warn = document.getElementById("piaWarnings");
@@ -1336,7 +1381,7 @@
     document.getElementById("tab-full").addEventListener("click", () => setPiaMode("full"));
     document.getElementById("tab-quick").addEventListener("click", () => setPiaMode("quick"));
 
-    ["onsetYear", "colaMode", "birthYear", "childCareDropout", "indexingYear", "claimAgeMonths", "auxEnabled", "auxSpouseCount", "auxChildCount", "auxClaimMonths", "fmaxMode"].forEach(id => {
+    ["onsetYear", "colaMode", "ssdiFreezeYears", "ssdiInsuredCheck", "birthYear", "childCareDropout", "indexingYear", "claimAgeMonths", "auxEnabled", "auxSpouseCount", "auxChildCount", "auxClaimMonths", "fmaxMode"].forEach(id => {
       const el = document.getElementById(id);
       if (el) { el.addEventListener("input", renderPia); el.addEventListener("change", renderPia); }
     });
