@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Social Security PIA &amp; Claiming Optimizer v31</title>
+  <title>Social Security PIA &amp; Claiming Optimizer </title>
   <style>
     :root {
       --bg: #0f172a;
@@ -162,9 +162,13 @@
 
   <main>
     <section id="tab-pia" class="tab-panel active">
-      <details>
-        <summary>Quick Guidance: PIA &amp; Earnings Ledger</summary>
-        <p class="note">Add individual year + earnings rows with <strong>+ Add Year</strong> or <strong>+ Add Next Year</strong>, load a sample history, or paste comma-separated earnings. Click <strong>Use PIA in Optimizer</strong> to send the calculated PIA to Spouse A on Tab 2.</p>
+      <details open>
+        <summary>How to Use Page 1: PIA, Earnings Ledger &amp; Aux/FMAX</summary>
+        <ol class="note" style="margin:8px 0 0 18px; padding:0;">
+          <li><strong>Set Eligibility &amp; Indexing:</strong> Enter your <strong>Birth Year</strong>, <strong>Claim Age (Months)</strong>, <strong>Eligibility Year (Age 62)</strong>, optional <strong>Indexing Year</strong> override, <strong>Child-Care Dropout Years (0–3)</strong>, and <strong>Post-Eligibility COLA</strong>.</li>
+          <li><strong>Enter Earnings:</strong> Add rows with <strong>+ Add Year</strong> / <strong>+ Add Next Year</strong>, use <strong>Apply Quick Paste</strong> (comma-separated USD), or click <strong>Load Sample History</strong>. Each row is capped at its OASDI taxable max and AWI-indexed before averaging the top computation years.</li>
+          <li><strong>Audit &amp; Transfer:</strong> Expand <strong>PIA Audit Breakdown</strong> to inspect per-year <code>Used</code>/<code>Dropout</code> badges and bend-point math, check <strong>Auxiliary Benefits &amp; Family Maximum</strong> below, then click <strong>Use PIA in Optimizer</strong> to send your PIA to Spouse A on Tab 2.</li>
+        </ol>
       </details>
 
       <div class="card">
@@ -299,9 +303,13 @@
     </section>
 
     <section id="tab-opt" class="tab-panel">
-      <details>
-        <summary>Quick Guidance: Baseline Parity &amp; Two-Stage Optimizer</summary>
-        <p class="note">Click <strong>Baseline Parity Preset</strong> first to disable stress tests (trust cuts, flat taxes, IRMAA, extra caps) and establish a clean baseline. Then run the optimizer to evaluate top claiming pairs and survivor switching.</p>
+      <details open>
+        <summary>How to Use Page 2: Claiming Optimizer &amp; Survivor/RIB-LIM</summary>
+        <ol class="note" style="margin:8px 0 0 18px; padding:0;">
+          <li><strong>Establish Baseline Parity:</strong> Click <strong>Baseline Parity Preset</strong> in the header to turn off stress tests (trust-fund cut, flat tax, IRMAA, extra caps) and set a clean 1.0% real discount baseline.</li>
+          <li><strong>Enter Couple Inputs:</strong> Review or edit <strong>Spouse A/B PIA</strong>, <strong>Life Expectancies</strong>, <strong>Real Discount Rate</strong>, <strong>Annual Work Earnings (RET Test)</strong>, and any optional stress/AERO toggles.</li>
+          <li><strong>Run &amp; Compare:</strong> Click <strong>Run Two-Stage Optimizer</strong> to rank claiming-age pairs and switching modes, then use the <strong>Widow / Widower (Survivor) &amp; RIB-LIM Modeling</strong> card below to test survivor claim ages, categories, and switching sequences.</li>
+        </ol>
       </details>
       <div class="card">
         <h2>Claiming Strategy &amp; Parity Controls</h2>
@@ -403,10 +411,10 @@
   </main>
 
   <dialog id="howToUseDialog">
-    <h2 style="margin-top:0;">How to Use v31</h2>
+    <h2 style="margin-top:0;">How to Use v32</h2>
     <ol>
-      <li><strong>Tab 1 (PIA &amp; Earnings):</strong> Add/edit Year + Earnings rows with <strong>+ Add Year</strong> or <strong>+ Add Next Year</strong>, or paste comma-separated earnings. Click <strong>Use PIA in Optimizer</strong> to copy the PIA into Spouse A.</li>
-      <li><strong>Tab 2 (Claiming Optimizer):</strong> Click <strong>Baseline Parity Preset</strong> first to turn off stress tests (trust cuts, flat taxes, IRMAA, extra caps) and establish a baseline. Click <strong>Run Two-Stage Optimizer</strong> to compare top claiming pairs and survivor switching modes.</li>
+      <li><strong>Page 1 (PIA &amp; Earnings):</strong> Configure birth year, eligibility year, indexing year, child-care dropouts, and COLA; enter earnings rows or quick-paste; audit bend-point math and Aux/FMAX; then click <strong>Use PIA in Optimizer</strong>.</li>
+      <li><strong>Page 2 (Claiming Optimizer &amp; Survivor):</strong> Click <strong>Baseline Parity Preset</strong> for a clean baseline, enter couple/RET inputs, click <strong>Run Two-Stage Optimizer</strong>, and check the Survivor/RIB-LIM card for widow(er) floors and switching sequences.</li>
     </ol>
     <p class="note">Tip: Compare both lifetime PV and recommended claiming months when benchmarking against baseline parity.</p>
     <button type="button" id="closeHowToUseBtn">Close</button>
