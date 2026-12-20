@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Social Security Base Benefit &amp; Claiming Optimizer v46</title>
+  <title>Social Security Base Benefit &amp; Claiming Optimizer</title>
   <style>
     :root {
       --primary: #1e3a8a;
@@ -412,6 +412,20 @@
       display: none !important;
     }
 
+    @media (max-width: 680px) {
+      .earnings-head { display: none; }
+      .earnings-row {
+        grid-template-columns: 1fr 1fr 32px;
+        gap: 0.4rem;
+      }
+      .earnings-row .comp-cell,
+      .earnings-row .capped-cell,
+      .earnings-row .indexed-cell {
+        text-align: left;
+        font-size: 0.78rem;
+      }
+    }
+
     .kofi-card {
       text-align: center;
       background: var(--card);
@@ -641,6 +655,8 @@
       <div class="card">
         <h2>Claiming Strategy &amp; Scenario Controls</h2>
         <div class="grid-3">
+          <div><label for="birthYearA">Spouse A Birth Year</label><input type="number" id="birthYearA" value="1964" min="1929" max="2015" /></div>
+          <div><label for="birthYearB">Spouse B Birth Year</label><input type="number" id="birthYearB" value="1966" min="1929" max="2015" /></div>
           <div><label for="piaA">Spouse A Base Benefit — PIA ($/mo)</label><input type="number" id="piaA" value="2850" step="10" /></div>
           <div><label for="piaB">Spouse B Base Benefit — PIA ($/mo)</label><input type="number" id="piaB" value="1450" step="10" /></div>
           <div><label for="lifeA">Spouse A Life Expectancy</label><input type="number" id="lifeA" value="88" min="65" max="105" /></div>
@@ -676,7 +692,11 @@
           <label><input type="checkbox" id="optAeroMode" /> Recalculation Boost at Full Retirement Age</label>
         </div>
         <div class="earnings-toolbar">
-          <button type="button" class="btn-primary" id="runOptBtn">Find Best Claiming Ages</button>
+          <div class="earnings-actions">
+            <button type="button" class="btn-primary" id="runOptBtn">Find Best Claiming Ages</button>
+            <button type="button" class="btn-secondary" id="useCalcPiaBtn">Use My Calculated PIA as Spouse A</button>
+            <button type="button" class="btn-secondary" id="resetAllBtn">Reset Everything to Defaults</button>
+          </div>
           <span class="hint" id="parityStatus" style="margin:0;">Mode: Custom</span>
         </div>
         <div id="recommendedBanner" class="result-box" style="text-align:left;margin-top:0.9rem;padding:0.95rem 1.15rem;"><div class="label" style="font-size:0.78rem;letter-spacing:0.05em;">Recommended Strategy</div><div id="recommendedHeadline" style="font-size:1.15rem;font-weight:800;color:var(--success);margin:0.15rem 0 0.25rem;">—</div><div id="recommendedDetail" style="font-size:0.86rem;color:#065f46;">—</div></div>
@@ -690,7 +710,7 @@
         </div>
         <table>
           <thead>
-            <tr><th>Rank</th><th>Claim A</th><th>Claim B</th><th>Switching Strategy</th><th class="num">AET Withheld</th><th class="num">ARF Credit</th><th class="num">Lifetime PV</th></tr>
+            <tr><th>Rank</th><th>Claim A</th><th>Claim B</th><th>Switching Strategy</th><th class="num">Lifetime PV</th><th class="num">AET Withheld</th><th class="num">ARF Credit</th></tr>
           </thead>
           <tbody id="optTableBody"></tbody>
         </table>
@@ -872,7 +892,7 @@
       const seq = document.getElementById("survSequence").value;
 
       const s = calcSurvivorBenefit(piaA, decMonths, fraMonths, survAge, cat);
-      const ownAt70 = truncDollar(piaB * calcFactor(840, fraMonths));
+      const ownAt70 = truncDollarOpt(piaB * calcFactor(840, fraMonths));
       const seqNote = seq === "surv_to_own" ? "Survivor → Own (70)" : "Own → Survivor (FRA)";
 
       document.getElementById("survivorKpis").innerHTML = `
@@ -925,8 +945,8 @@
     }
 
     function evalStrategy(ageA, ageB, switchMode, cfg) {
-      const fraA = getFraMonths(cfg.birthYear);
-      const fraB = getFraMonths(cfg.birthYear);
+      const fraA = getFraMonths(cfg.birthYearA || cfg.birthYear || 1964);
+      const fraB = getFraMonths(cfg.birthYearB || cfg.birthYear || 1964);
       const fraAgeA = fraA / 12;
       const mA = ageA * 12;
       const mB = ageB * 12;
@@ -999,6 +1019,8 @@
     function runOptimizer() {
       const cfg = {
         birthYear: parseInt(document.getElementById("birthYear").value, 10) || 1964,
+        birthYearA: parseInt(document.getElementById("birthYearA").value, 10) || 1964,
+        birthYearB: parseInt(document.getElementById("birthYearB").value, 10) || 1966,
         piaA: parseFloat(document.getElementById("piaA").value) || 0,
         piaB: parseFloat(document.getElementById("piaB").value) || 0,
         lifeA: parseInt(document.getElementById("lifeA").value, 10) || 88,
@@ -1044,8 +1066,10 @@
       if (bannerHeadline) {
         bannerHeadline.textContent = `Claim at Age ${best.a} (Spouse A) & Age ${best.b} (Spouse B) — ${bestLabel}`;
       }
+      const runnerUp = refined[1];
+      const edgeText = runnerUp ? ` (+$${Math.max(0, best.pv - runnerUp.pv).toLocaleString()} vs. #2)` : "";
       if (bannerDetail) {
-        bannerDetail.textContent = `Highest estimated lifetime value: $${best.pv.toLocaleString()} (today's $) • Earnings-test rule: ${best.ruleSummary}`;
+        bannerDetail.textContent = `Highest estimated lifetime value: $${best.pv.toLocaleString()} (today's dollars)${edgeText} • Earnings-test rule: ${best.ruleSummary}`;
       }
 
       document.getElementById("optKpis").innerHTML = `
@@ -1367,6 +1391,8 @@
         else if (btn.id === "tab-full") { setMode("full"); }
         else if (btn.id === "tab-quick") { setMode("quick"); }
         else if (btn.id === "applyParityBtn") { applyParityPreset(); }
+        else if (btn.id === "useCalcPiaBtn") { if ($("piaA")) $("piaA").value = String(latestPiaForOpt); runOptimizer(); renderSurvivor(); }
+        else if (btn.id === "resetAllBtn") { if ($("birthYearA")) $("birthYearA").value = "1964"; if ($("birthYearB")) $("birthYearB").value = "1966"; if ($("piaA")) $("piaA").value = "2850"; if ($("piaB")) $("piaB").value = "1450"; if ($("lifeA")) $("lifeA").value = "88"; if ($("lifeB")) $("lifeB").value = "92"; if ($("retEarnings")) $("retEarnings").value = "0"; applyParityPreset(); renderSurvivor(); }
         else if (btn.hasAttribute("data-pia-preset")) { applyPiaPreset(btn.getAttribute("data-pia-preset")); }
         else if (btn.hasAttribute("data-opt-preset")) { applyOptPreset(btn.getAttribute("data-opt-preset")); }
         else if (btn.hasAttribute("data-tab")) { switchMainTab(btn.getAttribute("data-tab")); }
@@ -1393,7 +1419,7 @@
             el.addEventListener("change", calcPIA);
           });
 
-        ["piaA", "piaB", "lifeA", "lifeB", "realDiscount", "retEarnings", "aetTaxYear",
+        ["birthYearA", "birthYearB", "piaA", "piaB", "lifeA", "lifeB", "realDiscount", "retEarnings", "aetTaxYear",
          "graceYearPostMonths", "graceYearMonths", "optGraceYear", "optFraTierAet",
          "optTrustCut", "optFlatTax", "optIrmaa", "optExtraCaps", "optAeroMode",
          "survClaimAge", "deceasedClaimMonths", "survCategory", "survSequence"].forEach(function (id) {
