@@ -252,7 +252,6 @@
   <div class="tabs">
     <button class="tab-btn active" data-tab="pia">PIA Calculator</button>
     <button class="tab-btn" data-tab="optimizer">Claiming Optimizer</button>
-    <button class="tab-btn" data-tab="mfb">Family Cap &amp; Survivor Limit</button>
     <button class="tab-btn" data-tab="benchmarks">Built-In Benchmark Tests</button>
   </div>
 
@@ -288,6 +287,21 @@
         </thead>
         <tbody id="pia-breakdown"></tbody>
       </table>
+      <details style="margin-top:16px; border-top:1px solid var(--border); padding-top:12px;">
+        <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Family Maximum Cap (Optional)</summary>
+        <p class="muted" style="margin-top:8px;">See the most Social Security will pay a family on one worker's record (spouse + children combined). Uses your calculated PIA and eligibility year by default.</p>
+        <div class="row">
+          <div><label>Worker PIA ($/mo)</label><input id="m-pia" type="number" value="3200"></div>
+          <div><label>Eligibility Year</label>
+            <select id="m-year">
+              <option value="2026">2026</option>
+              <option value="2027" selected>2027</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-secondary" id="btn-mfb">Check Family Maximum Cap</button>
+        <div class="kpi-grid" id="mfb-kpis" style="margin-top:12px;"></div>
+      </details>
     </div>
   </div>
 
@@ -425,30 +439,17 @@
       <p class="muted">Plain-language filing instructions generated from this scenario.</p>
       <ul class="timeline" id="filing-timeline"></ul>
       <div class="callout" id="checklist-note"></div>
-    </div>
-  </div>
-
-  <!-- TAB 4: MFB & RIB-LIM INSPECTOR -->
-  <div id="tab-mfb" class="panel">
-    <div class="card">
-      <h2>Family Cap &amp; Survivor Benefit Limit Calculator</h2>
-      <p class="muted">See the most Social Security will pay a family on one worker's record (Family Maximum), and check the highest monthly check a surviving spouse can receive if the worker claimed early.</p>
-      <div class="row-3">
-        <div><label>Worker PIA ($/mo)</label><input id="m-pia" type="number" value="3200"></div>
-        <div><label>Eligibility Year</label>
-          <select id="m-year">
-            <option value="2026">2026</option>
-            <option value="2027" selected>2027</option>
-          </select>
+      <details style="margin-top:16px; border-top:1px solid var(--border); padding-top:12px;">
+        <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Survivor Benefit Limit Check (If One Spouse Passes First)</summary>
+        <p class="muted" style="margin-top:8px;">Check the highest monthly check a surviving spouse can receive if the worker claimed early. Pre-filled from your scenario above, or adjust manually.</p>
+        <div class="row-3">
+          <div><label>Worker's Reduced Monthly Check if Claimed Early ($/mo)</label><input id="m-actual" type="number" value="2350"></div>
+          <div><label>Surviving Spouse's Claiming Age (Years)</label><input id="m-wage" type="number" step="0.25" value="65"></div>
+          <div><label>Surviving Spouse's Full Retirement Age (Years)</label><input id="m-wfra" type="number" step="0.0833" value="67"></div>
         </div>
-        <div><label>Worker's Reduced Monthly Check if Claimed Early ($/mo)</label><input id="m-actual" type="number" value="2350"></div>
-      </div>
-      <div class="row">
-        <div><label>Surviving Spouse's Claiming Age (Years)</label><input id="m-wage" type="number" step="0.25" value="65"></div>
-        <div><label>Surviving Spouse's Full Retirement Age (Years)</label><input id="m-wfra" type="number" step="0.0833" value="67"></div>
-      </div>
-      <button class="btn" id="btn-mfb">Check Family Cap &amp; Survivor Limit</button>
-      <div class="kpi-grid" id="mfb-kpis" style="margin-top:14px;"></div>
+        <button class="btn-secondary" id="btn-surv">Check Survivor Benefit Limit</button>
+        <div class="kpi-grid" id="surv-kpis" style="margin-top:12px;"></div>
+      </details>
     </div>
   </div>
 
@@ -652,6 +653,10 @@ function runPiaCalc() {
   const fraMo = getFraMonths(by);
   const res = calcPIA(aime, yr);
   lastCalculatedPIA = res.total;
+  const mPiaEl = document.getElementById("m-pia");
+  const mYrEl = document.getElementById("m-year");
+  if (mPiaEl) mPiaEl.value = res.total;
+  if (mYrEl) mYrEl.value = yr;
   const at62 = toDime(res.total * getEarlyReductionFactor(fraMo - 62 * 12));
   const at70 = toDime(res.total * getDrcFactor(70 * 12 - fraMo));
   document.getElementById("pia-kpis").innerHTML = `
@@ -959,19 +964,28 @@ document.getElementById("btn-run").addEventListener("click", () => {
   events.sort((x, y) => x.idx - y.idx);
   document.getElementById("filing-timeline").innerHTML = events.map(e => `<li>${e.text}</li>`).join("");
   document.getElementById("checklist-note").innerHTML = `<strong>Survivor Floor Note:</strong> If Spouse A passes first, Spouse B steps up to a survivor benefit (limited by what the worker received, or 82.5% of their full benefit) based on Spouse A's actual benefit (<strong>${fmtDime(lastBest.actualAtDeathA)}/mo</strong>) or 82.5% of PIA (<strong>${fmtDime(cfg.a.pia * 0.825)}/mo</strong>), whichever is higher.`;
+  document.getElementById("m-actual").value = lastBest.actualAtDeathA;
+  document.getElementById("m-wage").value = ((fraB + lastBest.claimBOffset) / 12).toFixed(2);
+  document.getElementById("m-wfra").value = (fraB / 12).toFixed(2);
 });
 
 document.getElementById("btn-mfb").addEventListener("click", () => {
   const pia = +document.getElementById("m-pia").value;
   const yr = +document.getElementById("m-year").value;
+  const mfb = calcStatutoryMFB(pia, yr);
+  document.getElementById("mfb-kpis").innerHTML = `
+    <div class="kpi"><div class="lbl">Family Maximum Cap (${yr})</div><div class="val">${fmtDime(mfb)}</div><div class="muted">Total monthly limit for spouse + kids on one record</div></div>
+  `;
+});
+
+document.getElementById("btn-surv").addEventListener("click", () => {
+  const pia = lastCfg ? lastCfg.a.pia : (+document.getElementById("a-pia").value || 3200);
   const actual = +document.getElementById("m-actual").value;
   const wAgeMo = Math.round(+document.getElementById("m-wage").value * 12);
   const wFraMo = Math.round(+document.getElementById("m-wfra").value * 12);
-  const mfb = calcStatutoryMFB(pia, yr);
   const ribLim = Math.max(pia * 0.825, actual);
   const surv = calcSurvivorWithRibLim(pia, actual, wAgeMo, wFraMo);
-  document.getElementById("mfb-kpis").innerHTML = `
-    <div class="kpi"><div class="lbl">Family Maximum Cap (${yr})</div><div class="val">${fmtDime(mfb)}</div><div class="muted">Total monthly limit for spouse + kids on one record</div></div>
+  document.getElementById("surv-kpis").innerHTML = `
     <div class="kpi"><div class="lbl">Survivor Benefit Limit</div><div class="val">${fmtDime(ribLim)}</div><div class="muted">Higher of 82.5% of full benefit or worker's actual check</div></div>
     <div class="kpi"><div class="lbl">Survivor Benefit</div><div class="val">${fmtDime(surv)}</div><div class="muted">At claiming age ${(+document.getElementById("m-wage").value).toFixed(2)}</div></div>
   `;
