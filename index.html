@@ -288,6 +288,21 @@
         <tbody id="pia-breakdown"></tbody>
       </table>
       <details style="margin-top:16px; border-top:1px solid var(--border); padding-top:12px;">
+        <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Estimate Your Average Monthly Earnings from Work History (Optional)</summary>
+        <p class="muted" style="margin-top:8px;">Paste your yearly taxed Social Security earnings (one year per line, like <code>2020 55000</code> or <code>2020, 55000</code>). We adjust past years for inflation, keep your highest 35 years, and fill in your average monthly earnings automatically.</p>
+        <div class="row">
+          <div><label>Birth Year (used to adjust past wages to age 60)</label><input id="e-by" type="number" value="1965"></div>
+          <div><label>Quick Sample</label><button type="button" class="btn-secondary" id="btn-e-sample" style="width:100%;">Load Example 35-Year History</button></div>
+        </div>
+        <label style="margin-top:8px;">Yearly Earnings (Year and Dollar Amount)</label>
+        <textarea id="e-paste" rows="5" style="width:100%; padding:8px; border:1px solid var(--border); border-radius:6px; font-family:inherit; font-size:0.88rem;" placeholder="1990 28000&#10;1991 30000&#10;..."></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" id="btn-e-calc">Calculate Average Monthly Earnings &amp; Fill Above</button>
+        </div>
+        <div id="e-out" class="muted" style="margin-top:8px;"></div>
+      </details>
+
+      <details style="margin-top:16px; border-top:1px solid var(--border); padding-top:12px;">
         <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Family Maximum Cap (Optional)</summary>
         <p class="muted" style="margin-top:8px;">See the most Social Security will pay a family on one worker's record (spouse + children combined). Uses your calculated PIA and eligibility year by default.</p>
         <div class="row">
@@ -344,6 +359,34 @@
     </div>
 
     <div class="card">
+      <details>
+        <summary style="cursor:pointer; font-weight:600; font-size:1rem;">Divorced or Remarried? (Optional Rules)</summary>
+        <p class="muted" style="margin-top:8px;">If you are divorced from Spouse A (an ex-spouse), Social Security uses a few simple eligibility rules to decide whether you can claim on their record.</p>
+        <div class="row-3">
+          <div><label>Relationship</label>
+            <select id="d-status">
+              <option value="married" selected>Currently married</option>
+              <option value="divorced">Divorced from Spouse A</option>
+            </select>
+          </div>
+          <div><label>Years Married</label><input id="d-years" type="number" min="0" value="15"></div>
+          <div><label>Years Since Divorce</label><input id="d-since" type="number" min="0" value="3"></div>
+        </div>
+        <div class="row">
+          <div><label>Has Spouse B Remarried?</label>
+            <select id="d-remarried">
+              <option value="no" selected>No</option>
+              <option value="under60">Yes, before age 60</option>
+              <option value="60plus">Yes, at age 60 or older</option>
+            </select>
+          </div>
+          <div><label class="check-line" style="margin-top:22px;"><input id="r-prior-wep" type="checkbox"> Include pre-2024 government pension rule (historical only)</label></div>
+        </div>
+        <div id="d-status-note" class="muted" style="margin-top:6px;"></div>
+      </details>
+    </div>
+
+    <div class="card">
       <h2>Global Assumptions &amp; Statutory Rules</h2>
       <div class="row-3">
         <div><label>Calculation Mode</label>
@@ -352,14 +395,25 @@
             <option value="annual">Annual (Legacy year-by-year)</option>
           </select>
         </div>
-        <div><label>Grid Search Step</label>
+        <div><label>Check Ages Every</label>
           <select id="g-step">
-            <option value="1">1 month (Exact)</option>
-            <option value="3" selected>3 months (Fast)</option>
-            <option value="6">6 months (Quick preview)</option>
+            <option value="smart" selected>Smart (fast &amp; exact)</option>
+            <option value="1">1 month (most thorough)</option>
+            <option value="3">3 months (faster)</option>
+            <option value="6">6 months (quick preview)</option>
           </select>
         </div>
-        <div><label>Real Discount Rate (%/yr)</label><input id="g-disc" type="number" step="0.1" value="2.0"></div>
+        <div><label>Value of Today's Dollars (%/yr)</label><input id="g-disc" type="number" step="0.1" value="2.0"></div>
+      </div>
+      <div class="row-3">
+        <div><label>Projected Annual COLA (%/yr)</label><input id="g-cola" type="number" step="0.1" value="2.5"></div>
+        <div><label>Show Cash-Flow Comparison vs.</label>
+          <select id="g-compare">
+            <option value="both62" selected>Both claim at 62</option>
+            <option value="bothFRA">Both claim at FRA</option>
+          </select>
+        </div>
+        <div><label>Spouse A Annual Other Income ($)</label><input id="g-other-inc" type="number" value="0" placeholder="Pension/IRA for tax est."></div>
       </div>
       <div class="row-3">
         <div><label>AET Year Preset</label>
@@ -368,7 +422,7 @@
             <option value="2027" selected>2027 ($25,560 / $67,920)</option>
           </select>
         </div>
-        <div><label>Trust Fund Haircut Stress Test</label>
+        <div><label>What-If Benefit Cut</label>
           <select id="g-haircut">
             <option value="1.00" selected>None (100% scheduled benefits)</option>
             <option value="0.83">83% (2033 depletion baseline)</option>
@@ -418,6 +472,33 @@
       <button class="btn" id="btn-run">Run Optimization</button>
     </div>
 
+    <div class="card">
+      <details id="tax-details">
+        <summary style="cursor:pointer; font-weight:600; font-size:1rem;">Federal Tax on Social Security Check (IRS Combined Income Worksheet)</summary>
+        <p class="muted" style="margin-top:8px;">Uses the official IRS Publication 915 formula (other taxable income + tax-exempt interest + half of your Social Security benefits) with 2026–2027 statutory thresholds to estimate how much of your benefits count as taxable income.</p>
+        <div class="row-3">
+          <div><label>Tax Filing Status</label>
+            <select id="t-status">
+              <option value="mfj" selected>Married Filing Jointly</option>
+              <option value="single">Single / Head of Household</option>
+              <option value="mfs_lived">Married Filing Separately (lived together)</option>
+            </select>
+          </div>
+          <div><label>Annual Social Security Benefits ($)</label><input id="t-ss" type="number" min="0" value="48000"></div>
+          <div><label>Other Taxable Income ($/yr)</label><input id="t-other" type="number" min="0" value="35000" placeholder="Pension, IRA, wages"></div>
+        </div>
+        <div class="row-3">
+          <div><label>Tax-Exempt Interest ($/yr)</label><input id="t-exempt" type="number" min="0" value="0" placeholder="Muni bonds"></div>
+          <div><label>Estimated Federal Tax Bracket (%)</label><input id="t-rate" type="number" min="0" max="37" step="1" value="12"></div>
+          <div style="display:flex; align-items:flex-end;">
+            <button type="button" class="btn-secondary" id="btn-calc-tax" style="width:100%;">Calculate Taxable Benefits</button>
+          </div>
+        </div>
+        <div class="kpi-grid" id="tax-kpis" style="margin-top:12px;"></div>
+        <div id="tax-explain" class="muted" style="margin-top:6px;"></div>
+      </details>
+    </div>
+
     <div class="card" id="opt-results" style="display:none;">
       <h2 id="opt-results-title">Optimal Strategy Summary</h2>
       <div class="kpi-grid" id="opt-kpis"></div>
@@ -435,6 +516,22 @@
         </thead>
         <tbody id="opt-top5"></tbody>
       </table>
+      <h3 style="margin-top:20px;">Year-by-Year Household Benefit Schedule (Optimal Strategy)</h3>
+      <p class="muted">Annual totals including COLA compounding, spousal top-up, and survivor step-up.</p>
+      <div style="max-height:280px; overflow-y:auto; border:1px solid var(--border); border-radius:8px;">
+        <table id="opt-yearly-table">
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Ages (A / B)</th>
+              <th class="num">Spouse A ($)</th>
+              <th class="num">Spouse B ($)</th>
+              <th class="num">Total ($)</th>
+            </tr>
+          </thead>
+          <tbody id="opt-yearly"></tbody>
+        </table>
+      </div>
       <h3 style="margin-top:20px;">Step-by-Step Filing Plan</h3>
       <p class="muted">Plain-language filing instructions generated from this scenario.</p>
       <ul class="timeline" id="filing-timeline"></ul>
@@ -686,6 +783,29 @@ document.getElementById("btn-send-b").addEventListener("click", () => {
 runPiaCalc();
 
 // === OPTIMIZER ENGINE ===
+function calcIrsTaxableSS(ssTotal, otherTaxable, taxExempt, status) {
+  if (ssTotal <= 0) return { combined: 0, taxable: 0, pct: 0 };
+  const halfSS = ssTotal * 0.5;
+  const combined = otherTaxable + taxExempt + halfSS;
+  if (status === "mfs_lived") {
+    const taxable = Math.min(ssTotal * 0.85, combined * 0.85);
+    return { combined, taxable, pct: ssTotal > 0 ? (taxable / ssTotal) * 100 : 0 };
+  }
+  const base1 = status === "mfj" ? 32000 : 25000;
+  const base2 = status === "mfj" ? 44000 : 34000;
+  const tierGap = base2 - base1; // $12,000 MFJ, $9,000 Single
+  let taxable = 0;
+  if (combined <= base1) {
+    taxable = 0;
+  } else if (combined <= base2) {
+    taxable = Math.min(halfSS, 0.5 * (combined - base1));
+  } else {
+    const step1 = Math.min(halfSS, 0.5 * tierGap); // $6,000 MFJ, $4,500 Single
+    taxable = Math.min(ssTotal * 0.85, 0.85 * (combined - base2) + step1);
+  }
+  return { combined, taxable, pct: (taxable / ssTotal) * 100 };
+}
+
 function simulateCoupleMonthly(cfg, claimAOffset, claimBOffset) {
   const p = PARAMS[cfg.year];
   const birthIdxA = ymToIdx(cfg.a.by, cfg.a.bm);
@@ -735,8 +855,10 @@ function simulateCoupleMonthly(cfg, claimAOffset, claimBOffset) {
   const suspendB = cfg.b.suspend && claimBOffset <= 0;
 
   const haircutEff = cfg.rCut ? Math.min(cfg.haircut, 0.83) : cfg.haircut;
-  const netFactor = haircutEff * (cfg.rTax ? 0.92 : 1.0) * (cfg.rIrmaa ? 0.96 : 1.0);
+  const netFactorBase = haircutEff * (cfg.rIrmaa ? 0.96 : 1.0);
 
+  const colaMo = Math.pow(1 + (cfg.cola || 0) / 100, 1 / 12) - 1;
+  const yearly = {};
   let pv = 0;
   const actualAtDeathA = toDime(cfg.a.pia * getEarlyReductionFactor(Math.max(0, -claimAOffset - withheldA)) * (claimAOffset > 0 ? getDrcFactor(claimAOffset) : 1));
   const actualAtDeathB = toDime(cfg.b.pia * getEarlyReductionFactor(Math.max(0, -claimBOffset - withheldB)) * (claimBOffset > 0 ? getDrcFactor(claimBOffset) : 1));
@@ -782,11 +904,28 @@ function simulateCoupleMonthly(cfg, claimAOffset, claimBOffset) {
       payA = Math.max(payA, calcSurvivorWithRibLim(cfg.b.pia, actualAtDeathB, idx - birthIdxA, fraA));
     }
 
-    pv += ((payA + payB) * netFactor) / Math.pow(1 + rMo, idx - startIdx);
+    const colaFactor = Math.pow(1 + colaMo, idx - startIdx);
+    const nomA = payA * colaFactor;
+    const nomB = payB * colaFactor;
+    const yr = Math.floor(idx / 12);
+    let taxDragFactor = 1.0;
+    if (cfg.rTax && (nomA + nomB) > 0) {
+      const estAnnualSS = (nomA + nomB) * 12;
+      const tRes = calcIrsTaxableSS(estAnnualSS, cfg.otherInc || 0, cfg.exemptInc || 0, cfg.taxStatus || "mfj");
+      const effTaxRate = (cfg.taxRate || 12) / 100;
+      const annualTax = tRes.taxable * effTaxRate;
+      taxDragFactor = Math.max(0, 1 - annualTax / estAnnualSS);
+    }
+    const netFactor = netFactorBase * taxDragFactor;
+    if (!yearly[yr]) yearly[yr] = { a: 0, b: 0, ageA: Math.floor((idx - birthIdxA) / 12), ageB: Math.floor((idx - birthIdxB) / 12) };
+    yearly[yr].a += nomA * netFactor;
+    yearly[yr].b += nomB * netFactor;
+    pv += ((nomA + nomB) * netFactor) / Math.pow(1 + rMo, idx - startIdx);
   }
 
   return {
     pv,
+    yearly,
     claimAOffset, claimBOffset,
     claimIdxA, claimIdxB,
     fraA, fraB,
@@ -813,7 +952,7 @@ function simulateCoupleAnnual(cfg, claimAOffset, claimBOffset) {
   const rYr = cfg.disc / 100;
 
   const haircutEff = cfg.rCut ? Math.min(cfg.haircut, 0.83) : cfg.haircut;
-  const netFactor = haircutEff * (cfg.rTax ? 0.92 : 1.0) * (cfg.rIrmaa ? 0.96 : 1.0);
+  const netFactorBase = haircutEff * (cfg.rIrmaa ? 0.96 : 1.0);
 
   const effA = toDime(cfg.a.pia * (claimAOffset < 0 ? getEarlyReductionFactor(-claimAOffset) : getDrcFactor(claimAOffset)));
   const effB = toDime(cfg.b.pia * (claimBOffset < 0 ? getEarlyReductionFactor(-claimBOffset) : getDrcFactor(claimBOffset)));
@@ -890,8 +1029,15 @@ function readConfig() {
     },
     mode: document.getElementById("g-mode").value,
     disc: +document.getElementById("g-disc").value,
+    cola: +document.getElementById("g-cola").value || 0,
+    compare: document.getElementById("g-compare").value,
+    otherInc: +document.getElementById("g-other-inc").value || 0,
+    exemptInc: +document.getElementById("t-exempt").value || 0,
+    taxStatus: document.getElementById("t-status").value,
+    taxRate: +document.getElementById("t-rate").value || 12,
     year: +document.getElementById("g-year").value,
-    step: +document.getElementById("g-step").value,
+    stepRaw: document.getElementById("g-step").value,
+    step: document.getElementById("g-step").value === "smart" ? 1 : +document.getElementById("g-step").value,
     haircut: +document.getElementById("g-haircut").value,
     grace: document.getElementById("g-grace").value === "1",
     rGrace: document.getElementById("r-grace").checked,
@@ -923,9 +1069,30 @@ document.getElementById("btn-run").addEventListener("click", () => {
   const simFn = cfg.mode === "annual" ? simulateCoupleAnnual : simulateCoupleMonthly;
 
   const results = [];
-  for (let oA = minOffA; oA <= maxOffA; oA += step) {
-    for (let oB = minOffB; oB <= maxOffB; oB += step) {
-      results.push(simFn(cfg, oA, oB));
+  if (cfg.mode === "monthly" && cfg.stepRaw === "smart") {
+    const coarse = [];
+    for (let oA = minOffA; oA <= maxOffA; oA += 6) {
+      for (let oB = minOffB; oB <= maxOffB; oB += 6) {
+        coarse.push(simFn(cfg, oA, oB));
+      }
+    }
+    coarse.sort((x, y) => y.pv - x.pv);
+    const seen = new Set();
+    coarse.slice(0, 6).forEach(c => {
+      for (let oA = Math.max(minOffA, c.claimAOffset - 6); oA <= Math.min(maxOffA, c.claimAOffset + 6); oA++) {
+        for (let oB = Math.max(minOffB, c.claimBOffset - 6); oB <= Math.min(maxOffB, c.claimBOffset + 6); oB++) {
+          const key = `${oA}:${oB}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          results.push(simFn(cfg, oA, oB));
+        }
+      }
+    });
+  } else {
+    for (let oA = minOffA; oA <= maxOffA; oA += step) {
+      for (let oB = minOffB; oB <= maxOffB; oB += step) {
+        results.push(simFn(cfg, oA, oB));
+      }
     }
   }
   results.sort((x, y) => y.pv - x.pv);
@@ -935,12 +1102,26 @@ document.getElementById("btn-run").addEventListener("click", () => {
   document.getElementById("opt-results").style.display = "block";
   document.getElementById("opt-results-title").textContent =
     `Optimal Strategy Summary (${cfg.mode === "monthly" ? "Monthly" : "Annual Legacy"} Engine)`;
+  const baseOffA = cfg.compare === "both62" ? (62 * 12 - fraA) : 0;
+  const baseOffB = cfg.compare === "both62" ? (62 * 12 - fraB) : 0;
+  const baseline = simFn(cfg, baseOffA, baseOffB);
+  const gain = lastBest.pv - baseline.pv;
+  const baseLabel = cfg.compare === "both62" ? "vs. both at 62" : "vs. both at FRA";
+
   document.getElementById("opt-kpis").innerHTML = `
-    <div class="kpi"><div class="lbl">Best Household PV</div><div class="val">${fmtMoney(lastBest.pv)}</div></div>
+    <div class="kpi"><div class="lbl">Best Household PV</div><div class="val">${fmtMoney(lastBest.pv)}</div><div class="muted">${gain >= 0 ? "+" : ""}${fmtMoney(gain)} ${baseLabel}</div></div>
     <div class="kpi"><div class="lbl">Spouse A Claim</div><div class="val">${fmtAgeFromFra(fraA, lastBest.claimAOffset)}</div><div class="muted">${fmtYM(lastBest.claimIdxA)}</div></div>
     <div class="kpi"><div class="lbl">Spouse B Claim</div><div class="val">${fmtAgeFromFra(fraB, lastBest.claimBOffset)}</div><div class="muted">${fmtYM(lastBest.claimIdxB)}</div></div>
     <div class="kpi"><div class="lbl">ARF Credits Restored</div><div class="val">${lastBest.withheldA} / ${lastBest.withheldB} mo</div><div class="muted">${cfg.mode === "annual" ? "N/A in Annual mode" : "Spouse A / Spouse B"}</div></div>
   `;
+
+  const yrKeys = Object.keys(lastBest.yearly || {}).sort((x, y) => +x - +y);
+  document.getElementById("opt-yearly").innerHTML = yrKeys.length
+    ? yrKeys.map(y => {
+        const row = lastBest.yearly[y];
+        return `<tr><td>${y}</td><td>${row.ageA} / ${row.ageB}</td><td class="num">${fmtMoney(row.a)}</td><td class="num">${fmtMoney(row.b)}</td><td class="num"><strong>${fmtMoney(row.a + row.b)}</strong></td></tr>`;
+      }).join("")
+    : `<tr><td colspan="5" class="muted">Switch Calculation Mode to Monthly to view the year-by-year schedule.</td></tr>`;
 
   document.getElementById("opt-top5").innerHTML = results.slice(0, 5).map((r, i) => `
     <tr>
@@ -1020,6 +1201,113 @@ document.getElementById("btn-bench").addEventListener("click", () => {
   document.getElementById("bench-summary").innerHTML = `${passCount} / ${tests.length} passed`;
   document.getElementById("bench-summary").style.color = passCount === tests.length ? "var(--ok)" : "var(--err)";
 });
+
+// === HISTORICAL WAGE INDEXING (Compact AWI Subset + Taxable Max) ===
+const AWI = {
+  1980: 12513.46, 1981: 13773.10, 1982: 14531.34, 1983: 15239.24, 1984: 16135.07,
+  1985: 16822.51, 1986: 17321.82, 1987: 18426.51, 1988: 19334.04, 1989: 20099.55,
+  1990: 21027.98, 1991: 21811.60, 1992: 22935.42, 1993: 23132.67, 1994: 23753.53,
+  1995: 24705.66, 1996: 25913.90, 1997: 27426.00, 1998: 28861.44, 1999: 30469.84,
+  2000: 32154.82, 2001: 32921.92, 2002: 33252.09, 2003: 34064.95, 2004: 35648.55,
+  2005: 36952.94, 2006: 38651.41, 2007: 40405.48, 2008: 41334.97, 2009: 40711.61,
+  2010: 41673.83, 2011: 42979.61, 2012: 44321.67, 2013: 44888.16, 2014: 46481.52,
+  2015: 48098.63, 2016: 48642.15, 2017: 50321.89, 2018: 52145.80, 2019: 54099.99,
+  2020: 55628.60, 2021: 60575.07, 2022: 63795.13, 2023: 66621.80, 2024: 69846.57,
+  2025: 72640.00, 2026: 75545.00
+};
+
+document.getElementById("btn-e-sample").addEventListener("click", () => {
+  const lines = [];
+  for (let y = 1990; y <= 2024; y++) {
+    lines.push(`${y} ${Math.round(28000 + (y - 1990) * 1650)}`);
+  }
+  document.getElementById("e-paste").value = lines.join("\n");
+});
+
+document.getElementById("btn-e-calc").addEventListener("click", () => {
+  const by = +document.getElementById("e-by").value || 1965;
+  const idxYear = Math.min(2026, by + 60);
+  const targetAwi = AWI[idxYear] || AWI[2025];
+  const raw = document.getElementById("e-paste").value.trim();
+  if (!raw) {
+    document.getElementById("e-out").textContent = "Paste at least one year of earnings first.";
+    return;
+  }
+  const indexed = [];
+  raw.split(/\r?\n/).forEach(line => {
+    const parts = line.trim().replace(/[$,]/g, " ").split(/\s+/).filter(Boolean);
+    if (parts.length < 2) return;
+    const yr = +parts[0];
+    const amt = +parts[1];
+    if (!yr || isNaN(amt)) return;
+    const factor = (yr < idxYear && AWI[yr]) ? (targetAwi / AWI[yr]) : 1;
+    indexed.push(amt * factor);
+  });
+  if (!indexed.length) {
+    document.getElementById("e-out").textContent = "Could not read any year/amount pairs. Try a format like: 2020 55000";
+    return;
+  }
+  indexed.sort((a, b) => b - a);
+  const top35 = indexed.slice(0, 35);
+  const sum35 = top35.reduce((s, v) => s + v, 0);
+  const aime = Math.floor(sum35 / 420);
+  document.getElementById("p-aime").value = aime;
+  document.getElementById("p-by").value = by;
+  runPiaCalc();
+  document.getElementById("e-out").innerHTML = `Found <strong>${indexed.length}</strong> years (used top <strong>${top35.length}</strong>). Estimated average monthly earnings: <strong>${fmtMoney(aime)}/mo</strong> (whole-dollar floored). Updated above.`;
+});
+
+function updateDivorceNote() {
+  const status = document.getElementById("d-status").value;
+  const yrs = +document.getElementById("d-years").value || 0;
+  const since = +document.getElementById("d-since").value || 0;
+  const remar = document.getElementById("d-remarried").value;
+  const el = document.getElementById("d-status-note");
+  if (status === "married") {
+    el.textContent = "Standard married-couple rules apply.";
+    return;
+  }
+  if (yrs < 10) {
+    el.textContent = "Marriage lasted under 10 years: divorced-spouse and survivor benefits on the ex-spouse's record do not apply.";
+  } else if (remar === "under60") {
+    el.textContent = "Remarried before age 60: divorced-spouse and survivor benefits on the ex-spouse's record stop while remarried.";
+  } else if (remar === "60plus") {
+    el.textContent = "Remarried at 60 or older: spousal benefits stop, but survivor benefits on the ex-spouse's record remain available.";
+  } else if (since >= 2) {
+    el.textContent = "Divorced 2+ years: Spouse B can claim on the ex-spouse's record independently without waiting for them to file.";
+  } else {
+    el.textContent = "Divorced under 2 years: Spouse B must wait for the ex-spouse to file before claiming spousal benefits.";
+  }
+}
+["d-status", "d-years", "d-since", "d-remarried"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("change", updateDivorceNote);
+});
+updateDivorceNote();
+
+function runTaxCalc() {
+  const status = document.getElementById("t-status").value;
+  const ss = Math.max(0, +document.getElementById("t-ss").value || 0);
+  const other = Math.max(0, +document.getElementById("t-other").value || 0);
+  const exempt = Math.max(0, +document.getElementById("t-exempt").value || 0);
+  const rate = Math.max(0, Math.min(37, +document.getElementById("t-rate").value || 0));
+  const res = calcIrsTaxableSS(ss, other, exempt, status);
+  const estTax = res.taxable * (rate / 100);
+  const statusLabel = status === "mfj" ? "Married Filing Jointly ($32,000 / $44,000)" : (status === "single" ? "Single ($25,000 / $34,000)" : "Married Filing Separately, lived together ($0 base)");
+
+  document.getElementById("tax-kpis").innerHTML = `
+    <div class="kpi"><div class="lbl">Combined Income</div><div class="val">${fmtMoney(res.combined)}</div><div class="muted">Other + tax-exempt + 50% SS</div></div>
+    <div class="kpi"><div class="lbl">Taxable Social Security</div><div class="val">${fmtMoney(res.taxable)}</div><div class="muted">${res.pct.toFixed(1)}% of annual benefits</div></div>
+    <div class="kpi"><div class="lbl">Est. Federal Tax on Benefits</div><div class="val">${fmtMoney(estTax)}</div><div class="muted">At ${rate}% marginal tax bracket</div></div>
+  `;
+  document.getElementById("tax-explain").textContent = `IRS threshold rule used: ${statusLabel}. You pay your regular tax rate only on the taxable portion above — not 50% or 85% tax.`;
+}
+document.getElementById("btn-calc-tax").addEventListener("click", runTaxCalc);
+["t-status", "t-ss", "t-other", "t-exempt", "t-rate"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("change", runTaxCalc);
+});
+runTaxCalc();
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
