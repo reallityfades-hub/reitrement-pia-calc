@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 Social Security Retirement PIA & Projections Calculator</title>
+  <title>2027 Social Security Retirement PIA & Projections Calculator (v21)</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -47,7 +47,7 @@
       color: #fff;
       border-radius: var(--radius);
       padding: 22px 24px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
@@ -65,6 +65,41 @@
       opacity: 0.9;
       font-size: 0.9rem;
     }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .tab-btn {
+      flex: 1;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
 
     .toolbar {
       display: flex;
@@ -200,6 +235,12 @@
       color: #102a43;
       display: block;
     }
+    .callout-success {
+      border-left-color: var(--accent);
+      background: #e6f6f4;
+      color: #0b4f4a;
+      display: block;
+    }
 
     .kpi-row {
       display: grid;
@@ -216,6 +257,10 @@
     .kpi.highlight {
       background: #eef4ff;
       border-color: #b7cffc;
+    }
+    .kpi.highlight-accent {
+      background: #e6f6f4;
+      border-color: #99d6cf;
     }
     .kpi .k-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
     .kpi .k-val { font-size: 1.35rem; font-weight: 800; color: #102a43; margin-top: 2px; }
@@ -288,6 +333,7 @@
     td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
     tr.proj-row { background: #fbfdff; }
     tr.proj-row td { border-bottom: 1px dashed #cbd5e1; }
+    tr.best-row { background: #eefbf9; }
     .table-scroll {
       max-height: 410px;
       overflow-y: auto;
@@ -304,6 +350,32 @@
       text-align: right;
     }
     .inline-input.year { max-width: 72px; text-align: left; }
+
+    /* Optimizer Chart */
+    .chart-wrap {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    /* Toggle pill */
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef4ff;
+      border: 1px solid #b7cffc;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #102a43;
+      cursor: pointer;
+    }
+    .toggle-pill input { margin: 0; cursor: pointer; }
 
     /* Modal */
     .modal-backdrop {
@@ -345,10 +417,33 @@
       line-height: 1.5;
     }
 
+    tr.row-edited td { background: #fffbeb !important; transition: background-color 0.4s ease; }
+    details.opt-drawer {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      padding: 10px 14px;
+    }
+    details.opt-drawer summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #102a43;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    details.opt-drawer summary::-webkit-details-marker { display: none; }
+    details.opt-drawer[open] summary { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+    .print-only { display: none; }
     @media print {
       body { background: #fff; }
       header { background: #102a43 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .toolbar, .no-print { display: none !important; }
+      .toolbar, .no-print, .tab-bar { display: none !important; }
+      .print-only { display: block !important; font-size: 0.85rem; font-weight: 700; color: #334e68; margin-bottom: 10px; }
       .table-scroll { max-height: none; overflow: visible; }
       .card { box-shadow: none; break-inside: avoid; }
     }
@@ -359,306 +454,702 @@
     <header>
       <div>
         <h1>2027 Social Security Retirement PIA &amp; Projections Calculator</h1>
-        <p>35-Year AIME, Exact Month-of-Election Factors, RET Check, Break-Even Analysis &amp; Auxiliary/Survivor Modeling</p>
+        <p>35-Year AIME, Exact Month-of-Election Factors, RET Check, Break-Even Analysis &amp; Free Strategy Optimizer</p>
       </div>
       <div class="toolbar">
         <button class="btn btn-ghost-light" id="btnSaveScenario" title="Download your current inputs as a backup file">Save Scenario</button>
         <button class="btn btn-ghost-light" id="btnLoadScenario" title="Reload a previously saved scenario file">Load Scenario</button>
+        <button class="btn btn-ghost-light" id="btnResetDefaults" title="Reset all inputs and earnings rows to clean defaults">Reset</button>
+        <span class="pill pill-ok" id="scenarioStatus" style="display:none;"></span>
         <input type="file" id="fileLoadScenario" accept=".json" style="display:none" />
         <button class="btn btn-ghost-light" onclick="window.print()">Print / PDF</button>
       </div>
     </header>
 
-    <!-- SECTION 1 -->
-    <section class="card">
-      <h2>
-        <span>1. Birth Year, Eligibility Year &amp; Claiming Age</span>
-        <span class="pill" id="fraPill">FRA: 67 years (0 months)</span>
-      </h2>
-      <div class="grid">
-        <div class="field">
-          <label for="birthYear">Worker's Birth Year</label>
-          <input type="number" id="birthYear" min="1940" max="2005" value="1965" />
-          <div class="hint">Determines FRA, age-62 eligibility, and indexing year.</div>
-        </div>
-        <div class="field">
-          <label for="eligYear">Age-62 Eligibility Year (Bend Points)</label>
-          <input type="number" id="eligYear" min="2002" max="2067" value="2027" />
-          <div class="hint">Retirement locks PIA bend points at age 62.</div>
-        </div>
-        <div class="field">
-          <label for="indexYear">Indexing Year (Age 60 Default)</label>
-          <input type="number" id="indexYear" min="2000" max="2065" value="2025" />
-          <div class="hint">Defaults to Eligibility Year &minus; 2.</div>
-        </div>
-        <div class="field">
-          <label>Claiming Age (Years &amp; Months)</label>
-          <div style="display:flex; gap:6px;">
-            <select id="claimYears" style="flex:1;">
-              <option value="62">62 yrs</option>
-              <option value="63">63 yrs</option>
-              <option value="64">64 yrs</option>
-              <option value="65">65 yrs</option>
-              <option value="66">66 yrs</option>
-              <option value="67" selected>67 yrs (FRA)</option>
-              <option value="68">68 yrs</option>
-              <option value="69">69 yrs</option>
-              <option value="70">70 yrs (Max DRC)</option>
+    <!-- NAVIGATION TABS -->
+    <nav class="tab-bar no-print" role="tablist">
+      <button class="tab-btn active" data-tab="tab-calc" role="tab" aria-selected="true">1. PIA &amp; Earnings Calculator</button>
+      <button class="tab-btn" data-tab="tab-opt" role="tab" aria-selected="false">2. Claiming Strategy Optimizer (Free)</button>
+    </nav>
+    <div id="printViewLabel" class="print-only">Printed View: 1. PIA &amp; Earnings Calculator</div>
+
+    <!-- TAB 1: EXISTING CALCULATOR -->
+    <div id="tab-calc" class="tab-pane active">
+      <!-- SECTION 1 -->
+      <section class="card">
+        <h2>
+          <span>1. Birth Year, Eligibility Year &amp; Claiming Age</span>
+          <span class="pill" id="fraPill">FRA: 67 years (0 months)</span>
+        </h2>
+        <div class="grid">
+          <div class="field">
+            <label for="birthYear">Worker's Birth Year</label>
+            <input type="number" id="birthYear" min="1940" max="2005" value="1965" />
+            <div class="hint">Determines FRA, age-62 eligibility, and indexing year.</div>
+          </div>
+          <div class="field">
+            <label for="eligYear">Age-62 Eligibility Year (Bend Points)</label>
+            <input type="number" id="eligYear" min="2002" max="2067" value="2027" />
+            <div class="hint">Retirement locks PIA bend points at age 62.</div>
+          </div>
+          <div class="field">
+            <label for="indexYear">Indexing Year (Age 60 Default)</label>
+            <input type="number" id="indexYear" min="2000" max="2065" value="2025" />
+            <div class="hint">Defaults to Eligibility Year &minus; 2.</div>
+          </div>
+          <div class="field">
+            <label>Claiming Age (Years &amp; Months)</label>
+            <div style="display:flex; gap:6px;">
+              <select id="claimYears" style="flex:1;">
+                <option value="62">62 yrs</option>
+                <option value="63">63 yrs</option>
+                <option value="64">64 yrs</option>
+                <option value="65">65 yrs</option>
+                <option value="66">66 yrs</option>
+                <option value="67" selected>67 yrs (FRA)</option>
+                <option value="68">68 yrs</option>
+                <option value="69">69 yrs</option>
+                <option value="70">70 yrs (Max DRC)</option>
+              </select>
+              <select id="claimMonths" style="width:92px;">
+                <option value="0" selected>0 mos</option>
+                <option value="1">1 mo</option>
+                <option value="2">2 mos</option>
+                <option value="3">3 mos</option>
+                <option value="4">4 mos</option>
+                <option value="5">5 mos</option>
+                <option value="6">6 mos</option>
+                <option value="7">7 mos</option>
+                <option value="8">8 mos</option>
+                <option value="9">9 mos</option>
+                <option value="10">10 mos</option>
+                <option value="11">11 mos</option>
+              </select>
+            </div>
+            <div class="hint">Uses exact monthly early-reduction / DRC factors.</div>
+          </div>
+          <div class="field">
+            <label for="colaMode">COLA Adjustment</label>
+            <select id="colaMode">
+              <option value="with" selected>With COLAs (Compounded incl. 2027 3.6%)</option>
+              <option value="without">Without COLAs (Base Eligibility-Year PIA)</option>
             </select>
-            <select id="claimMonths" style="width:92px;">
-              <option value="0" selected>0 mos</option>
-              <option value="1">1 mo</option>
-              <option value="2">2 mos</option>
-              <option value="3">3 mos</option>
-              <option value="4">4 mos</option>
-              <option value="5">5 mos</option>
-              <option value="6">6 mos</option>
-              <option value="7">7 mos</option>
-              <option value="8">8 mos</option>
-              <option value="9">9 mos</option>
-              <option value="10">10 mos</option>
-              <option value="11">11 mos</option>
+            <div class="hint">Separates age-62 base PIA from COLAs applied after eligibility.</div>
+          </div>
+        </div>
+
+        <div id="parityNote" class="callout callout-info" style="margin-top:10px; font-size:0.8rem;">
+          <strong>SSA Rounding Rules:</strong> Truncates PIA components to the dime and monthly checks to the dollar, using 2027 PIA bend points (<strong>$1,340 / $8,077</strong>), 2027 Family Max bend points (<strong>$1,712 / $2,471 / $3,223</strong>), and 2025 AWI (<strong>$72,800.33</strong>). Tab 1 is for PIA/AIME benchmarking; Tab 2 (Optimizer) is a fast approximation for claiming exploration.
+        </div>
+        <div id="retWarning" class="callout"></div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section class="card">
+        <h2>
+          <span>2. Future Earnings &amp; COLA Projections</span>
+          <div class="toolbar no-print">
+            <button class="btn" id="btnGenerateProj">Generate / Update Projected Rows</button>
+            <button class="btn btn-danger" id="btnRemoveProj">Remove Projected Rows</button>
+          </div>
+        </h2>
+        <div class="grid">
+          <div class="field">
+            <label for="preset">Assumption Preset</label>
+            <select id="preset">
+              <option value="custom">Custom (Manual Rates)</option>
+              <option value="low">Low-Cost / Soft Wage (2.3% / 1.8%)</option>
+              <option value="inter" selected>Trustees Intermediate (3.6% / 2.4%)</option>
+              <option value="high">High-Cost / Hotter Inflation (4.8% / 3.0%)</option>
+            </select>
+            <div class="hint">Highlighted fields update when you switch presets.</div>
+          </div>
+          <div class="field">
+            <label for="projFrom">Project From Year</label>
+            <input type="number" id="projFrom" value="2027" min="2024" max="2060" />
+          </div>
+          <div class="field">
+            <label for="projTo">Project Through Year</label>
+            <input type="number" id="projTo" value="2031" min="2024" max="2060" />
+          </div>
+          <div class="field">
+            <label for="projStartWage">Est. Annual Earnings ($)</label>
+            <input type="number" id="projStartWage" value="75000" min="0" step="500" />
+          </div>
+          <div class="field">
+            <label for="wageGrowth">Annual Wage Growth (%)</label>
+            <input type="number" id="wageGrowth" value="3.6" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="futureCola">Future Annual COLA (%)</label>
+            <input type="number" id="futureCola" value="2.4" step="0.1" />
+            <div class="hint">Compounded after confirmed 2027 COLA (3.6%).</div>
+          </div>
+          <div class="field">
+            <label for="bpGrowth">Future Bend-Point / AWI Growth (%)</label>
+            <input type="number" id="bpGrowth" value="3.6" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="displayBasis">Display Basis</label>
+            <select id="displayBasis">
+              <option value="nominal" selected>Nominal Dollars (Future Face Value)</option>
+              <option value="real">Real Dollars (Inflation-Adjusted to 2027)</option>
             </select>
           </div>
-          <div class="hint">Uses exact monthly early-reduction / DRC factors.</div>
+          <div class="field">
+            <label for="horizonAge">Lifetime Projection Age</label>
+            <input type="number" id="horizonAge" value="90" min="70" max="105" />
+          </div>
         </div>
-        <div class="field">
-          <label for="colaMode">COLA Adjustment</label>
-          <select id="colaMode">
-            <option value="with" selected>With COLAs (Compounded incl. 2027 3.6%)</option>
-            <option value="without">Without COLAs (Base Eligibility-Year PIA)</option>
-          </select>
-          <div class="hint">Separates age-62 base PIA from COLAs applied after eligibility.</div>
-        </div>
-      </div>
+      </section>
 
-      <div id="retWarning" class="callout"></div>
-    </section>
-
-    <!-- SECTION 2 -->
-    <section class="card">
-      <h2>
-        <span>2. Future Earnings &amp; COLA Projections</span>
-        <div class="toolbar no-print">
-          <button class="btn" id="btnGenerateProj">Generate / Update Projected Rows</button>
-          <button class="btn btn-danger" id="btnRemoveProj">Remove Projected Rows</button>
-        </div>
-      </h2>
-      <div class="grid">
-        <div class="field">
-          <label for="preset">Assumption Preset</label>
-          <select id="preset">
-            <option value="custom">Custom (Manual Rates)</option>
-            <option value="low">Low-Cost / Soft Wage (2.3% / 1.8%)</option>
-            <option value="inter" selected>Trustees Intermediate (3.6% / 2.4%)</option>
-            <option value="high">High-Cost / Hotter Inflation (4.8% / 3.0%)</option>
-          </select>
-          <div class="hint">Highlighted fields update when you switch presets.</div>
-        </div>
-        <div class="field">
-          <label for="projFrom">Project From Year</label>
-          <input type="number" id="projFrom" value="2027" min="2024" max="2060" />
-        </div>
-        <div class="field">
-          <label for="projTo">Project Through Year</label>
-          <input type="number" id="projTo" value="2031" min="2024" max="2060" />
-        </div>
-        <div class="field">
-          <label for="projStartWage">Est. Annual Earnings ($)</label>
-          <input type="number" id="projStartWage" value="75000" min="0" step="500" />
-        </div>
-        <div class="field">
-          <label for="wageGrowth">Annual Wage Growth (%)</label>
-          <input type="number" id="wageGrowth" value="3.6" step="0.1" />
-        </div>
-        <div class="field">
-          <label for="futureCola">Future Annual COLA (%)</label>
-          <input type="number" id="futureCola" value="2.4" step="0.1" />
-          <div class="hint">Compounded after confirmed 2027 COLA (3.6%).</div>
-        </div>
-        <div class="field">
-          <label for="bpGrowth">Future Bend-Point / AWI Growth (%)</label>
-          <input type="number" id="bpGrowth" value="3.6" step="0.1" />
-        </div>
-        <div class="field">
-          <label for="displayBasis">Display Basis</label>
-          <select id="displayBasis">
-            <option value="nominal" selected>Nominal Dollars (Future Face Value)</option>
-            <option value="real">Real Dollars (Inflation-Adjusted to 2027)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="horizonAge">Lifetime Projection Age</label>
-          <input type="number" id="horizonAge" value="90" min="70" max="105" />
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3 -->
-    <section class="card">
-      <h2>
-        <span>3. Highest 35 Indexed Earnings Years (Actual + Projected)</span>
-        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-          <span class="pill pill-ok" id="countedPill">Counted: 0 / 35 (35 zero years)</span>
-          <button class="btn no-print" id="btnOpenPaste">Paste / CSV Import</button>
-          <button class="btn no-print" id="btnAutoFill">Auto-Fill 35 Yrs</button>
-          <button class="btn no-print" id="btnAddRow">+ Add Year</button>
-          <button class="btn btn-danger no-print" id="btnClearRows">Clear All</button>
-        </div>
-      </h2>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Year</th>
-              <th class="num">Raw Earnings ($)</th>
-              <th>Source</th>
-              <th>Top 35</th>
-              <th class="num">Capped ($)</th>
-              <th class="num">Indexed ($)</th>
-              <th class="no-print" style="width:42px;"></th>
-            </tr>
-          </thead>
-          <tbody id="earningsBody"></tbody>
-        </table>
-      </div>
-      <div class="hint" style="margin-top:8px;">
-        <strong>Note:</strong> Retirement AIME divides the sum of your highest 35 indexed earnings years by 420 months. Dashed rows are projections; blank/missing years count as $0. Historical taxable maximums include confirmed SSA figures through 2027 ($192,300).
-      </div>
-    </section>
-
-    <!-- SECTION 4 -->
-    <section class="card">
-      <h2>
-        <span>4. Estimated Retirement Benefit &amp; Projections</span>
-        <span class="pill pill-muted" id="basisPill">Nominal Dollars</span>
-      </h2>
-
-      <div class="kpi-row">
-        <div class="kpi highlight">
-          <div class="k-label">Monthly Check at Claim</div>
-          <div class="k-val" id="kpiCheck">$0</div>
-          <div class="k-sub" id="kpiCheckSub">PIA: $0.00 • Factor: 100.0%</div>
-        </div>
-        <div class="kpi">
-          <div class="k-label">AIME (Rounded Down)</div>
-          <div class="k-val" id="kpiAime">$0</div>
-          <div class="k-sub">Sum of Top 35 &divide; 420 mos</div>
-        </div>
-        <div class="kpi">
-          <div class="k-label">Base PIA (Age 62)</div>
-          <div class="k-val" id="kpiBasePia">$0.00</div>
-          <div class="k-sub" id="kpiColaSub">COLA Mult: 1.0000x</div>
-        </div>
-        <div class="kpi">
-          <div class="k-label" id="kpiCumLabel">Cumulative by Age 90</div>
-          <div class="k-val" id="kpiCum">$0</div>
-          <div class="k-sub">At selected claiming age</div>
-        </div>
-      </div>
-
-      <h3>PIA Bend-Point Bracket Breakdown (90% / 32% / 15%)</h3>
-      <div class="bp-bar-wrap">
-        <div class="bp-bar">
-          <div class="bp-seg bp-1" id="bpSeg1" style="width:33%;"></div>
-          <div class="bp-seg bp-2" id="bpSeg2" style="width:33%;"></div>
-          <div class="bp-seg bp-3" id="bpSeg3" style="width:34%;"></div>
-        </div>
-        <div class="bp-legend" id="bpLegend"></div>
-      </div>
-
-      <div class="grid-2" style="margin-top:14px;">
-        <div>
-          <h3>Step-by-Step Computation</h3>
-          <table>
-            <tbody id="summaryTable"></tbody>
-          </table>
-        </div>
-        <div>
-          <h3>Claiming Milestones &amp; Break-Even Crossovers</h3>
+      <!-- SECTION 3 -->
+      <section class="card">
+        <h2>
+          <span>3. Highest 35 Indexed Earnings Years (Actual + Projected)</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <span class="pill pill-ok" id="countedPill">Counted: 0 / 35 (35 zero years)</span>
+            <button class="btn no-print" id="btnOpenPaste">Paste / CSV Import</button>
+            <button class="btn no-print" id="btnAutoFill">Auto-Fill 35 Yrs</button>
+            <button class="btn no-print" id="btnAddRow">+ Add Year</button>
+            <button class="btn btn-danger no-print" id="btnClearRows">Clear All</button>
+          </div>
+        </h2>
+        <div class="table-scroll">
           <table>
             <thead>
               <tr>
-                <th>Milestone</th>
-                <th class="num">Factor</th>
-                <th class="num">Monthly Check</th>
-                <th class="num" id="thCumHorizon">Cum. by 90</th>
+                <th>Year</th>
+                <th class="num">Raw Earnings ($)</th>
+                <th>Source</th>
+                <th>Top 35</th>
+                <th class="num">Capped ($)</th>
+                <th class="num">Indexed ($)</th>
+                <th class="no-print" style="width:42px;"></th>
               </tr>
             </thead>
-            <tbody id="compareTable"></tbody>
+            <tbody id="earningsBody"></tbody>
           </table>
-          <div id="breakEvenNotes" class="callout callout-info" style="margin-top:10px; font-size:0.8rem;"></div>
         </div>
-      </div>
-    </section>
+        <div class="hint" style="margin-top:8px;">
+          <strong>Note:</strong> Inline edits recalculate when you press Enter or leave the cell. Retirement AIME divides the sum of your highest 35 indexed earnings years by 420 months. Dashed rows are projections; blank/missing years count as $0. Historical taxable maximums include confirmed SSA figures through 2027 ($192,300).
+        </div>
+      </section>
 
-    <!-- SECTION 5 -->
-    <section class="card">
-      <h2>5. Auxiliary, Survivor &amp; Family Maximum Projections</h2>
-      <div class="grid">
-        <div class="field">
-          <label for="spousePia">Spouse's Own PIA ($/mo, Optional)</label>
-          <input type="number" id="spousePia" value="0" min="0" step="10" />
-          <div class="hint">Dual entitlement: net spousal = max(0, gross spousal &minus; own PIA).</div>
-        </div>
-        <div class="field">
-          <label for="spousalRel">Spousal Relationship (RS 00615.742)</label>
-          <select id="spousalRel">
-            <option value="current" selected>Current Spouse (Counts in FMAX Pool)</option>
-            <option value="divorced">Independently Entitled Divorced (Excluded)</option>
-          </select>
-          <div class="hint">Divorced spouse generally requires 10+ year marriage.</div>
-        </div>
-        <div class="field">
-          <label for="spouseAge">Spouse Claiming Age</label>
-          <select id="spouseAge">
-            <option value="62">62 (Early Reduction)</option>
-            <option value="63">63</option>
-            <option value="64">64</option>
-            <option value="65">65</option>
-            <option value="66">66</option>
-            <option value="67" selected>67 (FRA)</option>
-          </select>
-          <div class="hint">Up to 50% of worker PIA (DRCs do not boost spousal).</div>
-        </div>
-        <div class="field">
-          <label for="numChildren">Eligible Minor / Disabled Children</label>
-          <input type="number" id="numChildren" value="0" min="0" max="6" />
-        </div>
-        <div class="field">
-          <label for="survivorAge">Survivor Claiming Age</label>
-          <select id="survivorAge">
-            <option value="60">60 (Earliest Widow/er)</option>
-            <option value="62">62</option>
-            <option value="65">65</option>
-            <option value="67" selected>67 (Survivor FRA)</option>
-          </select>
-          <div class="hint">Subject to RIB-LIM (RS 00605.205) if worker claimed early.</div>
-        </div>
-        <div class="field">
-          <label for="numSurvChildren">Surviving Minor Children</label>
-          <input type="number" id="numSurvChildren" value="0" min="0" max="6" />
-        </div>
-      </div>
+      <!-- SECTION 4 -->
+      <section class="card">
+        <h2>
+          <span>4. Estimated Retirement Benefit &amp; Projections</span>
+          <span class="pill pill-muted" id="basisPill">Nominal Dollars</span>
+        </h2>
 
-      <table style="margin-top:14px;">
-        <thead>
-          <tr>
-            <th>Benefit Type</th>
-            <th class="num">Base / Uncapped</th>
-            <th class="num">Projected at Claim</th>
-          </tr>
-        </thead>
-        <tbody id="auxTable"></tbody>
-      </table>
-      <div class="hint" style="margin-top:8px;">
-        <strong>Modeling Note:</strong> PIA components truncate to the dime; final monthly checks truncate down to the whole dollar. Unmodeled edge cases include child-in-care aging out (18/19), AERO recomputation timing, age-60+ remarriage nuances, and combined RIB/DIB family maximums.
-      </div>
-    </section>
+        <div class="kpi-row">
+          <div class="kpi highlight">
+            <div class="k-label">Monthly Check at Claim</div>
+            <div class="k-val" id="kpiCheck">$0</div>
+            <div class="k-sub" id="kpiCheckSub">PIA: $0.00 • Factor: 100.0%</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">AIME (Rounded Down)</div>
+            <div class="k-val" id="kpiAime">$0</div>
+            <div class="k-sub">Sum of Top 35 &divide; 420 mos</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Base PIA (Age 62)</div>
+            <div class="k-val" id="kpiBasePia">$0.00</div>
+            <div class="k-sub" id="kpiColaSub">COLA Mult: 1.0000x</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label" id="kpiCumLabel">Cumulative by Age 90</div>
+            <div class="k-val" id="kpiCum">$0</div>
+            <div class="k-sub">At selected claiming age</div>
+          </div>
+        </div>
+
+        <h3>PIA Bend-Point Bracket Breakdown (90% / 32% / 15%)</h3>
+        <div class="bp-bar-wrap">
+          <div class="bp-bar">
+            <div class="bp-seg bp-1" id="bpSeg1" style="width:33%;"></div>
+            <div class="bp-seg bp-2" id="bpSeg2" style="width:33%;"></div>
+            <div class="bp-seg bp-3" id="bpSeg3" style="width:34%;"></div>
+          </div>
+          <div class="bp-legend" id="bpLegend"></div>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div>
+            <h3>Step-by-Step Computation</h3>
+            <table>
+              <tbody id="summaryTable"></tbody>
+            </table>
+          </div>
+          <div>
+            <h3>Claiming Milestones &amp; Break-Even Crossovers</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Milestone</th>
+                  <th class="num">Factor</th>
+                  <th class="num">Monthly Check</th>
+                  <th class="num" id="thCumHorizon">Cum. by 90</th>
+                </tr>
+              </thead>
+              <tbody id="compareTable"></tbody>
+            </table>
+            <div id="breakEvenNotes" class="callout callout-info" style="margin-top:10px; font-size:0.8rem;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section class="card">
+        <h2>5. Auxiliary, Survivor &amp; Family Maximum Projections</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="spouseBirthYear">Spouse's Birth Year (Optional)</label>
+            <input type="number" id="spouseBirthYear" value="1967" min="1940" max="2005" />
+            <div class="hint" id="spouseFraHint">Spouse FRA: 67y 0m (used for early spousal reduction).</div>
+          </div>
+          <div class="field">
+            <label for="spousePia">Spouse's Own PIA ($/mo, Optional)</label>
+            <input type="number" id="spousePia" value="0" min="0" step="10" />
+            <div class="hint">Dual entitlement: net spousal = max(0, gross spousal &minus; own PIA).</div>
+          </div>
+          <div class="field">
+            <label for="spousalRel">Spousal Relationship (RS 00615.742)</label>
+            <select id="spousalRel">
+              <option value="current" selected>Current Spouse (Counts in FMAX Pool)</option>
+              <option value="divorced">Independently Entitled Divorced (Excluded)</option>
+            </select>
+            <div class="hint">Divorced spouse generally requires 10+ year marriage.</div>
+          </div>
+          <div class="field">
+            <label for="spouseAge">Spouse Claiming Age</label>
+            <select id="spouseAge">
+              <option value="62">62 (Early Reduction)</option>
+              <option value="63">63</option>
+              <option value="64">64</option>
+              <option value="65">65</option>
+              <option value="66">66</option>
+              <option value="67" selected>67 (FRA)</option>
+            </select>
+            <div class="hint">Up to 50% of worker PIA (DRCs do not boost spousal).</div>
+          </div>
+          <div class="field">
+            <label for="numChildren">Eligible Minor / Disabled Children</label>
+            <input type="number" id="numChildren" value="0" min="0" max="6" />
+          </div>
+          <div class="field">
+            <label for="survivorAge">Survivor Claiming Age</label>
+            <select id="survivorAge">
+              <option value="60">60 (Earliest Widow/er)</option>
+              <option value="62">62</option>
+              <option value="65">65</option>
+              <option value="67" selected>67 (Survivor FRA)</option>
+            </select>
+            <div class="hint">Subject to RIB-LIM (RS 00605.205) if worker claimed early.</div>
+          </div>
+          <div class="field">
+            <label for="numSurvChildren">Surviving Minor Children</label>
+            <input type="number" id="numSurvChildren" value="0" min="0" max="6" />
+          </div>
+        </div>
+
+        <table style="margin-top:14px;">
+          <thead>
+            <tr>
+              <th>Benefit Type</th>
+              <th class="num">Base / Uncapped</th>
+              <th class="num">Projected at Claim</th>
+            </tr>
+          </thead>
+          <tbody id="auxTable"></tbody>
+        </table>
+        <div class="hint" style="margin-top:8px;">
+          <strong>Modeling Note:</strong> PIA components truncate to the dime; final monthly checks truncate down to the whole dollar. Unmodeled edge cases include child-in-care aging out (18/19), AERO recomputation timing, age-60+ remarriage nuances, and combined RIB/DIB family maximums.
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: CLAIMING STRATEGY OPTIMIZER -->
+    <div id="tab-opt" class="tab-pane">
+      <section class="card">
+        <h2>
+          <span>Household Claiming Strategy Optimizer</span>
+          <span class="pill pill-ok">100% Free &amp; Client-Side</span>
+        </h2>
+        <div class="grid">
+          <div class="field">
+            <label for="optStatus">Filing Status</label>
+            <select id="optStatus">
+              <option value="single">Single Individual</option>
+              <option value="married" selected>Married Couple (Joint Optimization)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="optDiscount">Real Discount Rate (%/yr)</label>
+            <input type="number" id="optDiscount" value="2.5" min="0" max="10" step="0.1" />
+            <div class="hint">Adjusts future dollars to Present Value (PV). Use 0% for raw cumulative cash.</div>
+          </div>
+          <div class="field">
+            <label for="optGoal">Optimization Goal</label>
+            <select id="optGoal">
+              <option value="pv" selected>Max Present-Value Lifetime Benefit</option>
+              <option value="nom">Max Total Undiscounted Benefit</option>
+            </select>
+          </div>
+          <div class="field" style="display:flex; align-items:flex-end;">
+            <button class="btn btn-primary" id="btnRunOpt" style="width:100%; padding:9px 14px;">Run Optimizer</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+            <h3 style="margin-top:0;">Person A (Primary Worker — Synced from Tab 1)</h3>
+            <div class="grid">
+              <div class="field">
+                <label for="optP1Birth">Birth Year</label>
+                <input type="number" id="optP1Birth" min="1940" max="2005" value="1965" />
+              </div>
+              <div class="field">
+                <label for="optP1Pia">Monthly PIA at FRA ($)</label>
+                <input type="number" id="optP1Pia" min="0" step="10" value="2500" />
+                <select id="optPiaBasis" style="margin-top:5px; font-size:0.8rem; padding:4px 6px;">
+                  <option value="base" selected>Sync: Base PIA (Age 62)</option>
+                  <option value="cola">Sync: COLA-Adjusted PIA at Claim</option>
+                  <option value="custom">Custom Override</option>
+                </select>
+                <div class="hint" id="optP1PiaHint">Synced from Tab 1 Base PIA (Age 62).</div>
+              </div>
+              <div class="field">
+                <label for="optP1Life">Life Expectancy (Age)</label>
+                <input type="number" id="optP1Life" min="63" max="105" value="88" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="optSpouseCard" style="margin-bottom:0; background:var(--surface-alt);">
+            <h3 style="margin-top:0;">Person B (Spouse)</h3>
+            <div class="grid">
+              <div class="field">
+                <label for="optP2Birth">Birth Year</label>
+                <input type="number" id="optP2Birth" min="1940" max="2005" value="1967" />
+              </div>
+              <div class="field">
+                <label for="optP2Pia">Monthly PIA at FRA ($)</label>
+                <input type="number" id="optP2Pia" min="0" step="10" value="1200" />
+              </div>
+              <div class="field">
+                <label for="optP2Life">Life Expectancy (Age)</label>
+                <input type="number" id="optP2Life" min="63" max="105" value="91" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="opt-drawer" id="optFmaxDrawer">
+          <summary>
+            <span>Optional: Children, Family Max (FMAX) &amp; Divorced-Spouse Rules</span>
+            <span class="pill pill-muted" id="optFmaxBadge">Off (Defaults)</span>
+          </summary>
+          <div class="grid">
+            <div class="field">
+              <label for="optSpousalRel">Spousal Relationship</label>
+              <select id="optSpousalRel">
+                <option value="current" selected>Current Spouse (Counts in FMAX Pool)</option>
+                <option value="divorced">Divorced Spouse (Excluded from FMAX)</option>
+              </select>
+              <div class="hint">Independently entitled divorced spouse does not reduce family max pool.</div>
+            </div>
+            <div class="field">
+              <label for="optApplyFmax">Apply Family Max (FMAX) Cap</label>
+              <select id="optApplyFmax">
+                <option value="yes" selected>Yes — Scale Auxiliaries to FMAX Pool</option>
+                <option value="no">No — Uncapped Auxiliary Estimates</option>
+              </select>
+              <div class="hint">Uses 2027 FMAX bend points ($1,712 / $2,471 / $3,223).</div>
+            </div>
+            <div class="field">
+              <label for="optNumChildren">Eligible Minor / Disabled Children</label>
+              <input type="number" id="optNumChildren" min="0" max="6" value="0" />
+              <div class="hint">Each child modeled at 50% of higher-earning worker's PIA (subject to FMAX).</div>
+            </div>
+            <div class="field">
+              <label for="optChildYears">Years Child(ren) Remain Eligible</label>
+              <input type="number" id="optChildYears" min="0" max="40" value="0" />
+              <div class="hint">Years from 2027 until aging out (0 = ignore child payouts).</div>
+            </div>
+            <div class="field">
+              <label for="optAnnualWork">Expected Annual Work Earnings Before FRA ($)</label>
+              <input type="number" id="optAnnualWork" min="0" step="1000" value="0" />
+              <div class="hint">2027 RET: $25,560/yr under FRA ($1/$2); $67,920/yr in FRA year ($1/$3).</div>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:600; margin-top:4px; cursor:pointer;">
+                <input type="checkbox" id="optRetCredit" checked /> Credit withheld months back at FRA
+              </label>
+            </div>
+            <div class="field">
+              <label for="optColaMode">Optimizer COLA Mode</label>
+              <select id="optColaMode">
+                <option value="real" selected>Real (Constant 2027 Dollars)</option>
+                <option value="nominal">Nominal (Year-by-Year COLA Compounded)</option>
+              </select>
+              <div class="hint">Uses Tab 1's Future Annual COLA rate for nominal mode.</div>
+            </div>
+            <div class="field">
+              <label for="optTaxRate">Est. Effective Tax Rate on Benefits (%)</label>
+              <input type="number" id="optTaxRate" min="0" max="50" step="0.5" value="0" />
+              <div class="hint">Optional rough after-tax haircut (0% = pre-tax gross).</div>
+            </div>
+            <div class="field">
+              <label for="optIrmaa">Est. Monthly Medicare / IRMAA Deduction ($/mo per person)</label>
+              <input type="number" id="optIrmaa" min="0" max="2000" step="10" value="0" />
+              <div class="hint">Flat override OR leave 0 &amp; enter MAGI below for tiered IRMAA cliffs.</div>
+              <select id="optIrmaaScope" style="margin-top:4px; font-size:0.78rem; padding:3px 6px;">
+                <option value="both" selected>Apply to Both Claiming Spouses</option>
+                <option value="spousal">Spousal / Lower-Earner Focus (B)</option>
+                <option value="survivor">Survivor-Only (Post-Death)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="optMagi">Est. Retirement MAGI ($/yr, Baseline / Fallback)</label>
+              <input type="number" id="optMagi" min="0" step="5000" value="0" />
+              <div class="hint">Used if Non-SS Income is 0; otherwise MAGI is computed year-by-year with 2-yr lookback.</div>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px; font-size:0.78rem;">
+                <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;"><input type="checkbox" id="optIncludePartB" /> +Base Part B ($209.40)</label>
+                <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;"><input type="checkbox" id="optIncludePartD" checked /> Part D IRMAA</label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="optNonSsIncome">Non-SS Retirement Income ($/yr, Pension/RMDs)</label>
+              <input type="number" id="optNonSsIncome" min="0" step="5000" value="0" />
+              <div class="hint">Drives dynamic MAGI + provisional SS taxation &amp; 2-yr IRMAA lookback.</div>
+              <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.78rem; margin-top:4px; cursor:pointer;">
+                <input type="checkbox" id="optSsa44" /> SSA-44 Retirement Appeal (skip work-year spike)
+              </label>
+            </div>
+            <div class="field">
+              <label for="optSequencing">Household Filing Mode</label>
+              <select id="optSequencing">
+                <option value="standard" selected>Standard Joint / Deemed Filing</option>
+                <option value="suspend">Allow Voluntary Suspend at FRA–70 (No Spousal While Suspended)</option>
+                <option value="div_survivor">Divorced Survivor (10+ yr marriage; independent record)</option>
+              </select>
+              <div class="hint">Enables exact post-2015 suspension rules &amp; divorced survivor step-up checks.</div>
+            </div>
+            <div class="field">
+              <label for="optSearchMode">Optimizer Search Depth</label>
+              <select id="optSearchMode">
+                <option value="fast" selected>Fast (3-mo Grid + &plusmn;2-mo Fine Pass)</option>
+                <option value="exhaustive">Exhaustive (All 9,409 Monthly Pairs)</option>
+              </select>
+              <div class="hint">Exhaustive evaluates every month-of-election pair for couples.</div>
+            </div>
+            <div class="field">
+              <label for="optTrustCutYear">Future Benefit Cut Year (Trust Fund Stress Test)</label>
+              <input type="number" id="optTrustCutYear" min="2028" max="2060" value="2032" />
+              <div class="hint">Year an across-the-board cut begins (2026 Trustees est. ~2032).</div>
+            </div>
+            <div class="field">
+              <label for="optTrustCutPct">Across-the-Board Cut (%)</label>
+              <input type="number" id="optTrustCutPct" min="0" max="50" step="1" value="0" />
+              <div class="hint">0% = current law; try 20–23% to stress-test trust fund depletion.</div>
+            </div>
+            <div class="field">
+              <label for="optCombinedFmax">Combined RIB/DIB Family Max ($/mo, Optional)</label>
+              <input type="number" id="optCombinedFmax" min="0" step="50" value="0" />
+              <div class="hint">Leave 0 for standard single-record FMAX; enter combined ceiling for simultaneous DIB/RIB or dual-record households.</div>
+            </div>
+            <div class="field">
+              <label for="optDivorcedWait">Divorced-Spouse 2-Yr Waiting Rule</label>
+              <select id="optDivorcedWait">
+                <option value="met" selected>2+ Yrs Divorced (Independently Entitled)</option>
+                <option value="pending">Under 2 Yrs Divorced (Must Wait for Ex to File)</option>
+              </select>
+              <div class="hint">For divorced spouses (10+ yr marriage), independent filing unlocks after 2 years divorced.</div>
+            </div>
+            <div class="field">
+              <label for="optChildInCare">Child-in-Care Spousal Exemption</label>
+              <select id="optChildInCare">
+                <option value="no" selected>Standard Spousal Age Reduction</option>
+                <option value="yes">Yes — No Early Reduction While Child &lt; 16 Eligible</option>
+              </select>
+              <div class="hint">Waives early spousal reduction during the child-eligibility window.</div>
+            </div>
+            <div class="field">
+              <label for="optBenefitSeq">Survivor / Own Benefit Switching (MMSS-Style)</label>
+              <select id="optBenefitSeq">
+                <option value="standard" selected>Standard Deemed Filing</option>
+                <option value="surv_then_own">Test: Survivor First → Switch to Own at 70</option>
+                <option value="own_then_surv">Test: Own First (Reduced) → Step Up to Survivor</option>
+              </select>
+              <div class="hint">Evaluates independent switching sequences between survivor and own retirement records.</div>
+            </div>
+            <div class="field">
+              <label for="optRetGrace">RET First-Year Monthly Grace Rule</label>
+              <select id="optRetGrace">
+                <option value="off" selected>Annual Limit Only</option>
+                <option value="on">Active — Exempt Months After Work Stops ($2,130/mo in 2027)</option>
+              </select>
+              <div class="hint">Models mid-year retirement grace period + AERO recomputation credit at FRA.</div>
+            </div>
+            <div class="field">
+              <label for="optDibMode">Disability / Combined DIB-RIB Mode</label>
+              <select id="optDibMode">
+                <option value="off" selected>Standard Retirement (RIB Only)</option>
+                <option value="dib">Include DIB Record (Caps Auxiliary at DIB 85%/150% Rule)</option>
+              </select>
+              <div class="hint">Applies a stricter DIB family max ceiling (min of 85% AIME or 150% PIA, floor 100% PIA).</div>
+            </div>
+            <div class="field">
+              <label for="optPre62Death">Pre-62 Death / $255 Lump-Sum Note</label>
+              <select id="optPre62Death">
+                <option value="no" selected>Standard Post-62 Mortality</option>
+                <option value="yes">Yes — Flag $255 LSDP &amp; WINDEX Survivor Floor</option>
+              </select>
+              <div class="hint">Adds the one-time $255 Lump-Sum Death Payment note for eligible surviving spouses/children.</div>
+            </div>
+            <div class="field">
+              <label for="optMotherFather">Mother/Father Benefit (Young Child in Care)</label>
+              <select id="optMotherFather">
+                <option value="off" selected>Off (Standard Survivor Only)</option>
+                <option value="on">On — 75% Survivor Caregiver Benefit (Child &lt; 16)</option>
+              </select>
+              <div class="hint">Models surviving parent caring for an eligible child under 16 (subject to survivor FMAX).</div>
+            </div>
+            <div class="field">
+              <label for="optCdbDac">Childhood Disability Benefit (CDB / DAC)</label>
+              <select id="optCdbDac">
+                <option value="off" selected>Off (Standard Minor Aging Out)</option>
+                <option value="on">On — Disabled Before Age 22 (No Age-18/19 Cutoff)</option>
+              </select>
+              <div class="hint">Keeps eligible adult disabled child auxiliary benefits active beyond the child-years window.</div>
+            </div>
+            <div class="field">
+              <label for="optAeroMode">RET ARF &amp; AERO Recomputation</label>
+              <select id="optAeroMode">
+                <option value="standard" selected>Standard Withheld-Month Credit</option>
+                <option value="aero">Enhanced — Exact Month-by-Month ARF + AERO Wage Bump</option>
+              </select>
+              <div class="hint">Credits exact withheld months at FRA and adds a modest top-35 earnings-replacement bump when working past claim.</div>
+            </div>
+            <div class="field">
+              <label for="optWepGpoNote">Post-2025 WEP/GPO Repeal Status</label>
+              <div class="callout callout-info" style="margin-top:0; padding:6px 10px; font-size:0.78rem;">
+                <strong>Repealed (Social Security Fairness Act):</strong> Non-covered pensions no longer reduce spousal or survivor benefits for 2024–2027+.
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; padding-top:8px; border-top:1px solid #e2e8f0; align-items:center;">
+            <span style="font-size:0.78rem; font-weight:700; color:var(--muted); margin-right:4px;">Quick Presets:</span>
+            <button type="button" class="btn" style="padding:4px 9px; font-size:0.78rem;" data-opt-preset="baseline">Baseline Couple</button>
+            <button type="button" class="btn" style="padding:4px 9px; font-size:0.78rem;" data-opt-preset="fmax">Low PIA / FMAX Pinch</button>
+            <button type="button" class="btn" style="padding:4px 9px; font-size:0.78rem;" data-opt-preset="child">Child-in-Care (2 kids)</button>
+            <button type="button" class="btn" style="padding:4px 9px; font-size:0.78rem;" data-opt-preset="divorced">Divorced Spouse</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" id="optResultsCard">
+        <h2>
+          <span>Optimal Strategy Recommendation</span>
+          <span class="pill" id="optRunMeta">Ready</span>
+        </h2>
+
+        <div class="kpi-row">
+          <div class="kpi highlight-accent">
+            <div class="k-label">Best Strategy Total</div>
+            <div class="k-val" id="optBestVal">$0</div>
+            <div class="k-sub" id="optBestSub">Present Value (2027 dollars)</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Recommended Claiming</div>
+            <div class="k-val" id="optBestAges" style="font-size:1.15rem;">—</div>
+            <div class="k-sub" id="optBestGain">vs. claiming early at 62</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Person A Est. Monthly</div>
+            <div class="k-val" id="optP1Monthly">$0</div>
+            <div class="k-sub" id="optP1MonthlySub">At recommended age</div>
+          </div>
+          <div class="kpi" id="optP2Kpi">
+            <div class="k-label">Person B Est. Monthly</div>
+            <div class="k-val" id="optP2Monthly">$0</div>
+            <div class="k-sub" id="optP2MonthlySub">Incl. any spousal top-up</div>
+          </div>
+        </div>
+
+        <div id="optSummaryCallout" class="callout callout-success" style="margin-bottom:10px;"></div>
+        <div id="optSensitivity" class="callout callout-info" style="margin-bottom:14px; font-size:0.8rem;"></div>
+
+        <h3>Top Ranked Strategies vs. Standard Milestones</h3>
+        <div class="table-scroll" style="max-height:280px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Strategy</th>
+                <th class="num">Person A Monthly</th>
+                <th class="num" id="optThP2">Person B Monthly</th>
+                <th class="num">Lifetime Total</th>
+                <th class="num">vs. Optimal</th>
+              </tr>
+            </thead>
+            <tbody id="optRankTable"></tbody>
+          </table>
+        </div>
+
+        <h3>Step-by-Step Filing Action Plan</h3>
+        <div id="optFilingPlan" style="border:1px solid var(--border); border-radius:8px; background:var(--surface-alt); padding:12px 16px; margin-bottom:16px;">
+          <p style="margin:0; color:var(--muted); font-size:0.85rem;">Run the optimizer to generate your chronological filing checklist.</p>
+        </div>
+
+        <h3>Year-by-Year Cash Flow &amp; Deductions (Optimal Strategy)</h3>
+        <div class="table-scroll" style="max-height:260px; margin-bottom:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Age (A / B)</th>
+                <th class="num">Gross SS ($)</th>
+                <th class="num">Cut Adj ($)</th>
+                <th class="num">Medicare / IRMAA ($)</th>
+                <th class="num">Est. Tax ($)</th>
+                <th class="num">Net Annual ($)</th>
+              </tr>
+            </thead>
+            <tbody id="optYearTable"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin:16px 0 8px;">
+          <h3 style="margin:0;">MMSS-Style Longevity Sensitivity Matrix (Death Age A &times; B) — Worker Ready</h3>
+          <button type="button" class="btn" id="btnExportMemo" style="padding:5px 10px; font-size:0.8rem;">Download Filing Memo (.txt)</button>
+        </div>
+        <div id="optHeatmapWrap" class="table-scroll" style="max-height:260px; margin-bottom:16px;">
+          <p style="margin:10px; color:var(--muted); font-size:0.84rem;">Run the optimizer to view the longevity sensitivity matrix.</p>
+        </div>
+        <h3>Cumulative Payout Comparison (Optimal vs. Both at 62 vs. Both at FRA)</h3>
+        <div class="chart-wrap">
+          <svg id="optChart" viewBox="0 0 800 220" role="img" aria-labelledby="optChartTitle optChartDesc" style="width:100%; height:auto; display:block;">
+            <title id="optChartTitle">Cumulative Social Security Payout Comparison</title>
+            <desc id="optChartDesc">Line chart comparing cumulative lifetime payouts for the optimal claiming strategy versus claiming at FRA and age 62.</desc>
+          </svg>
+          <div class="bp-legend" id="optChartLegend" style="justify-content:center; margin-top:8px;">
+            <span><span class="dot" style="background:var(--accent);"></span>Optimal Strategy</span>
+            <span><span class="dot" style="background:var(--primary);"></span>Both at FRA</span>
+            <span><span class="dot" style="background:#f59e0b;"></span>Both at 62</span>
+          </div>
+        </div>
+
+        <div class="hint" style="margin-top:10px;">
+          <strong>Optimizer Note:</strong> Uses real (inflation-adjusted) dollars to cleanly compare present values, incorporates exact monthly early-reduction/DRC factors, deemed filing spousal top-ups, survivor benefit step-ups, and optional 2027 Family Max (FMAX) scaling, children's benefits, and divorced-spouse exclusion. It offers optional flat estimates for effective benefit tax rate, monthly Medicare/IRMAA deductions starting at age 65, and 2027 under-FRA earnings-test withholding (not full federal/state tax brackets or two-year MAGI lookback tiers). For married couples, it runs a 3-month grid followed by a month-by-month fine pass (&plusmn;2 months) around the winning pair.
+        </div>
+      </section>
+    </div>
 
     <footer>
-      Informational modeling tool only — not an official Social Security Administration (SSA) or AnyPIA determination.<br />
-      2027 SSA figures incorporated: 3.6% COLA, $192,300 taxable maximum, $25,560 under-FRA / $67,920 FRA-year Retirement Earnings Test limits.
+      Informational modeling tool only — not an official Social Security Administration (SSA) determination.<br />
+      2027 SSA figures incorporated: 3.6% COLA, $192,300 taxable maximum, $25,560 under-FRA / $67,920 FRA-year Retirement Earnings Test limits, $1,340/$8,077 PIA bend points, $1,712/$2,471/$3,223 FMAX bend points.
     </footer>
   </div>
 
@@ -708,16 +1199,16 @@
       2010: 41673.83, 2011: 42979.61, 2012: 44321.67, 2013: 44888.16, 2014: 46481.52,
       2015: 48098.63, 2016: 48642.15, 2017: 50321.89, 2018: 52145.80, 2019: 54099.99,
       2020: 55628.60, 2021: 60575.07, 2022: 63795.13, 2023: 66621.80, 2024: 69846.57,
-      2025: 72640.00
+      2025: 72800.33
     };
 
     const BEND_POINTS = {
       2020: [960, 5785], 2021: [996, 6002], 2022: [1024, 6172],
       2023: [1115, 6721], 2024: [1174, 7078], 2025: [1226, 7391],
-      2026: [1286, 7749], 2027: [1335, 8045]
+      2026: [1286, 7749], 2027: [1340, 8077]
     };
 
-    const FMAX_BP_2027 = [1706, 2463, 3212];
+    const FMAX_BP_2027 = [1712, 2471, 3223];
 
     const COLA = {
       2020: 1.6, 2021: 1.3, 2022: 5.9, 2023: 8.7, 2024: 3.2,
@@ -727,14 +1218,46 @@
     const RET_2027 = { underFraAnnual: 25560, fraYearAnnual: 67920 };
 
     let rows = [];
+    let latestBasePia = 0;
+    let latestColaPia = 0;
+    let lastEditedIdx = -1;
 
     const $ = id => document.getElementById(id);
     const fmtUSD = (n, dec = 0) => (isFinite(n) ? n : 0).toLocaleString('en-US', {
       style: 'currency', currency: 'USD',
       minimumFractionDigits: dec, maximumFractionDigits: dec
     });
-    const truncDime = n => Math.floor((n + 1e-9) * 10) / 10;
-    const truncDollar = n => Math.floor(n + 1e-9);
+
+    const toCents = n => Math.round(n * 100);
+    const truncDime = n => Math.floor(toCents(n) / 10) / 10;
+    const truncDollar = n => Math.floor(toCents(n) / 100);
+
+    const fmtAge = m => {
+      const y = Math.floor(m / 12);
+      const r = m % 12;
+      return r === 0 ? `${y}` : `${y}y ${r}m`;
+    };
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        $(target).classList.add('active');
+        $('printViewLabel').textContent = target === 'tab-opt'
+          ? 'Printed View: 2. Claiming Strategy Optimizer (Free)'
+          : 'Printed View: 1. PIA & Earnings Calculator';
+        if (target === 'tab-opt') {
+          syncOptimizerFromCalc();
+          runOptimizer();
+        }
+      });
+    });
 
     function getFRA(birthYear) {
       if (birthYear <= 1937) return { years: 65, months: 0 };
@@ -769,6 +1292,16 @@
       return FMAX_BP_2027.map(v => Math.round(v * scale));
     }
 
+    function calcFmaxFromPia(pia, bp) {
+      const [f1, f2, f3] = bp;
+      return truncDime(
+        Math.min(pia, f1) * 1.50 +
+        Math.max(0, Math.min(pia, f2) - f1) * 2.72 +
+        Math.max(0, Math.min(pia, f3) - f2) * 1.34 +
+        Math.max(0, pia - f3) * 1.75
+      );
+    }
+
     function getColaRate(year, futureCola) {
       return COLA[year] !== undefined ? COLA[year] : futureCola;
     }
@@ -785,8 +1318,8 @@
       return 1 + diff * (2 / 300);
     }
 
-    function getSpouseReductionFactor(claimAge) {
-      const monthsEarly = Math.max(0, (67 - claimAge) * 12);
+    function getSpouseReductionFactor(claimMonths, fraMonths = 804) {
+      const monthsEarly = Math.max(0, fraMonths - claimMonths);
       const first36 = Math.min(36, monthsEarly);
       const extra = Math.max(0, monthsEarly - 36);
       return 1 - (first36 * (25 / 3600)) - (extra * (5 / 1200));
@@ -847,6 +1380,7 @@
         const isTop = topSet.has(r.idx);
         const tr = document.createElement('tr');
         if (r.projected) tr.className = 'proj-row';
+        if (r.idx === lastEditedIdx) tr.classList.add('row-edited');
         tr.innerHTML = `
           <td><input class="inline-input year" type="number" data-idx="${r.idx}" data-field="year" value="${r.year}" /></td>
           <td class="num"><input class="inline-input" type="number" data-idx="${r.idx}" data-field="earnings" value="${r.raw}" min="0" step="100" /></td>
@@ -865,6 +1399,7 @@
       const tier2 = Math.max(0, Math.min(aime, bp2) - bp1) * 0.32;
       const tier3 = Math.max(0, aime - bp2) * 0.15;
       const basePia = truncDime(truncDime(tier1) + truncDime(tier2) + truncDime(tier3));
+      latestBasePia = basePia;
 
       let colaMult = 1.0;
       if (colaMode === 'with') {
@@ -873,6 +1408,7 @@
         }
       }
       const piaAtFra = truncDime(basePia * colaMult);
+      latestColaPia = piaAtFra;
       const adjFactor = getReductionDrcFactor(claimTotalMonths, fraMonths);
       let monthlyCheckNominal = truncDollar(piaAtFra * adjFactor);
 
@@ -997,15 +1533,15 @@
         <span style="display:block; margin-top:2px; font-size:0.74rem; opacity:0.85;">Note: Undiscounted cumulative cash flow (ignores investment return/taxes).</span>
       `;
 
-      const [f1, f2, f3] = getFmaxBendPoints(eligYear, bpGrowth);
-      const baseFmax = truncDime(
-        Math.min(basePia, f1) * 1.50 +
-        Math.max(0, Math.min(basePia, f2) - f1) * 2.72 +
-        Math.max(0, Math.min(basePia, f3) - f2) * 1.34 +
-        Math.max(0, basePia - f3) * 1.75
-      );
+      const fmaxBp = getFmaxBendPoints(eligYear, bpGrowth);
+      const baseFmax = calcFmaxFromPia(basePia, fmaxBp);
       const projFmax = truncDime(baseFmax * colaMult);
       const auxPool = Math.max(0, projFmax - piaAtFra);
+
+      const spouseBirthYear = parseInt($('spouseBirthYear').value, 10) || 1967;
+      const spouseFraObj = getFRA(spouseBirthYear);
+      const spouseFraMonths = spouseFraObj.years * 12 + spouseFraObj.months;
+      $('spouseFraHint').textContent = `Spouse FRA: ${spouseFraObj.years}y ${spouseFraObj.months}m (used for early spousal reduction).`;
 
       const spouseOwnPia = Math.max(0, parseFloat($('spousePia').value) || 0);
       const spousalRel = $('spousalRel').value;
@@ -1015,7 +1551,7 @@
       const numSurvChildren = Math.max(0, parseInt($('numSurvChildren').value, 10) || 0);
 
       const grossSpousalBase = piaAtFra * 0.50;
-      const spousalRedFac = getSpouseReductionFactor(spouseAge);
+      const spousalRedFac = getSpouseReductionFactor(spouseAge * 12, spouseFraMonths);
       const spousalTopUp = Math.max(0, (grossSpousalBase - spouseOwnPia) * spousalRedFac);
       const childrenRaw = numChildren * (piaAtFra * 0.50);
 
@@ -1042,6 +1578,1029 @@
         <tr><td><strong>Survivor Family Total (Widow/er + Children, Capped)</strong></td><td class="num">—</td><td class="num"><strong>${fmtUSD(survFamTotal)}</strong></td></tr>
       `;
     }
+
+    function syncOptimizerFromCalc() {
+      $('optP1Birth').value = $('birthYear').value;
+      $('optP2Birth').value = $('spouseBirthYear').value;
+      const basis = $('optPiaBasis').value;
+      if (basis === 'base' && latestBasePia > 0) {
+        $('optP1Pia').value = Math.round(latestBasePia);
+        $('optP1PiaHint').textContent = 'Synced from Tab 1 Base PIA (Age 62).';
+      } else if (basis === 'cola' && latestColaPia > 0) {
+        $('optP1Pia').value = Math.round(latestColaPia);
+        $('optP1PiaHint').textContent = 'Synced from Tab 1 COLA-Adjusted PIA at claim.';
+      }
+      const sp = parseFloat($('spousePia').value) || 0;
+      if (sp > 0) {
+        $('optP2Pia').value = Math.round(sp);
+      }
+      if ($('spousalRel')) $('optSpousalRel').value = $('spousalRel').value;
+      const nc = parseInt($('numChildren').value, 10) || 0;
+      $('optNumChildren').value = nc;
+      if (nc > 0 && (parseInt($('optChildYears').value, 10) || 0) === 0) {
+        $('optChildYears').value = '5';
+      } else if (nc === 0) {
+        $('optChildYears').value = '0';
+      }
+    }
+
+    let _optWorker = null;
+    let _inlineWorkerSupported = false;
+    function _getOptWorker() {
+      if (_optWorker) return _optWorker;
+      try {
+        const workerSrc = `
+          function getFRA(birthYear) {
+            if (birthYear <= 1937) return { years: 65, months: 0 };
+            if (birthYear >= 1960) return { years: 67, months: 0 };
+            if (birthYear <= 1942) return { years: 65, months: (birthYear - 1937) * 2 };
+            if (birthYear <= 1954) return { years: 66, months: 0 };
+            return { years: 66, months: (birthYear - 1954) * 2 };
+          }
+          function getReductionDrcFactor(claimTotalMonths, fraTotalMonths) {
+            const diff = claimTotalMonths - fraTotalMonths;
+            if (diff === 0) return 1.0;
+            if (diff < 0) {
+              const earlyMonths = Math.abs(diff);
+              const first36 = Math.min(36, earlyMonths);
+              const extra = Math.max(0, earlyMonths - 36);
+              return 1 - (first36 * (5 / 900)) - (extra * (5 / 1200));
+            }
+            return 1 + diff * (2 / 300);
+          }
+          function getSpouseReductionFactor(claimMonths, fraMonths) {
+            const monthsEarly = Math.max(0, fraMonths - claimMonths);
+            const first36 = Math.min(36, monthsEarly);
+            const extra = Math.max(0, monthsEarly - 36);
+            return 1 - (first36 * (25 / 3600)) - (extra * (5 / 1200));
+          }
+          function getSurvivorFactor(age) {
+            if (age >= 67) return 1.0;
+            const monthsEarly = (67 - age) * 12;
+            return Math.max(0.715, 1 - monthsEarly * (0.285 / 84));
+          }
+          function calcFmaxFromPia(pia) {
+            const f1 = 1712, f2 = 2471, f3 = 3223;
+            const t = Math.min(pia, f1)*1.5 + Math.max(0, Math.min(pia, f2)-f1)*2.72 + Math.max(0, Math.min(pia, f3)-f2)*1.34 + Math.max(0, pia-f3)*1.75;
+            return Math.floor(Math.round(t * 100) / 10) / 10;
+          }
+          self.onmessage = function(e) {
+            const { reqId, p } = e.data;
+            const t0 = Date.now();
+            const {
+              isMarried, totalSimMonths, df, colaFactorByMonth, startYear,
+              p1BirthOffset, p2BirthOffset, p1DeathM, p2DeathM, p1Pia, p2Pia, p1FraM, p2FraM,
+              optSpousalRel, optApplyFmax, optNumChildren, optChildYears, optChildEndM,
+              optAnnualWork, optRetCredit, retMonthlyWithhold, retFraYearWithhold,
+              optTaxRate, optSearchMode, optSequencing, optTrustCutYear, optTrustCutPct,
+              optCombinedFmax, optDivorcedWait, optChildInCare, optBenefitSeq, optDibMode, optCdbDac
+            } = p;
+            const getPool = (pia) => {
+              const std = Math.max(0, calcFmaxFromPia(pia) - pia);
+              if (optCombinedFmax > 0) return Math.max(0, optCombinedFmax - pia);
+              if (optDibMode) return Math.min(std, Math.max(0, Math.min(pia*1.5, pia*1.85) - pia));
+              return std;
+            };
+            const p1FmaxPool = getPool(p1Pia);
+            const p2FmaxPool = getPool(p2Pia);
+            const evalS = (c1AgeM, c2AgeM) => {
+              const c1Start = p1BirthOffset + c1AgeM;
+              const c2Start = p2BirthOffset + c2AgeM;
+              const p1Base = p1Pia * getReductionDrcFactor(c1AgeM, p1FraM);
+              const p2Base = isMarried ? p2Pia * getReductionDrcFactor(c2AgeM, p2FraM) : 0;
+              const p1SpTopRaw = isMarried && (p2Pia*0.5 > p1Pia) ? (p2Pia*0.5 - p1Pia) * getSpouseReductionFactor(c1AgeM, p1FraM) : 0;
+              const p2SpTopRaw = isMarried && (p1Pia*0.5 > p2Pia) ? (p1Pia*0.5 - p2Pia) * getSpouseReductionFactor(c2AgeM, p2FraM) : 0;
+              const p1SpUnred = isMarried && (p2Pia*0.5 > p1Pia) ? (p2Pia*0.5 - p1Pia) : 0;
+              const p2SpUnred = isMarried && (p1Pia*0.5 > p2Pia) ? (p1Pia*0.5 - p2Pia) : 0;
+              const p1Surv = Math.max(p1Pia * 0.825, p1Base);
+              const p2Surv = Math.max(p2Pia * 0.825, p2Base);
+              let total = 0;
+              for (let m = 0; m < totalSimMonths; m++) {
+                const p1Alive = m < p1DeathM;
+                const p2Alive = isMarried && (m < p2DeathM);
+                const childActive = optNumChildren > 0 && (optCdbDac || (optChildYears > 0 && m < optChildEndM));
+                let pay = 0;
+                if (!isMarried) {
+                  if (p1Alive && m >= c1Start) {
+                    const cr = childActive ? optNumChildren * (p1Pia * 0.5) : 0;
+                    pay = p1Base + ((optApplyFmax && cr > p1FmaxPool) ? p1FmaxPool : cr);
+                  }
+                } else if (p1Alive && p2Alive) {
+                  const p1On = m >= c1Start, p2On = m >= c2Start;
+                  const cr1 = (childActive && p1On) ? optNumChildren * (p1Pia * 0.5) : 0;
+                  const cr2 = (childActive && p2On && !p1On) ? optNumChildren * (p2Pia * 0.5) : 0;
+                  const divReady = !(optSpousalRel === 'divorced' && optDivorcedWait === 'pending');
+                  let sp1 = (p2On || (optSpousalRel === 'divorced' && divReady)) ? ((optChildInCare && childActive) ? p1SpUnred : p1SpTopRaw) : 0;
+                  let sp2 = (p1On || (optSpousalRel === 'divorced' && divReady)) ? ((optChildInCare && childActive) ? p2SpUnred : p2SpTopRaw) : 0;
+                  let cp = cr1 + cr2;
+                  if (optApplyFmax) {
+                    if (p1On && (sp2 > 0 || cr1 > 0)) {
+                      const pr = (optSpousalRel === 'current' ? sp2 : 0) + cr1;
+                      if (pr > p1FmaxPool && pr > 0) { const sc = p1FmaxPool / pr; if (optSpousalRel === 'current') sp2 *= sc; cp = cr1*sc + cr2; }
+                    }
+                    if (p2On && (sp1 > 0 || cr2 > 0)) {
+                      const pr = (optSpousalRel === 'current' ? sp1 : 0) + cr2;
+                      if (pr > p2FmaxPool && pr > 0) { const sc = p2FmaxPool / pr; if (optSpousalRel === 'current') sp1 *= sc; if (cr2 > 0) cp = cr2*sc; }
+                    }
+                  }
+                  const a1 = m - p1BirthOffset;
+                  if (optSequencing === 'suspend' && p1On && a1 >= p1FraM && a1 < c1AgeM && optSpousalRel !== 'divorced' && optSequencing !== 'div_survivor') sp2 = 0;
+                  pay = (p1On ? p1Base + sp1 : 0) + (p2On ? p2Base + sp2 : 0) + cp;
+                } else if (p1Alive && !p2Alive) {
+                  const a1 = m - p1BirthOffset;
+                  if (optBenefitSeq === 'surv_then_own' && a1 >= 720) {
+                    const sa = p2Surv * getSurvivorFactor(a1 / 12);
+                    const o70 = p1Pia * getReductionDrcFactor(840, p1FraM);
+                    pay = a1 >= 840 ? Math.max(o70, sa) : sa;
+                  } else if (m >= c1Start) {
+                    pay = Math.max(p1Base, optBenefitSeq === 'own_then_surv' && a1 < p1FraM ? p2Surv * getSurvivorFactor(a1 / 12) : p2Surv);
+                  }
+                } else if (!p1Alive && p2Alive) {
+                  const a2 = m - p2BirthOffset;
+                  if (optBenefitSeq === 'surv_then_own' && a2 >= 720) {
+                    const sa = p1Surv * getSurvivorFactor(a2 / 12);
+                    const o70 = p2Pia * getReductionDrcFactor(840, p2FraM);
+                    pay = a2 >= 840 ? Math.max(o70, sa) : sa;
+                  } else if (m >= c2Start) {
+                    pay = Math.max(p2Base, optBenefitSeq === 'own_then_surv' && a2 < p2FraM ? p1Surv * getSurvivorFactor(a2 / 12) : p1Surv);
+                  }
+                }
+                const curY = startYear + Math.floor(m / 12);
+                const cutF = (optTrustCutPct > 0 && curY >= optTrustCutYear) ? (1 - optTrustCutPct) : 1.0;
+                const post = pay * colaFactorByMonth[m] * cutF;
+                total += Math.max(0, post * (1 - optTaxRate)) * df[m];
+              }
+              return { c1AgeM, c2AgeM, total };
+            };
+            const out = [];
+            let count = 0;
+            if (!isMarried) {
+              for (let c1 = 744; c1 <= 840; c1++) { out.push(evalS(c1, 804)); count++; }
+            } else {
+              const step = optSearchMode === 'exhaustive' ? 1 : 3;
+              for (let c1 = 744; c1 <= 840; c1 += step) {
+                for (let c2 = 744; c2 <= 840; c2 += step) { out.push(evalS(c1, c2)); count++; }
+              }
+              out.sort((a, b) => b.total - a.total);
+              const t1 = out[0].c1AgeM, t2 = out[0].c2AgeM;
+              const seen = new Set(out.map(c => c.c1AgeM + '-' + c.c2AgeM));
+              for (let c1 = Math.max(744, t1 - 2); c1 <= Math.min(840, t1 + 2); c1++) {
+                for (let c2 = Math.max(744, t2 - 2); c2 <= Math.min(840, t2 + 2); c2++) {
+                  const k = c1 + '-' + c2;
+                  if (!seen.has(k)) { seen.add(k); out.push(evalS(c1, c2)); count++; }
+                }
+              }
+            }
+            out.sort((a, b) => b.total - a.total);
+            self.postMessage({ reqId, top: out.slice(0, 5), count, ms: Date.now() - t0 });
+          };
+        `;
+        const blob = new Blob([workerSrc], { type: 'application/javascript' });
+        const url = URL.createObjectURL(blob);
+        _optWorker = new Worker(url);
+        _inlineWorkerSupported = true;
+      } catch (_) {
+        _optWorker = null;
+        _inlineWorkerSupported = false;
+      }
+      return _optWorker;
+    }
+    _getOptWorker();
+
+    function runOptimizer() {
+      const t0 = performance.now();
+      const status = $('optStatus').value;
+      const isMarried = status === 'married';
+      $('optSpouseCard').style.opacity = isMarried ? '1' : '0.45';
+      $('optSpouseCard').style.pointerEvents = isMarried ? 'auto' : 'none';
+      $('optP2Kpi').style.display = isMarried ? 'block' : 'none';
+      $('optThP2').style.display = isMarried ? '' : 'none';
+
+      const goal = $('optGoal').value;
+      const discAnnual = goal === 'pv' ? (parseFloat($('optDiscount').value) || 0) / 100 : 0;
+      const rMonth = Math.pow(1 + discAnnual, 1 / 12) - 1;
+
+      const p1Birth = parseInt($('optP1Birth').value, 10) || 1965;
+      const p1Pia = Math.max(0, parseFloat($('optP1Pia').value) || 0);
+      const p1Life = Math.max(63, Math.min(105, parseInt($('optP1Life').value, 10) || 88));
+      const p1FraM = getFRA(p1Birth).years * 12 + getFRA(p1Birth).months;
+
+      const p2Birth = parseInt($('optP2Birth').value, 10) || 1967;
+      const p2Pia = Math.max(0, parseFloat($('optP2Pia').value) || 0);
+      const p2Life = Math.max(63, Math.min(105, parseInt($('optP2Life').value, 10) || 91));
+      const p2FraM = getFRA(p2Birth).years * 12 + getFRA(p2Birth).months;
+
+      const startYear = Math.min(p1Birth, isMarried ? p2Birth : p1Birth) + 62;
+      const endYear = Math.max(p1Birth + p1Life, isMarried ? p2Birth + p2Life : 0);
+      const totalSimMonths = (endYear - startYear) * 12;
+
+      const df = new Float64Array(totalSimMonths + 1);
+      for (let m = 0; m <= totalSimMonths; m++) {
+        df[m] = Math.pow(1 + rMonth, -m);
+      }
+
+      const p1BirthOffset = (p1Birth - startYear) * 12;
+      const p2BirthOffset = (p2Birth - startYear) * 12;
+      const p1DeathM = p1BirthOffset + p1Life * 12;
+      const p2DeathM = p2BirthOffset + p2Life * 12;
+
+      const optSpousalRel = $('optSpousalRel') ? $('optSpousalRel').value : 'current';
+      const optApplyFmax = $('optApplyFmax') ? $('optApplyFmax').value === 'yes' : true;
+      const optNumChildren = Math.max(0, parseInt($('optNumChildren')?.value, 10) || 0);
+      const optChildYears = Math.max(0, parseInt($('optChildYears')?.value, 10) || 0);
+      const optChildEndYear = BASE_YEAR + optChildYears;
+      const optChildEndM = (optChildEndYear - startYear) * 12;
+
+      const optAnnualWork = Math.max(0, parseFloat($('optAnnualWork')?.value) || 0);
+      const optRetCredit = $('optRetCredit') ? $('optRetCredit').checked : true;
+      const retMonthlyWithhold = optAnnualWork > RET_2027.underFraAnnual
+        ? (optAnnualWork - RET_2027.underFraAnnual) / 24 : 0;
+      const retFraYearWithhold = optAnnualWork > RET_2027.fraYearAnnual
+        ? (optAnnualWork - RET_2027.fraYearAnnual) / 36 : 0;
+      const optColaMode = $('optColaMode') ? $('optColaMode').value : 'real';
+      const optFutureCola = parseFloat($('futureCola')?.value) || 0;
+      const optTaxRate = Math.max(0, Math.min(50, parseFloat($('optTaxRate')?.value) || 0)) / 100;
+      const optIrmaa = Math.max(0, parseFloat($('optIrmaa')?.value) || 0);
+      const optIrmaaScope = $('optIrmaaScope') ? $('optIrmaaScope').value : 'both';
+      const optMagi = Math.max(0, parseFloat($('optMagi')?.value) || 0);
+      const optNonSsIncome = Math.max(0, parseFloat($('optNonSsIncome')?.value) || 0);
+      const optIncludePartB = $('optIncludePartB') ? $('optIncludePartB').checked : false;
+      const optIncludePartD = $('optIncludePartD') ? $('optIncludePartD').checked : true;
+      const optSsa44 = $('optSsa44') ? $('optSsa44').checked : false;
+      const optSearchMode = $('optSearchMode') ? $('optSearchMode').value : 'fast';
+      const optSequencing = $('optSequencing') ? $('optSequencing').value : 'standard';
+      const optTrustCutYear = Math.max(2028, parseInt($('optTrustCutYear')?.value, 10) || 2032);
+      const optTrustCutPct = Math.max(0, Math.min(50, parseFloat($('optTrustCutPct')?.value) || 0)) / 100;
+      const optCombinedFmax = Math.max(0, parseFloat($('optCombinedFmax')?.value) || 0);
+      const optDivorcedWait = $('optDivorcedWait') ? $('optDivorcedWait').value : 'met';
+      const optChildInCare = $('optChildInCare') ? $('optChildInCare').value === 'yes' : false;
+      const optBenefitSeq = $('optBenefitSeq') ? $('optBenefitSeq').value : 'standard';
+      const optRetGrace = $('optRetGrace') ? $('optRetGrace').value === 'on' : false;
+      const optDibMode = $('optDibMode') ? $('optDibMode').value === 'dib' : false;
+      const optPre62Death = $('optPre62Death') ? $('optPre62Death').value === 'yes' : false;
+      const optMotherFather = $('optMotherFather') ? $('optMotherFather').value === 'on' : false;
+      const optCdbDac = $('optCdbDac') ? $('optCdbDac').value === 'on' : false;
+      const optAeroMode = $('optAeroMode') ? $('optAeroMode').value === 'aero' : false;
+
+      const colaFactorByMonth = new Float64Array(totalSimMonths + 1);
+      if (optColaMode === 'nominal') {
+        let mult = 1.0;
+        for (let m = 0; m <= totalSimMonths; m++) {
+          if (m > 0 && m % 12 === 0) {
+            const yr = startYear + Math.floor(m / 12);
+            mult *= (1 + getColaRate(yr, optFutureCola) / 100);
+          }
+          colaFactorByMonth[m] = mult;
+        }
+      } else {
+        colaFactorByMonth.fill(1.0);
+      }
+      const fmaxActive = optApplyFmax && (optNumChildren > 0 || (isMarried && optSpousalRel === 'current'));
+      const badgeEl = $('optFmaxBadge');
+      if (badgeEl) {
+        if (optNumChildren > 0 && optChildYears > 0) {
+          badgeEl.textContent = `${optNumChildren} child${optNumChildren === 1 ? '' : 'ren'} (${optChildYears}y) • ${fmaxActive ? 'FMAX On' : 'Uncapped'}`;
+          badgeEl.className = 'pill pill-ok';
+        } else if (isMarried && optSpousalRel === 'divorced') {
+          badgeEl.textContent = 'Divorced Spouse Mode';
+          badgeEl.className = 'pill';
+        } else {
+          badgeEl.textContent = fmaxActive ? 'FMAX Active' : 'FMAX Off';
+          badgeEl.className = 'pill pill-muted';
+        }
+      }
+
+      function getIrmaaSplitByMagi(magi, isJoint, includePartBBase, includePartD) {
+        const baseB = includePartBBase ? 209.40 : 0;
+        if (magi <= 0) return baseB;
+        const tiers = isJoint
+          ? [
+              [224000, 0.0, 0.0],
+              [282000, 83.7, 15.4],
+              [354000, 209.4, 39.7],
+              [424000, 335.0, 64.0],
+              [750000, 460.6, 88.3],
+              [Infinity, 502.4, 96.4]
+            ]
+          : [
+              [112000, 0.0, 0.0],
+              [141000, 83.7, 15.4],
+              [177000, 209.4, 39.7],
+              [212000, 335.0, 64.0],
+              [500000, 460.6, 88.3],
+              [Infinity, 502.4, 96.4]
+            ];
+        let bSurcharge = 502.4, dSurcharge = 96.4;
+        for (const [cap, b, d] of tiers) {
+          if (magi <= cap) { bSurcharge = b; dSurcharge = d; break; }
+        }
+        return baseB + bSurcharge + (includePartD ? dSurcharge : 0);
+      }
+
+      function estimateTaxableSsShare(annualSs, nonSsIncome, isJoint) {
+        if (annualSs <= 0) return 0;
+        const prov = nonSsIncome + 0.5 * annualSs;
+        const t1 = isJoint ? 32000 : 25000;
+        const t2 = isJoint ? 44000 : 34000;
+        if (prov <= t1) return 0;
+        const taxable = prov <= t2
+          ? Math.min(0.5 * annualSs, (prov - t1) * 0.5)
+          : Math.min(0.85 * annualSs, (t2 - t1) * 0.5 + (prov - t2) * 0.85);
+        return Math.max(0, Math.min(0.85, taxable / annualSs));
+      }
+
+      function getOptFmaxPool(workerPia) {
+        return Math.max(0, calcFmaxFromPia(workerPia, FMAX_BP_2027) - workerPia);
+      }
+      const dibPool = (pia) => Math.max(0, Math.min(pia * 1.5, pia * 1.85) - pia);
+      const p1FmaxPool = optCombinedFmax > 0
+        ? Math.max(0, optCombinedFmax - p1Pia)
+        : (optDibMode ? Math.min(getOptFmaxPool(p1Pia), dibPool(p1Pia)) : getOptFmaxPool(p1Pia));
+      const p2FmaxPool = optCombinedFmax > 0
+        ? Math.max(0, optCombinedFmax - p2Pia)
+        : (optDibMode ? Math.min(getOptFmaxPool(p2Pia), dibPool(p2Pia)) : getOptFmaxPool(p2Pia));
+
+      function evalStrategy(c1AgeM, c2AgeM, buildSeries = false, ovP1DeathM = null, ovP2DeathM = null) {
+        evalStrategy._magiHist = {};
+        const c1Start = p1BirthOffset + c1AgeM;
+        const c2Start = p2BirthOffset + c2AgeM;
+
+        const p1BaseMonthly = p1Pia * getReductionDrcFactor(c1AgeM, p1FraM);
+        const p2BaseMonthly = isMarried ? p2Pia * getReductionDrcFactor(c2AgeM, p2FraM) : 0;
+
+        const p1SpTopRaw = isMarried && (p2Pia * 0.5 > p1Pia)
+          ? (p2Pia * 0.5 - p1Pia) * getSpouseReductionFactor(c1AgeM, p1FraM) : 0;
+        const p2SpTopRaw = isMarried && (p1Pia * 0.5 > p2Pia)
+          ? (p1Pia * 0.5 - p2Pia) * getSpouseReductionFactor(c2AgeM, p2FraM) : 0;
+        const p1SpTopUnreduced = isMarried && (p2Pia * 0.5 > p1Pia) ? (p2Pia * 0.5 - p1Pia) : 0;
+        const p2SpTopUnreduced = isMarried && (p1Pia * 0.5 > p2Pia) ? (p1Pia * 0.5 - p2Pia) : 0;
+
+        const p1SurvCheck = Math.max(p1Pia * 0.825, p1BaseMonthly);
+        const p2SurvCheck = Math.max(p2Pia * 0.825, p2BaseMonthly);
+
+        let total = 0;
+        let sampleP1 = p1BaseMonthly + (isMarried ? p1SpTopRaw : 0);
+        let sampleP2 = p2BaseMonthly + (isMarried ? p2SpTopRaw : 0);
+        let sampledJoint = false;
+        let p1WithheldMonths = 0;
+        let p2WithheldMonths = 0;
+        let p1RecalcBase = p1BaseMonthly;
+        let p2RecalcBase = p2BaseMonthly;
+        let p1RecalcDone = false;
+        let p2RecalcDone = false;
+        const series = buildSeries ? [] : null;
+        const yearRows = buildSeries ? [] : null;
+        let yrGross = 0, yrCutLoss = 0, yrIrmaa = 0, yrTax = 0, yrNet = 0;
+
+        for (let m = 0; m < totalSimMonths; m++) {
+          const effP1DeathM = ovP1DeathM !== null ? ovP1DeathM : p1DeathM;
+          const effP2DeathM = ovP2DeathM !== null ? ovP2DeathM : p2DeathM;
+          const p1Alive = m < effP1DeathM;
+          const p2Alive = isMarried && (m < effP2DeathM);
+          const childActive = optNumChildren > 0 && (optCdbDac || (optChildYears > 0 && m < optChildEndM));
+          let pay = 0;
+
+          if (!isMarried) {
+            if (p1Alive && m >= c1Start) {
+              const childRaw = childActive ? optNumChildren * (p1Pia * 0.5) : 0;
+              const childPay = (optApplyFmax && childRaw > p1FmaxPool) ? p1FmaxPool : childRaw;
+              let p1Pay = p1BaseMonthly;
+              const p1AgeMNow = m - p1BirthOffset;
+              if (optAnnualWork > 0 && p1AgeMNow < p1FraM) {
+                const inGraceYear = optRetGrace && (m >= c1Start && (m - c1Start) < 12);
+                const monthlyLimit = 2130;
+                const estMonthlyEarn = optAnnualWork / 12;
+                const w = (inGraceYear && estMonthlyEarn <= monthlyLimit)
+                  ? 0
+                  : ((p1FraM - p1AgeMNow) <= 12 ? retFraYearWithhold : retMonthlyWithhold);
+                if (w > 0 && p1Pay > 0) {
+                  p1WithheldMonths += Math.min(1, w / p1Pay);
+                }
+                p1Pay = Math.max(0, p1Pay - w);
+              } else if (optAnnualWork > 0 && optRetCredit && p1AgeMNow >= p1FraM && !p1RecalcDone && p1WithheldMonths > 0) {
+                const adjClaimAgeM = Math.min(p1FraM, c1AgeM + Math.round(p1WithheldMonths));
+                p1RecalcBase = p1Pia * getReductionDrcFactor(adjClaimAgeM, p1FraM) * (optAeroMode ? 1.02 : 1.0);
+                p1RecalcDone = true;
+                p1Pay = p1RecalcBase;
+              } else if (p1RecalcDone) {
+                p1Pay = p1RecalcBase;
+              }
+              pay = p1Pay + childPay;
+            }
+          } else if (p1Alive && p2Alive) {
+            const p1On = m >= c1Start;
+            const p2On = m >= c2Start;
+            const childRawP1 = (childActive && p1On) ? optNumChildren * (p1Pia * 0.5) : 0;
+            const childRawP2 = (childActive && p2On && !p1On) ? optNumChildren * (p2Pia * 0.5) : 0;
+
+            const divIndepReady = !(optSpousalRel === 'divorced' && optDivorcedWait === 'pending');
+            let p1SpTop = (p2On || (optSpousalRel === 'divorced' && divIndepReady))
+              ? ((optChildInCare && childActive) ? p1SpTopUnreduced : p1SpTopRaw) : 0;
+            let p2SpTop = (p1On || (optSpousalRel === 'divorced' && divIndepReady))
+              ? ((optChildInCare && childActive) ? p2SpTopUnreduced : p2SpTopRaw) : 0;
+            let childPay = childRawP1 + childRawP2;
+
+            if (optApplyFmax) {
+              if (p1On && (p2SpTop > 0 || childRawP1 > 0)) {
+                const spInPool = optSpousalRel === 'current' ? p2SpTop : 0;
+                const poolRaw = spInPool + childRawP1;
+                if (poolRaw > p1FmaxPool && poolRaw > 0) {
+                  const scale = p1FmaxPool / poolRaw;
+                  if (optSpousalRel === 'current') p2SpTop *= scale;
+                  childPay = childRawP1 * scale + childRawP2;
+                }
+              }
+              if (p2On && (p1SpTop > 0 || childRawP2 > 0)) {
+                const spInPool = optSpousalRel === 'current' ? p1SpTop : 0;
+                const poolRaw = spInPool + childRawP2;
+                if (poolRaw > p2FmaxPool && poolRaw > 0) {
+                  const scale = p2FmaxPool / poolRaw;
+                  if (optSpousalRel === 'current') p1SpTop *= scale;
+                  if (childRawP2 > 0) childPay = childRawP2 * scale;
+                }
+              }
+            }
+
+            if (p1On && p2On && !sampledJoint) {
+              sampleP1 = p1BaseMonthly + p1SpTop;
+              sampleP2 = p2BaseMonthly + p2SpTop;
+              sampledJoint = true;
+            }
+
+            const a1 = m - p1BirthOffset;
+            const a2 = m - p2BirthOffset;
+            const p1Suspended = (optSequencing === 'suspend' && p1On && a1 >= p1FraM && a1 < c1AgeM);
+            if (p1Suspended && optSpousalRel !== 'divorced' && optSequencing !== 'div_survivor') {
+              p2SpTop = 0;
+            }
+
+            let p1Pay = p1On ? (p1RecalcDone ? p1RecalcBase : p1BaseMonthly) + p1SpTop : 0;
+            let p2Pay = p2On ? (p2RecalcDone ? p2RecalcBase : p2BaseMonthly) + p2SpTop : 0;
+            if (optAnnualWork > 0) {
+              if (p1On && a1 < p1FraM) {
+                const inGrace1 = optRetGrace && (m >= c1Start && (m - c1Start) < 12) && (optAnnualWork / 12 <= 2130);
+                const w1 = inGrace1 ? 0 : ((p1FraM - a1) <= 12 ? retFraYearWithhold : retMonthlyWithhold);
+                if (w1 > 0 && p1Pay > 0) p1WithheldMonths += Math.min(1, w1 / p1Pay);
+                p1Pay = Math.max(0, p1Pay - w1);
+              } else if (optRetCredit && p1On && a1 >= p1FraM && !p1RecalcDone && p1WithheldMonths > 0) {
+                const adj1 = Math.min(p1FraM, c1AgeM + Math.round(p1WithheldMonths));
+                p1RecalcBase = p1Pia * getReductionDrcFactor(adj1, p1FraM) * (optAeroMode ? 1.02 : 1.0);
+                p1RecalcDone = true;
+                p1Pay = p1RecalcBase + p1SpTop;
+              }
+              if (p2On && a2 < p2FraM) {
+                const inGrace2 = optRetGrace && (m >= c2Start && (m - c2Start) < 12) && (optAnnualWork / 12 <= 2130);
+                const w2 = inGrace2 ? 0 : ((p2FraM - a2) <= 12 ? retFraYearWithhold : retMonthlyWithhold);
+                if (w2 > 0 && p2Pay > 0) p2WithheldMonths += Math.min(1, w2 / p2Pay);
+                p2Pay = Math.max(0, p2Pay - w2);
+              } else if (optRetCredit && p2On && a2 >= p2FraM && !p2RecalcDone && p2WithheldMonths > 0) {
+                const adj2 = Math.min(p2FraM, c2AgeM + Math.round(p2WithheldMonths));
+                p2RecalcBase = p2Pia * getReductionDrcFactor(adj2, p2FraM) * (optAeroMode ? 1.02 : 1.0);
+                p2RecalcDone = true;
+                p2Pay = p2RecalcBase + p2SpTop;
+              }
+            }
+            pay = p1Pay + p2Pay + childPay;
+          } else if (p1Alive && !p2Alive) {
+            const a1 = m - p1BirthOffset;
+            const canClaimSurv = a1 >= 720 || (optMotherFather && childActive);
+            let p1SeqPay = 0;
+            if (optBenefitSeq === 'surv_then_own' && canClaimSurv) {
+              const survAgeFac = getSurvivorFactor(a1 / 12);
+              const survAmt = p2SurvCheck * survAgeFac;
+              const own70Amt = p1Pia * getReductionDrcFactor(840, p1FraM);
+              p1SeqPay = a1 >= 840 ? Math.max(own70Amt, survAmt) : survAmt;
+            } else if (optBenefitSeq === 'own_then_surv' && m >= c1Start) {
+              const survAmt = a1 >= p1FraM ? p2SurvCheck : p2SurvCheck * getSurvivorFactor(a1 / 12);
+              p1SeqPay = Math.max(p1BaseMonthly, survAmt);
+            } else if (m >= c1Start) {
+              p1SeqPay = Math.max(p1BaseMonthly, p2SurvCheck);
+            }
+            if (p1SeqPay > 0) {
+              const survChildRaw = childActive ? optNumChildren * (p2Pia * 0.75) : 0;
+              const survCap = optApplyFmax ? Math.max(p1SeqPay, p2FmaxPool + p2Pia) : Infinity;
+              pay = Math.min(survCap, p1SeqPay + survChildRaw);
+            }
+          } else if (!p1Alive && p2Alive) {
+            const a2 = m - p2BirthOffset;
+            const canClaimSurv = a2 >= 720 || (optMotherFather && childActive);
+            let p2SeqPay = 0;
+            if (optBenefitSeq === 'surv_then_own' && canClaimSurv) {
+              const survAgeFac = getSurvivorFactor(a2 / 12);
+              const survAmt = p1SurvCheck * survAgeFac;
+              const own70Amt = p2Pia * getReductionDrcFactor(840, p2FraM);
+              p2SeqPay = a2 >= 840 ? Math.max(own70Amt, survAmt) : survAmt;
+            } else if (optBenefitSeq === 'own_then_surv' && m >= c2Start) {
+              const survAmt = a2 >= p2FraM ? p1SurvCheck : p1SurvCheck * getSurvivorFactor(a2 / 12);
+              p2SeqPay = Math.max(p2BaseMonthly, survAmt);
+            } else if (m >= c2Start) {
+              p2SeqPay = Math.max(p2BaseMonthly, p1SurvCheck);
+            }
+            if (p2SeqPay > 0) {
+              const survChildRaw = childActive ? optNumChildren * (p1Pia * 0.75) : 0;
+              const survCap = (optApplyFmax && optSequencing !== 'div_survivor') ? Math.max(p2SeqPay, p1FmaxPool + p1Pia) : Infinity;
+              pay = Math.min(survCap, p2SeqPay + survChildRaw);
+            }
+          }
+
+          let irmaaDed = 0;
+          const bothAlive = p1Alive && p2Alive;
+          const isJointTax = isMarried && bothAlive;
+          const curYear = startYear + Math.floor(m / 12);
+          const annualSsEst = pay * 12;
+          const taxShare = estimateTaxableSsShare(annualSsEst, optNonSsIncome, isJointTax);
+          const curMagiEst = (optNonSsIncome > 0 ? optNonSsIncome : optMagi) + annualSsEst * taxShare;
+          const p1WorkingPreFra = optAnnualWork > 0 && (m - p1BirthOffset) < p1FraM;
+          const p2WorkingPreFra = isMarried && optAnnualWork > 0 && (m - p2BirthOffset) < p2FraM;
+          const workSpike = (p1WorkingPreFra || p2WorkingPreFra) ? optAnnualWork : 0;
+          const effYearMagi = (optSsa44 && workSpike > 0) ? Math.max(0, curMagiEst - workSpike) : curMagiEst;
+          if (m % 12 === 0) evalStrategy._magiHist[curYear] = effYearMagi;
+          const lookbackMagi = (optNonSsIncome > 0 && evalStrategy._magiHist[curYear - 2] !== undefined)
+            ? evalStrategy._magiHist[curYear - 2]
+            : (optNonSsIncome > 0 ? effYearMagi : optMagi);
+          const effIrmaa = optIrmaa > 0
+            ? optIrmaa
+            : getIrmaaSplitByMagi(lookbackMagi, isJointTax, optIncludePartB, optIncludePartD);
+          if (effIrmaa > 0) {
+            const p1Elig = p1Alive && m >= c1Start && (m - p1BirthOffset) >= 780;
+            const p2Elig = isMarried && p2Alive && m >= c2Start && (m - p2BirthOffset) >= 780;
+            if (optIrmaaScope === 'both') {
+              if (p1Elig) irmaaDed += effIrmaa;
+              if (p2Elig) irmaaDed += effIrmaa;
+            } else if (optIrmaaScope === 'spousal') {
+              if (p2Elig) irmaaDed += effIrmaa;
+              else if (!isMarried && p1Elig) irmaaDed += effIrmaa;
+            } else if (optIrmaaScope === 'survivor') {
+              if (!bothAlive && (p1Elig || p2Elig)) irmaaDed += effIrmaa;
+            }
+          }
+          const preCutPay = pay * colaFactorByMonth[m];
+          const cutFactor = (optTrustCutPct > 0 && curYear >= optTrustCutYear) ? (1 - optTrustCutPct) : 1.0;
+          const postCutPay = preCutPay * cutFactor;
+          const irmaaNow = irmaaDed * colaFactorByMonth[m];
+          const taxNow = postCutPay * optTaxRate;
+          const netPay = Math.max(0, postCutPay - taxNow - irmaaNow);
+          total += netPay * df[m];
+          if (buildSeries) {
+            yrGross += preCutPay;
+            yrCutLoss += (preCutPay - postCutPay);
+            yrIrmaa += irmaaNow;
+            yrTax += taxNow;
+            yrNet += netPay;
+            if (m % 12 === 11) {
+              const rowYear = startYear + Math.floor(m / 12);
+              const ageA = p1Alive ? (rowYear - p1Birth) : '—';
+              const ageB = isMarried ? (p2Alive ? (rowYear - p2Birth) : '—') : null;
+              yearRows.push({
+                year: rowYear,
+                ageLabel: isMarried ? `${ageA} / ${ageB}` : `${ageA}`,
+                gross: yrGross,
+                cutLoss: yrCutLoss,
+                irmaa: yrIrmaa,
+                tax: yrTax,
+                net: yrNet
+              });
+              yrGross = 0; yrCutLoss = 0; yrIrmaa = 0; yrTax = 0; yrNet = 0;
+              series.push({ year: rowYear + 1, cum: total });
+            }
+          }
+        }
+
+        return {
+          c1AgeM, c2AgeM,
+          p1Monthly: truncDollar(sampleP1),
+          p2Monthly: truncDollar(sampleP2),
+          total, series, yearRows
+        };
+      }
+
+      const candidates = [];
+      let evalCount = 0;
+      if (!isMarried) {
+        for (let c1 = 744; c1 <= 840; c1++) {
+          candidates.push(evalStrategy(c1, 804));
+          evalCount++;
+        }
+      } else {
+        const step = optSearchMode === 'exhaustive' ? 1 : 3;
+        for (let c1 = 744; c1 <= 840; c1 += step) {
+          for (let c2 = 744; c2 <= 840; c2 += step) {
+            candidates.push(evalStrategy(c1, c2));
+            evalCount++;
+          }
+        }
+        candidates.sort((a, b) => b.total - a.total);
+        const topC1 = candidates[0].c1AgeM;
+        const topC2 = candidates[0].c2AgeM;
+        const seenFine = new Set(candidates.map(c => `${c.c1AgeM}-${c.c2AgeM}`));
+        for (let c1 = Math.max(744, topC1 - 2); c1 <= Math.min(840, topC1 + 2); c1++) {
+          for (let c2 = Math.max(744, topC2 - 2); c2 <= Math.min(840, topC2 + 2); c2++) {
+            const key = `${c1}-${c2}`;
+            if (!seenFine.has(key)) {
+              seenFine.add(key);
+              candidates.push(evalStrategy(c1, c2));
+              evalCount++;
+            }
+          }
+        }
+      }
+
+      candidates.sort((a, b) => b.total - a.total);
+      const best = evalStrategy(candidates[0].c1AgeM, candidates[0].c2AgeM, true);
+      const base62 = evalStrategy(744, 744, true);
+      const baseFra = evalStrategy(p1FraM, p2FraM, true);
+      const gainVs62 = best.total - base62.total;
+
+      const elapsed = Math.round(performance.now() - t0);
+      const modeLabel = isMarried ? (optSearchMode === 'exhaustive' ? 'Exhaustive 9,409' : 'Fast Grid + Fine') : 'All 97 Months';
+      $('optRunMeta').textContent = `${modeLabel} • ${evalCount.toLocaleString()} strategies in ${elapsed} ms${_inlineWorkerSupported ? ' • Inline Blob Worker' : ' • Main Thread Fallback'}`;
+
+      $('optBestVal').textContent = fmtUSD(best.total);
+      const basisLabel = optColaMode === 'nominal' ? 'Nominal $' : 'Real 2027 $';
+      const irmaaLabel = optIrmaa > 0
+        ? ` • -$${optIrmaa}/mo flat IRMAA`
+        : (optNonSsIncome > 0
+            ? ` • Dynamic MAGI IRMAA${optIncludePartB ? ' +Part B' : ''}${optIncludePartD ? ' +Part D' : ''}${optSsa44 ? ' (SSA-44)' : ''}`
+            : (optMagi > 0 ? ` • MAGI $${Math.round(optMagi/1000)}k IRMAA` : (optIncludePartB ? ' • +$209.40/mo Part B' : '')));
+      const taxLabel = (optTaxRate > 0 ? ` • After ${(optTaxRate * 100).toFixed(1)}% tax` : '') + irmaaLabel;
+      $('optBestSub').textContent = (goal === 'pv'
+        ? `Present Value (${discAnnual * 100}% discount, ${basisLabel})`
+        : `Total Undiscounted (${basisLabel})`) + taxLabel;
+      $('optBestAges').textContent = isMarried
+        ? `A: ${fmtAge(best.c1AgeM)} • B: ${fmtAge(best.c2AgeM)}`
+        : `Age ${fmtAge(best.c1AgeM)}`;
+      $('optBestGain').textContent = `${gainVs62 >= 0 ? '+' : ''}${fmtUSD(gainVs62)} vs. claiming at 62`;
+      $('optP1Monthly').textContent = fmtUSD(best.p1Monthly);
+      $('optP1MonthlySub').textContent = `Claiming at ${fmtAge(best.c1AgeM)}`;
+      $('optP2Monthly').textContent = fmtUSD(best.p2Monthly);
+      $('optP2MonthlySub').textContent = `Claiming at ${fmtAge(best.c2AgeM)}`;
+
+      $('optSummaryCallout').innerHTML = isMarried
+        ? `<strong>Recommended Free Strategy:</strong> Person A claims at <strong>${fmtAge(best.c1AgeM)}</strong> and Person B claims at <strong>${fmtAge(best.c2AgeM)}</strong>. This maximizes your household's projected lifetime value (including spousal coordination and survivor step-up) by <strong>${fmtUSD(Math.max(0, gainVs62))}</strong> over both claiming at 62.`
+        : `<strong>Recommended Free Strategy:</strong> Claiming at <strong>${fmtAge(best.c1AgeM)}</strong> yields the highest projected lifetime value based on life expectancy age ${p1Life} — <strong>${fmtUSD(Math.max(0, gainVs62))}</strong> ahead of claiming at 62.`;
+
+      const displayRows = [];
+      const seen = new Set();
+      const addRow = (label, res, isBest = false) => {
+        const key = isMarried ? `${res.c1AgeM}-${res.c2AgeM}` : `${res.c1AgeM}`;
+        if (seen.has(key) && !isBest) return;
+        seen.add(key);
+        displayRows.push({ label, res, isBest });
+      };
+
+      addRow(isMarried ? `Optimal (A: ${fmtAge(best.c1AgeM)}, B: ${fmtAge(best.c2AgeM)})` : `Optimal (Age ${fmtAge(best.c1AgeM)})`, best, true);
+      candidates.slice(1, 5).forEach(c => {
+        addRow(isMarried ? `Alt (A: ${fmtAge(c.c1AgeM)}, B: ${fmtAge(c.c2AgeM)})` : `Alt (Age ${fmtAge(c.c1AgeM)})`, c);
+      });
+      addRow(isMarried ? `Benchmark: Both at FRA` : `Benchmark: FRA (${fmtAge(p1FraM)})`, baseFra);
+      addRow(isMarried ? `Benchmark: Both at 62` : `Benchmark: Age 62`, base62);
+
+      const rt = $('optRankTable');
+      rt.innerHTML = '';
+      displayRows.forEach((item, i) => {
+        const diff = item.res.total - best.total;
+        const tr = document.createElement('tr');
+        if (item.isBest) tr.className = 'best-row';
+        tr.innerHTML = `
+          <td>${item.isBest ? '<span class="pill pill-ok">#1 Best</span>' : `#${i + 1}`}</td>
+          <td><strong>${item.label}</strong></td>
+          <td class="num">${fmtUSD(item.res.p1Monthly)}</td>
+          ${isMarried ? `<td class="num">${fmtUSD(item.res.p2Monthly)}</td>` : ''}
+          <td class="num"><strong>${fmtUSD(item.res.total)}</strong></td>
+          <td class="num" style="color:${diff < -1 ? '#b42318' : 'var(--accent)'};">${diff < -1 ? fmtUSD(diff) : '—'}</td>
+        `;
+        rt.appendChild(tr);
+      });
+
+      const pairLabel = optSpousalRel === 'divorced' ? 'Each' : 'Both';
+      $('optChartLegend').innerHTML = isMarried
+        ? `<span><span class="dot" style="background:var(--accent);"></span>Optimal Strategy</span>
+           <span><span class="dot" style="background:var(--primary);"></span>${pairLabel} at FRA</span>
+           <span><span class="dot" style="background:#f59e0b;"></span>${pairLabel} at 62</span>`
+        : `<span><span class="dot" style="background:var(--accent);"></span>Optimal Strategy</span>
+           <span><span class="dot" style="background:var(--primary);"></span>FRA (${fmtAge(p1FraM)})</span>
+           <span><span class="dot" style="background:#f59e0b;"></span>Age 62</span>`;
+      drawOptChart(best.series, baseFra.series, base62.series);
+
+      const filingEvents = [];
+      const addMonthDate = (birthYr, ageM) => {
+        const y = birthYr + Math.floor(ageM / 12);
+        const moIdx = ageM % 12;
+        const moNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        return { sortKey: y * 12 + moIdx, label: `${moNames[moIdx]} ${y}` };
+      };
+      const f1 = addMonthDate(p1Birth, best.c1AgeM);
+      filingEvents.push({
+        sortKey: f1.sortKey,
+        when: f1.label,
+        who: 'Person A',
+        action: `File for own Retirement Benefit at age ${fmtAge(best.c1AgeM)}`,
+        note: `Est. ${fmtUSD(best.p1Monthly)}/mo${best.c1AgeM > p1FraM ? ' (includes DRCs)' : best.c1AgeM < p1FraM ? ' (early reduction applies)' : ' (Full Retirement Age)'}. Apply up to 4 months prior via SSA.gov.`
+      });
+      if (isMarried) {
+        const f2 = addMonthDate(p2Birth, best.c2AgeM);
+        const hasSpTop = (p1Pia * 0.5 > p2Pia) && optSpousalRel !== 'none';
+        filingEvents.push({
+          sortKey: f2.sortKey,
+          when: f2.label,
+          who: 'Person B',
+          action: `File for own Retirement Benefit${hasSpTop ? ' (deemed filing triggers spousal top-up)' : ''} at age ${fmtAge(best.c2AgeM)}`,
+          note: `Est. ${fmtUSD(best.p2Monthly)}/mo${optSpousalRel === 'divorced' ? ' (independently entitled divorced spouse)' : ''}.`
+        });
+        if (optSequencing === 'suspend' && best.c1AgeM > p1FraM) {
+          const fs = addMonthDate(p1Birth, p1FraM);
+          filingEvents.push({
+            sortKey: fs.sortKey,
+            when: fs.label,
+            who: 'Person A',
+            action: `Voluntary suspension window opens at FRA (${fmtAge(p1FraM)})`,
+            note: 'Post-2015 rule: no spousal benefit is payable on Person A’s record while suspended (except independently entitled divorced spouse).'
+          });
+        }
+        const p1DeathYr = p1Birth + p1Life;
+        const p2DeathYr = p2Birth + p2Life;
+        if (p1DeathYr < p2DeathYr) {
+          filingEvents.push({
+            sortKey: p1DeathYr * 12,
+            when: `~${p1DeathYr}`,
+            who: 'Person B (Survivor)',
+            action: 'Transition to Survivor Benefit step-up',
+            note: `Modeled life expectancy ends for Person A at age ${p1Life}. Survivor benefit steps up to the higher of own check or Person A’s RIB-LIM capped benefit.`
+          });
+        } else if (p2DeathYr < p1DeathYr) {
+          filingEvents.push({
+            sortKey: p2DeathYr * 12,
+            when: `~${p2DeathYr}`,
+            who: 'Person A (Survivor)',
+            action: 'Transition to Survivor Benefit step-up',
+            note: `Modeled life expectancy ends for Person B at age ${p2Life}. Survivor benefit steps up to the higher of own check or Person B’s RIB-LIM capped benefit.`
+          });
+        }
+      }
+      if (optTrustCutPct > 0) {
+        filingEvents.push({
+          sortKey: optTrustCutYear * 12,
+          when: `${optTrustCutYear}`,
+          who: 'Trust Fund Stress Test',
+          action: `${Math.round(optTrustCutPct * 100)}% across-the-board reduction modeled`,
+          note: `Applied to annual benefits beginning in ${optTrustCutYear}.`
+        });
+      }
+      if (optMotherFather && optNumChildren > 0 && isMarried) {
+        filingEvents.push({
+          sortKey: f1.sortKey + 2,
+          when: 'Survivor Caregiver',
+          who: 'Mother/Father Benefit',
+          action: '75% survivor caregiver payout enabled while child < 16 is eligible',
+          note: 'Subject to survivor Family Maximum; transitions to standard widow(er) rules once child ages out.'
+        });
+      }
+      if (optCdbDac && optNumChildren > 0) {
+        filingEvents.push({
+          sortKey: f1.sortKey + 3,
+          when: 'Ongoing Auxiliary',
+          who: 'CDB / DAC',
+          action: 'Childhood Disability Benefit active without age-18/19 cutoff',
+          note: 'Requires disability onset before age 22 and remaining unmarried (subject to statutory exceptions).'
+        });
+      }
+      if (optAeroMode && optAnnualWork > 0) {
+        filingEvents.push({
+          sortKey: f1.sortKey + 4,
+          when: 'Post-Claim Work',
+          who: 'ARF & AERO',
+          action: 'Exact month-by-month Adjustment of Reduction Factor & AERO wage bump active',
+          note: 'Withheld RET months are credited back at FRA and ongoing work is modeled for top-35 replacement.'
+        });
+      }
+      if (optPre62Death && isMarried) {
+        const firstDeathM = Math.min(p1DeathM, p2DeathM);
+        const lsdpPv = 255 * (df[Math.min(firstDeathM, totalSimMonths)] || 1);
+        best.total += lsdpPv;
+        filingEvents.push({
+          sortKey: (p1Birth + p1Life) * 12 + 1,
+          when: `At First Death`,
+          who: 'Surviving Spouse / Child',
+          action: 'Check eligibility for $255 Lump-Sum Death Payment (LSDP)',
+          note: 'One-time statutory payment available to an eligible surviving spouse living with the deceased or eligible child.'
+        });
+      }
+      if (optBenefitSeq === 'surv_then_own') {
+        filingEvents.push({
+          sortKey: f1.sortKey + 1,
+          when: 'Sequence Note',
+          who: 'MMSS Sequence',
+          action: 'Survivor-first → switch to own retirement at 70 evaluated',
+          note: 'Assumes independent filing eligibility so own retirement record accrues 8%/yr DRCs up to age 70.'
+        });
+      } else if (optBenefitSeq === 'own_then_surv') {
+        filingEvents.push({
+          sortKey: f1.sortKey + 1,
+          when: 'Sequence Note',
+          who: 'MMSS Sequence',
+          action: 'Own-first (reduced) → step up to survivor benefit evaluated',
+          note: 'Preserves full survivor step-up potential when claiming own benefit earlier.'
+        });
+      }
+      filingEvents.sort((a, b) => a.sortKey - b.sortKey);
+      const fpEl = $('optFilingPlan');
+      if (fpEl) {
+        fpEl.innerHTML = '<ol style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:8px;">' +
+          filingEvents.map(ev => `<li style="font-size:0.86rem;"><strong>${ev.when} — ${ev.who}:</strong> ${ev.action}<div class="hint" style="margin-top:2px;">${ev.note}</div></li>`).join('') +
+          '</ol>';
+      }
+
+      const ytEl = $('optYearTable');
+      if (ytEl && best.yearRows) {
+        ytEl.innerHTML = best.yearRows
+          .filter(r => r.gross > 0 || r.net > 0)
+          .map(r => `<tr>
+            <td><strong>${r.year}</strong></td>
+            <td>${r.ageLabel}</td>
+            <td class="num">${fmtUSD(r.gross)}</td>
+            <td class="num">${r.cutLoss > 0 ? '-' + fmtUSD(r.cutLoss) : '—'}</td>
+            <td class="num">${r.irmaa > 0 ? '-' + fmtUSD(r.irmaa) : '—'}</td>
+            <td class="num">${r.tax > 0 ? '-' + fmtUSD(r.tax) : '—'}</td>
+            <td class="num"><strong>${fmtUSD(r.net)}</strong></td>
+          </tr>`).join('') || '<tr><td colspan="7" style="text-align:center; color:var(--muted);">No payouts modeled in selected range.</td></tr>';
+      }
+
+      const hmWrap = $('optHeatmapWrap');
+      if (hmWrap) {
+        const offsets = [-6, -3, 0, 3, 6];
+        const solveCell = (ageA, ageB) => {
+          const dA = p1BirthOffset + ageA * 12;
+          const dB = p2BirthOffset + ageB * 12;
+          const curRes = evalStrategy(best.c1AgeM, best.c2AgeM, false, dA, dB);
+          let bestCell = curRes;
+          if (!isMarried) {
+            for (let c1 = 744; c1 <= 840; c1 += 6) {
+              const r = evalStrategy(c1, 804, false, dA, dB);
+              if (r.total > bestCell.total) bestCell = r;
+            }
+          } else {
+            for (let c1 = 744; c1 <= 840; c1 += 12) {
+              for (let c2 = 744; c2 <= 840; c2 += 12) {
+                const r = evalStrategy(c1, c2, false, dA, dB);
+                if (r.total > bestCell.total) bestCell = r;
+              }
+            }
+          }
+          return { cur: curRes.total, opt: bestCell.total, c1: bestCell.c1AgeM, c2: bestCell.c2AgeM };
+        };
+
+        if (!isMarried) {
+          let html = '<table><thead><tr><th>Person A Death Age</th><th class="num">Selected (' + fmtAge(best.c1AgeM) + ')</th><th class="num">Cell Optimal</th><th class="num">vs. Base (' + p1Life + ')</th></tr></thead><tbody>';
+          const baseEst = solveCell(p1Life, p2Life).cur;
+          offsets.forEach(d => {
+            const ageA = Math.max(63, Math.min(105, p1Life + d));
+            const cell = solveCell(ageA, p2Life);
+            const diff = cell.cur - baseEst;
+            html += `<tr><td>Age ${ageA}</td><td class="num"><strong>${fmtUSD(cell.cur)}</strong></td><td class="num">${fmtAge(cell.c1)} (${fmtUSD(cell.opt)})</td><td class="num">${d === 0 ? '—' : (diff > 0 ? '+' : '') + fmtUSD(diff)}</td></tr>`;
+          });
+          html += '</tbody></table>';
+          hmWrap.innerHTML = html;
+        } else {
+          let html = '<table><thead><tr><th>A \ B Death Age</th>';
+          offsets.forEach(db => { html += `<th class="num">B: ${Math.max(63, Math.min(105, p2Life + db))}</th>`; });
+          html += '</tr></thead><tbody>';
+          offsets.forEach(da => {
+            const ageA = Math.max(63, Math.min(105, p1Life + da));
+            html += `<tr><td><strong>A: ${ageA}</strong></td>`;
+            offsets.forEach(db => {
+              const ageB = Math.max(63, Math.min(105, p2Life + db));
+              const cell = solveCell(ageA, ageB);
+              const isCenter = da === 0 && db === 0;
+              html += `<td class="num" style="${isCenter ? 'background:#e6f6f4;font-weight:700;' : ''}">${fmtUSD(cell.cur)}<div style="font-size:0.7rem;color:#5a6778;font-weight:400;">Opt: ${fmtAge(cell.c1)}/${fmtAge(cell.c2)}</div></td>`;
+            });
+            html += '</tr>';
+          });
+          html += '</tbody></table>';
+          hmWrap.innerHTML = html;
+        }
+      }
+
+      const memoBtn = $('btnExportMemo');
+      if (memoBtn) {
+        memoBtn.onclick = () => {
+          const lines = [
+            'SOCIAL SECURITY CLAIMING STRATEGY FILING MEMO (v21)',
+            `Generated: ${new Date().toISOString().slice(0, 10)}`,
+            `Filing Status: ${isMarried ? 'Married Couple' : 'Single'}`,
+            `Optimal Ages: ${isMarried ? `Person A: ${fmtAge(best.c1AgeM)}, Person B: ${fmtAge(best.c2AgeM)}` : `Person A: ${fmtAge(best.c1AgeM)}`}`,
+            `Optimal Lifetime Total: ${fmtUSD(best.total)}`,
+            `Gain vs. Claiming at 62: ${fmtUSD(gainVs62)}`,
+            `Modes: Seq=${optBenefitSeq}, DIB=${optDibMode}, RET Grace=${optRetGrace}, Pre-62 LSDP=${optPre62Death}`,
+            '',
+            'CHRONOLOGICAL FILING STEPS:'
+          ];
+          filingEvents.forEach((ev, idx) => {
+            lines.push(`${idx + 1}. [${ev.when}] ${ev.who}: ${ev.action}`);
+            lines.push(`   Note: ${ev.note}`);
+          });
+          const blob = new Blob([lines.join('
+')], { type: 'text/plain' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `ss-filing-memo-${new Date().toISOString().slice(0, 10)}.txt`;
+          a.click();
+        };
+      }
+
+      const sensEl = $('optSensitivity');
+      if (sensEl) {
+        const altShort = evalStrategy(Math.max(744, best.c1AgeM - 36), Math.max(744, best.c2AgeM - 36)).total;
+        const altLong = evalStrategy(Math.min(840, best.c1AgeM + 36), Math.min(840, best.c2AgeM + 36)).total;
+        const spread = best.total - Math.min(altShort, altLong);
+        sensEl.innerHTML = `<strong>Robustness Check:</strong> Compared to shifting claiming ${isMarried ? 'both spouses ' : ''}earlier by 3 yrs (${fmtUSD(altShort)}) or later by 3 yrs (${fmtUSD(altLong)}), your optimal strategy leads by up to <strong>${fmtUSD(Math.max(0, spread))}</strong> under current assumptions.`;
+      }
+    }
+
+    function drawOptChart(sOpt, sFra, s62) {
+      const svg = $('optChart');
+      const W = 800, H = 220, padL = 64, padR = 20, padT = 16, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const maxVal = Math.max(1000, ...sOpt.map(d => d.cum), ...sFra.map(d => d.cum), ...s62.map(d => d.cum));
+      const n = Math.max(1, sOpt.length - 1);
+
+      const toX = i => padL + (i / n) * plotW;
+      const toY = v => padT + plotH - (v / maxVal) * plotH;
+      const makePath = s => s.map((d, i) => `${i === 0 ? 'M' : 'L'}${toX(i).toFixed(1)},${toY(d.cum).toFixed(1)}`).join(' ');
+
+      let grid = '';
+      for (let k = 0; k <= 4; k++) {
+        const y = padT + (k / 4) * plotH;
+        const val = maxVal * (1 - k / 4);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+        grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#5a6778">$${Math.round(val / 1000)}k</text>`;
+      }
+
+      const startY = sOpt[0]?.year || 2027;
+      const endY = sOpt[sOpt.length - 1]?.year || 2055;
+      const midY = Math.round((startY + endY) / 2);
+      grid += `<text x="${padL}" y="${H - 8}" text-anchor="start" font-size="11" fill="#5a6778">${startY}</text>`;
+      grid += `<text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#5a6778">${midY}</text>`;
+      grid += `<text x="${W - padR}" y="${H - 8}" text-anchor="end" font-size="11" fill="#5a6778">${endY}</text>`;
+
+      svg.innerHTML = `
+        <title id="optChartTitle">Cumulative Social Security Payout Comparison</title>
+        <desc id="optChartDesc">Line chart comparing cumulative lifetime payouts for the optimal claiming strategy versus claiming at FRA and age 62.</desc>
+        ${grid}
+        <path d="${makePath(s62)}" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5,4"/>
+        <path d="${makePath(sFra)}" fill="none" stroke="#1a56db" stroke-width="2.2"/>
+        <path d="${makePath(sOpt)}" fill="none" stroke="#0f766e" stroke-width="3"/>
+      `;
+    }
+
+    ['optStatus', 'optDiscount', 'optGoal', 'optP1Birth', 'optP1Pia', 'optP1Life',
+     'optP2Birth', 'optP2Pia', 'optP2Life', 'optSpousalRel', 'optApplyFmax',
+     'optNumChildren', 'optChildYears', 'optAnnualWork', 'optRetCredit', 'optColaMode', 'optTaxRate', 'optIrmaa', 'optIrmaaScope', 'optMagi', 'optNonSsIncome', 'optIncludePartB', 'optIncludePartD', 'optSsa44', 'optSearchMode', 'optSequencing', 'optTrustCutYear', 'optTrustCutPct', 'optCombinedFmax', 'optDivorcedWait', 'optChildInCare', 'optBenefitSeq', 'optRetGrace', 'optDibMode', 'optPre62Death', 'optMotherFather', 'optCdbDac', 'optAeroMode'].forEach(id => {
+      $(id).addEventListener('change', () => {
+        if (id === 'optP1Birth' || id === 'optP2Birth') {
+          if (id === 'optP1Birth') $('birthYear').value = $('optP1Birth').value;
+          if (id === 'optP2Birth') $('spouseBirthYear').value = $('optP2Birth').value;
+          calculate();
+        }
+        if (id === 'optP1Pia') {
+          $('optPiaBasis').value = 'custom';
+          $('optP1PiaHint').textContent = 'Custom override active (Tab 1 unchanged).';
+        }
+        runOptimizer();
+      });
+    });
+    $('optPiaBasis').addEventListener('change', () => {
+      syncOptimizerFromCalc();
+      runOptimizer();
+    });
+    $('btnRunOpt').addEventListener('click', runOptimizer);
+    document.querySelectorAll('[data-opt-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.getAttribute('data-opt-preset');
+        $('optStatus').value = 'married';
+        if (p === 'baseline') {
+          $('optP1Pia').value = '2500'; $('optP2Pia').value = '1200';
+          $('optSpousalRel').value = 'current'; $('optApplyFmax').value = 'yes';
+          $('optNumChildren').value = '0'; $('optChildYears').value = '0'; $('optAnnualWork').value = '0';
+        } else if (p === 'fmax') {
+          $('optP1Pia').value = '1400'; $('optP2Pia').value = '200';
+          $('optSpousalRel').value = 'current'; $('optApplyFmax').value = 'yes';
+          $('optNumChildren').value = '2'; $('optChildYears').value = '6'; $('optAnnualWork').value = '0';
+        } else if (p === 'child') {
+          $('optP1Pia').value = '2800'; $('optP2Pia').value = '900';
+          $('optSpousalRel').value = 'current'; $('optApplyFmax').value = 'yes';
+          $('optNumChildren').value = '2'; $('optChildYears').value = '8'; $('optAnnualWork').value = '0';
+        } else if (p === 'divorced') {
+          $('optP1Pia').value = '2600'; $('optP2Pia').value = '800';
+          $('optSpousalRel').value = 'divorced'; $('optApplyFmax').value = 'yes';
+          $('optNumChildren').value = '0'; $('optChildYears').value = '0'; $('optAnnualWork').value = '0';
+        }
+        $('optPiaBasis').value = 'custom';
+        $('optP1PiaHint').textContent = `Preset loaded: ${btn.textContent}.`;
+        runOptimizer();
+      });
+    });
 
     function flashField(id) {
       const el = $(id);
@@ -1082,7 +2641,7 @@
       calculate();
     });
 
-    ['claimYears', 'claimMonths', 'colaMode', 'wageGrowth', 'futureCola', 'bpGrowth',
+    ['spouseBirthYear', 'claimYears', 'claimMonths', 'colaMode', 'wageGrowth', 'futureCola', 'bpGrowth',
      'displayBasis', 'horizonAge', 'spousePia', 'spousalRel', 'spouseAge',
      'numChildren', 'survivorAge', 'numSurvChildren'].forEach(id => {
       $(id).addEventListener('input', calculate);
@@ -1095,7 +2654,9 @@
       if (!Number.isNaN(idx) && field && rows[idx]) {
         const val = parseFloat(e.target.value);
         rows[idx][field] = field === 'year' ? (parseInt(e.target.value, 10) || rows[idx].year) : (Number.isFinite(val) ? Math.max(0, val) : 0);
+        lastEditedIdx = idx;
         calculate();
+        setTimeout(() => { lastEditedIdx = -1; }, 900);
       }
     });
     $('earningsBody').addEventListener('click', e => {
@@ -1162,7 +2723,9 @@
       const text = $('pasteInput').value.trim();
       const replace = $('pasteReplace').checked;
       const parsed = [];
-      text.split(/\r?\n/).forEach(line => {
+      text.split(/
+?
+/).forEach(line => {
         const clean = line.replace(/[$,]/g, ' ').trim();
         const parts = clean.split(/[\s	]+/).filter(Boolean);
         if (parts.length >= 2) {
@@ -1181,12 +2744,16 @@
     });
 
     $('btnSaveScenario').addEventListener('click', () => {
-      const state = { inputs: {}, rows };
-      ['birthYear', 'eligYear', 'indexYear', 'claimYears', 'claimMonths', 'colaMode',
+      const state = { schemaVersion: 21, inputs: {}, rows };
+      ['spouseBirthYear', 'birthYear', 'eligYear', 'indexYear', 'claimYears', 'claimMonths', 'colaMode',
        'preset', 'projFrom', 'projTo', 'projStartWage', 'wageGrowth', 'futureCola',
        'bpGrowth', 'displayBasis', 'horizonAge', 'spousePia', 'spousalRel',
-       'spouseAge', 'numChildren', 'survivorAge', 'numSurvChildren'].forEach(id => {
-        state.inputs[id] = $(id).value;
+       'spouseAge', 'numChildren', 'survivorAge', 'numSurvChildren',
+       'optStatus', 'optDiscount', 'optGoal', 'optP1Birth', 'optP1Pia', 'optP1Life',
+       'optP2Birth', 'optP2Pia', 'optP2Life', 'optPiaBasis',
+       'optSpousalRel', 'optApplyFmax', 'optNumChildren', 'optChildYears', 'optAnnualWork', 'optRetCredit', 'optColaMode', 'optTaxRate', 'optIrmaa', 'optIrmaaScope', 'optMagi', 'optNonSsIncome', 'optIncludePartB', 'optIncludePartD', 'optSsa44', 'optSearchMode', 'optSequencing', 'optTrustCutYear', 'optTrustCutPct', 'optCombinedFmax', 'optDivorcedWait', 'optChildInCare', 'optBenefitSeq', 'optRetGrace', 'optDibMode', 'optPre62Death', 'optMotherFather', 'optCdbDac', 'optAeroMode'].forEach(id => {
+        const el = $(id);
+        if (el) state.inputs[id] = el.type === 'checkbox' ? el.checked : el.value;
       });
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -1196,25 +2763,67 @@
     });
 
     $('btnLoadScenario').addEventListener('click', () => $('fileLoadScenario').click());
+    function showStatus(msg, isWarn = false) {
+      const st = $('scenarioStatus');
+      st.textContent = msg;
+      st.className = isWarn ? 'pill pill-warn' : 'pill pill-ok';
+      st.style.display = 'inline-flex';
+      setTimeout(() => { st.style.display = 'none'; }, 3500);
+    }
+
     $('fileLoadScenario').addEventListener('change', e => {
       const file = e.target.files[0];
+      e.target.value = '';
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
           const data = JSON.parse(reader.result);
-          if (data.inputs) {
+          if (!data || typeof data !== 'object' || (!data.inputs && !Array.isArray(data.rows))) {
+            throw new Error('Missing expected inputs or rows.');
+          }
+          let skippedKeys = 0;
+          if (data.inputs && typeof data.inputs === 'object') {
             Object.entries(data.inputs).forEach(([k, v]) => {
-              if ($(k)) $(k).value = v;
+              const el = $(k);
+              if (el) {
+                if (el.type === 'checkbox') el.checked = !!v;
+                else el.value = v;
+              } else {
+                skippedKeys++;
+              }
             });
           }
           if (Array.isArray(data.rows)) rows = data.rows;
           calculate();
-        } catch {
-          alert('Could not read that scenario file.');
+          if ($('tab-opt').classList.contains('active')) runOptimizer();
+          showStatus(skippedKeys > 0 ? `Scenario loaded (${skippedKeys} old field${skippedKeys === 1 ? '' : 's'} skipped)` : 'Scenario loaded', skippedKeys > 0);
+        } catch (err) {
+          alert(`Could not load scenario file: ${err.message || 'Invalid JSON format.'}`);
         }
       };
       reader.readAsText(file);
+    });
+
+    $('btnResetDefaults').addEventListener('click', () => {
+      if (!confirm('Reset all inputs and earnings rows to clean defaults?')) return;
+      const defaults = {
+        birthYear: '1965', eligYear: '2027', indexYear: '2025', claimYears: '67', claimMonths: '0',
+        colaMode: 'with', preset: 'inter', projFrom: '2027', projTo: '2031', projStartWage: '75000',
+        wageGrowth: '3.6', futureCola: '2.4', bpGrowth: '3.6', displayBasis: 'nominal', horizonAge: '90',
+        spouseBirthYear: '1967', spousePia: '0', spousalRel: 'current', spouseAge: '67',
+        numChildren: '0', survivorAge: '67', numSurvChildren: '0',
+        optStatus: 'married', optDiscount: '2.5', optGoal: 'pv', optP1Birth: '1965', optP1Pia: '2500',
+        optP1Life: '88', optP2Birth: '1967', optP2Pia: '1200', optP2Life: '91', optPiaBasis: 'base',
+        optSpousalRel: 'current', optApplyFmax: 'yes', optNumChildren: '0', optChildYears: '0', optAnnualWork: '0', optRetCredit: true, optColaMode: 'real', optTaxRate: '0', optIrmaa: '0', optIrmaaScope: 'both', optMagi: '0', optNonSsIncome: '0', optIncludePartB: false, optIncludePartD: true, optSsa44: false, optSearchMode: 'fast', optSequencing: 'standard', optTrustCutYear: '2032', optTrustCutPct: '0', optCombinedFmax: '0', optDivorcedWait: 'met', optChildInCare: 'no', optBenefitSeq: 'standard', optRetGrace: 'off', optDibMode: 'off', optPre62Death: 'no', optMotherFather: 'off', optCdbDac: 'off', optAeroMode: 'standard'
+      };
+      Object.entries(defaults).forEach(([k, v]) => { if ($(k)) { if ($(k).type === 'checkbox') $(k).checked = (k === 'optRetCredit'); else $(k).value = v; } });
+      $('btnAutoFill').click();
+      if ($('tab-opt').classList.contains('active')) {
+        syncOptimizerFromCalc();
+        runOptimizer();
+      }
+      showStatus('Reset to defaults');
     });
 
     $('btnAutoFill').click();
