@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Social Security PIA &amp; Claiming Optimizer v30</title>
+  <title>Social Security PIA &amp; Claiming Optimizer v31</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -194,6 +194,14 @@
             <label for="quickEarningsInput">Quick Paste Earnings (comma-separated USD)</label>
             <input type="text" id="quickEarningsInput" placeholder="e.g. 65000, 72000, 80000" />
           </div>
+          <div>
+            <label for="indexingYear">Indexing Year (Editable)</label>
+            <input type="number" id="indexingYear" value="2024" min="1975" max="2035" />
+          </div>
+          <div>
+            <label for="childCareDropouts">Child-Care Dropout Years (0–3)</label>
+            <input type="number" id="childCareDropouts" value="0" min="0" max="3" />
+          </div>
         </div>
 
         <div class="toolbar">
@@ -221,6 +229,35 @@
 
         <div id="piaWarnings" class="note" style="margin-top:8px;"></div>
         <div class="kpis" id="piaKpis"></div>
+        <details style="margin-top:14px;">
+          <summary>PIA Audit Breakdown (Capped, Indexed &amp; Bend-Point Math)</summary>
+          <div class="table-wrap" style="margin-top:8px; max-height:240px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Raw ($)</th>
+                  <th>Capped ($)</th>
+                  <th>Index Factor</th>
+                  <th>Indexed ($)</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="piaAuditBody"></tbody>
+            </table>
+          </div>
+          <div class="table-wrap" style="margin-top:10px; max-height:260px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Formula Step</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody id="piaFormulaBody"></tbody>
+            </table>
+          </div>
+        </details>
       </div>
 
       <div class="card" id="auxFmaxCard">
@@ -366,7 +403,7 @@
   </main>
 
   <dialog id="howToUseDialog">
-    <h2 style="margin-top:0;">How to Use v30</h2>
+    <h2 style="margin-top:0;">How to Use v31</h2>
     <ol>
       <li><strong>Tab 1 (PIA &amp; Earnings):</strong> Add/edit Year + Earnings rows with <strong>+ Add Year</strong> or <strong>+ Add Next Year</strong>, or paste comma-separated earnings. Click <strong>Use PIA in Optimizer</strong> to copy the PIA into Spouse A.</li>
       <li><strong>Tab 2 (Claiming Optimizer):</strong> Click <strong>Baseline Parity Preset</strong> first to turn off stress tests (trust cuts, flat taxes, IRMAA, extra caps) and establish a baseline. Click <strong>Run Two-Stage Optimizer</strong> to compare top claiming pairs and survivor switching modes.</li>
@@ -440,8 +477,9 @@
       2025: 72800.33
     };
     const COHORT_BEND_POINTS = {
-      2026: [1286, 7749],
-      2027: [1340, 8077]
+      2020: [960, 5785], 2021: [996, 6002], 2022: [1024, 6172],
+      2023: [1115, 6721], 2024: [1174, 7078], 2025: [1226, 7391],
+      2026: [1286, 7749], 2027: [1340, 8077]
     };
 
     function getBendPointsForEligibilityYear(eligYear) {
@@ -511,10 +549,11 @@
       `;
     }
 
-    function calcPiaFromRows(birthYear, claimMonths, rows, eligYear = birthYear + 62, colaMode = "none") {
+    function calcPiaFromRows(birthYear, claimMonths, rows, eligYear = birthYear + 62, colaMode = "none", indexingYearOverride = null, childCareDropouts = 0) {
       const seenYears = new Set();
       let dupYears = 0;
-      const indexed = [];
+      const indexYear = indexingYearOverride || (eligYear - 2);
+      const auditRows = [];
       for (const r of rows) {
         const yr = parseInt(r.year, 10) || 2000;
         if (seenYears.has(yr)) dupYears++;
@@ -522,26 +561,39 @@
         const raw = parseFloat(r.earnings);
         if (Number.isNaN(raw) || raw < 0) continue;
         const capped = Math.min(raw, getTaxMaxForYear(yr));
-        const idxEarnings = capped * getAnyPiaIndexFactor(yr, eligYear);
-        indexed.push(idxEarnings);
+        const factor = yr >= indexYear ? 1 : Math.max(1, (SSA_AWI[indexYear] || SSA_AWI[2025]) / (SSA_AWI[yr] || SSA_AWI[indexYear] || SSA_AWI[2025]));
+        const idxEarnings = capped * factor;
+        auditRows.push({ yr, raw, capped, factor, idxEarnings, used: false });
       }
-      const top = indexed.sort((a, b) => b - a).slice(0, 35);
-      const zeroYearsIn35 = Math.max(0, 35 - top.length);
+      const dropouts = Math.max(0, Math.min(3, parseInt(childCareDropouts, 10) || 0));
+      const compYears = Math.max(2, 35 - dropouts);
+      const sortedIdx = [...auditRows].sort((a, b) => b.idxEarnings - a.idxEarnings);
+      sortedIdx.slice(0, compYears).forEach(item => { item.used = true; });
+      const top = sortedIdx.slice(0, compYears).map(item => item.idxEarnings);
+      const zeroYearsIn35 = Math.max(0, compYears - top.length);
       const sum = top.reduce((acc, v) => acc + v, 0);
-      const aime = truncDollar(sum / 420);
+      const aime = truncDollar(sum / (compYears * 12));
       const [b1, b2] = getBendPointsForEligibilityYear(eligYear);
-      let pia = 0.9 * Math.min(aime, b1);
-      if (aime > b1) pia += 0.32 * (Math.min(aime, b2) - b1);
-      if (aime > b2) pia += 0.15 * (aime - b2);
-      pia = truncDime(pia);
+      const part1 = truncDime(0.9 * Math.min(aime, b1));
+      const part2 = aime > b1 ? truncDime(0.32 * (Math.min(aime, b2) - b1)) : 0;
+      const part3 = aime > b2 ? truncDime(0.15 * (aime - b2)) : 0;
+      const basePia = truncDime(part1 + part2 + part3);
+      let pia = basePia;
+      let colaMult = 1;
       if (colaMode === "cola2026") {
+        colaMult = 1.028;
         pia = truncDime(pia * 1.028);
       } else if (colaMode === "cola2027") {
+        colaMult = 1.065008;
         pia = truncDime(truncDime(pia * 1.028) * 1.036);
       }
       const fraMonths = getFraMonths(birthYear);
       const factor = calcFactor(claimMonths, fraMonths);
-      return { aime, pia, fraMonths, adjBenefit: truncDollar(pia * factor), dupYears, zeroYearsIn35, b1, b2 };
+      return {
+        aime, pia, basePia, part1, part2, part3, colaMult, compYears, dropouts,
+        fraMonths, adjBenefit: truncDollar(pia * factor), dupYears, zeroYearsIn35, b1, b2,
+        auditRows: auditRows.sort((a, b) => a.yr - b.yr)
+      };
     }
 
     function renderEarningsTable() {
@@ -744,17 +796,37 @@
       const cm = parseInt(document.getElementById("claimAgeMonths").value, 10) || 804;
       const eligYear = parseInt(document.getElementById("eligibilityYear").value, 10) || (by + 62);
       const colaMode = document.getElementById("applyPost62Cola").value;
-      const res = calcPiaFromRows(by, cm, earningsRows, eligYear, colaMode);
+      const idxYear = parseInt(document.getElementById("indexingYear").value, 10) || (eligYear - 2);
+      const dropouts = parseInt(document.getElementById("childCareDropouts").value, 10) || 0;
+      const res = calcPiaFromRows(by, cm, earningsRows, eligYear, colaMode, idxYear, dropouts);
       latestCalculatedPia = res.pia;
       document.getElementById("piaKpis").innerHTML = `
         <div class="kpi"><div class="note">Estimated AIME</div><div class="val">$${res.aime.toLocaleString()}</div></div>
         <div class="kpi"><div class="note">Estimated PIA</div><div class="val">$${res.pia.toFixed(2)}</div></div>
-        <div class="kpi"><div class="note">FRA (Months)</div><div class="val">${res.fraMonths}</div></div>
-        <div class="kpi"><div class="note">Adj. Benefit</div><div class="val">$${res.adjBenefit.toLocaleString()}</div></div>
+        <div class="kpi"><div class="note">Base PIA (${eligYear})</div><div class="val">$${res.basePia.toFixed(2)}</div></div>
+        <div class="kpi"><div class="note">Comp Years / FRA</div><div class="val">${res.compYears}y / ${res.fraMonths}m</div></div>
+      `;
+      document.getElementById("piaAuditBody").innerHTML = res.auditRows.map(r => `
+        <tr>
+          <td>${r.yr}</td>
+          <td>$${Math.round(r.raw).toLocaleString()}</td>
+          <td>$${Math.round(r.capped).toLocaleString()}</td>
+          <td>${r.factor.toFixed(3)}x</td>
+          <td>$${Math.round(r.idxEarnings).toLocaleString()}</td>
+          <td>${r.used ? "Used" : "Dropout"}</td>
+        </tr>
+      `).join("");
+      document.getElementById("piaFormulaBody").innerHTML = `
+        <tr><td>Computation Years (after ${res.dropouts} child-care dropout)</td><td>${res.compYears} yrs (${res.compYears * 12} mos)</td></tr>
+        <tr><td>90% of First Bend Point ($${res.b1.toLocaleString()})</td><td>$${res.part1.toFixed(2)}</td></tr>
+        <tr><td>32% Between $${res.b1.toLocaleString()} and $${res.b2.toLocaleString()}</td><td>$${res.part2.toFixed(2)}</td></tr>
+        <tr><td>15% Over $${res.b2.toLocaleString()}</td><td>$${res.part3.toFixed(2)}</td></tr>
+        <tr><td>COLA Multiplier Applied</td><td>${res.colaMult.toFixed(4)}x</td></tr>
+        <tr><td><strong>Final Estimated Monthly Benefit</strong></td><td><strong>$${res.pia.toFixed(2)}</strong></td></tr>
       `;
       const warnParts = [];
       if (res.dupYears > 0) warnParts.push(`Duplicate years detected (${res.dupYears}) — review ledger.`);
-      if (res.zeroYearsIn35 > 0) warnParts.push(`${res.zeroYearsIn35} zero-earnings year(s) averaged into 35-year AIME.`);
+      if (res.zeroYearsIn35 > 0) warnParts.push(`${res.zeroYearsIn35} zero-earnings year(s) averaged into ${res.compYears}-year AIME.`);
       document.getElementById("piaWarnings").textContent = warnParts.join(" · ");
       renderAuxAndFmax(res.pia, res.fraMonths);
       renderSurvivor();
@@ -820,7 +892,7 @@
     document.getElementById("closeHowToUseBtn").addEventListener("click", () => dlg.close());
     document.getElementById("applyParityBtn").addEventListener("click", applyParityPreset);
     document.getElementById("runOptBtn").addEventListener("click", runOptimizer);
-    ["birthYear", "claimAgeMonths", "eligibilityYear", "applyPost62Cola", "auxEnabled", "auxSpouseCount", "auxChildCount", "auxClaimMonths", "fmaxMode"].forEach(id => {
+    ["birthYear", "claimAgeMonths", "eligibilityYear", "applyPost62Cola", "indexingYear", "childCareDropouts", "auxEnabled", "auxSpouseCount", "auxChildCount", "auxClaimMonths", "fmaxMode"].forEach(id => {
       document.getElementById(id).addEventListener("input", renderPia);
       document.getElementById(id).addEventListener("change", renderPia);
     });
