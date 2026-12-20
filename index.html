@@ -1,28 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Social Security PIA &amp; Claiming Optimizer v40</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Security Base Benefit &amp; Claiming Optimizer</title>
   <style>
     :root {
       --primary: #1e3a8a;
-      --primary-dark: #172554;
       --accent: #0284c7;
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #475569;
       --border: #e2e8f0;
-      --input-border: #cbd5e1;
       --success: #047857;
       --success-bg: #ecfdf5;
-      --success-border: #a7f3d0;
-      --comp-bg: #f0fdf4;
-      --comp-border: #86efac;
       --warn: #b45309;
       --warn-bg: #fffbeb;
-      --warn-border: #fcd34d;
       --danger: #dc2626;
     }
 
@@ -56,46 +50,17 @@
       opacity: 0.92;
     }
 
-    .header-actions {
-      margin-top: 0.75rem;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    nav.tabs {
+    nav {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 0.5rem;
-      background: var(--primary-dark);
+      background: #172554;
       padding: 0.65rem 0.75rem;
     }
 
-    .tab-btn {
-      background: transparent;
-      color: #cbd5e1;
-      border: none;
-      border-radius: 6px;
-      padding: 0.45rem 0.9rem;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
     .container {
-      max-width: 880px;
+      max-width: 860px;
       margin: 1.5rem auto;
       padding: 0 1rem;
       display: grid;
@@ -115,7 +80,7 @@
       flex: 1 1 220px;
       padding: 0.65rem 1rem;
       border-radius: 8px;
-      border: 1px solid var(--input-border);
+      border: 1px solid #cbd5e1;
       background: var(--card);
       color: var(--text);
       font-size: 0.9rem;
@@ -183,7 +148,7 @@
     select {
       width: 100%;
       padding: 0.55rem 0.75rem;
-      border: 1px solid var(--input-border);
+      border: 1px solid #cbd5e1;
       border-radius: 6px;
       font-size: 0.95rem;
       background: #ffffff;
@@ -198,7 +163,7 @@
 
     .note-box {
       background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
+      border: 1px solid #fcd34d;
       color: var(--warn);
       border-radius: 8px;
       padding: 0.75rem 1rem;
@@ -221,11 +186,6 @@
       gap: 0.45rem;
     }
 
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
     .btn-primary {
       padding: 0.55rem 1rem;
       border-radius: 6px;
@@ -234,46 +194,28 @@
       color: #ffffff;
       font-size: 0.88rem;
       font-weight: 600;
+      cursor: pointer;
     }
-
-    .btn-primary:hover { background: var(--primary-dark); }
 
     .btn-secondary {
       padding: 0.45rem 0.8rem;
       border-radius: 6px;
-      border: 1px solid var(--input-border);
+      border: 1px solid #cbd5e1;
       background: #f8fafc;
       color: var(--text);
       font-size: 0.82rem;
       font-weight: 600;
+      cursor: pointer;
     }
 
-    .btn-secondary:hover { background: #e2e8f0; }
-
-    .btn-accent {
-      padding: 0.45rem 0.85rem;
-      border-radius: 6px;
-      border: 1px solid var(--success);
-      background: var(--success-bg);
-      color: var(--success);
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .btn-danger {
-      padding: 0.35rem 0.65rem;
-      border-radius: 6px;
-      border: 1px solid #fecaca;
-      background: #fef2f2;
-      color: var(--danger);
-      font-size: 0.8rem;
-      font-weight: 600;
+    .btn-secondary:hover {
+      background: #e2e8f0;
     }
 
     .earnings-head,
     .earnings-row {
       display: grid;
-      grid-template-columns: 92px 1fr 94px 98px 136px 36px;
+      grid-template-columns: 88px 1fr 86px 96px 128px 32px;
       gap: 0.45rem;
       align-items: center;
     }
@@ -292,8 +234,6 @@
       flex-direction: column;
       gap: 0.4rem;
       margin-top: 0.45rem;
-      max-height: 360px;
-      overflow: auto;
     }
 
     .earnings-row {
@@ -304,13 +244,13 @@
     }
 
     .earnings-row.comp-year {
-      background: var(--comp-bg);
-      border-color: var(--comp-border);
+      background: #f0fdf4;
+      border-color: #86efac;
     }
 
     .earnings-row input {
       padding: 0.45rem 0.55rem;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
     }
 
     .comp-badge {
@@ -322,32 +262,49 @@
       padding: 0.22rem 0.45rem;
       border-radius: 999px;
       white-space: nowrap;
+      text-align: center;
     }
 
     .comp-badge.is-comp {
       background: #dcfce7;
       color: #166534;
-      border: 1px solid var(--comp-border);
+      border: 1px solid #86efac;
     }
 
     .comp-badge.not-comp {
       background: #f1f5f9;
       color: #64748b;
-      border: 1px solid var(--input-border);
+      border: 1px solid #cbd5e1;
     }
 
     .num-cell {
       font-variant-numeric: tabular-nums;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       text-align: right;
       color: var(--muted);
     }
 
-    .num-cell strong { color: var(--text); }
+    .num-cell strong {
+      color: var(--text);
+    }
+
+    .btn-remove {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0.15rem;
+    }
+
+    .btn-remove:hover {
+      color: var(--danger);
+    }
 
     .result-box {
       background: var(--success-bg);
-      border: 1px solid var(--success-border);
+      border: 1px solid #a7f3d0;
       border-radius: 8px;
       padding: 1.25rem;
       text-align: center;
@@ -386,31 +343,6 @@
       font-size: 1.25rem;
       font-weight: 700;
       color: var(--primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-      margin-top: 0.75rem;
-    }
-
-    th, td {
-      padding: 0.55rem 0.4rem;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-    }
-
-    td.num, th.num {
-      text-align: right;
-      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
@@ -455,18 +387,55 @@
       color: var(--muted);
     }
 
-    .hidden { display: none !important; }
-
-    dialog {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      max-width: 600px;
-      width: calc(100% - 2rem);
-      padding: 1.5rem;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2);
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
     }
 
-    dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+    th,
+    td {
+      padding: 0.55rem 0.35rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    td.num,
+    th.num {
+      text-align: right;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .kofi-card {
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+    }
+
+    .kofi-card p {
+      margin: 0 0 0.75rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .kofi-btn {
+      display: inline-block;
+      background: #29abe0;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+    }
 
     .disclaimer {
       font-size: 0.8rem;
@@ -474,127 +443,81 @@
       text-align: center;
       margin-bottom: 2rem;
     }
-
-    @media (max-width: 720px) {
-      .earnings-head { display: none; }
-      .earnings-row {
-        grid-template-columns: 92px 1fr 36px;
-        grid-template-areas: "year earnings remove" "comp meta meta";
-      }
-      .earnings-row .capped-cell { display: none; }
-    }
   </style>
 </head>
 <body>
   <header>
-    <h1>Social Security PIA &amp; Claiming Optimizer</h1>
-    <p>Estimate your monthly benefit, check family caps, and compare couple claiming ages.</p>
-    <div class="header-actions">
-      <button type="button" class="btn-accent" id="applyParityBtn">Baseline Parity Preset</button>
+    <h1>Social Security Base Benefit &amp; Claiming Optimizer</h1>
+    <p>Estimate your monthly SSDI benefit, check family caps, and compare couple claiming ages.</p>
+    <div style="margin-top:0.75rem;display:flex;justify-content:center;gap:0.5rem;flex-wrap:wrap;">
+      <button type="button" class="btn-secondary" id="applyParityBtn" title="Turns off benefit-cut, tax, IRMAA, and extra cap scenarios and sets the real discount rate to 1.0%.">Reset to Standard Assumptions</button><div class="hint" style="width:100%;color:#e2e8f0;margin-top:0.25rem;">Turns off benefit-cut, tax, IRMAA, and extra cap scenarios and sets the real discount rate to 1.0%.</div>
     </div>
   </header>
 
-  <nav class="tabs" role="tablist">
-    <button type="button" class="tab-btn active" data-tab="tab-pia">PIA &amp; Earnings</button>
-    <button type="button" class="tab-btn" data-tab="tab-opt">Claiming Optimizer</button>
+  <nav role="tablist">
+    <button type="button" class="mode-btn active" data-tab="tab-pia" style="flex:0 1 auto;padding:0.45rem 0.9rem;border-radius:6px;border:none;font-size:0.88rem;">Base Benefit &amp; Earnings</button>
+    <button type="button" class="mode-btn" data-tab="tab-opt" style="flex:0 1 auto;padding:0.45rem 0.9rem;border-radius:6px;border:none;font-size:0.88rem;">Claiming Optimizer</button>
   </nav>
 
   <div class="container">
     <section id="tab-pia" class="tab-panel active">
-      <details class="guide" open>
-        <summary>Quick guide for PIA, earnings, and family caps</summary>
-        <ol class="hint" style="font-size:0.86rem; margin:0.5rem 0 0 1.25rem; padding:0;">
-          <li>Set Eligibility &amp; Indexing: Choose your Eligibility / Onset Year, COLA Adjustment, Birth Year, Child-Care Dropout Years (0–3), and optional Indexing Year override.</li>
-          <li>Enter Earnings: Add rows with + Add Year / + Add Next Year, paste comma-separated USD and click Apply Quick Paste, or load sample history. Rows are capped at the OASDI wage base and indexed by AWI.</li>
-          <li>Review Result &amp; Transfer: Check the green Estimated SSDI Result card, bend-point math, and Auxiliary Benefits &amp; Family Maximum, then click Use PIA in Optimizer to copy your PIA into Spouse A.</li>
-        </ol>
-      </details>
-
       <div class="mode-toggle" role="tablist">
-        <button type="button" class="mode-btn active" id="tab-full">Full SSDI Calculation (Year-by-Year)</button>
-        <button type="button" class="mode-btn" id="tab-quick">Quick Estimate (From Known AIME)</button>
+        <button type="button" class="mode-btn active" id="tab-full">Full Disability Calculation (Year-by-Year)</button>
+        <button type="button" class="mode-btn" id="tab-quick">Quick Estimate (From Known Average Earnings)</button>
       </div>
 
       <div class="card">
-        <h2>1. Eligibility Year, COLA Mode &amp; Bend Points</h2>
+        <h2>1. Eligibility Year, Cost-of-Living Adjustments &amp; Brackets</h2>
         <div class="grid-2">
           <div>
-            <label for="onsetYear">Year of Eligibility / Onset Year</label>
+            <label for="onsetYear">Year of Disability Eligibility / Onset Year</label>
             <select id="onsetYear"></select>
-            <span class="hint">SSA locks bend points to the year you first become disabled (or turn 62).</span>
+            <span class="hint">Social Security locks benefit formula brackets to the year you first become disabled or turn 62.</span>
           </div>
           <div>
-            <label for="colaMode">COLA Adjustment</label>
+            <label for="colaMode">Cost-of-Living Increases (COLA)</label>
             <select id="colaMode">
-              <option value="with">With COLAs (Compounded Through 2026/2027)</option>
-              <option value="without">Without COLAs (Base Eligibility-Year PIA)</option>
+              <option value="with">With Cost-of-Living Increases (Through 2027)</option>
+              <option value="without">Without Cost-of-Living Increases (Base Eligibility-Year Amount)</option>
             </select>
-            <span class="hint">Use "Without COLAs" to compare directly against a base PIA.</span>
-          </div>
-          <div>
-            <label for="ssdiFreezeYears">Disability Freeze Years (20 CFR 404.211(e))</label>
-            <input type="number" id="ssdiFreezeYears" value="0" min="0" max="15" />
-            <span class="hint">Excluded low-earning years during a period of disability.</span>
-          </div>
-          <div>
-            <label for="ssdiInsuredCheck">Recent Work / Insured Status Note</label>
-            <select id="ssdiInsuredCheck">
-              <option value="met">20/40 Quarters Met (Standard SSDI)</option>
-              <option value="blind">Statutory Blindness (Special Rule)</option>
-              <option value="young">Young Worker (&lt;20/40 Rule)</option>
-            </select>
-            <span class="hint">For informational context; does not alter PIA bend points.</span>
+            <span class="hint">Choose Without Cost-of-Living Increases to compare against an unadjusted eligibility-year amount.</span>
           </div>
           <div id="quickAimeWrap" class="hidden">
-            <label for="manualAime">Average Indexed Monthly Earnings (AIME) ($)</label>
-            <input type="number" id="manualAime" value="3200" min="0" step="1" />
-            <span class="hint">Rounded down to nearest whole dollar.</span>
+            <label for="manualAime">Average Indexed Monthly Earnings ($)</label>
+            <input type="number" id="manualAime" inputmode="numeric" value="3200" min="0" step="1">
+            <span class="hint">Rounded down to the nearest whole dollar.</span>
           </div>
         </div>
       </div>
 
       <div class="card" id="fullEarningsCard">
-        <h2>2. SSDI Computation Years &amp; Year-by-Year Earnings (20 CFR 404.211)</h2>
+        <h2>2. Averaged Benefit Years &amp; Year-by-Year Earnings</h2>
         <div class="grid-3">
           <div>
             <label for="birthYear">Worker's Birth Year</label>
-            <input type="number" id="birthYear" value="1964" min="1929" max="2015" />
+            <input type="number" id="birthYear" inputmode="numeric" value="1984" min="1929" max="2015">
           </div>
           <div>
-            <label for="childCareDropout">Child-Care Dropout Years (0–3)</label>
-            <input type="number" id="childCareDropout" value="0" min="0" max="3" />
-            <span class="hint">Years with $0 earnings caring for child under 3.</span>
+            <label for="childCareDropout">Child-Care Dropped Years (0–3)</label>
+            <input type="number" id="childCareDropout" inputmode="numeric" value="0" min="0" max="3">
+            <span class="hint">Years with $0 earnings caring for a child under 3.</span>
           </div>
           <div>
-            <label for="indexingYear">Indexing Year (Editable)</label>
-            <input type="number" id="indexingYear" value="2024" min="1951" max="2027" />
-            <span class="hint">Defaults to Eligibility − 2. Override for prior freeze.</span>
-          </div>
-        </div>
-
-        <div class="grid-2" style="margin-top:0.85rem;">
-          <div>
-            <label for="claimAgeMonths">Claim Age (Months, for Optimizer/Adj. Preview)</label>
-            <input type="number" id="claimAgeMonths" value="804" min="744" max="840" />
-          </div>
-          <div>
-            <label for="quickEarningsInput">Quick Paste Earnings (comma-separated USD)</label>
-            <input type="text" id="quickEarningsInput" placeholder="e.g. 65000, 72000, 80000" />
+            <label for="indexingYear">Wage-Indexing Year (Editable)</label>
+            <input type="number" id="indexingYear" inputmode="numeric" min="1951" max="2025" value="2024">
+            <span class="hint">Defaults to onset year minus 2. Override if needed.</span>
           </div>
         </div>
 
         <div class="earnings-toolbar">
           <div>
-            <label style="margin:0;">Annual Raw FICA-Taxed Earnings (1951–2027)</label>
-            <span class="hint" style="margin:0;">Green rows are included in the top N computation years used for AIME.</span>
+            <label style="margin:0;">Annual Social Security-Taxed Earnings (1951–2027)</label>
+            <span class="hint" style="margin:0;">Each year is capped at the Social Security wage limit and adjusted for past wage growth.</span>
           </div>
           <div class="earnings-actions">
-            <button type="button" class="btn-secondary" id="addYearBtn">+ Add Year</button>
-            <button type="button" class="btn-secondary" id="addNextYearBtn">+ Add Next Year</button>
-            <button type="button" class="btn-secondary" id="applyQuickPasteBtn">Apply Quick Paste</button>
-            <button type="button" class="btn-secondary" id="loadSampleBtn">Load Sample</button>
-            <button type="button" class="btn-secondary" id="clearRowsBtn">Clear All</button>
-            <button type="button" class="btn-accent" id="sendPiaToOptBtn">Use PIA in Optimizer</button>
+            <button type="button" class="btn-secondary" id="btnAutofill">Auto-Fill Years</button>
+            <button type="button" class="btn-secondary" id="btnAddYear">+ Add Year</button>
+            <button type="button" class="btn-secondary" id="btnClearYears">Clear All</button>
           </div>
         </div>
 
@@ -607,67 +530,75 @@
           <span></span>
         </div>
         <div id="earnings-rows" class="earnings-rows"></div>
-        <div id="piaWarnings" class="note-box hidden"></div>
+
+        <div class="note-box">
+          Note on Wage Indexing: Enter your annual Social Security-taxed earnings from your statement. Earlier years are automatically adjusted to match wage growth up to your indexing year.
+        </div>
       </div>
 
       <div class="card">
-        <h2>3. Estimated PIA &amp; Benefit Breakdown</h2>
+        <h2>3. Estimated Disability Benefit Result</h2>
         <div class="result-box">
-          <div class="label" id="outLabel">Estimated Monthly PIA (With COLAs)</div>
-          <div class="amount" id="outFinal">$0.00</div>
-          <div style="font-size:0.85rem; color:#065f46;" id="outSub">Base PIA: $0.00 • AIME: $0</div>
+          <div class="label" id="outLabel">Estimated 2027 Monthly Disability Check (With COLA)</div>
+          <div class="amount" id="outFinal">$1,483.00</div>
+          <div style="font-size: 0.85rem; color: #065f46;" id="outSub">Base Benefit (PIA): $1,443.40 • AIME: $2,180 • Family Maximum: $1,904.80</div>
         </div>
+
         <table>
           <tbody>
-            <tr><td>Computation / Elapsed Years</td><td class="num" id="tblYears">—</td></tr>
-            <tr><td>Applicable AIME (Rounded Down)</td><td class="num" id="tblAime">$0</td></tr>
-            <tr><td id="tblBp1Label">90% of First Bend Point</td><td class="num" id="tblBp1">$0.00</td></tr>
+            <tr><td>Years Counted / Dropped / Averaged</td><td class="num" id="tblYears">—</td></tr>
+            <tr><td>Average Indexed Monthly Earnings (Rounded Down)</td><td class="num" id="tblAime">$0</td></tr>
+            <tr><td id="tblBp1Label">90% of First Formula Bracket</td><td class="num" id="tblBp1">$0.00</td></tr>
             <tr><td id="tblBp2Label">32% Between Bend Points</td><td class="num" id="tblBp2">$0.00</td></tr>
             <tr><td id="tblBp3Label">15% Over Second Bend Point</td><td class="num" id="tblBp3">$0.00</td></tr>
-            <tr><td>Base PIA (Truncated to Dime)</td><td class="num" id="tblBasePia">$0.00</td></tr>
-            <tr><td>COLA Multiplier Applied</td><td class="num" id="tblCola">1.0000x</td></tr>
-            <tr><td>Disability Freeze Years Applied</td><td class="num" id="tblFreeze">0 yrs</td></tr>
-            <tr><td>SSDI Family Max Cap (85% AIME / 150% PIA)</td><td class="num" id="tblSsdiFmax">$0.00</td></tr>
-            <tr><td>Final Estimated Monthly PIA</td><td class="num" id="tblFinal">$0.00</td></tr>
+            <tr><td>Base Monthly Benefit (PIA, Truncated to Dime)</td><td class="num" id="tblBasePia">$0.00</td></tr>
+            <tr><td>Cost-of-Living Multiplier</td><td class="num" id="tblCola">1.0000x</td></tr>
+            <tr><td>Final Estimated Monthly Disability Benefit</td><td class="num" id="tblFinal">$0.00</td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="card" id="auxFmaxCard">
-        <h2>4. Auxiliary Benefits &amp; Family Maximum (FMAX)</h2>
-        <div class="checkbox-row" style="margin-top:0; margin-bottom:0.85rem;">
-          <label><input type="checkbox" id="auxEnabled" checked /> Enable Aux &amp; FMAX Preview</label>
+      <div class="card">
+        <h2>4. Family Benefits &amp; Combined Own + Spousal Check</h2>
+        <div class="grid-3">
+          <div>
+            <label for="auxSpouses">Eligible Spouses (Child-in-Care / 62+)</label>
+            <input type="number" id="auxSpouses" inputmode="numeric" value="0" min="0">
+          </div>
+          <div>
+            <label for="auxChildren">Eligible Children</label>
+            <input type="number" id="auxChildren" inputmode="numeric" value="0" min="0">
+          </div>
+          <div>
+            <label for="divorcedSpouses">Eligible Ex-Spouses (Own Record)</label>
+            <input type="number" id="divorcedSpouses" inputmode="numeric" value="0" min="0">
+          </div>
         </div>
-        <div class="grid-2">
+        <div class="grid-2" style="margin-top: 1rem;">
           <div>
-            <label for="auxSpouseCount">Eligible Spouses (Aux)</label>
-            <input type="number" id="auxSpouseCount" value="1" min="0" max="2" />
+            <label for="spouseOwnBenefit">Spouse's Own Monthly Benefit ($/mo)</label>
+            <input type="number" id="spouseOwnBenefit" inputmode="decimal" value="0" min="0" step="1">
+            <span class="hint">Combined entitlement pays the spouse's own benefit plus any extra family share above it.</span>
           </div>
           <div>
-            <label for="auxChildCount">Eligible Children (Aux)</label>
-            <input type="number" id="auxChildCount" value="0" min="0" max="6" />
-          </div>
-          <div>
-            <label for="auxClaimMonths">Aux Claim Age (Months)</label>
-            <input type="number" id="auxClaimMonths" value="804" min="744" max="840" />
-          </div>
-          <div>
-            <label for="fmaxMode">FMAX Formula Mode</label>
-            <select id="fmaxMode">
-              <option value="bend">Standard Bend-Point FMAX</option>
-              <option value="cap150">150% PIA Cap</option>
-              <option value="cap175">175% PIA Cap</option>
+            <label for="spouseFactor">Spouse Age / Claiming Factor</label>
+            <select id="spouseFactor">
+              <option value="1">100% — Child-in-Care or FRA</option>
+              <option value="0.70">70% — Age 62</option>
+              <option value="0.75">75% — Age 63</option>
+              <option value="0.8333">83.33% — Age 64</option>
+              <option value="0.9167">91.67% — Age 65</option>
             </select>
           </div>
         </div>
-        <div class="kpis" id="auxKpis"></div>
+
         <table>
           <tbody>
-            <tr><td>Available Family Pool (MFB minus Worker Benefit)</td><td class="num" id="auxPool">$0.00</td></tr>
-            <tr><td>Gross Auxiliary Claims Before Family Cap</td><td class="num" id="auxGross">$0.00</td></tr>
-            <tr><td>Family Cap Reduction Factor</td><td class="num" id="auxCapFactor">100.0%</td></tr>
-            <tr><td>Payable Auxiliary Total</td><td class="num" id="auxPayable">$0.00</td></tr>
-            <tr><td>Total Combined Household Benefit on Record</td><td class="num" id="auxTotalCombined">$0.00</td></tr>
+            <tr><td>Leftover Family Cap (Family Max minus Worker Benefit)</td><td class="num" id="auxPool">$0.00</td></tr>
+            <tr><td>Family Benefits Before Family Cap</td><td class="num" id="auxGross">$0.00</td></tr>
+            <tr><td>Family Cap Reduction Factor</td><td class="num" id="auxFactor">100.0%</td></tr>
+            <tr><td>Payable Family Benefits Total</td><td class="num" id="auxPayable">$0.00</td></tr>
+            <tr><td>Total Combined Household Benefit on Record</td><td class="num" id="auxTotalHh">$0.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -677,48 +608,48 @@
       <details class="guide" open>
         <summary>Quick guide for couple claiming and survivor benefits</summary>
         <ol class="hint" style="font-size:0.86rem; margin:0.5rem 0 0 1.25rem; padding:0;">
-          <li>Baseline Parity: Click Baseline Parity Preset in the header to disable stress tests and lock a clean 1.0% real discount rate.</li>
+          <li>Standard Baseline: Click Reset to Standard Assumptions in the header to turn off benefit-cut, tax, IRMAA, and extra cap scenarios and set the real discount rate to 1.0%.</li>
           <li>Couple &amp; RET Inputs: Enter Spouse A/B PIAs, life expectancies, discount rate, and RET earnings, then click Find Best Claiming Ages.</li>
           <li>Survivor Modeling: Adjust the Survivor Benefits &amp; Limits card below to test claiming ages, categories, and switching sequences.</li>
         </ol>
       </details>
 
       <div class="card">
-        <h2>Claiming Strategy &amp; Parity Controls</h2>
+        <h2>Claiming Strategy &amp; Scenario Controls</h2>
         <div class="grid-3">
-          <div><label for="piaA">Spouse A PIA ($/mo)</label><input type="number" id="piaA" value="2850" step="10" /></div>
-          <div><label for="piaB">Spouse B PIA ($/mo)</label><input type="number" id="piaB" value="1450" step="10" /></div>
+          <div><label for="piaA">Spouse A Base Benefit — PIA ($/mo)</label><input type="number" id="piaA" value="2850" step="10" /></div>
+          <div><label for="piaB">Spouse B Base Benefit — PIA ($/mo)</label><input type="number" id="piaB" value="1450" step="10" /></div>
           <div><label for="lifeA">Spouse A Life Expectancy</label><input type="number" id="lifeA" value="88" min="65" max="105" /></div>
           <div><label for="lifeB">Spouse B Life Expectancy</label><input type="number" id="lifeB" value="92" min="65" max="105" /></div>
-          <div><label for="realDiscount">Real Discount Rate (%)</label><input type="number" id="realDiscount" value="1.0" step="0.1" /></div>
-          <div><label for="retEarnings">Annual Work Earnings (RET)</label><input type="number" id="retEarnings" value="0" step="1000" /></div>
+          <div><label for="realDiscount">Inflation-Adjusted Return Rate (%)</label><input type="number" id="realDiscount" value="1.0" step="0.1" /></div>
+          <div><label for="retEarnings">Annual Work Earnings (Earnings Test)</label><input type="number" id="retEarnings" value="0" step="1000" /></div>
           <div>
-            <label for="aetTaxYear">AET Threshold Year</label>
+            <label for="aetTaxYear">Earnings Test Limit Year</label>
             <select id="aetTaxYear">
               <option value="2027" selected>2027 ($25,560 / $67,920)</option>
               <option value="2026">2026 ($24,480 / $65,160)</option>
             </select>
           </div>
           <div>
-            <label for="graceYearPostMonths">Grace-Year Post-Retirement Earnings ($)</label>
+            <label for="graceYearPostMonths">First-Year Earnings After Retiring ($)</label>
             <input type="number" id="graceYearPostMonths" value="0" min="0" step="500" />
-            <span class="hint">Used when Grace Year is active (monthly rule).</span>
+            <span class="hint">Used when First-Year Monthly Rule is active.</span>
           </div>
           <div>
-            <label for="graceYearMonths">Non-Service Months in Grace Year</label>
+            <label for="graceYearMonths">Months Not Working Over Limit (Year 1)</label>
             <input type="number" id="graceYearMonths" value="6" min="0" max="12" />
           </div>
         </div>
         <div class="checkbox-row" style="margin-top:0.5rem;">
-          <label><input type="checkbox" id="optGraceYear" /> Enable Grace-Year Rule (First Claim Year)</label>
-          <label><input type="checkbox" id="optFraTierAet" /> Use FRA Attainment-Year Tier (1/3 over higher limit)</label>
+          <label><input type="checkbox" id="optGraceYear" /> First-Year Monthly Earnings Rule</label>
+          <label><input type="checkbox" id="optFraTierAet" /> Full Retirement Age Year Rule (1/3 withheld over higher limit)</label>
         </div>
         <div class="checkbox-row">
-          <label><input type="checkbox" id="optTrustCut" /> Possible Benefit Cut Scenario</label>
-          <label><input type="checkbox" id="optFlatTax" /> Estimated Benefit Tax</label>
-          <label><input type="checkbox" id="optIrmaa" /> Medicare Surcharge Estimate</label>
-          <label><input type="checkbox" id="optExtraCaps" /> Extra Family Cap Adjustments</label>
-          <label><input type="checkbox" id="optAeroMode" /> Earnings-Test Payback Boost</label>
+          <label><input type="checkbox" id="optTrustCut" /> Projected Trust Fund Shortfall Cut</label>
+          <label><input type="checkbox" id="optFlatTax" /> Estimated Income Tax on Benefits</label>
+          <label><input type="checkbox" id="optIrmaa" /> Higher-Income Medicare Surcharge (IRMAA)</label>
+          <label><input type="checkbox" id="optExtraCaps" /> Extra Family Cap Limits</label>
+          <label><input type="checkbox" id="optAeroMode" /> Recalculation Boost at Full Retirement Age</label>
         </div>
         <div class="earnings-toolbar">
           <button type="button" class="btn-primary" id="runOptBtn">Find Best Claiming Ages</button>
@@ -730,7 +661,7 @@
       <div class="card">
         <h3>Top Claiming Age Combinations</h3>
         <div class="legend">
-          Claiming options: Standard (no switch), Survivor Floor — Spouse B steps up to Spouse A (100% PIA estimate), or Survivor Floor — Spouse A steps up to Spouse B (85% PIA estimate).
+          Claiming options: Standard (no switch), Survivor Floor — Spouse B steps up to Spouse A (100% base benefit estimate), or Survivor Floor — Spouse A steps up to Spouse B (85% base benefit estimate).
         </div>
         <table>
           <thead>
@@ -741,10 +672,10 @@
       </div>
 
       <div class="card" id="survivorCard">
-        <h2>Survivor Benefits &amp; Limits</h2>
+        <h2>Surviving Spouse Benefits &amp; Caps</h2>
         <div class="grid-2">
           <div><label for="survClaimAge">Survivor Claim Age</label><input type="number" id="survClaimAge" value="67" min="50" max="75" step="0.5" /></div>
-          <div><label for="deceasedClaimMonths">Deceased Claim Age (Months)</label><input type="number" id="deceasedClaimMonths" value="804" min="744" max="840" /></div>
+          <div><label for="deceasedClaimMonths">Deceased Spouse Claim Age (Months)</label><input type="number" id="deceasedClaimMonths" value="804" min="744" max="840" /></div>
           <div>
             <label for="survCategory">Survivor Category</label>
             <select id="survCategory">
@@ -756,8 +687,8 @@
           <div>
             <label for="survSequence">Switching Sequence</label>
             <select id="survSequence">
-              <option value="own_to_surv">Own Early → Survivor at FRA</option>
-              <option value="surv_to_own">Survivor First → Own at 70</option>
+              <option value="own_to_surv">Own Early → Survivor at Full Retirement Age</option>
+              <option value="surv_to_own">Survivor First → Own Benefit at 70</option>
             </select>
           </div>
         </div>
@@ -765,32 +696,94 @@
       </div>
     </section>
 
+    <div class="kofi-card">
+      <p>These calculators are free to use. Optional tips help keep the formulas and tables maintained.</p>
+      <a class="kofi-btn" href="https://ko-fi.com/perfectfifths" target="_blank" rel="noopener noreferrer">Support on Ko-fi (Optional)</a>
+    </div>
+
     <div class="disclaimer">
-      Disclaimer: For planning only. Official Social Security statements and rulings may differ.
+      Disclaimer: For planning only. Official Social Security statements, AnyPIA runs, and final rulings may differ.
     </div>
   </div>
 
   <script>
-    const truncDime = v => Math.floor(v * 10) / 10;
-    const truncDollar = v => Math.floor(v);
-    const truncBenefitComponent = v => truncDime(Math.max(0, v));
+    (function () {
+      const BEND_POINTS = {
+        2027: [1340, 8077], 2026: [1286, 7749], 2025: [1226, 7391], 2024: [1174, 7078],
+        2023: [1115, 6721], 2022: [1024, 6172], 2021: [996, 6002],  2020: [960, 5785],
+        2019: [926, 5583],  2018: [895, 5397],  2017: [885, 5336],  2016: [856, 5157],
+        2015: [826, 4980],  2014: [816, 4917],  2013: [791, 4768],  2012: [767, 4624],
+        2011: [749, 4517],  2010: [761, 4586],  2009: [748, 4505],  2008: [711, 4288],
+        2007: [680, 4100],  2006: [656, 3955],  2005: [627, 3779],  2004: [612, 3689],
+        2003: [606, 3653],  2002: [592, 3567],  2001: [561, 3381],  2000: [531, 3202]
+      };
 
-    const SWITCH_LABELS = {
+      const COLAS = {
+        2000: 0.035, 2001: 0.026, 2002: 0.014, 2003: 0.021, 2004: 0.027,
+        2005: 0.041, 2006: 0.033, 2007: 0.023, 2008: 0.058, 2009: 0.000,
+        2010: 0.000, 2011: 0.036, 2012: 0.017, 2013: 0.015, 2014: 0.017,
+        2015: 0.000, 2016: 0.003, 2017: 0.020, 2018: 0.028, 2019: 0.016,
+        2020: 0.013, 2021: 0.059, 2022: 0.087, 2023: 0.032, 2024: 0.025,
+        2025: 0.028, 2026: 0.028
+      };
+
+      const AWI = {
+        1951: 2799.16,  1952: 2973.32,  1953: 3139.44,  1954: 3155.64,  1955: 3301.44,
+        1956: 3532.36,  1957: 3641.72,  1958: 3673.80,  1959: 3855.80,  1960: 4007.12,
+        1961: 4086.76,  1962: 4291.40,  1963: 4396.64,  1964: 4576.32,  1965: 4658.72,
+        1966: 4938.36,  1967: 5213.44,  1968: 5571.76,  1969: 5893.76,  1970: 6186.24,
+        1971: 6497.08,  1972: 7133.80,  1973: 7580.16,  1974: 8030.76,  1975: 8630.92,
+        1976: 9226.48,  1977: 9779.44,  1978: 10556.03, 1979: 11479.46, 1980: 12513.46,
+        1981: 13773.10, 1982: 14531.34, 1983: 15239.24, 1984: 16135.07, 1985: 16822.51,
+        1986: 17321.82, 1987: 18426.51, 1988: 19334.04, 1989: 20099.55, 1990: 21027.98,
+        1991: 21811.60, 1992: 22935.42, 1993: 23132.67, 1994: 23753.53, 1995: 24705.66,
+        1996: 25913.90, 1997: 27426.00, 1998: 28861.44, 1999: 30469.84, 2000: 32154.82,
+        2001: 32921.92, 2002: 33252.09, 2003: 34064.95, 2004: 35648.55, 2005: 36952.94,
+        2006: 38651.41, 2007: 40405.48, 2008: 41334.97, 2009: 40711.61, 2010: 41673.83,
+        2011: 42979.61, 2012: 44321.67, 2013: 44888.16, 2014: 46481.52, 2015: 48098.63,
+        2016: 48642.15, 2017: 50321.89, 2018: 52145.80, 2019: 54099.99, 2020: 55628.60,
+        2021: 60575.07, 2022: 63795.13, 2023: 66621.80, 2024: 69846.57, 2025: 72800.33
+      };
+
+      const TAX_MAX = {
+        1951: 3600,   1952: 3600,   1953: 3600,   1954: 3600,   1955: 4200,
+        1956: 4200,   1957: 4200,   1958: 4200,   1959: 4800,   1960: 4800,
+        1961: 4800,   1962: 4800,   1963: 4800,   1964: 4800,   1965: 4800,
+        1966: 6600,   1967: 6600,   1968: 7800,   1969: 7800,   1970: 7800,
+        1971: 7800,   1972: 9000,   1973: 10800,  1974: 13200,  1975: 14100,
+        1976: 15300,  1977: 16500,  1978: 17700,  1979: 22900,  1980: 25900,
+        1981: 29700,  1982: 32400,  1983: 35700,  1984: 37800,  1985: 39600,
+        1986: 42000,  1987: 43800,  1988: 45000,  1989: 48000,  1990: 51300,
+        1991: 53400,  1992: 55500,  1993: 57600,  1994: 60600,  1995: 61200,
+        1996: 62700,  1997: 65400,  1998: 68400,  1999: 72600,  2000: 76200,
+        2001: 80400,  2002: 84900,  2003: 87000,  2004: 87900,  2005: 90000,
+        2006: 94200,  2007: 97500,  2008: 102000, 2009: 106800, 2010: 106800,
+        2011: 106800, 2012: 110100, 2013: 113700, 2014: 117000, 2015: 118500,
+        2016: 118500, 2017: 127200, 2018: 128400, 2019: 132900, 2020: 137700,
+        2021: 142800, 2022: 147000, 2023: 160200, 2024: 168600, 2025: 176100,
+        2026: 184500, 2027: 192300
+      };
+
+      var mode = "full";
+      var indexingYearTouched = false;
+      var latestPiaForOpt = 1483;
+
+      function $(id) { return document.getElementById(id); }
+      function fmt(n) { return "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+      function truncDime(n) { return Math.floor(n * 10 + 1e-9) / 10; }
+
+      const truncDimeOpt = v => Math.floor(v * 10) / 10;
+      const truncDollarOpt = v => Math.floor(v);
+      const truncBenefitComponent = v => truncDimeOpt(Math.max(0, v));
+
+      const SWITCH_LABELS = {
       standard: "Standard (No Switch)",
       surv_then_own: "Survivor Floor — B Steps Up to A",
       own_then_surv: "Survivor Floor — A Steps Up to B"
     };
 
-    let earningsRows = [
-      { year: 2022, earnings: 65000 },
-      { year: 2023, earnings: 72000 },
-      { year: 2024, earnings: 80000 },
-      { year: 2025, earnings: 85000 },
-      { year: 2026, earnings: 90000 }
-    ];
-    let latestCalculatedPia = 2850;
-
-    function getFraMonths(birthYear) {
+    
+      function getFraMonths(birthYear) {
       if (birthYear <= 1954) return 780;
       if (birthYear === 1955) return 782;
       if (birthYear === 1956) return 784;
@@ -816,52 +809,10 @@
 
 
 
-    const SSA_AWI = {
-      1951: 2799.16, 1952: 2973.32, 1953: 3139.44, 1954: 3155.64, 1955: 3301.44,
-      1956: 3532.36, 1957: 3641.72, 1958: 3673.80, 1959: 3855.80, 1960: 4007.12,
-      1961: 4086.76, 1962: 4291.40, 1963: 4396.64, 1964: 4576.32, 1965: 4658.72,
-      1966: 4938.36, 1967: 5213.44, 1968: 5571.76, 1969: 5893.76, 1970: 6186.24,
-      1971: 6497.08, 1972: 7133.80, 1973: 7580.16, 1974: 8030.76, 1975: 8630.92,
-      1976: 9226.48, 1977: 9779.44, 1978: 10556.03, 1979: 11479.46, 1980: 12513.46,
-      1981: 13773.10, 1982: 14531.34, 1983: 15239.24, 1984: 16135.07, 1985: 16822.51,
-      1986: 17321.82, 1987: 18426.51, 1988: 19334.04, 1989: 20099.55, 1990: 21027.98,
-      1991: 21811.60, 1992: 22935.42, 1993: 23132.67, 1994: 23753.53, 1995: 24705.66,
-      1996: 25913.90, 1997: 27426.00, 1998: 28861.44, 1999: 30469.84, 2000: 32154.82,
-      2001: 32921.92, 2002: 33252.09, 2003: 34064.95, 2004: 35648.55, 2005: 36952.94,
-      2006: 38651.41, 2007: 40405.48, 2008: 41334.97, 2009: 40711.61, 2010: 41673.83,
-      2011: 42979.61, 2012: 44321.67, 1979: 11479.46, 2013: 44888.16, 2014: 46481.52,
-      2015: 48098.63, 2016: 48642.15, 2017: 50321.89, 2018: 52145.80, 2019: 54099.99,
-      2020: 55628.60, 2021: 60575.07, 2022: 63795.13, 2023: 66621.80, 2024: 69846.57,
-      2025: 72800.33
-    };
-    const COHORT_BEND_POINTS = {
-      2020: [960, 5785], 2021: [996, 6002], 2022: [1024, 6172],
-      2023: [1115, 6721], 2024: [1174, 7078], 2025: [1226, 7391],
-      2026: [1286, 7749], 2027: [1340, 8077]
-    };
-
-    function getBendPointsForEligibilityYear(eligYear) {
-      if (COHORT_BEND_POINTS[eligYear]) return COHORT_BEND_POINTS[eligYear];
-      const baseYear = Math.min(2025, eligYear - 2);
-      const awiBase = SSA_AWI[baseYear] || SSA_AWI[2025];
-      const awi1977 = SSA_AWI[1977];
-      const b1 = Math.round((180 * awiBase) / awi1977);
-      const b2 = Math.round((1085 * awiBase) / awi1977);
-      return [b1, b2];
-    }
-
-    function getAnyPiaIndexFactor(year, eligYear) {
-      const indexYear = eligYear - 2;
-      if (year >= indexYear) return 1;
-      const awiYear = SSA_AWI[year];
-      const awiBase = SSA_AWI[indexYear] || SSA_AWI[2025];
-      if (!awiYear) return 1;
-      return Math.max(1, awiBase / awiYear);
-    }
-
-    function calcSurvivorBenefit(piaDeceased, deceasedClaimMonths, fraMonths, survAge, category) {
+    
+      function calcSurvivorBenefit(piaDeceased, deceasedClaimMonths, fraMonths, survAge, category) {
       const deceasedFactor = calcFactor(deceasedClaimMonths, fraMonths);
-      const deceasedBenefit = truncDime(piaDeceased * deceasedFactor);
+      const deceasedBenefit = truncDimeOpt(piaDeceased * deceasedFactor);
       const ribLim = truncDime(Math.max(deceasedBenefit, piaDeceased * 0.825));
 
       let survFactor = 1;
@@ -881,7 +832,7 @@
           survFactor = 1;
         }
       }
-      const monthly = truncDime(Math.min(ribLim, truncDime(piaDeceased * survFactor)));
+      const monthly = truncDime(Math.min(ribLim, truncDimeOpt(piaDeceased * survFactor)));
       return { monthly, ribLim, deceasedBenefit };
     }
 
@@ -900,69 +851,22 @@
       const seqNote = seq === "surv_to_own" ? "Survivor → Own (70)" : "Own → Survivor (FRA)";
 
       document.getElementById("survivorKpis").innerHTML = `
-        <div class="kpi"><div class="note">Survivor Benefit / mo</div><div class="val">$${s.monthly.toFixed(2)}</div></div>
-        <div class="kpi"><div class="note">RIB-LIM Ceiling</div><div class="val">$${s.ribLim.toFixed(2)}</div></div>
-        <div class="kpi"><div class="note">Own Benefit @ 70</div><div class="val">$${ownAt70.toLocaleString()}</div></div>
+        <div class="kpi"><div class="note">Surviving Spouse Benefit / mo</div><div class="val">$${s.monthly.toFixed(2)}</div></div>
+        <div class="kpi"><div class="note">Deceased Spouse Cap (RIB-LIM)</div><div class="val">$${s.ribLim.toFixed(2)}</div></div>
+        <div class="kpi"><div class="note">Own Benefit at 70</div><div class="val">$${ownAt70.toLocaleString()}</div></div>
         <div class="kpi"><div class="note">Sequence</div><div class="val">${seqNote}</div></div>
       `;
     }
 
-    function calcPiaFromRows(birthYear, claimMonths, rows, eligYear = birthYear + 62, colaMode = "none", indexingYearOverride = null, childCareDropouts = 0) {
-      const seenYears = new Set();
-      let dupYears = 0;
-      const indexYear = indexingYearOverride || (eligYear - 2);
-      const auditRows = [];
-      for (const r of rows) {
-        const yr = parseInt(r.year, 10) || 2000;
-        if (seenYears.has(yr)) dupYears++;
-        seenYears.add(yr);
-        const raw = parseFloat(r.earnings);
-        if (Number.isNaN(raw) || raw < 0) continue;
-        const capped = Math.min(raw, getTaxMaxForYear(yr));
-        const factor = yr >= indexYear ? 1 : Math.max(1, (SSA_AWI[indexYear] || SSA_AWI[2025]) / (SSA_AWI[yr] || SSA_AWI[indexYear] || SSA_AWI[2025]));
-        const idxEarnings = capped * factor;
-        auditRows.push({ yr, raw, capped, factor, idxEarnings, used: false });
-      }
-      const dropouts = Math.max(0, Math.min(3, parseInt(childCareDropouts, 10) || 0));
-      const compYears = Math.max(2, 35 - dropouts);
-      const sortedIdx = [...auditRows].sort((a, b) => b.idxEarnings - a.idxEarnings);
-      sortedIdx.slice(0, compYears).forEach(item => { item.used = true; });
-      const top = sortedIdx.slice(0, compYears).map(item => item.idxEarnings);
-      const zeroYearsIn35 = Math.max(0, compYears - top.length);
-      const sum = top.reduce((acc, v) => acc + v, 0);
-      const aime = truncDollar(sum / (compYears * 12));
-      const [b1, b2] = getBendPointsForEligibilityYear(eligYear);
-      const part1 = truncDime(0.9 * Math.min(aime, b1));
-      const part2 = aime > b1 ? truncDime(0.32 * (Math.min(aime, b2) - b1)) : 0;
-      const part3 = aime > b2 ? truncDime(0.15 * (aime - b2)) : 0;
-      const basePia = truncDime(part1 + part2 + part3);
-      let pia = basePia;
-      let colaMult = 1;
-      if (colaMode === "cola2026") {
-        colaMult = 1.028;
-        pia = truncDime(pia * 1.028);
-      } else if (colaMode === "cola2027") {
-        colaMult = 1.065008;
-        pia = truncDime(truncDime(pia * 1.028) * 1.036);
-      }
-      const fraMonths = getFraMonths(birthYear);
-      const factor = calcFactor(claimMonths, fraMonths);
-      return {
-        aime, pia, basePia, part1, part2, part3, colaMult, compYears, dropouts,
-        fraMonths, adjBenefit: truncDollar(pia * factor), dupYears, zeroYearsIn35, b1, b2,
-        auditRows: auditRows.sort((a, b) => a.yr - b.yr)
-      };
-    }
-
     
-    const AET_LIMITS = {
+      const AET_LIMITS = {
       2026: { lower: 24480, monthlyLower: 2040, fraYear: 65160, monthlyFra: 5430 },
       2027: { lower: 25560, monthlyLower: 2130, fraYear: 67920, monthlyFra: 5660 }
     };
 
     function calcAetForYear(ageNow, claimAge, fraAge, cfg) {
       if (ageNow < claimAge || ageNow >= fraAge) {
-        return { withheldAnnual: 0, monthsWithheld: 0, ruleUsed: "Exempt (At/Post FRA)" };
+        return { withheldAnnual: 0, monthsWithheld: 0, ruleUsed: "Exempt (At/After Full Retirement Age)" };
       }
       const limits = AET_LIMITS[cfg.aetTaxYear] || AET_LIMITS[2027];
       const monthlyBenefit = Math.max(1, cfg.piaA * calcFactor(claimAge * 12, fraAge * 12));
@@ -974,25 +878,25 @@
         const monthlyCap = isFraYear ? limits.monthlyFra : limits.monthlyLower;
         const avgPostMonthly = (cfg.graceYearPostMonths || 0) / Math.max(1, 12 - (cfg.graceYearMonths || 6));
         if (avgPostMonthly <= monthlyCap) {
-          return { withheldAnnual: 0, monthsWithheld: 0, ruleUsed: "Grace Year (Waived)" };
+          return { withheldAnnual: 0, monthsWithheld: 0, ruleUsed: "First-Year Rule (Waived)" };
         }
         const excessPost = Math.max(0, (cfg.graceYearPostMonths || 0) - monthlyCap * Math.max(1, 12 - (cfg.graceYearMonths || 6)));
         const withheldAnnual = Math.min(annualBenefit, excessPost * (isFraYear ? (1 / 3) : 0.5));
         const monthsWithheld = Math.min(12, Math.round(withheldAnnual / monthlyBenefit));
-        return { withheldAnnual, monthsWithheld, ruleUsed: isFraYear ? "Grace Year (FRA 1/3)" : "Grace Year (1/2)" };
+        return { withheldAnnual, monthsWithheld, ruleUsed: isFraYear ? "First-Year Rule (1/3 at Full Retirement Age)" : "First-Year Rule (1/2)" };
       }
 
       if (cfg.fraTierAet && isFraYear) {
         const excess = Math.max(0, (cfg.retEarnings || 0) - limits.fraYear);
         const withheldAnnual = Math.min(annualBenefit, excess / 3);
         const monthsWithheld = Math.min(12, Math.round(withheldAnnual / monthlyBenefit));
-        return { withheldAnnual, monthsWithheld, ruleUsed: "FRA-Year Tier (1/3)" };
+        return { withheldAnnual, monthsWithheld, ruleUsed: "Full Retirement Age Year (1/3)" };
       }
 
       const excess = Math.max(0, (cfg.retEarnings || 0) - limits.lower);
       const withheldAnnual = Math.min(annualBenefit, excess * 0.5);
       const monthsWithheld = Math.min(12, Math.round(withheldAnnual / monthlyBenefit));
-      return { withheldAnnual, monthsWithheld, ruleUsed: "Standard AET (1/2)" };
+      return { withheldAnnual, monthsWithheld, ruleUsed: "Standard Earnings Test (1/2)" };
     }
 
     function evalStrategy(ageA, ageB, switchMode, cfg) {
@@ -1110,10 +1014,10 @@
 
       const best = refined[0];
       document.getElementById("optKpis").innerHTML = `
-        <div class="kpi"><div class="note">Best Lifetime PV</div><div class="val">$${best.pv.toLocaleString()}</div></div>
+        <div class="kpi"><div class="note">Lifetime Value (Today's $)</div><div class="val">$${best.pv.toLocaleString()}</div></div>
         <div class="kpi"><div class="note">Recommended Claim Ages</div><div class="val">${best.a} / ${best.b}</div></div>
         <div class="kpi"><div class="note">Switching Strategy</div><div class="val">${SWITCH_LABELS[best.mode] || best.mode}</div></div>
-        <div class="kpi"><div class="note">AET Rule Path</div><div class="val" style="font-size:0.92rem;">${best.ruleSummary}</div></div>
+        <div class="kpi"><div class="note">Earnings Test Rule</div><div class="val" style="font-size:0.92rem;">${best.ruleSummary}</div></div>
       `;
 
       document.getElementById("optTableBody").innerHTML = refined.slice(0, 8).map((row, idx) => `
@@ -1129,265 +1033,263 @@
       `).join("");
     }
 
-    function applyParityPreset() {
-      document.getElementById("optTrustCut").checked = false;
-      document.getElementById("optFlatTax").checked = false;
-      document.getElementById("optIrmaa").checked = false;
-      document.getElementById("optExtraCaps").checked = false;
-      document.getElementById("realDiscount").value = "1.0";
-      document.getElementById("parityStatus").textContent = "Mode: Baseline Parity (stress tests OFF)";
-      runOptimizer();
-    }
-
-
-    function calcFamilyMax(pia, mode) {
-      if (pia <= 0) return 0;
-      if (mode === "cap150") return truncDime(pia * 1.5);
-      if (mode === "cap175") return truncDime(pia * 1.75);
-      // 2027-style bend-point FMAX approximation
-      const f1 = 1643, f2 = 2372, f3 = 3093;
-      let fmax = 1.5 * Math.min(pia, f1);
-      if (pia > f1) fmax += 2.72 * (Math.min(pia, f2) - f1);
-      if (pia > f2) fmax += 1.34 * (Math.min(pia, f3) - f2);
-      if (pia > f3) fmax += 1.75 * (pia - f3);
-      return truncDime(fmax);
-    }
-
-    function renderAuxAndFmax(pia, fraMonths) {
-      const enabled = document.getElementById("auxEnabled").checked;
-      const spouses = Math.max(0, Math.min(2, parseInt(document.getElementById("auxSpouseCount").value, 10) || 0));
-      const children = Math.max(0, Math.min(6, parseInt(document.getElementById("auxChildCount").value, 10) || 0));
-      const auxMonths = parseInt(document.getElementById("auxClaimMonths").value, 10) || fraMonths;
-      const mode = document.getElementById("fmaxMode").value;
-
-      const fmax = enabled ? calcFamilyMax(pia, mode) : 0;
-      const auxFactor = calcFactor(Math.min(auxMonths, fraMonths), fraMonths);
-      const rawAuxPerPerson = enabled ? truncDime(pia * 0.5 * Math.min(1, auxFactor)) : 0;
-      const rawAuxTotal = (spouses + children) * rawAuxPerPerson;
-      const maxAuxPool = enabled ? Math.max(0, truncDime(fmax - pia)) : 0;
-      const payableAux = enabled ? Math.min(rawAuxTotal, maxAuxPool) : 0;
-      const householdTotal = truncDime(pia + payableAux);
-
-      const capFactor = rawAuxTotal > 0 ? Math.min(1, payableAux / rawAuxTotal) : 1;
-      const capFactorPct = (capFactor * 100).toFixed(1) + "%";
-
-      document.getElementById("auxKpis").innerHTML = `
-        <div class="kpi"><div class="note">Family Max (FMAX)</div><div class="val">${enabled ? "$" + fmax.toFixed(2) : "Off"}</div></div>
-        <div class="kpi"><div class="note">Aux Pool Above PIA</div><div class="val">${enabled ? "$" + maxAuxPool.toFixed(2) : "Off"}</div></div>
-        <div class="kpi"><div class="note">Payable Aux Total</div><div class="val">${enabled ? "$" + payableAux.toFixed(2) : "Off"}</div></div>
-        <div class="kpi"><div class="note">PIA + Aux Preview</div><div class="val">$${householdTotal.toFixed(2)}</div></div>
-      `;
-
-      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      setText("auxPool", "$" + maxAuxPool.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-      setText("auxGross", "$" + rawAuxTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-      setText("auxCapFactor", capFactorPct);
-      setText("auxPayable", "$" + payableAux.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-      setText("auxTotalCombined", "$" + householdTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-    }
-
     
-    function switchTab(tabId) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === tabId));
-    }
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
-    document.getElementById("addYearBtn").addEventListener("click", () => {
-      const by = parseInt(document.getElementById("birthYear").value, 10) || 1964;
-      earningsRows.push({ year: by + 18, earnings: 0 });
-      renderEarningsTable();
-      renderPia();
-    });
-
-    document.getElementById("addNextYearBtn").addEventListener("click", () => {
-      const lastYear = earningsRows.length ? Math.max(...earningsRows.map(r => r.year)) : 2026;
-      const lastEarn = earningsRows.length ? earningsRows[earningsRows.length - 1].earnings : 0;
-      earningsRows.push({ year: lastYear + 1, earnings: lastEarn });
-      renderEarningsTable();
-      renderPia();
-    });
-
-    document.getElementById("applyQuickPasteBtn").addEventListener("click", () => {
-      const raw = document.getElementById("quickEarningsInput").value || "";
-      const nums = raw.split(",").map(s => parseFloat(s.trim())).filter(n => !Number.isNaN(n) && n >= 0);
-      if (!nums.length) return;
-      const startYear = 2027 - nums.length;
-      earningsRows = nums.map((earnings, i) => ({ year: startYear + i, earnings }));
-      renderEarningsTable();
-      renderPia();
-    });
-
-    document.getElementById("loadSampleBtn").addEventListener("click", () => {
-      earningsRows = Array.from({ length: 35 }, (_, i) => ({
-        year: 1992 + i,
-        earnings: Math.round(28000 + i * 2100)
-      }));
-      renderEarningsTable();
-      renderPia();
-    });
-
-    document.getElementById("clearRowsBtn").addEventListener("click", () => {
-      earningsRows = [];
-      renderEarningsTable();
-      renderPia();
-    });
-
-    document.getElementById("sendPiaToOptBtn").addEventListener("click", () => {
-      document.getElementById("piaA").value = Math.round(latestCalculatedPia);
-      runOptimizer();
-      switchTab("tab-opt");
-    });
-    document.getElementById("applyParityBtn").addEventListener("click", applyParityPreset);
-    document.getElementById("runOptBtn").addEventListener("click", runOptimizer);
-    ["birthYear", "claimAgeMonths", "eligibilityYear", "applyPost62Cola", "indexingYear", "childCareDropouts", "auxEnabled", "auxSpouseCount", "auxChildCount", "auxClaimMonths", "fmaxMode"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderPia);
-      document.getElementById(id).addEventListener("change", renderPia);
-    });
-
-    renderEarningsTable();
-    ["survClaimAge", "deceasedClaimMonths", "survCategory", "survSequence", "piaA", "piaB"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderSurvivor);
-      document.getElementById(id).addEventListener("change", renderSurvivor);
-    });
-
-    ["aetTaxYear", "graceYearPostMonths", "graceYearMonths", "optGraceYear", "optFraTierAet"].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) { el.addEventListener("input", runOptimizer); el.addEventListener("change", runOptimizer); }
-    });
-    renderPia();
-    runOptimizer();
-    renderSurvivor();
-
-    const BEND_POINTS_V33 = {
-      2027: [1340, 8077], 2026: [1286, 7749], 2025: [1226, 7391], 2024: [1174, 7078],
-      2023: [1115, 6721], 2022: [1024, 6172], 2021: [996, 6002],  2020: [960, 5785]
-    };
-    const TAX_MAX_V33 = {
-      2020: 137700, 2021: 142800, 2022: 147000, 2023: 160200,
-      2024: 168600, 2025: 176100, 2026: 184500, 2027: 192300
-    };
-    function getTaxMaxForYear(yr) { return TAX_MAX_V33[yr] || 192300; }
-
-    function populateOnsetSelect() {
-      const sel = document.getElementById("onsetYear");
-      sel.innerHTML = Object.keys(BEND_POINTS_V33).sort((a,b) => b - a).map(yr => {
-        const [b1, b2] = BEND_POINTS_V33[yr];
-        return `<option value="${yr}">${yr} ($${b1.toLocaleString()} &amp; $${b2.toLocaleString()} Bend Points)</option>`;
-      }).join("");
-      sel.value = "2026";
-    }
-
-    function renderEarningsTable() {
-      const by = parseInt(document.getElementById("birthYear").value, 10) || 1964;
-      const cm = parseInt(document.getElementById("claimAgeMonths").value, 10) || 804;
-      const eligYear = parseInt(document.getElementById("onsetYear").value, 10) || 2026;
-      const colaVal = document.getElementById("colaMode").value;
-      const colaMode = colaVal === "without" ? "none" : "cola2026";
-      const idxYear = parseInt(document.getElementById("indexingYear").value, 10) || (eligYear - 2);
-      const dropouts = parseInt(document.getElementById("childCareDropout").value, 10) || 0;
-      const freezeYrs = Math.max(0, Math.min(15, parseInt(document.getElementById("ssdiFreezeYears")?.value, 10) || 0));
-      const effectiveDropouts = Math.min(15, dropouts + freezeYrs);
-      const res = calcPiaFromRows(by, cm, earningsRows, eligYear, colaMode, idxYear, effectiveDropouts);
-
-      const container = document.getElementById("earnings-rows");
-      container.innerHTML = earningsRows.map((row, idx) => {
-        const audit = res.auditRows.find(a => a.yr === row.year) || { capped: row.earnings, idxEarnings: row.earnings, used: false };
-        return `
-          <div class="earnings-row ${audit.used ? "comp-year" : ""}">
-            <input type="number" class="row-year" data-idx="${idx}" value="${row.year}" min="1951" max="2027" />
-            <input type="number" class="row-earnings" data-idx="${idx}" value="${row.earnings}" min="0" step="500" />
-            <div style="text-align:center;"><span class="comp-badge ${audit.used ? "is-comp" : "not-comp"}">${audit.used ? "N Yr (Used)" : "Excluded"}</span></div>
-            <div class="num-cell capped-cell">$${Math.round(audit.capped).toLocaleString()}</div>
-            <div class="num-cell">$${Math.round(audit.idxEarnings).toLocaleString()}</div>
-            <button type="button" class="btn-danger del-row-btn" data-idx="${idx}">×</button>
-          </div>
-        `;
-      }).join("");
-
-      container.querySelectorAll(".row-year").forEach(inp => inp.addEventListener("input", e => {
-        earningsRows[parseInt(e.target.dataset.idx, 10)].year = parseInt(e.target.value, 10) || 2020;
-        renderPia();
-      }));
-      container.querySelectorAll(".row-earnings").forEach(inp => inp.addEventListener("input", e => {
-        earningsRows[parseInt(e.target.dataset.idx, 10)].earnings = parseFloat(e.target.value) || 0;
-        renderPia();
-      }));
-      container.querySelectorAll(".del-row-btn").forEach(btn => btn.addEventListener("click", e => {
-        earningsRows.splice(parseInt(e.target.dataset.idx, 10), 1);
-        renderPia();
-      }));
-    }
-
-    function renderPia() {
-      const by = parseInt(document.getElementById("birthYear").value, 10) || 1964;
-      const cm = parseInt(document.getElementById("claimAgeMonths").value, 10) || 804;
-      const eligYear = parseInt(document.getElementById("onsetYear").value, 10) || 2026;
-      const colaVal = document.getElementById("colaMode").value;
-      const colaMode = colaVal === "without" ? "none" : "cola2026";
-      const idxYear = parseInt(document.getElementById("indexingYear").value, 10) || (eligYear - 2);
-      const dropouts = parseInt(document.getElementById("childCareDropout").value, 10) || 0;
-      const res = calcPiaFromRows(by, cm, earningsRows, eligYear, colaMode, idxYear, dropouts);
-      latestCalculatedPia = res.pia;
-
-      document.getElementById("outFinal").textContent = "$" + res.pia.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById("outSub").textContent = `Base PIA: $${res.basePia.toFixed(2)} • AIME: $${res.aime.toLocaleString()} • Comp Yrs: ${res.compYears}`;
-      document.getElementById("tblYears").textContent = `${res.compYears} comp yrs (${res.dropouts} child-care dropout)`;
-      document.getElementById("tblAime").textContent = "$" + res.aime.toLocaleString();
-      document.getElementById("tblBp1Label").textContent = `90% of First Bend Point ($${res.b1.toLocaleString()})`;
-      document.getElementById("tblBp1").textContent = "$" + res.part1.toFixed(2);
-      document.getElementById("tblBp2Label").textContent = `32% Between $${res.b1.toLocaleString()} and $${res.b2.toLocaleString()}`;
-      document.getElementById("tblBp2").textContent = "$" + res.part2.toFixed(2);
-      document.getElementById("tblBp3Label").textContent = `15% Over $${res.b2.toLocaleString()}`;
-      document.getElementById("tblBp3").textContent = "$" + res.part3.toFixed(2);
-      document.getElementById("tblBasePia").textContent = "$" + res.basePia.toFixed(2);
-      document.getElementById("tblCola").textContent = res.colaMult.toFixed(4) + "x";
-      const freezeEl = document.getElementById("tblFreeze");
-      if (freezeEl) freezeEl.textContent = `${freezeYrs} yrs`;
-      const ssdiFmaxEl = document.getElementById("tblSsdiFmax");
-      if (ssdiFmaxEl) {
-        const cap85 = truncDime(res.aime * 0.85);
-        const cap150 = truncDime(res.pia * 1.5);
-        ssdiFmaxEl.textContent = "$" + Math.min(cap85, cap150).toFixed(2);
+      function populateOnsetYears() {
+        var sel = $("onsetYear");
+        if (!sel) return;
+        sel.innerHTML = "";
+        Object.keys(BEND_POINTS).sort(function (a, b) { return Number(b) - Number(a); }).forEach(function (yr) {
+          var opt = document.createElement("option");
+          opt.value = yr;
+          opt.textContent = yr + " ($" + BEND_POINTS[yr][0].toLocaleString() + " & $" + BEND_POINTS[yr][1].toLocaleString() + " Bend Points)";
+          sel.appendChild(opt);
+        });
+        sel.value = "2026";
+        if ($("indexingYear")) $("indexingYear").value = "2024";
       }
-      document.getElementById("tblFinal").textContent = "$" + res.pia.toFixed(2);
 
-      const warn = document.getElementById("piaWarnings");
-      if (res.dupYears > 0 || res.zeroYearsIn35 > 0) {
-        warn.classList.remove("hidden");
-        warn.textContent = [
-          res.dupYears > 0 ? `Duplicate years: ${res.dupYears}` : "",
-          res.zeroYearsIn35 > 0 ? `${res.zeroYearsIn35} zero-earnings year(s) in ${res.compYears}-year AIME` : ""
-        ].filter(Boolean).join(" • ");
+      function addYearRow(year, raw) {
+        var container = $("earnings-rows");
+        if (!container) return;
+        var nextYear = year;
+        if (nextYear === undefined || nextYear === "" || isNaN(Number(nextYear))) {
+          var existingYears = Array.prototype.slice.call(container.querySelectorAll(".field-year"))
+            .map(function (el) { return parseInt(el.value, 10); })
+            .filter(function (n) { return !isNaN(n); });
+          nextYear = existingYears.length ? Math.max.apply(null, existingYears) + 1 : 2024;
+        }
+        var row = document.createElement("div");
+        row.className = "earnings-row";
+        var yearInput = document.createElement("input");
+        yearInput.type = "number"; yearInput.className = "field-year"; yearInput.min = "1951"; yearInput.max = "2027";
+        yearInput.value = String(nextYear); yearInput.addEventListener("input", calcPIA);
+        var rawInput = document.createElement("input");
+        rawInput.type = "number"; rawInput.className = "field-earnings"; rawInput.min = "0"; rawInput.step = "1";
+        rawInput.value = (raw === undefined || raw === null) ? "" : String(raw); rawInput.addEventListener("input", calcPIA);
+        var compCell = document.createElement("div"); compCell.className = "comp-cell";
+        var compBadge = document.createElement("span"); compBadge.className = "comp-badge not-comp"; compBadge.textContent = "—";
+        compCell.appendChild(compBadge);
+        var cappedCell = document.createElement("div"); cappedCell.className = "num-cell capped-cell"; cappedCell.textContent = "$0";
+        var indexedCell = document.createElement("div"); indexedCell.className = "num-cell indexed-cell"; indexedCell.innerHTML = "<strong>$0</strong>";
+        var removeBtn = document.createElement("button"); removeBtn.type = "button"; removeBtn.className = "btn-remove"; removeBtn.innerHTML = "&times;";
+        removeBtn.addEventListener("click", function () { row.remove(); calcPIA(); });
+        row.appendChild(yearInput); row.appendChild(rawInput); row.appendChild(compCell);
+        row.appendChild(cappedCell); row.appendChild(indexedCell); row.appendChild(removeBtn);
+        container.appendChild(row);
+      }
+
+      function clearYearRows() { var c = $("earnings-rows"); if (c) c.innerHTML = ""; calcPIA(); }
+
+      function autofillYears() {
+        var birthYear = parseInt($("birthYear").value, 10);
+        var onsetYear = parseInt($("onsetYear").value, 10);
+        if (!birthYear || !onsetYear || onsetYear <= birthYear + 15) return;
+        var container = $("earnings-rows");
+        var existing = {};
+        Array.prototype.forEach.call(container.querySelectorAll(".earnings-row"), function (r) {
+          var y = parseInt(r.querySelector(".field-year").value, 10);
+          if (y) existing[y] = r.querySelector(".field-earnings").value;
+        });
+        container.innerHTML = "";
+        for (var y = Math.max(1951, birthYear + 22); y <= Math.min(2027, onsetYear - 1); y++) {
+          addYearRow(y, existing[y] !== undefined ? existing[y] : "");
+        }
+        calcPIA();
+      }
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        var isFull = mode === "full";
+        if ($("tab-full")) $("tab-full").classList.toggle("active", isFull);
+        if ($("tab-quick")) $("tab-quick").classList.toggle("active", !isFull);
+        if ($("fullEarningsCard")) $("fullEarningsCard").classList.toggle("hidden", !isFull);
+        if ($("quickAimeWrap")) $("quickAimeWrap").classList.toggle("hidden", isFull);
+        calcPIA();
+      }
+
+      function calcPIA() {
+        var onsetYear = parseInt($("onsetYear").value, 10) || 2026;
+        var indexingYear = parseInt($("indexingYear").value, 10) || (onsetYear - 2);
+        var colaMode = $("colaMode") ? $("colaMode").value : "with";
+        var bpPair = BEND_POINTS[onsetYear] || BEND_POINTS[2026];
+        var bp1 = bpPair[0], bp2 = bpPair[1];
+
+        var aime = 0, yearsText = "—";
+        if (mode === "quick") {
+          aime = Math.max(0, Math.floor(parseFloat($("manualAime").value) || 0));
+        } else {
+          var birthYear = parseInt($("birthYear").value, 10) || 1984;
+          var childCare = Math.min(3, Math.max(0, parseInt($("childCareDropout").value, 10) || 0));
+          var elapsedYears = Math.max(2, (onsetYear - 1) - (birthYear + 21));
+          var regDropout = Math.min(5, Math.floor(elapsedYears / 5));
+          var totalDropout = Math.min(Math.max(0, elapsedYears - 2), regDropout + childCare);
+          var compYears = Math.max(2, elapsedYears - totalDropout);
+
+          var rowEntries = [];
+          Array.prototype.forEach.call(document.querySelectorAll("#earnings-rows .earnings-row"), function (row, idx) {
+            var y = parseInt(row.querySelector(".field-year").value, 10);
+            var raw = Math.max(0, parseFloat(row.querySelector(".field-earnings").value) || 0);
+            var cappedCell = row.querySelector(".capped-cell"), indexedCell = row.querySelector(".indexed-cell");
+            if (!y) { cappedCell.textContent = "—"; indexedCell.innerHTML = "<strong>—</strong>"; rowEntries.push({ row: row, idx: idx, valid: false, indexed: 0 }); return; }
+            var cap = TAX_MAX[y] !== undefined ? TAX_MAX[y] : Infinity;
+            var capped = Math.min(raw, cap);
+            var indexed = (y < indexingYear && AWI[y] && AWI[indexingYear]) ? capped * (AWI[indexingYear] / AWI[y]) : capped;
+            cappedCell.textContent = "$" + Math.round(capped).toLocaleString();
+            indexedCell.innerHTML = "<strong>Indexed: $" + Math.round(indexed).toLocaleString() + "</strong>";
+            rowEntries.push({ row: row, idx: idx, valid: true, indexed: indexed });
+          });
+
+          var ranked = rowEntries.filter(function (i) { return i.valid; }).sort(function (a, b) { return b.indexed - a.indexed; });
+          var compSet = {}, sumTop = 0;
+          for (var i = 0; i < compYears; i++) {
+            var entry = ranked[i];
+            sumTop += entry ? entry.indexed : 0;
+            if (entry) compSet[entry.idx] = true;
+          }
+          rowEntries.forEach(function (entry) {
+            var badge = entry.row.querySelector(".comp-badge");
+            if (!badge) return;
+            if (!entry.valid) { badge.className = "comp-badge not-comp"; badge.textContent = "—"; entry.row.classList.remove("comp-year"); return; }
+            var inComp = !!compSet[entry.idx];
+            badge.className = "comp-badge " + (inComp ? "is-comp" : "not-comp");
+            badge.textContent = inComp ? "N Yr (Used)" : "Excluded";
+            entry.row.classList.toggle("comp-year", inComp);
+          });
+          aime = Math.floor(sumTop / (compYears * 12));
+          yearsText = elapsedYears + " elapsed / " + totalDropout + " dropout / " + compYears + " comp yrs";
+        }
+
+        var part1 = Math.min(aime, bp1) * 0.90;
+        var part2 = Math.max(0, Math.min(aime, bp2) - bp1) * 0.32;
+        var part3 = Math.max(0, aime - bp2) * 0.15;
+        var basePia = truncDime(part1 + part2 + part3);
+        var baseMfb = Math.max(basePia, Math.min(basePia * 1.5, Math.max(basePia, truncDime(aime * 0.85))));
+
+        var colaMult = 1;
+        if (colaMode === "with") {
+          for (var y = onsetYear; y <= 2026; y++) { if (COLAS[y]) colaMult *= (1 + COLAS[y]); }
+        }
+        var appliedPia = truncDime(basePia * colaMult);
+        var mfb = truncDime(baseMfb * colaMult);
+        var finalCheck = Math.floor(appliedPia);
+
+        $("outLabel").textContent = colaMode === "without" ? "Estimated Base Disability Benefit (Without COLA)" : "Estimated 2027 Monthly Disability Check (With COLA)";
+        $("outFinal").textContent = fmt(finalCheck);
+        $("outSub").textContent = (colaMode === "without" ? "Un-COLA'd Base Benefit (PIA): " : "Base Benefit (PIA): ") + fmt(basePia) + " • AIME: $" + aime.toLocaleString() + " • Family Maximum: " + fmt(mfb);
+
+        $("tblYears").textContent = yearsText;
+        $("tblAime").textContent = "$" + aime.toLocaleString();
+        $("tblBp1Label").textContent = "90% of First Formula Bracket ($" + bp1.toLocaleString() + ")";
+        $("tblBp1").textContent = fmt(part1);
+        $("tblBp2Label").textContent = "32% Between $" + bp1.toLocaleString() + " and $" + bp2.toLocaleString();
+        $("tblBp2").textContent = fmt(part2);
+        $("tblBp3Label").textContent = "15% Over $" + bp2.toLocaleString();
+        $("tblBp3").textContent = fmt(part3);
+        $("tblBasePia").textContent = fmt(basePia);
+        $("tblCola").textContent = colaMode === "without" ? "1.0000x (Off)" : colaMult.toFixed(4) + "x (+" + ((colaMult - 1) * 100).toFixed(1) + "%)";
+        $("tblFinal").textContent = fmt(finalCheck);
+
+        var spouses = Math.max(0, parseInt($("auxSpouses").value, 10) || 0);
+        var children = Math.max(0, parseInt($("auxChildren").value, 10) || 0);
+        var divorced = Math.max(0, parseInt($("divorcedSpouses").value, 10) || 0);
+        var spouseOwn = Math.max(0, parseFloat($("spouseOwnBenefit").value) || 0);
+        var spouseFactor = parseFloat($("spouseFactor").value) || 1;
+
+        var familyPool = Math.max(0, mfb - finalCheck);
+        var grossAux = (spouses * appliedPia * 0.5 * spouseFactor) + (children * appliedPia * 0.5);
+        var capFactor = (grossAux > familyPool && grossAux > 0) ? (familyPool / grossAux) : 1;
+        var payableAux = children * Math.floor(appliedPia * 0.5 * capFactor);
+        if (spouses > 0) {
+          var cappedSpouse = Math.floor(appliedPia * 0.5 * spouseFactor * capFactor);
+          payableAux += Math.max(0, cappedSpouse - spouseOwn);
+        }
+        var divorcedPayable = divorced * Math.floor(appliedPia * 0.5 * spouseFactor);
+
+        $("auxPool").textContent = fmt(familyPool);
+        $("auxGross").textContent = fmt(grossAux);
+        $("auxFactor").textContent = (capFactor * 100).toFixed(1) + "%";
+        $("auxPayable").textContent = fmt(payableAux + divorcedPayable);
+        $("auxTotalHh").textContent = fmt(finalCheck + payableAux);
+        latestPiaForOpt = finalCheck;
+      }
+
+      function applyParityPreset() {
+        ["optTrustCut", "optFlatTax", "optIrmaa", "optExtraCaps"].forEach(function (id) {
+          var el = $(id); if (el) el.checked = false;
+        });
+        if ($("realDiscount")) $("realDiscount").value = "1.0";
+        if ($("parityStatus")) $("parityStatus").textContent = "Mode: Standard Assumptions (1.0% inflation-adjusted rate, stress tests OFF)";
+        runOptimizer();
+      }
+
+      function switchMainTab(tabId) {
+        Array.prototype.forEach.call(document.querySelectorAll("nav [data-tab]"), function (b) {
+          b.classList.toggle("active", b.getAttribute("data-tab") === tabId);
+        });
+        Array.prototype.forEach.call(document.querySelectorAll(".tab-panel"), function (p) {
+          p.classList.toggle("active", p.id === tabId);
+        });
+        if (tabId === "tab-opt") { runOptimizer(); renderSurvivor(); }
+      }
+
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest("button") : null;
+        if (!btn) return;
+        if (btn.id === "btnAddYear") { addYearRow(); calcPIA(); }
+        else if (btn.id === "btnClearYears") { clearYearRows(); }
+        else if (btn.id === "btnAutofill") { autofillYears(); }
+        else if (btn.id === "tab-full") { setMode("full"); }
+        else if (btn.id === "tab-quick") { setMode("quick"); }
+        else if (btn.id === "applyParityBtn") { applyParityPreset(); }
+        else if (btn.hasAttribute("data-tab")) { switchMainTab(btn.getAttribute("data-tab")); }
+      });
+
+      function init() {
+        populateOnsetYears();
+        if ($("onsetYear")) {
+          $("onsetYear").addEventListener("change", function () {
+            if (!indexingYearTouched && $("indexingYear")) {
+              $("indexingYear").value = String((parseInt($("onsetYear").value, 10) || 2026) - 2);
+            }
+            calcPIA();
+          });
+        }
+        if ($("indexingYear")) {
+          $("indexingYear").addEventListener("input", function () { indexingYearTouched = true; calcPIA(); });
+        }
+        ["manualAime", "birthYear", "childCareDropout", "colaMode", "auxSpouses", "auxChildren", "divorcedSpouses", "spouseOwnBenefit", "spouseFactor"]
+          .forEach(function (id) {
+            var el = $(id);
+            if (!el) return;
+            el.addEventListener("input", calcPIA);
+            el.addEventListener("change", calcPIA);
+          });
+
+        ["piaA", "piaB", "lifeA", "lifeB", "realDiscount", "retEarnings", "aetTaxYear",
+         "graceYearPostMonths", "graceYearMonths", "optGraceYear", "optFraTierAet",
+         "optTrustCut", "optFlatTax", "optIrmaa", "optExtraCaps", "optAeroMode",
+         "survClaimAge", "deceasedClaimMonths", "survCategory", "survSequence"].forEach(function (id) {
+          var el = $(id);
+          if (!el) return;
+          el.addEventListener("input", function () { runOptimizer(); renderSurvivor(); });
+          el.addEventListener("change", function () { runOptimizer(); renderSurvivor(); });
+        });
+        if ($("runOptBtn")) $("runOptBtn").addEventListener("click", runOptimizer);
+
+        [[2018, 42000], [2019, 45500], [2020, 48000], [2021, 51000], [2022, 39500], [2023, 44000], [2024, 46200], [2025, 49000]]
+          .forEach(function (pair) { addYearRow(pair[0], pair[1]); });
+        setMode("full");
+        runOptimizer();
+        renderSurvivor();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
       } else {
-        warn.classList.add("hidden");
+        init();
       }
-
-      renderEarningsTable();
-      renderAuxAndFmax(res.pia, res.fraMonths);
-      renderSurvivor();
-    }
-
-    function setPiaMode(m) {
-      const isFull = m === "full";
-      document.getElementById("tab-full").classList.toggle("active", isFull);
-      document.getElementById("tab-quick").classList.toggle("active", !isFull);
-      document.getElementById("fullEarningsCard").classList.toggle("hidden", !isFull);
-      document.getElementById("quickAimeWrap").classList.toggle("hidden", isFull);
-    }
-    document.getElementById("tab-full").addEventListener("click", () => setPiaMode("full"));
-    document.getElementById("tab-quick").addEventListener("click", () => setPiaMode("quick"));
-
-    ["onsetYear", "colaMode", "ssdiFreezeYears", "ssdiInsuredCheck", "birthYear", "childCareDropout", "indexingYear", "claimAgeMonths", "auxEnabled", "auxSpouseCount", "auxChildCount", "auxClaimMonths", "fmaxMode"].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) { el.addEventListener("input", renderPia); el.addEventListener("change", renderPia); }
-    });
-    populateOnsetSelect();
-    renderPia();
-
+    })();
   </script>
 </body>
 </html>
