@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Social Security PIA &amp; Claiming Optimizer v33</title>
+  <title>Social Security PIA &amp; Claiming Optimizer</title>
   <style>
     :root {
       --primary: #1e3a8a;
@@ -488,7 +488,7 @@
 <body>
   <header>
     <h1>Social Security PIA &amp; Claiming Optimizer</h1>
-    <p>Consistent Light-Card PIA Ledger, AIME Wage Indexing, Auxiliary/FMAX &amp; Two-Stage Optimizer</p>
+    <p>Earnings history, family maximums, and spousal claiming planner</p>
     <div class="header-actions">
       <button type="button" class="btn-secondary" id="openHowToUseBtn">How to Use</button>
       <button type="button" class="btn-accent" id="applyParityBtn">Baseline Parity Preset</button>
@@ -496,8 +496,8 @@
   </header>
 
   <nav class="tabs" role="tablist">
-    <button type="button" class="tab-btn active" data-tab="tab-pia">1. PIA &amp; Earnings</button>
-    <button type="button" class="tab-btn" data-tab="tab-opt">2. Claiming Optimizer</button>
+    <button type="button" class="tab-btn active" data-tab="tab-pia">PIA &amp; Earnings</button>
+    <button type="button" class="tab-btn" data-tab="tab-opt">Claiming Optimizer</button>
   </nav>
 
   <div class="container">
@@ -668,6 +668,26 @@
           <div><label for="lifeB">Spouse B Life Expectancy</label><input type="number" id="lifeB" value="92" min="65" max="105" /></div>
           <div><label for="realDiscount">Real Discount Rate (%)</label><input type="number" id="realDiscount" value="1.0" step="0.1" /></div>
           <div><label for="retEarnings">Annual Work Earnings (RET)</label><input type="number" id="retEarnings" value="0" step="1000" /></div>
+          <div>
+            <label for="aetTaxYear">AET Threshold Year</label>
+            <select id="aetTaxYear">
+              <option value="2027" selected>2027 ($25,560 / $67,920)</option>
+              <option value="2026">2026 ($24,480 / $65,160)</option>
+            </select>
+          </div>
+          <div>
+            <label for="graceYearPostMonths">Grace-Year Post-Retirement Earnings ($)</label>
+            <input type="number" id="graceYearPostMonths" value="0" min="0" step="500" />
+            <span class="hint">Used when Grace Year is active (monthly rule).</span>
+          </div>
+          <div>
+            <label for="graceYearMonths">Non-Service Months in Grace Year</label>
+            <input type="number" id="graceYearMonths" value="6" min="0" max="12" />
+          </div>
+        </div>
+        <div class="checkbox-row" style="margin-top:0.5rem;">
+          <label><input type="checkbox" id="optGraceYear" /> Enable Grace-Year Rule (First Claim Year)</label>
+          <label><input type="checkbox" id="optFraTierAet" /> Use FRA Attainment-Year Tier (1/3 over higher limit)</label>
         </div>
         <div class="checkbox-row">
           <label><input type="checkbox" id="optTrustCut" /> Trust-Fund Cut Stress</label>
@@ -690,7 +710,7 @@
         </div>
         <table>
           <thead>
-            <tr><th>Rank</th><th>Claim A</th><th>Claim B</th><th>Switching Strategy</th><th class="num">Lifetime PV</th></tr>
+            <tr><th>Rank</th><th>Claim A</th><th>Claim B</th><th>Switching Strategy</th><th class="num">AET Withheld</th><th class="num">ARF Credit</th><th class="num">Lifetime PV</th></tr>
           </thead>
           <tbody id="optTableBody"></tbody>
         </table>
@@ -727,7 +747,7 @@
   </div>
 
   <dialog id="howToUseDialog">
-    <h2 style="margin-top:0; color:var(--primary);">How to Use v33</h2>
+    <h2 style="margin-top:0; color:var(--primary);">How to Use v36</h2>
     <ol>
       <li><strong>Page 1 (PIA &amp; Earnings):</strong> Configure onset/eligibility year, COLA mode, indexing year, and child-care dropouts; add or quick-paste earnings; review the green PIA card and Aux/FMAX preview; click <strong>Use PIA in Optimizer</strong>.</li>
       <li><strong>Page 2 (Claiming Optimizer &amp; Survivor):</strong> Click <strong>Baseline Parity Preset</strong>, run the Two-Stage Optimizer, and inspect Survivor/RIB-LIM floors.</li>
@@ -920,26 +940,54 @@
     }
 
     
-    function calcRetWithholdingFactor(retEarnings, aeroMode, claimMonthsA, fraMonthsA) {
-      const exempt = 24480;
-      if (!retEarnings || retEarnings <= exempt) return 1;
-      const excess = retEarnings - exempt;
-      const withheldAnnual = Math.min(excess * 0.5, 18000);
-      const factor = Math.max(0.2, 1 - withheldAnnual / 36000);
-      if (!aeroMode || claimMonthsA >= fraMonthsA) return factor;
-      const monthsWithheldEst = Math.min(36, Math.round((withheldAnnual / 2500) * 12));
-      const restoration = Math.min(0.12, monthsWithheldEst * (5 / 1200));
-      return Math.min(1.24, factor + restoration);
+    const AET_LIMITS = {
+      2026: { lower: 24480, monthlyLower: 2040, fraYear: 65160, monthlyFra: 5430 },
+      2027: { lower: 25560, monthlyLower: 2130, fraYear: 67920, monthlyFra: 5660 }
+    };
+
+    function calcAetForYear(ageNow, claimAge, fraAge, cfg) {
+      if (ageNow < claimAge || ageNow >= fraAge) {
+        return { withheldAnnual: 0, monthsWithheld: 0, ruleUsed: "Exempt (At/Post FRA)" };
+      }
+      const limits = AET_LIMITS[cfg.aetTaxYear] || AET_LIMITS[2027];
+      const monthlyBenefit = Math.max(1, cfg.piaA * calcFactor(claimAge * 12, fraAge * 12));
+      const annualBenefit = monthlyBenefit * 12;
+      const isFraYear = Math.floor(fraAge) === ageNow;
+      const isFirstClaimYear = ageNow === claimAge;
+
+      if (cfg.graceYear && isFirstClaimYear) {
+        const monthlyCap = isFraYear ? limits.monthlyFra : limits.monthlyLower;
+        const avgPostMonthly = (cfg.graceYearPostMonths || 0) / Math.max(1, 12 - (cfg.graceYearMonths || 6));
+        if (avgPostMonthly <= monthlyCap) {
+          return { withheldAnnual: 0, monthsWithheld: 0, ruleUsed: "Grace Year (Waived)" };
+        }
+        const excessPost = Math.max(0, (cfg.graceYearPostMonths || 0) - monthlyCap * Math.max(1, 12 - (cfg.graceYearMonths || 6)));
+        const withheldAnnual = Math.min(annualBenefit, excessPost * (isFraYear ? (1 / 3) : 0.5));
+        const monthsWithheld = Math.min(12, Math.round(withheldAnnual / monthlyBenefit));
+        return { withheldAnnual, monthsWithheld, ruleUsed: isFraYear ? "Grace Year (FRA 1/3)" : "Grace Year (1/2)" };
+      }
+
+      if (cfg.fraTierAet && isFraYear) {
+        const excess = Math.max(0, (cfg.retEarnings || 0) - limits.fraYear);
+        const withheldAnnual = Math.min(annualBenefit, excess / 3);
+        const monthsWithheld = Math.min(12, Math.round(withheldAnnual / monthlyBenefit));
+        return { withheldAnnual, monthsWithheld, ruleUsed: "FRA-Year Tier (1/3)" };
+      }
+
+      const excess = Math.max(0, (cfg.retEarnings || 0) - limits.lower);
+      const withheldAnnual = Math.min(annualBenefit, excess * 0.5);
+      const monthsWithheld = Math.min(12, Math.round(withheldAnnual / monthlyBenefit));
+      return { withheldAnnual, monthsWithheld, ruleUsed: "Standard AET (1/2)" };
     }
 
     function evalStrategy(ageA, ageB, switchMode, cfg) {
       const fraA = getFraMonths(cfg.birthYear);
       const fraB = getFraMonths(cfg.birthYear);
+      const fraAgeA = fraA / 12;
       const mA = ageA * 12;
       const mB = ageB * 12;
       const fA = calcFactor(mA, fraA);
       const fB = calcFactor(mB, fraB);
-      const retFactorA = calcRetWithholdingFactor(cfg.retEarnings, cfg.aeroMode, mA, fraA);
 
       let haircut = 1;
       if (cfg.trustCut) haircut *= 0.83;
@@ -950,6 +998,10 @@
       const r = Math.max(0, cfg.realDiscount / 100);
       const years = Math.max(cfg.lifeA, cfg.lifeB) - 62;
       let pv = 0;
+      let totalWithheld = 0;
+      let totalMonthsWithheld = 0;
+      let arfCredit = 0;
+      const rulesSeen = new Set();
 
       for (let y = 0; y < years; y++) {
         const ageNow = 62 + y;
@@ -957,8 +1009,24 @@
         const aliveB = ageNow <= cfg.lifeB;
         if (!aliveA && !aliveB) break;
 
-        let compA = aliveA && ageNow >= ageA ? truncBenefitComponent(cfg.piaA * fA * retFactorA) : 0;
+        let compA = aliveA && ageNow >= ageA ? truncBenefitComponent(cfg.piaA * fA) : 0;
         let compB = aliveB && ageNow >= ageB ? truncBenefitComponent(cfg.piaB * fB) : 0;
+
+        let withheldAnnualA = 0;
+        if (aliveA && ageNow >= ageA) {
+          const aet = calcAetForYear(ageNow, ageA, fraAgeA, cfg);
+          withheldAnnualA = Math.min(compA * 12, aet.withheldAnnual);
+          totalWithheld += withheldAnnualA;
+          totalMonthsWithheld += aet.monthsWithheld;
+          rulesSeen.add(aet.ruleUsed);
+        }
+
+        if (aliveA && ageNow >= fraAgeA && cfg.aeroMode && totalMonthsWithheld > 0) {
+          const restorationMult = Math.min(1.24, 1 + Math.min(0.12, totalMonthsWithheld * (5 / 1200)));
+          const boosted = truncBenefitComponent(compA * restorationMult);
+          arfCredit += Math.max(0, (boosted - compA) * 12);
+          compA = boosted;
+        }
 
         if (aliveA && aliveB && ageNow >= Math.max(ageA, ageB)) {
           const spousalTop = Math.max(0, truncBenefitComponent(cfg.piaA * 0.5 - compB));
@@ -973,10 +1041,15 @@
           compA = Math.max(compA, survivorFloorA);
         }
 
-        const annual = (compA + compB) * 12 * haircut;
+        const annual = Math.max(0, (compA + compB) * 12 - withheldAnnualA) * haircut;
         pv += annual / Math.pow(1 + r, y);
       }
-      return Math.round(pv);
+      return {
+        pv: Math.round(pv),
+        withheld: Math.round(totalWithheld),
+        arfCredit: Math.round(arfCredit),
+        ruleSummary: Array.from(rulesSeen).join(", ") || "None"
+      };
     }
 
     function runOptimizer() {
@@ -988,6 +1061,11 @@
         lifeB: parseInt(document.getElementById("lifeB").value, 10) || 92,
         realDiscount: parseFloat(document.getElementById("realDiscount").value) || 0,
         retEarnings: parseFloat(document.getElementById("retEarnings").value) || 0,
+        aetTaxYear: parseInt(document.getElementById("aetTaxYear").value, 10) || 2027,
+        graceYear: document.getElementById("optGraceYear").checked,
+        fraTierAet: document.getElementById("optFraTierAet").checked,
+        graceYearPostMonths: parseFloat(document.getElementById("graceYearPostMonths").value) || 0,
+        graceYearMonths: parseInt(document.getElementById("graceYearMonths").value, 10) || 6,
         trustCut: document.getElementById("optTrustCut").checked,
         flatTax: document.getElementById("optFlatTax").checked,
         irmaa: document.getElementById("optIrmaa").checked,
@@ -998,8 +1076,8 @@
       const candidates = [];
       for (let a = 62; a <= 70; a++) {
         for (let b = 62; b <= 70; b++) {
-          const pv = evalStrategy(a, b, "standard", cfg);
-          candidates.push({ a, b, mode: "standard", pv });
+          const ev = evalStrategy(a, b, "standard", cfg);
+          candidates.push({ a, b, mode: "standard", ...ev });
         }
       }
       candidates.sort((x, y) => y.pv - x.pv);
@@ -1009,7 +1087,8 @@
       const modes = ["standard", "surv_then_own", "own_then_surv"];
       for (const c of topN) {
         for (const mode of modes) {
-          refined.push({ a: c.a, b: c.b, mode, pv: evalStrategy(c.a, c.b, mode, cfg) });
+          const ev = evalStrategy(c.a, c.b, mode, cfg);
+          refined.push({ a: c.a, b: c.b, mode, ...ev });
         }
       }
       refined.sort((x, y) => y.pv - x.pv);
@@ -1019,6 +1098,7 @@
         <div class="kpi"><div class="note">Best Lifetime PV</div><div class="val">$${best.pv.toLocaleString()}</div></div>
         <div class="kpi"><div class="note">Recommended Claim Ages</div><div class="val">${best.a} / ${best.b}</div></div>
         <div class="kpi"><div class="note">Switching Strategy</div><div class="val">${SWITCH_LABELS[best.mode] || best.mode}</div></div>
+        <div class="kpi"><div class="note">AET Rule Path</div><div class="val" style="font-size:0.92rem;">${best.ruleSummary}</div></div>
       `;
 
       document.getElementById("optTableBody").innerHTML = refined.slice(0, 8).map((row, idx) => `
@@ -1027,7 +1107,9 @@
           <td>Age ${row.a}</td>
           <td>Age ${row.b}</td>
           <td>${SWITCH_LABELS[row.mode] || row.mode}</td>
-          <td>$${row.pv.toLocaleString()}</td>
+          <td class="num">$${row.pv.toLocaleString()}</td>
+          <td class="num">$${row.withheld.toLocaleString()}</td>
+          <td class="num">$${row.arfCredit.toLocaleString()}</td>
         </tr>
       `).join("");
     }
@@ -1149,6 +1231,11 @@
     ["survClaimAge", "deceasedClaimMonths", "survCategory", "survSequence", "piaA", "piaB"].forEach(id => {
       document.getElementById(id).addEventListener("input", renderSurvivor);
       document.getElementById(id).addEventListener("change", renderSurvivor);
+    });
+
+    ["aetTaxYear", "graceYearPostMonths", "graceYearMonths", "optGraceYear", "optFraTierAet"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.addEventListener("input", runOptimizer); el.addEventListener("change", runOptimizer); }
     });
     renderPia();
     runOptimizer();
