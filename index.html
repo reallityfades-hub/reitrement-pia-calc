@@ -322,6 +322,17 @@
 
   <!-- TAB 2: OPTIMIZER -->
   <div id="tab-optimizer" class="panel">
+    <div class="card">
+      <h2>Try a Sample Scenario</h2>
+      <p class="muted" style="margin-top:0;">Not sure what to type yet? Pick an example below to fill in the boxes and run a preview right away.</p>
+      <div class="btn-row" style="margin-top:8px;">
+        <button type="button" class="btn-secondary" data-preset="couple_gap">Higher Earner + Lower Earner</button>
+        <button type="button" class="btn-secondary" data-preset="dual_equal">Two Similar Earners</button>
+        <button type="button" class="btn-secondary" data-preset="working_early">Working Before Full Retirement</button>
+        <button type="button" class="btn-secondary" data-preset="divorced_ex">Divorced Ex-Spouse (15 yrs)</button>
+      </div>
+      <div id="preset-note" class="muted" style="margin-top:8px;"></div>
+    </div>
     <div class="grid">
       <div class="card">
         <h2>Spouse A</h2>
@@ -1308,6 +1319,64 @@ document.getElementById("btn-calc-tax").addEventListener("click", runTaxCalc);
   if (el) el.addEventListener("change", runTaxCalc);
 });
 runTaxCalc();
+
+const PRESETS = {
+  couple_gap: {
+    note: "Example: One spouse has a much higher benefit than the other, so spousal top-ups and survivor protection matter.",
+    a: { by: 1965, bm: 6, pia: 3200, le: 88, wages: 40000, stop: 65, suspend: false },
+    b: { by: 1968, bm: 9, pia: 1400, le: 92, wages: 0, stop: 62, suspend: false },
+    div: { status: "married", years: 20, since: 0, remarried: "no" }
+  },
+  dual_equal: {
+    note: "Example: Both spouses earned similar amounts, so each mostly collects on their own record.",
+    a: { by: 1964, bm: 3, pia: 2600, le: 87, wages: 0, stop: 62, suspend: false },
+    b: { by: 1965, bm: 7, pia: 2500, le: 90, wages: 0, stop: 62, suspend: false },
+    div: { status: "married", years: 25, since: 0, remarried: "no" }
+  },
+  working_early: {
+    note: "Example: Spouse A claims early while still working, showing how temporary withholdings can be credited back at full retirement age.",
+    a: { by: 1965, bm: 4, pia: 2800, le: 86, wages: 52000, stop: 66, suspend: false },
+    b: { by: 1966, bm: 11, pia: 1600, le: 91, wages: 18000, stop: 64, suspend: false },
+    div: { status: "married", years: 18, since: 0, remarried: "no" }
+  },
+  divorced_ex: {
+    note: "Example: Divorced after 15 years of marriage; checks the divorced-spouse eligibility note in the optional rules box.",
+    a: { by: 1963, bm: 2, pia: 3400, le: 85, wages: 0, stop: 62, suspend: false },
+    b: { by: 1966, bm: 8, pia: 1100, le: 92, wages: 0, stop: 62, suspend: false },
+    div: { status: "divorced", years: 15, since: 4, remarried: "no" }
+  }
+};
+
+document.querySelectorAll("[data-preset]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const p = PRESETS[btn.dataset.preset];
+    if (!p) return;
+    document.getElementById("a-by").value = p.a.by;
+    document.getElementById("a-bm").value = p.a.bm;
+    document.getElementById("a-pia").value = p.a.pia;
+    document.getElementById("a-le").value = p.a.le;
+    document.getElementById("a-wages").value = p.a.wages;
+    document.getElementById("a-stop").value = p.a.stop;
+    document.getElementById("a-suspend").checked = p.a.suspend;
+
+    document.getElementById("b-by").value = p.b.by;
+    document.getElementById("b-bm").value = p.b.bm;
+    document.getElementById("b-pia").value = p.b.pia;
+    document.getElementById("b-le").value = p.b.le;
+    document.getElementById("b-wages").value = p.b.wages;
+    document.getElementById("b-stop").value = p.b.stop;
+    document.getElementById("b-suspend").checked = p.b.suspend;
+
+    document.getElementById("d-status").value = p.div.status;
+    document.getElementById("d-years").value = p.div.years;
+    document.getElementById("d-since").value = p.div.since;
+    document.getElementById("d-remarried").value = p.div.remarried;
+    updateDivorceNote();
+
+    document.getElementById("preset-note").textContent = p.note;
+    document.getElementById("btn-run").click();
+  });
+});
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
