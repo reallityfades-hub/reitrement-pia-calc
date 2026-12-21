@@ -884,7 +884,46 @@
         </div>
       </div>
 
-      <div class="proj-cards">
+      <div class="card hidden" id="proj-ssdi-work-card">
+        <h2>SSDI Work Incentives &amp; Offset Check</h2>
+        <div class="grid-3">
+          <div>
+            <label for="proj-ssdi-gross-earn">Gross Monthly Earnings ($)</label>
+            <input type="number" id="proj-ssdi-gross-earn" min="0" step="25" value="0">
+          </div>
+          <div>
+            <label for="proj-ssdi-irwe">Impairment-Related Work Expenses (IRWE, $/mo)</label>
+            <input type="number" id="proj-ssdi-irwe" min="0" step="10" value="0">
+          </div>
+          <div>
+            <label for="proj-ssdi-stage">Work-Incentive Stage</label>
+            <select id="proj-ssdi-stage">
+              <option value="trial" selected>Trial Work Period (9-mo test)</option>
+              <option value="grace">Grace Period (3-mo full pay)</option>
+              <option value="extended">Extended Period (EPE pause/restart)</option>
+              <option value="sga">Post-EPE SGA Check</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:0.65rem;">
+          <div>
+            <label for="proj-ssdi-sga-thresh">Monthly SGA Threshold ($)</label>
+            <input type="number" id="proj-ssdi-sga-thresh" min="0" step="10" value="1770">
+            <span class="hint">2027 non-blind SGA default ($1,770/mo; 2026 was $1,690/mo).</span>
+          </div>
+          <div>
+            <label for="proj-ssdi-workers-comp">Workers' Comp / Public Disability ($/mo)</label>
+            <input type="number" id="proj-ssdi-workers-comp" min="0" step="25" value="0">
+          </div>
+          <div>
+            <label for="proj-ssdi-avg-ace">Average Current Earnings (ACE, $/mo, Optional)</label>
+            <input type="number" id="proj-ssdi-avg-ace" min="0" step="50" placeholder="Auto: PIA / 0.35">
+          </div>
+        </div>
+        <div class="callout" id="proj-ssdi-work-summary" style="margin-top:0.75rem;"></div>
+      </div>
+
+            <div class="proj-cards">
         <div class="proj-card c62">
           <div class="lbl" id="proj-card-1-lbl">Start at Age 62</div>
           <div class="amt" id="proj-card-62-hh">$0/mo</div>
@@ -1869,9 +1908,6 @@
     const by = parseInt($("proj-birth-year").value, 10) || 1965;
     const fraMo = getFraMonths(by);
     $("proj-fra-hint").textContent = `Full retirement age: ${Math.floor(fraMo / 12)}y ${fraMo % 12}m`;
-    if (scenario === "ssdi" && $("proj-life-exp") && horizonMode !== "custom") {
-      $("proj-life-exp").value = String(lifeExp);
-    }
 
     const pia = Math.max(0, parseFloat($("proj-pia").value) || 0);
     const curAgeEst = Math.max(18, Math.min(99, 2026 - by));
@@ -1882,6 +1918,9 @@
       if (horizonMode === "fra") lifeExp = Math.max(curAgeEst + 1, fraYears);
       else if (horizonMode === "1") lifeExp = Math.min(105, curAgeEst + 1);
       else if (horizonMode === "3") lifeExp = Math.min(105, curAgeEst + 3);
+      if ($("proj-life-exp") && horizonMode !== "custom") {
+        $("proj-life-exp").value = String(lifeExp);
+      }
     }
     const colaPct = parseFloat($("proj-cola").value) || 0;
     const discPct = parseFloat($("proj-disc").value) || 0;
@@ -1913,20 +1952,24 @@
     const ssdiGross = Math.max(0, parseFloat($("proj-ssdi-gross-earn") && $("proj-ssdi-gross-earn").value) || 0);
     const ssdiIrwe = Math.max(0, parseFloat($("proj-ssdi-irwe") && $("proj-ssdi-irwe").value) || 0);
     const ssdiStage = ($("proj-ssdi-stage") && $("proj-ssdi-stage").value) || "trial";
-    const ssdiSga = Math.max(0, parseFloat($("proj-ssdi-sga-thresh") && $("proj-ssdi-sga-thresh").value) || 1690);
+    const ssdiSga = Math.max(0, parseFloat($("proj-ssdi-sga-thresh") && $("proj-ssdi-sga-thresh").value) || 1770);
     const ssdiWc = Math.max(0, parseFloat($("proj-ssdi-workers-comp") && $("proj-ssdi-workers-comp").value) || 0);
     const ssdiAceIn = parseFloat($("proj-ssdi-avg-ace") && $("proj-ssdi-avg-ace").value);
     const ssdiAce = (!isNaN(ssdiAceIn) && ssdiAceIn > 0) ? ssdiAceIn : (pia / 0.35);
     const ssdiCountable = Math.max(0, ssdiGross - ssdiIrwe);
     const ssdiOverSga = ssdiCountable > ssdiSga;
-    let ssdiOffset = 0;
-    if (ssdiWc > 0 && ssdiAce > 0) {
-      const cap = ssdiAce * 0.80;
-      if (pia + ssdiWc > cap) ssdiOffset = Math.min(pia, (pia + ssdiWc) - cap);
-    }
-    const ssdiWorkerSgaStop = ssdiOverSga ? 0 : Math.max(0, Math.floor(pia - ssdiOffset));
+    const ssdiFamilyMax = Math.floor(Math.min(mfbMo, pia * 1.5));
+    const ssdiCombinedCap = ssdiAce > 0 ? Math.max(ssdiFamilyMax, ssdiAce * 0.80) : ssdiFamilyMax;
+    const ssdiRawSpouseAux = incSpouse ? Math.max(0, pia * 0.5 - spousePia) : 0;
+    const ssdiRawKidsAux = children * pia * 0.5;
+    const ssdiTotalGrossAux = ssdiRawSpouseAux + ssdiRawKidsAux;
+    const ssdiPreOffsetTotal = pia + ssdiTotalGrossAux;
+    const ssdiTotalOffset = ssdiWc > 0 ? Math.max(0, (ssdiPreOffsetTotal + ssdiWc) - ssdiCombinedCap) : 0;
+    const ssdiOffset = Math.min(pia, ssdiTotalOffset);
+    const ssdiAuxOffset = Math.max(0, ssdiTotalOffset - ssdiOffset);
+    const ssdiWorkerSgaStop = (ssdiStage === "extended" || ssdiStage === "sga") && ssdiOverSga ? 0 : Math.max(0, Math.floor(pia - ssdiOffset));
     const ssdiWorkerProtected = Math.max(0, Math.floor(pia - ssdiOffset));
-    const ssdiWorkerCurrent = (ssdiStage === "sga" && ssdiOverSga) ? ssdiWorkerSgaStop : ssdiWorkerProtected;
+    const ssdiWorkerCurrent = ssdiWorkerSgaStop;
 
     const startBaseAge = scenario === "survivor"
       ? (disabledWidow ? 50 : 60)
@@ -1952,9 +1995,15 @@
     $("proj-card-1-lbl").textContent = `Start at ${claimSpecs[0].label}`;
     $("proj-card-fra-lbl").textContent = `Start at ${claimSpecs[1].label}`;
     $("proj-card-3-lbl").textContent = `Start at ${claimSpecs[2].label}`;
-    $("proj-leg-1").textContent = `Start at ${claimSpecs[0].label}`;
-    $("proj-leg-2").textContent = `Start at ${claimSpecs[1].label}`;
-    $("proj-leg-3").textContent = `Start at ${claimSpecs[2].label}`;
+    if (scenario === "ssdi") {
+      $("proj-leg-1").textContent = claimSpecs[0].label;
+      $("proj-leg-2").textContent = claimSpecs[1].label;
+      $("proj-leg-3").textContent = claimSpecs[2].label;
+    } else {
+      $("proj-leg-1").textContent = `Start at ${claimSpecs[0].label}`;
+      $("proj-leg-2").textContent = `Start at ${claimSpecs[1].label}`;
+      $("proj-leg-3").textContent = `Start at ${claimSpecs[2].label}`;
+    }
     $("proj-th-a1").textContent = `${claimSpecs[0].label} Yr`;
     $("proj-th-a2").textContent = `${claimSpecs[1].label} Yr`;
     $("proj-th-a3").textContent = `${claimSpecs[2].label} Yr`;
@@ -1975,13 +2024,12 @@
         stats[s.key] = { worker: widCheck, aux: cappedKids + divAdd, kids: cappedKids, hh: widCheck + cappedKids + divAdd, ageYr: s.mo / 12 };
       } else if (scenario === "ssdi") {
         const worker = s.key === "62" ? ssdiWorkerCurrent : (s.key === "fra" ? ssdiWorkerProtected : Math.floor(pia));
-        const rawSpouseAux = incSpouse ? Math.max(0, pia * 0.5 - spousePia) : 0;
-        const rawKidsAux = children * pia * 0.5;
-        const capPool = Math.max(0, Math.min(pia * 1.5, pia / 0.35 * 0.85) - worker);
-        const totalGrossAux = rawSpouseAux + rawKidsAux;
-        const capFactor = (totalGrossAux > capPool && totalGrossAux > 0) ? (capPool / totalGrossAux) : 1;
-        const spouseAux = Math.floor(rawSpouseAux * capFactor);
-        const kidsAux = Math.floor(rawKidsAux * capFactor);
+        const workerForCap = s.key === "70" ? Math.floor(pia) : worker;
+        const wcAuxTrim = s.key === "70" ? 0 : ssdiAuxOffset;
+        const capPool = Math.max(0, ssdiFamilyMax - workerForCap);
+        const capFactor = (ssdiTotalGrossAux > capPool && ssdiTotalGrossAux > 0) ? (capPool / ssdiTotalGrossAux) : 1;
+        const spouseAux = Math.max(0, Math.floor(ssdiRawSpouseAux * capFactor - (ssdiRawKidsAux > 0 ? 0 : wcAuxTrim)));
+        const kidsAux = Math.max(0, Math.floor(ssdiRawKidsAux * capFactor - (ssdiRawKidsAux > 0 ? wcAuxTrim : 0)));
         const divAdd = divorced * Math.floor(pia * 0.5);
         const spouseCheck = incSpouse ? Math.floor(spousePia) + spouseAux : 0;
         stats[s.key] = { worker, aux: spouseCheck + kidsAux + divAdd, kids: kidsAux, hh: worker + spouseCheck + kidsAux + divAdd, ageYr: fraYears };
@@ -2029,8 +2077,12 @@
           moPay = (age >= st.ageYr ? st.worker : 0) + kidsAmt + divSurvAmt;
         } else if (scenario === "ssdi") {
           const postFraWorker = Math.floor(pia);
-          const baseWorker = age >= fraYears ? postFraWorker : st.worker;
-          moPay = baseWorker + (incSpouse ? Math.floor(spousePia) : 0) + kidsAmt;
+          const isPostFra = age >= fraYears;
+          const baseWorker = isPostFra ? postFraWorker : st.worker;
+          const loopAux = isPostFra
+            ? (incSpouse ? Math.floor(spousePia) : 0) + kidsAmt
+            : Math.max(0, st.aux - (kidsActive ? 0 : st.kids));
+          moPay = baseWorker + loopAux;
         } else {
           if (incSpouse && survStep && age > deathAge) {
             const survFloor = Math.floor(Math.max(st.worker, pia * 0.825, spousePia));
@@ -2085,7 +2137,8 @@
     window.__projChartGeom = { W, H, pL, pR, pT, pB, startBaseAge, lifeExp };
     const lastR = rows[rows.length - 1];
     if (lastR) {
-      $("proj-readout-vals").innerHTML = `Age ${lastR.age}: <strong>${claimSpecs[0].label}</strong> ${fmtMoney(lastR.c62)} · <strong>${claimSpecs[1].label}</strong> ${fmtMoney(lastR.cfra)} · <strong>${claimSpecs[2].label}</strong> ${fmtMoney(lastR.c70)}`;
+      const prefix = scenario === "ssdi" ? `SSDI through Age ${lastR.age} (handoff ${fraYears}y)` : `Age ${lastR.age}`;
+      $("proj-readout-vals").innerHTML = `${prefix}: <strong>${claimSpecs[0].label}</strong> ${fmtMoney(lastR.c62)} · <strong>${claimSpecs[1].label}</strong> ${fmtMoney(lastR.cfra)} · <strong>${claimSpecs[2].label}</strong> ${fmtMoney(lastR.c70)}`;
     }
 
     $("proj-tbody").innerHTML = rows.map(r => `
@@ -2141,7 +2194,9 @@
       hl.setAttribute("x2", px.toFixed(1));
       hl.setAttribute("opacity", "1");
     }
-    $("proj-readout-vals").innerHTML = `Age ${r.age} (${r.yr}): <strong>${specs[0].label}</strong> ${fmtMoney(r.c62)} · <strong>${specs[1].label}</strong> ${fmtMoney(r.cfra)} · <strong>${specs[2].label}</strong> ${fmtMoney(r.c70)}`;
+    const isSsdiMode = ($("proj-scenario") && $("proj-scenario").value) === "ssdi";
+    const hPrefix = isSsdiMode ? `SSDI Age ${r.age} (${r.yr})` : `Age ${r.age} (${r.yr})`;
+    $("proj-readout-vals").innerHTML = `${hPrefix}: <strong>${specs[0].label}</strong> ${fmtMoney(r.c62)} · <strong>${specs[1].label}</strong> ${fmtMoney(r.cfra)} · <strong>${specs[2].label}</strong> ${fmtMoney(r.c70)}`;
   }
   $("proj-chart").addEventListener("mousemove", (e) => inspectChartAtClientX(e.clientX));
   $("proj-chart").addEventListener("touchmove", (e) => { if (e.touches[0]) inspectChartAtClientX(e.touches[0].clientX); }, { passive: true });
@@ -2269,22 +2324,24 @@
       const gross = Math.max(0, parseFloat($("proj-ssdi-gross-earn") && $("proj-ssdi-gross-earn").value) || 0);
       const irwe = Math.max(0, parseFloat($("proj-ssdi-irwe") && $("proj-ssdi-irwe").value) || 0);
       const stage = ($("proj-ssdi-stage") && $("proj-ssdi-stage").value) || "trial";
-      const sga = Math.max(0, parseFloat($("proj-ssdi-sga-thresh") && $("proj-ssdi-sga-thresh").value) || 1690);
+      const sga = Math.max(0, parseFloat($("proj-ssdi-sga-thresh") && $("proj-ssdi-sga-thresh").value) || 1770);
       const wc = Math.max(0, parseFloat($("proj-ssdi-workers-comp") && $("proj-ssdi-workers-comp").value) || 0);
       const aceIn = parseFloat($("proj-ssdi-avg-ace") && $("proj-ssdi-avg-ace").value);
       const ace = (!isNaN(aceIn) && aceIn > 0) ? aceIn : (pia / 0.35);
       const countable = Math.max(0, gross - irwe);
       const overSga = countable > sga;
+      const mfbEst = typeof calcRetirementMFB === "function" ? calcRetirementMFB(pia, 2027) : pia * 1.5;
+      const famCap = Math.floor(Math.min(mfbEst, pia * 1.5));
+      const combCap = ace > 0 ? Math.max(famCap, ace * 0.80) : famCap;
       let offset = 0;
-      if (wc > 0 && ace > 0) {
-        const cap = ace * 0.80;
-        if (pia + wc > cap) offset = Math.min(pia, (pia + wc) - cap);
+      if (wc > 0 && combCap > 0) {
+        if (pia + wc > combCap) offset = Math.min(pia, (pia + wc) - combCap);
       }
       let status = "In your 9-month test window — your full check stays on even if earnings pass the limit.";
       if (stage === "grace") status = "In your 3-month grace period — your full check is still paid.";
       else if (stage === "extended") status = overSga ? "Over the work limit during extended coverage — check pauses for that month (can restart if pay drops)." : "Under the work limit during extended coverage — your check stays on.";
       else if (stage === "sga") status = overSga ? "Countable pay is over the work limit — check would normally stop for that month." : "Countable pay is within the work limit.";
-      const worker = (isSsdi && stage === "sga" && overSga) ? 0 : Math.max(0, Math.floor(pia - offset));
+      const worker = (isSsdi && (stage === "extended" || stage === "sga") && overSga) ? 0 : Math.max(0, Math.floor(pia - offset));
       if ($("proj-ssdi-work-summary")) {
         const wcNote = offset > 0 ? ` Workers' comp/public offset trims ~${fmtMoney(offset)}/mo.` : "";
         $("proj-ssdi-work-summary").innerHTML = `<strong>Work check estimate:</strong> Countable pay is <strong>${fmtMoney(countable)}/mo</strong> (after ${fmtMoney(irwe)}/mo disability costs). ${status}${wcNote} Estimated worker check: <strong>${fmtMoney(worker)}/mo</strong>.`;
@@ -2303,4 +2360,4 @@
 })();
 </script>
 </body>
-</html
+</html>
