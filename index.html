@@ -411,6 +411,7 @@
           <div class="kpi"><div class="lbl">Delay to Age 70</div><div class="val" id="kpi70">$0.00</div><div class="muted" id="kpi70Sub">Includes delayed-claiming boosts</div></div>
         </div>
 
+        <div class="muted" id="maxBenefitRef" style="text-align:center; margin:0.35rem 0 0.6rem; font-size:0.82rem;"><strong>2027 Max-Benefit Reference (illustrative):</strong> Age 62: ~$3,094/mo · Full age (67): ~$4,188/mo · Age 70: ~$5,358/mo — almost nobody hits these maximums.</div>
         <div class="btn-row" style="justify-content:center; margin-bottom:0.75rem;">
           <button type="button" class="btn-secondary" id="btn-send-a">Copy Check to Primary Wage Earner</button>
           <button type="button" class="btn-secondary" id="btn-send-b">Copy Check to Spouse</button>
@@ -614,8 +615,8 @@
           </div>
           <div><label>Medicare Surcharge Table</label>
             <select id="g-cms-year">
-              <option value="2026">2026 CMS Schedule</option>
-              <option value="2027" selected>2027 CMS Schedule</option>
+              <option value="2026">2026 Medicare Schedule</option>
+              <option value="2027" selected>2027 Medicare Schedule</option>
             </select>
           </div>
           <div><label>First-Year Retirement Check</label>
@@ -662,7 +663,7 @@
             <button type="button" class="help-btn" data-help="irmaa" aria-label="Explain Higher-Income Medicare Surcharge">?</button>
           </div>
           <div class="rule-item">
-            <label><input id="r-arf" type="checkbox" checked> Recalculation Boost at Full Retirement Age (ARF)</label>
+            <label><input id="r-arf" type="checkbox" checked> Recalculation Boost at Full Retirement Age (work-credit recalculation)</label>
             <button type="button" class="help-btn" data-help="arf" aria-label="Explain Recalculation Boost at Full Retirement Age">?</button>
           </div>
         </div>
@@ -1139,7 +1140,7 @@
     cut: { title: "Projected Trust Fund Shortfall Cut", desc: "Applies a flat stress-test reduction (83% of scheduled benefits) to model a potential future shortfall.", tip: "Select this if you want a conservative what-if test." },
     tax: { title: "Estimated Income Tax on Benefits", desc: "Up to 50% or 85% of benefits may be taxable depending on combined income.", tip: "Select this if you will have pension, IRA, or 401(k) income." },
     irmaa: { title: "Higher-Income Medicare Surcharge (Medicare surcharge)", desc: "Higher-income Medicare enrollees pay an extra monthly surcharge on Part B and Part D premiums.", tip: "Select this if your income is near or above Medicare surcharge brackets." },
-    arf: { title: "Recalculation Boost at full retirement age (ARF)", desc: "Checks withheld due to working before full retirement age aren't lost—Social Security recalculates your benefit upward at full retirement age as if you claimed fewer months early.", tip: "Select this if you claim before full retirement age and keep working." }
+    arf: { title: "Recalculation Boost at full retirement age (work-credit recalculation)", desc: "Checks withheld due to working before full retirement age aren't lost—Social Security recalculates your benefit upward at full retirement age as if you claimed fewer months early.", tip: "Select this if you claim before full retirement age and keep working." }
   };
   document.querySelectorAll(".help-btn").forEach(btn => {
     btn.addEventListener("click", (e) => {
@@ -1314,7 +1315,13 @@
       ? "Estimated Base Retirement Benefit at full retirement age (Without past raises)"
       : "Estimated 2027 Monthly Benefit at full retirement age (With past raises)";
     $("outFinal").textContent = fmt(appliedPia);
-    $("outSub").textContent = `Base PIA: ${fmt(basePia)} • Monthly average: $${aime.toLocaleString()} • Household cap: ${fmt(mfb)}`;
+        if ($("maxBenefitRef")) {
+      const m62 = toDime(4188 * getEarlyReductionFactor(Math.max(0, fraMo - 62 * 12)));
+      const mFra = 4188;
+      const m70 = toDime(4188 * getDrcFactor(Math.max(0, 70 * 12 - fraMo)));
+      $("maxBenefitRef").innerHTML = `<strong>2027 Max-Benefit Reference (illustrative):</strong> Age 62: ~${fmtMoney(m62)}/mo · Full age (${Math.floor(fraMo/12)}y): ~${fmtMoney(mFra)}/mo · Age 70: ~${fmtMoney(m70)}/mo — almost nobody hits these maximums.`;
+    }
+    $("outSub").textContent = `Base check (before past raises): ${fmt(basePia)} • Monthly average: $${aime.toLocaleString()} • Household cap: ${fmt(mfb)}`;
     $("kpi62").textContent = fmt(early62);
     $("kpiFra").textContent = fmt(appliedPia);
     $("kpi70").textContent = fmt(delayed70);
@@ -1945,7 +1952,7 @@
       const doubleNote = (lastColaMode === "with" && colaPct > 0 && !projManualOverride)
         ? " Note: Your estimate already includes past cost-of-living raises; setting future raises to 0% avoids stacking them again."
         : "";
-      colaCtx.innerHTML = `<strong>Sync &amp; Raise Context:</strong> ${syncLabel} · Cap brackets: <strong>${mfbYr}</strong> · Base PIA ref: <strong>${fmtMoney(lastBasePIA || pia)}</strong>.${doubleNote}`;
+      colaCtx.innerHTML = `<strong>Sync &amp; Raise Context:</strong> ${syncLabel} · Cap brackets: <strong>${mfbYr}</strong> · Base check ref: <strong>${fmtMoney(lastBasePIA || pia)}</strong>.${doubleNote}`;
     }
     const poolMo = Math.max(0, mfbMo - pia);
     $("proj-mfb-summary").textContent = `Household cap: ${fmtMoney(mfbMo)}/mo (Extra Family Pool: ${fmtMoney(poolMo)}/mo)`;
@@ -2234,7 +2241,7 @@
     try {
       const parsed = JSON.parse($("g-cms-json").value || "{}");
       customCmsSchedules = parsed;
-      $("cms-status").textContent = "Applied custom CMS schedule override.";
+      $("cms-status").textContent = "Applied custom Medicare schedule override.";
     } catch (_) {
       $("cms-status").textContent = "That pasted table didn't look like valid JSON, so the built-in Medicare surcharge table stayed active.";
     }
@@ -2249,4 +2256,4 @@
 })();
 </script>
 </body>
-</html
+</html>
