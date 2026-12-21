@@ -1065,7 +1065,7 @@
           </div>
         </details>
         <div class="btn-row" style="margin-top:0.5rem;">
-          <button class="btn" id="btn-run">Recalculate Now</button>
+          <button class="btn" id="btn-run">Run Scenario</button>
           <span class="muted" id="opt-run-status" role="status" aria-live="polite">Updated at 11:27:24 AM (manual)</span>
         </div>
       </div>
@@ -1107,7 +1107,7 @@
 
       <div class="card">
         <details id="v102-advanced-details">
-          <summary style="cursor:pointer; font-weight:600; font-size:0.98rem;">current build Accuracy Controls: Solo Mode, Exact Dates, Multi-Marriage, Survivor Sequences &amp; Validation</summary>
+          <summary style="cursor:pointer; font-weight:600; font-size:0.98rem;">More Options (Solo Mode, Exact Dates &amp; Marriage History)</summary>
           <div class="row-3" style="margin-top:0.75rem;">
             <label class="check-line"><input id="v102-solo-mode" type="checkbox"> Solo planner mode (exhaustive 62–70 &amp; survivor 60–70 search)</label>
             <div><label>Marriage Start Year (9-mo survivor guard)</label><input id="v102-marr-start" type="number" min="1950" max="2040" value="1995"></div>
@@ -3701,7 +3701,7 @@
       } finally {
         if (origRunBtn) delete origRunBtn.dataset.bypassFeedback;
         isRunningOptimizer = false;
-        if (btn) { btn.disabled = false; btn.textContent = "Recalculate Now"; }
+        if (btn) { btn.disabled = false; btn.textContent = "Run Scenario"; }
       }
     }, 0);
   }
