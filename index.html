@@ -430,7 +430,11 @@
         </table>
       </div>
 
-      <div class="card">
+            <div class="callout" id="pia-caveats">
+        <strong>Planning Caveats:</strong> IRMAA brackets/surcharges are simplified COLA-scaled approximations (not live CMS Part B/D schedules); IRS Publication 915 thresholds are statutory constants; the optimizer uses multi-pass coordinate-ascent refinement rather than full backward-induction DP.
+      </div>
+
+<div class="card">
         <h2>4. Family Checks &amp; Household Cap</h2>
         <div class="grid-3">
           <div>
@@ -566,14 +570,20 @@
           <div><label>Check Ages Every</label>
             <select id="g-step">
               <option value="smart" selected>Smart (fast &amp; exact)</option>
-              <option value="1">1 month (most thorough)</option>
+              <option value="1">1 month (exhaustive parity)</option>
               <option value="3">3 months (faster)</option>
               <option value="6">6 months (quick preview)</option>
             </select>
           </div>
-          <div><label>Value of Today's Dollars (%/yr)</label><input id="g-disc" type="number" step="0.1" value="2.0"></div>
+          <div><label>Spousal Claim Timing</label>
+            <select id="g-spousal-mode">
+              <option value="with_own" selected>Same month as own check</option>
+              <option value="opt_b">Optimize Spouse spousal-claim month</option>
+            </select>
+          </div>
         </div>
         <div class="row-3">
+          <div><label>Value of Today's Dollars (%/yr)</label><input id="g-disc" type="number" step="0.1" value="2.0"></div>
           <div><label>Projected Annual COLA (%/yr)</label><input id="g-cola" type="number" step="0.1" value="2.5"></div>
           <div><label>Show Cash-Flow Comparison vs.</label>
             <select id="g-compare">
@@ -581,7 +591,11 @@
               <option value="bothFRA">Both claim at FRA</option>
             </select>
           </div>
+        </div>
+        <div class="row-3">
           <div><label>Primary Wage Earner Annual Other Income ($)</label><input id="g-other-inc" type="number" value="0" placeholder="Pension/IRA for tax est."></div>
+          <div><label>Tax-Exempt Interest ($/yr)</label><input id="g-exempt-inc" type="number" value="0" placeholder="Muni bonds"></div>
+          <div><label>Marginal Tax Rate (%)</label><input id="g-tax-rate" type="number" min="0" max="37" value="12"></div>
         </div>
         <div class="row-3">
           <div><label>Earnings-Limit Year</label>
@@ -663,7 +677,11 @@
         </details>
       </div>
 
-      <div class="card" id="opt-results" style="display:none;">
+            <div class="callout" id="opt-caveats">
+        <strong>Planning Caveats:</strong> (1) IRMAA brackets and surcharge dollar amounts are simplified, COLA-scaled planning approximations rather than live CMS Part B/D schedules; (2) IRS Publication 915 combined-income thresholds remain statutory constants rather than inflation-indexed brackets; (3) the optimizer uses multi-pass coordinate-ascent refinement rather than full backward-induction dynamic programming over every survivor/spousal switch edge case.
+      </div>
+
+<div class="card" id="opt-results" style="display:none;">
         <h2 id="opt-results-title">Best Claiming Timing Summary</h2>
         <div class="kpi-grid" id="opt-kpis"></div>
         <h3>Top 5 Claiming Pairs (Value in Today's Dollars)</h3>
@@ -875,7 +893,11 @@
         </details>
       </div>
 
-      <div class="card">
+            <div class="callout" id="proj-caveats">
+        <strong>Planning Caveats:</strong> IRMAA brackets/surcharges are simplified COLA-scaled approximations (not live CMS Part B/D schedules); IRS Publication 915 thresholds are statutory constants; the optimizer uses multi-pass coordinate-ascent refinement rather than full backward-induction DP.
+      </div>
+
+<div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
           <h2 style="margin:0; border:none; padding:0;">Year-by-Year Totals</h2>
           <button type="button" class="btn-secondary" id="proj-compact-btn">Compact Columns</button>
@@ -907,7 +929,7 @@
     </div>
 
     <div class="disclaimer">
-      <strong>Disclaimer:</strong> This calculator is an informational tool only and may not match official Social Security Administration (SSA) computations, AnyPIA outputs, or final benefit determinations. Educational estimate based on SSA bend points (2000–2027), AWI (1951–2025), OASDI taxable maximums (1951–2027), 35-year retirement computation rules, and SSA COLA compounding.
+      <strong>Disclaimer &amp; Caveats:</strong> This calculator is an informational tool only and may not match official Social Security Administration (SSA) computations, AnyPIA outputs, or final benefit determinations. Educational estimate based on SSA bend points (2000–2027), AWI (1951–2025), OASDI taxable maximums (1951–2027), 35-year retirement computation rules, and SSA COLA compounding. <strong>Key caveats:</strong> (1) IRMAA brackets and surcharge dollar amounts are simplified, COLA-scaled planning approximations rather than live CMS Part B/D tables; (2) IRS Publication 915 combined-income thresholds remain statutory constants rather than inflation-indexed brackets; (3) the optimizer uses multi-pass coordinate-ascent refinement rather than full backward-induction dynamic programming over every survivor/spousal switch edge case.
     </div>
   </div>
 
@@ -1012,7 +1034,19 @@
   }
   function getDrcFactor(moDelayed) {
     if (moDelayed <= 0) return 1;
-    return 1 + Math.min(moDelayed, 36) * (2 / 300);
+    return 1 + moDelayed * (2 / 300);
+  }
+  function getSpousalReductionFactor(moEarly) {
+    if (moEarly <= 0) return 1;
+    const f36 = Math.min(36, moEarly);
+    const ex = Math.max(0, moEarly - 36);
+    return 1 - f36 * (25 / 3600) - ex * (5 / 1200);
+  }
+  function isDivorcedEligible(divCfg) {
+    if (!divCfg || divCfg.status !== "divorced") return false;
+    if ((divCfg.years || 0) < 10) return false;
+    if (divCfg.remarried === "under60") return false;
+    return true;
   }
   function calcRetirementMFB(pia, yr) {
     const b = MFB_BEND_RECENT[yr] || MFB_BEND_RECENT[2026];
@@ -1328,6 +1362,22 @@
     const factor = origEarly > 0 && effEarly > 0 ? getEarlyReductionFactor(effEarly) : (origDelayed > 0 ? getDrcFactor(origDelayed) : 1);
     return toDime(pia * factor);
   }
+  function getIrmaaHaircutFactor(magi, status, colaYr) {
+    const scale = Math.max(1, colaYr || 1);
+    const isSingle = status === "single" || status === "mfs_lived";
+    const t1 = (isSingle ? 109000 : 218000) * scale;
+    const t2 = (isSingle ? 137000 : 274000) * scale;
+    const t3 = (isSingle ? 171000 : 342000) * scale;
+    const t4 = (isSingle ? 205000 : 410000) * scale;
+    const t5 = (isSingle ? 500000 : 750000) * scale;
+    let surchargeAnnual = 0;
+    if (magi > t5) surchargeAnnual = isSingle ? 7800 : 15600;
+    else if (magi > t4) surchargeAnnual = isSingle ? 6500 : 13000;
+    else if (magi > t3) surchargeAnnual = isSingle ? 5200 : 10400;
+    else if (magi > t2) surchargeAnnual = isSingle ? 3600 : 7200;
+    else if (magi > t1) surchargeAnnual = isSingle ? 1400 : 2800;
+    return surchargeAnnual;
+  }
   function calcIrsTaxableSS(ssTotal, otherTaxable, taxExempt, status) {
     if (ssTotal <= 0) return { combined: 0, taxable: 0, pct: 0 };
     const halfSS = ssTotal * 0.5;
@@ -1345,7 +1395,7 @@
     return { combined, taxable, pct: (taxable / ssTotal) * 100 };
   }
 
-  function simulateCoupleMonthly(cfg, claimAOffset, claimBOffset) {
+  function simulateCoupleMonthly(cfg, claimAOffset, claimBOffset, spousalOffsetB) {
     const p = AET_PARAMS[cfg.year];
     const birthIdxA = ymToIdx(cfg.a.by, cfg.a.bm), birthIdxB = ymToIdx(cfg.b.by, cfg.b.bm);
     const fraA = getFraMonths(cfg.a.by), fraB = getFraMonths(cfg.b.by);
@@ -1363,19 +1413,30 @@
       let total = 0;
       for (let idx = claimIdx; idx < Math.min(fraIdx, stopIdx); idx += 12) {
         const yrEnd = Math.min(fraIdx, stopIdx, idx + 12);
+        const monthsActive = yrEnd - idx;
         const isFraYr = cfg.rFraYr && (fraIdx - idx) <= 12 && fraIdx > idx;
         const exempt = isFraYr ? p.aetUpper : p.aetLower;
         if (useGrace && idx === claimIdx && (wages / 12) <= (isFraYr ? p.aetUpperMo : p.aetLowerMo)) continue;
-        total += Math.min(Math.max(0, wages - exempt) / (isFraYr ? 3 : 2), moBase * (yrEnd - idx));
+        const proratedWages = monthsActive < 12 ? wages * (monthsActive / 12) : wages;
+        const proratedExempt = monthsActive < 12 ? exempt * (monthsActive / 12) : exempt;
+        total += Math.min(Math.max(0, proratedWages - proratedExempt) / (isFraYr ? 3 : 2), moBase * monthsActive);
       }
       return Math.min(-claimOff, Math.ceil(total / moBase));
     }
     const withheldA = cfg.rArf ? calcWithheld(birthIdxA, fraA, claimAOffset, cfg.a.pia, cfg.a.wages, cfg.a.stop, cfg.grace && cfg.rGrace) : 0;
     const withheldB = cfg.rArf ? calcWithheld(birthIdxB, fraB, claimBOffset, cfg.b.pia, cfg.b.wages, cfg.b.stop, cfg.grace && cfg.rGrace) : 0;
     const suspendA = cfg.a.suspend && claimAOffset <= 0, suspendB = cfg.b.suspend && claimBOffset <= 0;
-    const netFactorBase = (cfg.rCut ? Math.min(cfg.haircut, 0.83) : cfg.haircut) * (cfg.rIrmaa ? 0.96 : 1.0);
-    const actualAtDeathA = toDime(cfg.a.pia * getEarlyReductionFactor(Math.max(0, -claimAOffset - withheldA)) * (claimAOffset > 0 ? getDrcFactor(claimAOffset) : 1));
-    const actualAtDeathB = toDime(cfg.b.pia * getEarlyReductionFactor(Math.max(0, -claimBOffset - withheldB)) * (claimBOffset > 0 ? getDrcFactor(claimBOffset) : 1));
+    const suspMonthsA = suspendA ? 36 : 0, suspMonthsB = suspendB ? 36 : 0;
+    const div = cfg.div || { status: "married", years: 0, since: 0, remarried: "no" };
+    const isDivorced = div.status === "divorced";
+    const divEligible = !isDivorced || isDivorcedEligible(div);
+    const divIndependent = isDivorced && divEligible && (div.since || 0) >= 2;
+    const divSpousalAllowed = divEligible && (!isDivorced || div.remarried !== "60plus");
+    const divSurvivorAllowed = divEligible;
+    const cutFactor = cfg.rCut ? Math.min(cfg.haircut, 0.83) : cfg.haircut;
+    const netFactorBase = cutFactor;
+    const actualAtDeathA = toDime(cfg.a.pia * getEarlyReductionFactor(Math.max(0, -claimAOffset - withheldA)) * (claimAOffset > 0 ? getDrcFactor(claimAOffset + suspMonthsA) : getDrcFactor(suspMonthsA)));
+    const actualAtDeathB = toDime(cfg.b.pia * getEarlyReductionFactor(Math.max(0, -claimBOffset - withheldB)) * (claimBOffset > 0 ? getDrcFactor(claimBOffset + suspMonthsB) : getDrcFactor(suspMonthsB)));
 
     const yearly = {};
     let pv = 0;
@@ -1383,41 +1444,47 @@
       const aliveA = idx <= deathIdxA, aliveB = idx <= deathIdxB;
       const offA = idx - (birthIdxA + fraA), offB = idx - (birthIdxB + fraB);
       let payA = 0, payB = 0;
-      const isSuspA = suspendA && offA >= 0 && offA < 36, isSuspB = suspendB && offB >= 0 && offB < 36;
-      if (aliveA && idx >= claimIdxA && !isSuspA) payA = calcOwnRetirementMonthly(cfg.a.pia, claimAOffset, withheldA, offA, suspendA && offA >= 36 ? 36 : 0);
-      if (aliveB && idx >= claimIdxB && !isSuspB) payB = calcOwnRetirementMonthly(cfg.b.pia, claimBOffset, withheldB, offB, suspendB && offB >= 36 ? 36 : 0);
-      if (aliveA && aliveB && idx >= claimIdxA && idx >= claimIdxB && !isSuspA) {
+      const isSuspA = suspendA && offA >= 0 && offA < suspMonthsA, isSuspB = suspendB && offB >= 0 && offB < suspMonthsB;
+      const activeA = aliveA && idx >= claimIdxA && !isSuspA;
+      const activeB = aliveB && idx >= claimIdxB && !isSuspB;
+      if (activeA) payA = calcOwnRetirementMonthly(cfg.a.pia, claimAOffset, withheldA, offA, offA >= suspMonthsA ? suspMonthsA : 0);
+      if (activeB) payB = calcOwnRetirementMonthly(cfg.b.pia, claimBOffset, withheldB, offB, offB >= suspMonthsB ? suspMonthsB : 0);
+      const spOffB = (spousalOffsetB !== undefined) ? spousalOffsetB : claimBOffset;
+      const spIdxB = birthIdxB + fraB + spOffB;
+      if (divSpousalAllowed && aliveB && idx >= spIdxB && (activeA || divIndependent)) {
         const exB = Math.max(0, cfg.a.pia * 0.5 - cfg.b.pia);
-        if (exB > 0) {
-          const e = Math.max(0, -claimBOffset);
-          payB += toDime(exB * (e <= 36 ? 1 - e * (25 / 3600) : 0.75 - (e - 36) * (5 / 1200)));
-        }
+        if (exB > 0) payB += toDime(exB * getSpousalReductionFactor(Math.max(0, -spOffB)));
       }
-      if (aliveA && aliveB && idx >= claimIdxA && idx >= claimIdxB && !isSuspB) {
+      if (!isDivorced && divSpousalAllowed && aliveA && idx >= claimIdxA && activeB) {
         const exA = Math.max(0, cfg.b.pia * 0.5 - cfg.a.pia);
-        if (exA > 0) {
-          const e = Math.max(0, -claimAOffset);
-          payA += toDime(exA * (e <= 36 ? 1 - e * (25 / 3600) : 0.75 - (e - 36) * (5 / 1200)));
-        }
+        if (exA > 0) payA += toDime(exA * getSpousalReductionFactor(Math.max(0, -claimAOffset)));
       }
-      if (aliveB && !aliveA) payB = Math.max(payB, calcSurvivorWithRibLim(cfg.a.pia, actualAtDeathA, idx - birthIdxB, fraB));
-      if (aliveA && !aliveB) payA = Math.max(payA, calcSurvivorWithRibLim(cfg.b.pia, actualAtDeathB, idx - birthIdxA, fraA));
+      if (divSurvivorAllowed && aliveB && !aliveA) payB = Math.max(payB, calcSurvivorWithRibLim(cfg.a.pia, actualAtDeathA, idx - birthIdxB, fraB));
+      if (!isDivorced && divSurvivorAllowed && aliveA && !aliveB) payA = Math.max(payA, calcSurvivorWithRibLim(cfg.b.pia, actualAtDeathB, idx - birthIdxA, fraA));
       const cf = Math.pow(1 + colaMo, idx - startIdx);
       const nomA = payA * cf, nomB = payB * cf;
       let taxDrag = 1.0;
-      if (cfg.rTax && (nomA + nomB) > 0) {
-        const ann = (nomA + nomB) * 12;
-        const t = calcIrsTaxableSS(ann, cfg.otherInc || 0, cfg.exemptInc || 0, cfg.taxStatus || "mfj");
+      let irmaaDrag = 1.0;
+      const yrIdx = Math.floor(idx / 12);
+      const colaYr = Math.pow(1 + (cfg.cola || 0) / 100, Math.max(0, yrIdx - Math.floor(startIdx / 12)));
+      const ann = (nomA + nomB) * 12;
+      if (cfg.rTax && ann > 0) {
+        const t = calcIrsTaxableSS(ann, (cfg.otherInc || 0) * colaYr, (cfg.exemptInc || 0) * colaYr, cfg.taxStatus || "mfj");
         taxDrag = Math.max(0, 1 - (t.taxable * ((cfg.taxRate || 12) / 100)) / ann);
       }
-      const nf = netFactorBase * taxDrag;
+      if (cfg.rIrmaa && ann > 0) {
+        const magiEst = (cfg.otherInc || 0) * colaYr + (cfg.exemptInc || 0) * colaYr + ann * 0.85;
+        const surMo = getIrmaaHaircutFactor(magiEst, cfg.taxStatus || "mfj", colaYr) / 12;
+        irmaaDrag = Math.max(0.75, 1 - surMo / Math.max(1, nomA + nomB));
+      }
+      const nf = netFactorBase * taxDrag * irmaaDrag;
       const yr = Math.floor(idx / 12);
       if (!yearly[yr]) yearly[yr] = { a: 0, b: 0, ageA: Math.floor((idx - birthIdxA) / 12), ageB: Math.floor((idx - birthIdxB) / 12) };
       yearly[yr].a += nomA * nf;
       yearly[yr].b += nomB * nf;
       pv += ((nomA + nomB) * nf) / Math.pow(1 + rMo, idx - startIdx);
     }
-    return { pv, yearly, claimAOffset, claimBOffset, claimIdxA, claimIdxB, fraA, fraB, birthIdxA, birthIdxB, withheldA, withheldB, actualAtDeathA, actualAtDeathB };
+    return { pv, yearly, claimAOffset, claimBOffset, spousalOffsetB: (spousalOffsetB !== undefined ? spousalOffsetB : claimBOffset), claimIdxA, claimIdxB, fraA, fraB, birthIdxA, birthIdxB, withheldA, withheldB, actualAtDeathA, actualAtDeathB };
   }
 
   function simulateCoupleAnnual(cfg, claimAOffset, claimBOffset) {
@@ -1430,8 +1497,8 @@
     const startYr = Math.min(claimYearA, claimYearB), endYr = Math.max(deathYearA, deathYearB);
     const rYr = cfg.disc / 100;
     const netFactor = (cfg.rCut ? Math.min(cfg.haircut, 0.83) : cfg.haircut) * (cfg.rIrmaa ? 0.96 : 1.0);
-    const effA = toDime(cfg.a.pia * (claimAOffset < 0 ? getEarlyReductionFactor(-claimAOffset) : getDrcFactor(claimAOffset)));
-    const effB = toDime(cfg.b.pia * (claimBOffset < 0 ? getEarlyReductionFactor(-claimBOffset) : getDrcFactor(claimBOffset)));
+    const effA = toDime(cfg.a.pia * (claimAOffset < 0 ? getEarlyReductionFactor(-claimAOffset) : getDrcFactor(claimAOffset + (cfg.a.suspend ? 36 : 0))));
+    const effB = toDime(cfg.b.pia * (claimBOffset < 0 ? getEarlyReductionFactor(-claimBOffset) : getDrcFactor(claimBOffset + (cfg.b.suspend ? 36 : 0))));
     let pv = 0;
     for (let yr = startYr; yr <= endYr; yr++) {
       const aliveA = yr <= deathYearA, aliveB = yr <= deathYearB;
@@ -1461,6 +1528,15 @@
       otherInc: +$("g-other-inc").value || 0, exemptInc: +$("t-exempt").value || 0, taxStatus: $("t-status").value, taxRate: +$("t-rate").value || 12,
       year: +$("g-year").value, stepRaw: $("g-step").value, step: $("g-step").value === "smart" ? 1 : +$("g-step").value,
       haircut: +$("g-haircut").value, grace: $("g-grace").value === "1",
+      div: {
+        status: $("d-status").value,
+        years: +$("d-years").value || 0,
+        since: +$("d-since").value || 0,
+        remarried: $("d-remarried").value
+      },
+      spousalMode: $("g-spousal-mode").value,
+      exemptInc: (+$("g-exempt-inc").value || 0) || (+$("t-exempt").value || 0),
+      taxRate: (+$("g-tax-rate").value || 0) || (+$("t-rate").value || 12),
       rGrace: $("r-grace").checked, rFraYr: $("r-frayr").checked, rCut: $("r-cut").checked, rTax: $("r-tax").checked, rIrmaa: $("r-irmaa").checked, rArf: $("r-arf").checked
     };
     const fraA = getFraMonths(cfg.a.by), fraB = getFraMonths(cfg.b.by);
@@ -1484,6 +1560,32 @@
       for (let oA = minOffA; oA <= maxOffA; oA += step) for (let oB = minOffB; oB <= maxOffB; oB += step) results.push(simFn(cfg, oA, oB));
     }
     results.sort((x, y) => y.pv - x.pv);
+    if (cfg.mode === "monthly" && cfg.spousalMode === "opt_b") {
+      const topCandidates = results.slice(0, 8);
+      const refined = [];
+      const spStep = cfg.stepRaw === "1" ? 1 : 3;
+      topCandidates.forEach(cand => {
+        for (let spOff = minOffB; spOff <= maxOffB; spOff += spStep) {
+          refined.push(simulateCoupleMonthly(cfg, cand.claimAOffset, cand.claimBOffset, spOff));
+        }
+      });
+      // Multi-year DP-style coordinate ascent across (claimA, claimB, spousalOffsetB)
+      let cur = refined.length ? refined.sort((x, y) => y.pv - x.pv)[0] : results[0];
+      for (let pass = 0; pass < 2; pass++) {
+        const neighbors = [cur];
+        for (const d of [-1, 1]) {
+          const nA = Math.max(minOffA, Math.min(maxOffA, cur.claimAOffset + d));
+          const nB = Math.max(minOffB, Math.min(maxOffB, cur.claimBOffset + d));
+          const nS = Math.max(minOffB, Math.min(maxOffB, cur.spousalOffsetB + d));
+          neighbors.push(simulateCoupleMonthly(cfg, nA, cur.claimBOffset, cur.spousalOffsetB));
+          neighbors.push(simulateCoupleMonthly(cfg, cur.claimAOffset, nB, cur.spousalOffsetB));
+          neighbors.push(simulateCoupleMonthly(cfg, cur.claimAOffset, cur.claimBOffset, nS));
+        }
+        neighbors.sort((x, y) => y.pv - x.pv);
+        cur = neighbors[0];
+      }
+      if (cur && cur.pv > results[0].pv) results.unshift(cur);
+    }
     lastBest = results[0]; lastCfg = cfg;
     $("opt-results").style.display = "block";
     $("opt-results-title").textContent = `Optimal Strategy Summary (${cfg.mode === "monthly" ? "Monthly" : "Annual Legacy"} Engine)`;
@@ -1491,8 +1593,8 @@
     const gain = lastBest.pv - baseline.pv;
     $("opt-kpis").innerHTML = `
       <div class="kpi"><div class="lbl">Best Household Value</div><div class="val">${fmtMoney(lastBest.pv)}</div><div class="muted">${gain >= 0 ? "+" : ""}${fmtMoney(gain)} ${cfg.compare === "both62" ? "vs. both at 62" : "vs. both at FRA"}</div></div>
-      <div class="kpi"><div class="lbl">Spouse A Claim</div><div class="val">${fmtAgeFromFra(fraA, lastBest.claimAOffset)}</div><div class="muted">${fmtYM(lastBest.claimIdxA)}</div></div>
-      <div class="kpi"><div class="lbl">Spouse B Claim</div><div class="val">${fmtAgeFromFra(fraB, lastBest.claimBOffset)}</div><div class="muted">${fmtYM(lastBest.claimIdxB)}</div></div>
+      <div class="kpi"><div class="lbl">Primary Wage Earner Claim</div><div class="val">${fmtAgeFromFra(fraA, lastBest.claimAOffset)}</div><div class="muted">${fmtYM(lastBest.claimIdxA)}</div></div>
+      <div class="kpi"><div class="lbl">Spouse Claim</div><div class="val">${fmtAgeFromFra(fraB, lastBest.claimBOffset)}</div><div class="muted">${fmtYM(lastBest.claimIdxB)}</div></div>
       <div class="kpi"><div class="lbl">Withheld Checks Restored</div><div class="val">${lastBest.withheldA} / ${lastBest.withheldB} mo</div><div class="muted">Primary Wage Earner / Spouse</div></div>
     `;
     $("opt-top5").innerHTML = results.slice(0, 5).map((r, i) => `
@@ -1503,9 +1605,12 @@
       const r = lastBest.yearly[y];
       return `<tr><td>${y}</td><td>${r.ageA} / ${r.ageB}</td><td class="num">${fmtMoney(r.a)}</td><td class="num">${fmtMoney(r.b)}</td><td class="num"><strong>${fmtMoney(r.a + r.b)}</strong></td></tr>`;
     }).join("") : `<tr><td colspan="5" class="muted">Switch to Monthly mode to see the year-by-year schedule.</td></tr>`;
+    const spNote = (lastBest.spousalOffsetB !== undefined && lastBest.spousalOffsetB !== lastBest.claimBOffset)
+      ? ` (spousal-portion timing checked at ${fmtAgeFromFra(fraB, lastBest.spousalOffsetB)})`
+      : "";
     $("filing-timeline").innerHTML = [
       `<li><strong>Primary Wage Earner:</strong> File in <strong>${fmtYM(lastBest.claimIdxA)}</strong> (age ${fmtAgeFromFra(fraA, lastBest.claimAOffset)}).</li>`,
-      `<li><strong>Spouse:</strong> File in <strong>${fmtYM(lastBest.claimIdxB)}</strong> (age ${fmtAgeFromFra(fraB, lastBest.claimBOffset)}).</li>`
+      `<li><strong>Spouse:</strong> File in <strong>${fmtYM(lastBest.claimIdxB)}</strong> (age ${fmtAgeFromFra(fraB, lastBest.claimBOffset)})${spNote}.</li>`
     ].join("");
     $("checklist-note").innerHTML = `<strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>${fmt(lastBest.actualAtDeathA)}/mo</strong>) or 82.5% of the base check (<strong>${fmt(cfg.a.pia * 0.825)}/mo</strong>).`;
     $("m-actual").value = lastBest.actualAtDeathA;
