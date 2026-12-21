@@ -1065,6 +1065,7 @@
             <div><label>Partner's Age When Claiming (Years)</label><input id="m-wage" type="number" step="0.25" value="65"></div>
             <div><label>Partner's Full Retirement Age (Years)</label><input id="m-wfra" type="number" step="0.0833" value="67"></div>
           </div>
+          <label class="check-line" style="margin-bottom:10px;"><input id="m-died-under62" type="checkbox"> Partner died before age 62 (shows alternate computation note)</label>
           <button class="btn-secondary" id="btn-surv">Check Surviving Partner Limit</button>
           <div class="kpi-grid" id="surv-kpis" style="margin-top:12px;"></div>
         </details>
@@ -1282,7 +1283,7 @@
           <span>Total Dollars Received Over Time</span>
           <span id="proj-be-badge" class="proj-badge">SSDI: 9-mo Trial Work (Within work limit) · Handoff 67y</span>
         </h2>
-        <svg id="proj-chart" viewBox="0 0 820 270" style="width:100%; height:auto; display:block;" aria-label="Total dollars received over time"><rect x="0" y="0" width="820" height="270" fill="#fff"></rect><line x1="64" y1="240.0" x2="804" y2="240.0" stroke="#e2e8f0"></line><text x="58" y="244" text-anchor="end" font-size="11" fill="#475569">$0k</text><line x1="64" y1="184.0" x2="804" y2="184.0" stroke="#e2e8f0"></line><text x="58" y="188" text-anchor="end" font-size="11" fill="#475569">$138k</text><line x1="64" y1="128.0" x2="804" y2="128.0" stroke="#e2e8f0"></line><text x="58" y="132" text-anchor="end" font-size="11" fill="#475569">$277k</text><line x1="64" y1="72.0" x2="804" y2="72.0" stroke="#e2e8f0"></line><text x="58" y="76" text-anchor="end" font-size="11" fill="#475569">$415k</text><line x1="64" y1="16.0" x2="804" y2="16.0" stroke="#e2e8f0"></line><text x="58" y="20" text-anchor="end" font-size="11" fill="#475569">$553k</text><text x="64.0" y="262" text-anchor="middle" font-size="11" fill="#475569">42</text><text x="212.0" y="262" text-anchor="middle" font-size="11" fill="#475569">47</text><text x="360.0" y="262" text-anchor="middle" font-size="11" fill="#475569">52</text><text x="508.0" y="262" text-anchor="middle" font-size="11" fill="#475569">57</text><text x="656.0" y="262" text-anchor="middle" font-size="11" fill="#475569">62</text><text x="804.0" y="262" text-anchor="middle" font-size="11" fill="#475569">67</text><polyline fill="none" stroke="#c05621" stroke-width="2.5" points="64.0,234.7 93.6,229.2 123.2,223.4 152.8,217.5 182.4,211.4 212.0,205.0 241.6,198.4 271.2,191.6 300.8,184.5 330.4,177.2 360.0,169.6 389.6,161.7 419.2,153.5 448.8,145.1 478.4,136.3 508.0,127.2 537.6,117.8 567.2,108.0 596.8,97.9 626.4,87.4 656.0,76.5 685.6,65.3 715.2,53.6 744.8,41.5 774.4,29.0 804.0,16.0"></polyline><polyline fill="none" stroke="#1e3a8a" stroke-width="2.5" points="64.0,234.7 93.6,229.2 123.2,223.4 152.8,217.5 182.4,211.4 212.0,205.0 241.6,198.4 271.2,191.6 300.8,184.5 330.4,177.2 360.0,169.6 389.6,161.7 419.2,153.5 448.8,145.1 478.4,136.3 508.0,127.2 537.6,117.8 567.2,108.0 596.8,97.9 626.4,87.4 656.0,76.5 685.6,65.3 715.2,53.6 744.8,41.5 774.4,29.0 804.0,16.0"></polyline><polyline fill="none" stroke="#047857" stroke-width="2.5" points="64.0,234.7 93.6,229.2 123.2,223.4 152.8,217.5 182.4,211.4 212.0,205.0 241.6,198.4 271.2,191.6 300.8,184.5 330.4,177.2 360.0,169.6 389.6,161.7 419.2,153.5 448.8,145.1 478.4,136.3 508.0,127.2 537.6,117.8 567.2,108.0 596.8,97.9 626.4,87.4 656.0,76.5 685.6,65.3 715.2,53.6 744.8,41.5 774.4,29.0 804.0,16.0"></polyline><line id="proj-hover-line" x1="64" y1="16" x2="64" y2="240" stroke="#64748b" stroke-dasharray="4 3" opacity="0"></line></svg>
+        <svg id="proj-chart" viewBox="0 0 820 270" style="width:100%; height:auto; display:block;" aria-label="Total dollars received over time"><rect x="0" y="0" width="820" height="270" fill="#fff"></rect><line x1="64" y1="240.0" x2="804" y2="240.0" stroke="#e2e8f0"></line><text x="58" y="244" text-anchor="end" font-size="11" fill="#475569">$0k</text><line x1="64" y1="184.0" x2="804" y2="184.0" stroke="#e2e8f0"></line><text x="58" y="188" text-anchor="end" font-size="11" fill="#475569">$138k</text><line x1="64" y1="128.0" x2="804" y2="128.0" stroke="#e2e8f0"></line><text x="58" y="132" text-anchor="end" font-size="11" fill="#475569">$277k</text><line x1="64" y1="72.0" x2="804" y2="72.0" stroke="#e2e8f0"></line><text x="58" y="76" text-anchor="end" font-size="11" fill="#475569">$415k</text><line x1="64" y1="16.0" x2="804" y2="16.0" stroke="#e2e8f0"></line><text x="58" y="20" text-anchor="end" font-size="11" fill="#475569">$553k</text><text x="64.0" y="262" text-anchor="middle" font-size="11" fill="#475569">42</text><text x="212.0" y="262" text-anchor="middle" font-size="11" fill="#475569">47</text><text x="360.0" y="262" text-anchor="middle" font-size="11" fill="#475569">52</text><text x="508.0" y="262" text-anchor="middle" font-size="11" fill="#475569">57</text><text x="656.0" y="262" text-anchor="middle" font-size="11" fill="#475569">62</text><text x="804.0" y="262" text-anchor="middle" font-size="11" fill="#475569">67</text><polyline fill="none" stroke="#c05621" stroke-width="2.5" points="64.0,234.7 93.6,229.2 123.2,223.4 152.8,217.5 182.4,211.4 212.0,205.0 241.6,198.4 271.2,191.6 300.8,184.5 330.4,177.2 360.0,169.6 389.6,161.7 419.2,153.5 448.8,145.1 478.4,136.3 508.0,127.2 537.6,117.8 567.2,108.0 596.8,97.9 626.4,87.4 656.0,76.5 685.6,65.3 715.2,53.6 744.8,41.5 774.4,29.0 804.0,16.0"></polyline><polyline fill="none" stroke="#1e3a8a" stroke-width="2.5" points="64.0,234.7 93.6,229.2 123.2,223.4 152.8,217.5 182.4,211.4 212.0,205.0 241.6,198.4 271.2,191.6 300.8,184.5 330.4,177.2 360.0,169.6 389.6,161.7 419.2,153.5 448.8,145.1 478.4,136.3 508.0,127.2 537.6,117.8 567.2,108.0 596.8,97.9 626.4,87.4 656.0,76.5 685.6,65.3 715.2,53.6 744.8,41.5 774.4,29.0 804.0,16.0"></polyline><polyline fill="none" stroke="#047857" stroke-width="2.5" points="64.0,234.7 93.6,229.2 123.2,223.4 152.8,217.5 182.4,211.4 212.0,205.0 241.6,198.4 271.2,191.6 300.8,184.5 330.4,177.2 360.0,169.6 389.6,161.7 419.2,153.5 448.8,145.1 478.4,136.3 508.0,127.2 537.6,117.8 567.2,108.0 596.8,97.9 626.4,87.4 656.0,76.5 685.6,65.3 715.2,53.6 744.8,41.5 774.4,29.0 804.0,16.0"></polyline></svg>
         <div class="proj-chart-readout" id="proj-chart-readout">
           <span>Hover or tap the chart to inspect an age.</span>
           <span id="proj-readout-vals">SSDI through Age 67 (handoff 67y): <strong>Current Check</strong> $553,302 · <strong>Work Test / Grace</strong> $553,302 · <strong>Full Age Switch (67y)</strong> $553,302</span>
@@ -2195,13 +2196,28 @@
         if (exA > 0) auxA = toDime(exA * getSpousalReductionFactor(Math.max(0, -claimAOffset)));
       }
 
+      // Wire optional children & child-in-care spouse into the live monthly household MFB pool
+      let auxKidsA = 0;
+      if (cfg.ccEnable && aliveA && idx >= claimIdxA && (cfg.ccKids || 0) > 0) {
+        auxKidsA = toDime(cfg.ccKids * cfg.a.pia * 0.5);
+        if (cfg.ccCic && aliveB && auxB <= 0 && !isDivorced) {
+          auxB = toDime(cfg.a.pia * 0.5);
+        }
+      }
       // Enforce household MFB pool on living auxiliary benefits for married couples
-      if (!isDivorced && aliveA && aliveB && (auxA > 0 || auxB > 0)) {
+      const enforcePool = !cfg.ccEnable || cfg.ccMfbPool !== false;
+      if (enforcePool && !isDivorced && aliveA && (auxA > 0 || auxB > 0 || auxKidsA > 0)) {
         const poolA = Math.max(0, mfbA - payA);
+        const grossOnA = auxB + auxKidsA;
+        if (grossOnA > poolA && grossOnA > 0) {
+          const cfPool = poolA / grossOnA;
+          auxB = toDime(auxB * cfPool);
+          auxKidsA = toDime(auxKidsA * cfPool);
+        }
         const poolB = Math.max(0, mfbB - payB);
-        if (auxB > poolA) auxB = toDime(poolA);
         if (auxA > poolB) auxA = toDime(poolB);
       }
+      payA = toDime(payA + auxKidsA);
       payA = toDime(payA + auxA);
       payB = toDime(payB + auxB);
 
@@ -2307,6 +2323,10 @@
       haircut: +$("g-haircut").value, grace: $("g-grace").value === "1",
       div: { status: $("d-status").value, years: +$("d-years").value || 0, since: +$("d-since").value || 0, remarried: $("d-remarried").value },
       spousalMode: $("g-spousal-mode").value,
+      ccEnable: $("cc-enable") ? $("cc-enable").checked : false,
+      ccKids: $("cc-kids") ? (+$("cc-kids").value || 0) : 0,
+      ccCic: $("cc-cic") ? ($("cc-cic").value === "1") : false,
+      ccMfbPool: $("cc-mfb-pool") ? ($("cc-mfb-pool").value === "1") : true,
       rGrace: $("r-grace").checked, rFraYr: $("r-frayr").checked, rCut: $("r-cut").checked, rTax: $("r-tax").checked, rIrmaa: $("r-irmaa").checked, rArf: $("r-arf").checked
     };
     const fraA = getFraMonths(cfg.a.by), fraB = getFraMonths(cfg.b.by);
@@ -2377,9 +2397,16 @@
     const spNote = (lastBest.spousalOffsetB !== undefined && lastBest.spousalOffsetB !== lastBest.claimBOffset)
       ? ` (spousal-portion timing checked at ${fmtAgeFromFra(fraB, lastBest.spousalOffsetB)})`
       : "";
+    const deemNotes = [];
+    if (cfg.a.by >= 1954 && cfg.b.by >= 1954) {
+      deemNotes.push(`<li><strong>Deemed Filing Rule:</strong> Because both spouses were born on or after Jan 2, 1954, filing for your own retirement benefit automatically files you for spousal benefits too (restricted application is no longer available).</li>`);
+    } else if (cfg.a.by >= 1954 || cfg.b.by >= 1954) {
+      deemNotes.push(`<li><strong>Deemed Filing Rule (Mixed Birth Years):</strong> A spouse born on or after Jan 2, 1954 is deemed to file for both own and spousal benefits automatically. A spouse born before Jan 2, 1954 may have had restricted-application options at full retirement age (if not already filed).</li>`);
+    }
     $("filing-timeline").innerHTML = [
       `<li><strong>Primary Wage Earner:</strong> File in <strong>${fmtYM(lastBest.claimIdxA)}</strong> (age ${fmtAgeFromFra(fraA, lastBest.claimAOffset)}).</li>`,
-      `<li><strong>Spouse:</strong> File in <strong>${fmtYM(lastBest.claimIdxB)}</strong> (age ${fmtAgeFromFra(fraB, lastBest.claimBOffset)})${spNote}.</li>`
+      `<li><strong>Spouse:</strong> File in <strong>${fmtYM(lastBest.claimIdxB)}</strong> (age ${fmtAgeFromFra(fraB, lastBest.claimBOffset)})${spNote}.</li>`,
+      ...deemNotes
     ].join("");
     $("checklist-note").innerHTML = `<strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>${fmt(lastBest.actualAtDeathA)}/mo</strong>) or 82.5% of the base check (<strong>${fmt(cfg.a.pia * 0.825)}/mo</strong>).`;
     $("m-actual").value = lastBest.actualAtDeathA;
@@ -2390,11 +2417,16 @@
   $("btn-surv").addEventListener("click", () => {
     const pia = lastCfg ? lastCfg.a.pia : (+$("a-pia").value || 3200);
     const actual = +$("m-actual").value;
+    const diedUnder62 = $("m-died-under62") && $("m-died-under62").checked;
     const ribLim = Math.max(pia * 0.825, actual);
     const surv = calcSurvivorWithRibLim(pia, actual, Math.round(+$("m-wage").value * 12), Math.round(+$("m-wfra").value * 12));
+    const pre62Note = diedUnder62
+      ? `<div class="callout" style="grid-column:1 / -1; margin-top:4px;"><strong>Died before age 62 note:</strong> For widow(er) benefits (excluding divorced-survivor edge cases), SSA may use an alternate indexing year (up to the year you turn 60 or the year the worker would have turned 62, whichever comes first) and compares it against the worker's regular PIA. The amount shown above uses the standard PIA entered here as a planning floor.</div>`
+      : "";
     $("surv-kpis").innerHTML = `
       <div class="kpi"><div class="lbl">Highest Surviving Check Allowed</div><div class="val">${fmt(ribLim)}</div><div class="muted">Higher of 82.5% of base check or actual check</div></div>
       <div class="kpi"><div class="lbl">Survivor Benefit</div><div class="val">${fmt(surv)}</div><div class="muted">At claiming age ${(+$("m-wage").value).toFixed(2)}</div></div>
+      ${pre62Note}
     `;
   });
 
@@ -2434,6 +2466,11 @@
       ["by","bm","pia","le","wages","stop"].forEach(k => { $("a-" + k).value = p.a[k]; $("b-" + k).value = p.b[k]; });
       $("a-suspend").checked = p.a.suspend; $("b-suspend").checked = p.b.suspend;
       $("d-status").value = p.div.status; $("d-years").value = p.div.years; $("d-since").value = p.div.since; $("d-remarried").value = p.div.remarried;
+      if ($("cc-enable")) { $("cc-enable").checked = false; if ($("cc-panel")) $("cc-panel").classList.add("hidden"); }
+      if ($("cc-kids")) $("cc-kids").value = "0";
+      if ($("cc-cic")) $("cc-cic").value = "0";
+      if ($("cc-mfb-pool")) $("cc-mfb-pool").value = "1";
+      if ($("m-died-under62")) $("m-died-under62").checked = false;
       updateDivorceNote();
       $("preset-note").textContent = p.note;
       $("btn-run").click();
@@ -3042,6 +3079,17 @@
           return `<tr><td>${item.name}</td><td class="num">${fmtMoney(item.base.pv)}</td><td class="num">${r.diff >= 0 ? "+" : ""}${fmtMoney(r.diff)}</td><td>${r.label}</td></tr>`;
         }).join("");
         if ($("opt-breakeven")) $("opt-breakeven").innerHTML = rows;
+        const be62 = calcBe(b62);
+        if ($("opt-kpis") && be62) {
+          let beCard = $("opt-be-headline-kpi");
+          if (!beCard) {
+            beCard = document.createElement("div");
+            beCard.className = "kpi";
+            beCard.id = "opt-be-headline-kpi";
+            $("opt-kpis").appendChild(beCard);
+          }
+          beCard.innerHTML = `<div class="lbl">Break-Even vs. Both at 62</div><div class="val" style="font-size:1.05rem;">${be62.label}</div><div class="muted">${be62.diff >= 0 ? "+" : ""}${fmtMoney(be62.diff)} lifetime diff</div>`;
+        }
 
         // Complex Cases note in filing timeline if enabled
         if ($("cc-enable") && $("cc-enable").checked && $("filing-timeline")) {
