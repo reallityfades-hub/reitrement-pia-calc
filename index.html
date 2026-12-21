@@ -102,6 +102,21 @@
   input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
   input[type="checkbox"] { width: auto; margin-right: 6px; }
   .check-line { display: flex; align-items: center; font-size: 0.85rem; margin: 6px 0; color: var(--text); font-weight: 500; }
+  .spouse-notice {
+    background: var(--primary-soft);
+    border: 1px solid #93c5fd;
+    border-left: 4px solid var(--primary);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 0.7rem 0.95rem;
+    font-size: 0.85rem;
+    margin-top: 0.85rem;
+  }
+  .spouse-notice.eligible {
+    background: var(--success-bg);
+    border-color: #6ee7b7;
+    border-left-color: var(--success);
+  }
   .note-box {
     background: var(--warn-bg);
     border: 1px solid #fcd34d;
@@ -397,8 +412,8 @@
         </div>
 
         <div class="btn-row" style="justify-content:center; margin-bottom:0.75rem;">
-          <button type="button" class="btn-secondary" id="btn-send-a">Copy Check to Spouse A</button>
-          <button type="button" class="btn-secondary" id="btn-send-b">Copy Check to Spouse B</button>
+          <button type="button" class="btn-secondary" id="btn-send-a">Copy Check to Primary Wage Earner</button>
+          <button type="button" class="btn-secondary" id="btn-send-b">Copy Check to Spouse</button>
         </div>
 
         <table>
@@ -457,6 +472,7 @@
             <tr><td><strong>Estimated Household Total</strong></td><td class="num" id="auxTotalHh">$0.00</td></tr>
           </tbody>
         </table>
+        <div id="spouseTopUpNotice" class="spouse-notice hidden" role="status" aria-live="polite"></div>
       </div>
     </div>
 
@@ -476,7 +492,7 @@
 
       <div class="grid">
         <div class="card">
-          <h2>Spouse A</h2>
+          <h2>Primary Wage Earner</h2>
           <div class="row">
             <div><label>Birth Year</label><input id="a-by" type="number" value="1965"></div>
             <div><label>Birth Month (1–12)</label><input id="a-bm" type="number" min="1" max="12" value="6"></div>
@@ -493,7 +509,7 @@
         </div>
 
         <div class="card">
-          <h2>Spouse B</h2>
+          <h2>Spouse</h2>
           <div class="row">
             <div><label>Birth Year</label><input id="b-by" type="number" value="1968"></div>
             <div><label>Birth Month (1–12)</label><input id="b-bm" type="number" min="1" max="12" value="9"></div>
@@ -513,19 +529,19 @@
       <div class="card">
         <details>
           <summary style="cursor:pointer; font-weight:600; font-size:0.98rem;">Divorced or Remarried? (Optional Rules)</summary>
-          <p class="muted" style="margin-top:8px;">If divorced from Spouse A, these rules check whether spousal or survivor benefits apply.</p>
+          <p class="muted" style="margin-top:8px;">If divorced from the primary wage earner, these rules check whether spousal or survivor benefits apply.</p>
           <div class="row-3">
             <div><label>Relationship</label>
               <select id="d-status">
                 <option value="married" selected>Currently married</option>
-                <option value="divorced">Divorced from Spouse A</option>
+                <option value="divorced">Divorced from Primary Wage Earner</option>
               </select>
             </div>
             <div><label>Years Married</label><input id="d-years" type="number" min="0" value="15"></div>
             <div><label>Years Since Divorce</label><input id="d-since" type="number" min="0" value="3"></div>
           </div>
           <div class="row">
-            <div><label>Has Spouse B Remarried?</label>
+            <div><label>Has Spouse Remarried?</label>
               <select id="d-remarried">
                 <option value="no" selected>No</option>
                 <option value="under60">Yes, before age 60</option>
@@ -565,7 +581,7 @@
               <option value="bothFRA">Both claim at FRA</option>
             </select>
           </div>
-          <div><label>Spouse A Annual Other Income ($)</label><input id="g-other-inc" type="number" value="0" placeholder="Pension/IRA for tax est."></div>
+          <div><label>Primary Wage Earner Annual Other Income ($)</label><input id="g-other-inc" type="number" value="0" placeholder="Pension/IRA for tax est."></div>
         </div>
         <div class="row-3">
           <div><label>Earnings-Limit Year</label>
@@ -655,10 +671,10 @@
           <thead>
             <tr>
               <th>Rank</th>
-              <th>Spouse A Claim</th>
-              <th>Spouse B Claim</th>
-              <th>A Earnings-Test Mo. Withheld</th>
-              <th>B Earnings-Test Mo. Withheld</th>
+              <th>Primary Wage Earner Claim</th>
+              <th>Spouse Claim</th>
+              <th>Primary Wage Earner Earnings-Test Mo. Withheld</th>
+              <th>Spouse Earnings-Test Mo. Withheld</th>
               <th class="num">Total Household Value (Today's $)</th>
             </tr>
           </thead>
@@ -668,7 +684,7 @@
         <div style="max-height:280px; overflow-y:auto; border:1px solid var(--border); border-radius:8px;">
           <table>
             <thead>
-              <tr><th>Year</th><th>Ages (A / B)</th><th class="num">Spouse A ($)</th><th class="num">Spouse B ($)</th><th class="num">Total ($)</th></tr>
+              <tr><th>Year</th><th>Ages (Primary Earner / Spouse)</th><th class="num">Primary Wage Earner ($)</th><th class="num">Spouse ($)</th><th class="num">Total ($)</th></tr>
             </thead>
             <tbody id="opt-yearly"></tbody>
           </table>
@@ -1223,6 +1239,30 @@
     $("auxFactor").textContent = `${(capFactor * 100).toFixed(1)}%`;
     $("auxPayable").textContent = fmt(payableAux + divPayable);
     $("auxTotalHh").textContent = fmt(Math.floor(appliedPia) + payableAux);
+
+    // Spousal top-up notice for Spouse B (when at least 1 spouse is selected)
+    const noticeEl = $("spouseTopUpNotice");
+    if (spouses > 0) {
+      const fullSpousalRate = appliedPia * 0.5;
+      const reducedSpousalRate = fullSpousalRate * spouseFactor;
+      const rawTopUp = Math.max(0, reducedSpousalRate - spouseOwn);
+      const cappedTopUp = Math.min(rawTopUp, Math.max(0, pool * capFactor));
+      noticeEl.classList.remove("hidden");
+      if (rawTopUp > 0) {
+        noticeEl.classList.add("eligible");
+        const capNote = cappedTopUp < rawTopUp
+          ? ` After the family cap, about <strong>${fmt(cappedTopUp)}/mo</strong> would be payable.`
+          : "";
+        noticeEl.innerHTML = `<strong>Spousal top-up possible for Spouse:</strong> 50% of your FRA benefit is <strong>${fmt(fullSpousalRate)}/mo</strong> (<strong>${fmt(reducedSpousalRate)}/mo</strong> at the selected claiming rate). Compared to Spouse's own check (<strong>${fmt(spouseOwn)}/mo</strong>), estimated top-up before family cap is <strong>${fmt(rawTopUp)}/mo</strong>.${capNote}`;
+      } else {
+        noticeEl.classList.remove("eligible");
+        noticeEl.innerHTML = `<strong>No spousal top-up indicated for Spouse:</strong> Spouse's own check (<strong>${fmt(spouseOwn)}/mo</strong>) already meets or exceeds the spousal share at the selected rate (<strong>${fmt(reducedSpousalRate)}/mo</strong>; 50% FRA is <strong>${fmt(fullSpousalRate)}/mo</strong>).`;
+      }
+    } else {
+      noticeEl.classList.add("hidden");
+      noticeEl.classList.remove("eligible");
+      noticeEl.innerHTML = "";
+    }
   }
 
   $("tab-full").addEventListener("click", () => setMode("full"));
@@ -1453,7 +1493,7 @@
       <div class="kpi"><div class="lbl">Best Household Value</div><div class="val">${fmtMoney(lastBest.pv)}</div><div class="muted">${gain >= 0 ? "+" : ""}${fmtMoney(gain)} ${cfg.compare === "both62" ? "vs. both at 62" : "vs. both at FRA"}</div></div>
       <div class="kpi"><div class="lbl">Spouse A Claim</div><div class="val">${fmtAgeFromFra(fraA, lastBest.claimAOffset)}</div><div class="muted">${fmtYM(lastBest.claimIdxA)}</div></div>
       <div class="kpi"><div class="lbl">Spouse B Claim</div><div class="val">${fmtAgeFromFra(fraB, lastBest.claimBOffset)}</div><div class="muted">${fmtYM(lastBest.claimIdxB)}</div></div>
-      <div class="kpi"><div class="lbl">Withheld Checks Restored</div><div class="val">${lastBest.withheldA} / ${lastBest.withheldB} mo</div><div class="muted">Spouse A / Spouse B</div></div>
+      <div class="kpi"><div class="lbl">Withheld Checks Restored</div><div class="val">${lastBest.withheldA} / ${lastBest.withheldB} mo</div><div class="muted">Primary Wage Earner / Spouse</div></div>
     `;
     $("opt-top5").innerHTML = results.slice(0, 5).map((r, i) => `
       <tr><td>#${i + 1}</td><td>${fmtAgeFromFra(fraA, r.claimAOffset)} (${fmtYM(r.claimIdxA)})</td><td>${fmtAgeFromFra(fraB, r.claimBOffset)} (${fmtYM(r.claimIdxB)})</td><td>${cfg.mode === "annual" ? "—" : r.withheldA + " mo"}</td><td>${cfg.mode === "annual" ? "—" : r.withheldB + " mo"}</td><td class="num"><strong>${fmtMoney(r.pv)}</strong></td></tr>
@@ -1464,10 +1504,10 @@
       return `<tr><td>${y}</td><td>${r.ageA} / ${r.ageB}</td><td class="num">${fmtMoney(r.a)}</td><td class="num">${fmtMoney(r.b)}</td><td class="num"><strong>${fmtMoney(r.a + r.b)}</strong></td></tr>`;
     }).join("") : `<tr><td colspan="5" class="muted">Switch to Monthly mode to see the year-by-year schedule.</td></tr>`;
     $("filing-timeline").innerHTML = [
-      `<li><strong>Spouse A:</strong> File in <strong>${fmtYM(lastBest.claimIdxA)}</strong> (age ${fmtAgeFromFra(fraA, lastBest.claimAOffset)}).</li>`,
-      `<li><strong>Spouse B:</strong> File in <strong>${fmtYM(lastBest.claimIdxB)}</strong> (age ${fmtAgeFromFra(fraB, lastBest.claimBOffset)}).</li>`
+      `<li><strong>Primary Wage Earner:</strong> File in <strong>${fmtYM(lastBest.claimIdxA)}</strong> (age ${fmtAgeFromFra(fraA, lastBest.claimAOffset)}).</li>`,
+      `<li><strong>Spouse:</strong> File in <strong>${fmtYM(lastBest.claimIdxB)}</strong> (age ${fmtAgeFromFra(fraB, lastBest.claimBOffset)}).</li>`
     ].join("");
-    $("checklist-note").innerHTML = `<strong>Surviving Spouse Note:</strong> If Spouse A passes first, Spouse B steps up based on the higher of Spouse A's actual benefit (<strong>${fmt(lastBest.actualAtDeathA)}/mo</strong>) or 82.5% of the base check (<strong>${fmt(cfg.a.pia * 0.825)}/mo</strong>).`;
+    $("checklist-note").innerHTML = `<strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>${fmt(lastBest.actualAtDeathA)}/mo</strong>) or 82.5% of the base check (<strong>${fmt(cfg.a.pia * 0.825)}/mo</strong>).`;
     $("m-actual").value = lastBest.actualAtDeathA;
     $("m-wage").value = ((fraB + lastBest.claimBOffset) / 12).toFixed(2);
     $("m-wfra").value = (fraB / 12).toFixed(2);
