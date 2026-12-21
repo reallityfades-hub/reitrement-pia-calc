@@ -305,7 +305,7 @@
   </header>
 
   <nav class="tabs">
-    <button class="tab-btn active" data-tab="pia">Benefit Estimator</button>
+    <button class="tab-btn active" data-tab="pia">PIA Calc</button>
     <button class="tab-btn" data-tab="optimizer">Claiming Optimizer</button>
     <button class="tab-btn" data-tab="projections">Project Future Benefits</button>
   </nav>
@@ -336,7 +336,7 @@
             <span class="hint">Social Security locks your benefit formula brackets to the year you turn 62.</span>
           </div>
           <div>
-            <label for="colaMode">Cost-of-Living Raises (raise)</label>
+            <label for="colaMode">Cost-of-Living Raises (COLA)</label>
             <select id="colaMode">
               <option value="with">Include past raises (updated through 2027)</option>
               <option value="without">Base check only (before past raises)</option>
@@ -400,7 +400,7 @@
       <div class="card">
         <h2>3. Estimated Monthly Check</h2>
         <div class="result-box">
-          <div class="label" id="outLabel">Estimated Monthly Benefit at Full Retirement Age (With past raises)</div>
+          <div class="label" id="outLabel">Estimated Monthly Benefit at Full Retirement Age (With COLAs)</div>
           <div class="amount" id="outFinal">$0.00</div>
           <div style="font-size:0.86rem; color:#065f46;" id="outSub">Base check: $0.00 • Monthly average: $0 • Family cap: $0.00</div>
         </div>
@@ -411,7 +411,6 @@
           <div class="kpi"><div class="lbl">Delay to Age 70</div><div class="val" id="kpi70">$0.00</div><div class="muted" id="kpi70Sub">Includes delayed-claiming boosts</div></div>
         </div>
 
-        <div class="muted" id="maxBenefitRef" style="text-align:center; margin:0.35rem 0 0.6rem; font-size:0.82rem;"><strong>2027 Max-Benefit Reference (illustrative):</strong> Age 62: ~$3,094/mo · Full age (67): ~$4,188/mo · Age 70: ~$5,358/mo — almost nobody hits these maximums.</div>
         <div class="btn-row" style="justify-content:center; margin-bottom:0.75rem;">
           <button type="button" class="btn-secondary" id="btn-send-a">Copy Check to Primary Wage Earner</button>
           <button type="button" class="btn-secondary" id="btn-send-b">Copy Check to Spouse</button>
@@ -426,7 +425,7 @@
             <tr><td id="tblBp3Label">15% above $7,749</td><td class="num" id="tblBp3">$0.00</td></tr>
             <tr><td>Base monthly check (rounded down to the next dime)</td><td class="num" id="tblBasePia">$0.00</td></tr>
             <tr><td>Cost-of-living adjustment applied</td><td class="num" id="tblCola">1.0000x</td></tr>
-            <tr><td><strong>Final Estimated Monthly Benefit at full retirement age</strong></td><td class="num" id="tblFinal">$0.00</td></tr>
+            <tr><td><strong>Final Estimated Monthly Benefit at FRA</strong></td><td class="num" id="tblFinal">$0.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -460,7 +459,7 @@
           <div>
             <label for="spouseFactor">Spouse Claiming Rate</label>
             <select id="spouseFactor">
-              <option value="1">100% — Child-in-Care or full retirement age</option>
+              <option value="1">100% — Child-in-Care or FRA</option>
               <option value="0.70">70% — Age 62</option>
               <option value="0.75">75% — Age 63</option>
               <option value="0.8333">83.33% — Age 64</option>
@@ -503,11 +502,11 @@
             <div><label>Birth Month (1–12)</label><input id="a-bm" type="number" min="1" max="12" value="6"></div>
           </div>
           <div class="row">
-            <div><label>Base monthly check at full age ($/mo)</label><input id="a-pia" type="number" value="3200"></div>
+            <div><label>Base monthly check at full age (PIA, $/mo)</label><input id="a-pia" type="number" value="3200"></div>
             <div><label>Life Expectancy (Age)</label><input id="a-le" type="number" value="88"></div>
           </div>
           <div class="row">
-            <div><label>Yearly Pay Before Full Age ($)</label><input id="a-wages" type="number" value="40000"></div>
+            <div><label>Pre-FRA Annual Wages ($)</label><input id="a-wages" type="number" value="40000"></div>
             <div><label>Stop Working (Age)</label><input id="a-stop" type="number" value="65"></div>
           </div>
           <div class="row">
@@ -524,11 +523,11 @@
             <div><label>Birth Month (1–12)</label><input id="b-bm" type="number" min="1" max="12" value="9"></div>
           </div>
           <div class="row">
-            <div><label>Base monthly check at full age ($/mo)</label><input id="b-pia" type="number" value="1400"></div>
+            <div><label>Base monthly check at full age (PIA, $/mo)</label><input id="b-pia" type="number" value="1400"></div>
             <div><label>Life Expectancy (Age)</label><input id="b-le" type="number" value="92"></div>
           </div>
           <div class="row">
-            <div><label>Yearly Pay Before Full Age ($)</label><input id="b-wages" type="number" value="0"></div>
+            <div><label>Pre-FRA Annual Wages ($)</label><input id="b-wages" type="number" value="0"></div>
             <div><label>Stop Working (Age)</label><input id="b-stop" type="number" value="62"></div>
           </div>
           <div class="row">
@@ -593,11 +592,11 @@
         </div>
         <div class="row-3">
           <div><label>Value of Today's Dollars (%/yr)</label><input id="g-disc" type="number" step="0.1" value="2.0"></div>
-          <div><label>Projected Annual raise (%/yr)</label><input id="g-cola" type="number" step="0.1" value="2.5"></div>
+          <div><label>Projected Annual COLA (%/yr)</label><input id="g-cola" type="number" step="0.1" value="2.5"></div>
           <div><label>Show Cash-Flow Comparison vs.</label>
             <select id="g-compare">
               <option value="both62" selected>Both claim at 62</option>
-              <option value="bothFRA">Both claim at full retirement age</option>
+              <option value="bothFRA">Both claim at FRA</option>
             </select>
           </div>
         </div>
@@ -613,16 +612,16 @@
               <option value="2027" selected>2027 ($25,560 / $67,920)</option>
             </select>
           </div>
-          <div><label>Medicare Surcharge Table</label>
+          <div><label>CMS IRMAA Schedule</label>
             <select id="g-cms-year">
-              <option value="2026">2026 Medicare Schedule</option>
-              <option value="2027" selected>2027 Medicare Schedule</option>
+              <option value="2026">2026 CMS Schedule</option>
+              <option value="2027" selected>2027 CMS Schedule</option>
             </select>
           </div>
-          <div><label>First-Year Retirement Check</label>
+          <div><label>MET Grace-Year Test</label>
             <select id="g-met-mode">
               <option value="auto" selected>First-year monthly test + yearly test</option>
-              <option value="yearly_only">Yearly earnings test only</option>
+              <option value="aet_only">Yearly earnings test only</option>
             </select>
           </div>
           <div><label>What-If Funding Cut</label>
@@ -659,11 +658,11 @@
             <button type="button" class="help-btn" data-help="tax" aria-label="Explain Estimated Income Tax on Benefits">?</button>
           </div>
           <div class="rule-item">
-            <label><input id="r-irmaa" type="checkbox"> Higher-Income Medicare Surcharge (Medicare surcharge)</label>
+            <label><input id="r-irmaa" type="checkbox"> Higher-Income Medicare Surcharge (IRMAA)</label>
             <button type="button" class="help-btn" data-help="irmaa" aria-label="Explain Higher-Income Medicare Surcharge">?</button>
           </div>
           <div class="rule-item">
-            <label><input id="r-arf" type="checkbox" checked> Recalculation Boost at Full Retirement Age (work-credit recalculation)</label>
+            <label><input id="r-arf" type="checkbox" checked> Recalculation Boost at Full Retirement Age (ARF)</label>
             <button type="button" class="help-btn" data-help="arf" aria-label="Explain Recalculation Boost at Full Retirement Age">?</button>
           </div>
         </div>
@@ -774,8 +773,8 @@
             <label for="proj-scenario">Scenario to Model</label>
             <select id="proj-scenario">
               <option value="retirement" selected>Retirement (Worker &amp; Family)</option>
+              <option value="ssdi">Disability / SSDI (Work Check &amp; Handoff)</option>
               <option value="survivor">Survivor / Widow(er) Benefit (Age 60+)</option>
-              <option value="ssdi">Disability / SSDI (Conversion to Retirement)</option>
             </select>
             <span class="hint">Switch to compare early widow(er) checks vs. waiting.</span>
           </div>
@@ -793,12 +792,21 @@
 
         <div class="grid-3" style="margin-top:0.75rem;">
           <div>
-            <label for="proj-life-exp">Plan through age</label>
+            <label for="proj-life-exp" id="proj-life-exp-label">Plan through age</label>
             <input type="number" id="proj-life-exp" min="65" max="105" value="95">
-            <span class="hint">How far ahead to run totals.</span>
+            <span class="hint" id="proj-life-exp-hint">How far ahead to run totals.</span>
+            <div id="proj-ssdi-horizon-wrap" class="hidden" style="margin-top:0.35rem;">
+              <label for="proj-ssdi-horizon" style="font-size:0.76rem;">SSDI Review Window</label>
+              <select id="proj-ssdi-horizon" style="padding:0.35rem 0.5rem; font-size:0.84rem;">
+                <option value="fra" selected>Until Full Retirement Age (handoff)</option>
+                <option value="1">Next 12 months (snapshot)</option>
+                <option value="3">3-year CDR review window</option>
+                <option value="custom">Use custom age above</option>
+              </select>
+            </div>
           </div>
           <div>
-            <label for="proj-cola" title="Cost-of-Living Adjustment (raise)">Yearly inflation raise (%/yr)</label>
+            <label for="proj-cola" title="Cost-of-Living Adjustment (COLA)">Yearly inflation raise (%/yr)</label>
             <input type="number" id="proj-cola" min="0" max="10" step="0.1" value="2.4">
           </div>
           <div>
@@ -820,16 +828,6 @@
               <button type="button" class="btn-secondary" style="padding:0.2rem 0.5rem; font-size:0.75rem;" data-death-preset="92">Late (92)</button>
             </div>
           </div>
-          
-          <div>
-            <label for="proj-mfb-year">Household Cap Bracket Year</label>
-            <select id="proj-mfb-year">
-              <option value="2027" selected>Current Law (2027)</option>
-              <option value="elig">Match Benefit Estimator Year</option>
-            </select>
-            <span class="hint">Aligns family cap brackets with Benefit Estimator when needed.</span>
-          </div>
-
           <div>
             <label for="proj-spouse-pia" title="Spouse or ex-spouse PIA">Spouse / ex-spouse own monthly check ($)</label>
             <input type="number" id="proj-spouse-pia" min="0" step="10" value="1100">
@@ -863,7 +861,7 @@
           <div>
             <label>Cross-Tab Sync</label>
             <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
-              <button type="button" class="btn-secondary" id="proj-sync-disc">Sync Rate &amp; raise</button>
+              <button type="button" class="btn-secondary" id="proj-sync-disc">Sync Rate &amp; COLA</button>
               <button type="button" class="btn-secondary" id="proj-save-local">Save Local</button>
               <button type="button" class="btn-secondary" id="proj-reset-all">Reset Defaults</button>
             </div>
@@ -884,80 +882,8 @@
           <label class="check-line"><input type="checkbox" id="proj-disabled-widow"> Surviving spouse has a disability (can claim at ages 50–59)</label>
           <span class="muted" id="proj-mfb-summary" style="align-self:center; font-weight:600;">Household cap: $0/mo</span>
         </div>
-        <div id="proj-ssdi-controls" class="grid-3 hidden" style="margin-top:0.65rem; padding-top:0.65rem; border-top:1px dashed var(--border);">
-          <div>
-            <label for="proj-ssdi-start-age">Age SSDI Checks Started</label>
-            <input type="number" id="proj-ssdi-start-age" min="18" max="66" value="55">
-            <span class="hint">SSDI pays 100% of PIA (no early-claiming cut).</span>
-          </div>
-          <div>
-            <label for="proj-ssdi-aux-rate">Aux / Family Share (% of PIA)</label>
-            <select id="proj-ssdi-aux-rate">
-              <option value="0.50" selected>50% (standard spouse/child share)</option>
-              <option value="0">0% (worker only)</option>
-            </select>
-            <span class="hint">Subject to the household family cap.</span>
-          </div>
-          <div>
-            <label for="proj-ssdi-cola-mode">COLA / Conversion Note</label>
-            <div style="padding:0.52rem 0.7rem; background:var(--bg); border:1px solid var(--border); border-radius:6px; font-size:0.84rem; font-weight:600;">
-              Converts 1:1 to Retirement at FRA
-            </div>
-            <span class="hint">Compares onset ages 45, 55, and 62 (or your start age).</span>
-          </div>
-          <div style="grid-column: 1 / -1;">
-            <label class="check-line"><input type="checkbox" id="proj-ssdi-fam-cap" checked> Use SSDI family-cap formula (85% of AIME / 150% of PIA, capped at 150% of PIA)</label>
-            <span class="hint" id="proj-ssdi-cap-note">When checked, SSDI family maximum uses the disability formula (min(1.50 × PIA, 0.85 × AIME)) instead of retirement MFB brackets.</span>
-          </div>
-          <div id="proj-ssdi-work-box" style="grid-column: 1 / -1; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:0.85rem; margin-top:0.25rem;">
-            <div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.45rem;">Work Incentives &amp; Check Offsets (Plain Language)</div>
-            <div class="grid-3">
-              <div>
-                <label for="proj-ssdi-gross-earn">Gross Monthly Pay ($/mo)</label>
-                <input type="number" id="proj-ssdi-gross-earn" min="0" step="50" value="0">
-                <span class="hint">What you earn before taxes.</span>
-              </div>
-              <div>
-                <label for="proj-ssdi-irwe">Work-Related Disability Costs ($/mo)</label>
-                <input type="number" id="proj-ssdi-irwe" min="0" step="25" value="0">
-                <span class="hint">Items you need only because of your disability (IRWE).</span>
-              </div>
-              <div>
-                <label for="proj-ssdi-stage">Where You Are in Testing Work</label>
-                <select id="proj-ssdi-stage">
-                  <option value="trial" selected>Trial Work Period (9 test months — full check)</option>
-                  <option value="grace">3-Month Grace Period (full check)</option>
-                  <option value="sga">Past Test Months (SGA check applies)</option>
-                  <option value="extended">Extended Period (36 months — restart if pay drops)</option>
-                </select>
-                <span class="hint">Counts months over the 2026/2027 trial threshold.</span>
-              </div>
-            </div>
-            <div class="grid-3" style="margin-top:0.55rem;">
-              <div>
-                <label for="proj-ssdi-sga-thresh">Substantial Work Limit ($/mo)</label>
-                <input type="number" id="proj-ssdi-sga-thresh" min="0" step="10" value="1690">
-                <span class="hint">2026 non-blind SGA is $1,690/mo (blind is higher).</span>
-              </div>
-              <div>
-                <label for="proj-ssdi-workers-comp">Workers' Comp / Public Disability ($/mo)</label>
-                <input type="number" id="proj-ssdi-workers-comp" min="0" step="25" value="0">
-                <span class="hint">May lower SSDI if combined pay + checks pass 80% of past average pay.</span>
-              </div>
-              <div>
-                <label for="proj-ssdi-avg-ace">Past Average Earnings (80% Cap Ref, $/mo)</label>
-                <input type="number" id="proj-ssdi-avg-ace" min="0" step="50" placeholder="Auto from AIME">
-                <span class="hint">Used only if workers' comp or public disability is entered.</span>
-              </div>
-            </div>
-            <div class="callout" id="proj-ssdi-work-summary" style="margin:0.65rem 0 0; font-size:0.84rem;">
-              <strong>Work check estimate:</strong> Enter pay or offsets above to see how your monthly check behaves.
-            </div>
-          </div>
-        </div>
       </div>
 
-      <div class="note-box" id="proj-cola-context" style="margin-bottom:0.85rem;"><strong>Sync &amp; Raise Context:</strong> Using standalone defaults until synced with Benefit Estimator.</div>
       <div class="proj-cards">
         <div class="proj-card c62">
           <div class="lbl" id="proj-card-1-lbl">Start at Age 62</div>
@@ -1003,7 +929,7 @@
         <strong>Good to know:</strong> Family checks (spouse and children) are capped by the household family limit, while eligible divorced ex-spouses are figured separately. In Survivor mode, checks start from the worker's benefit (with the 71.5% floor at age 60 or any early-claiming cap that applies).
         <details class="proj-details">
           <summary>How the math works &amp; SSA terms</summary>
-          <p style="margin:0.35rem 0 0;">Presets follow Trustees Report Low-Cost (Alt. I), Intermediate (Alt. II), and High-Cost (Alt. III). Household caps use Social Security's 2027 family-cap brackets. Survivor early reduction scales linearly from 71.5% at age 60 (or disabled age 50–59) to 100% at Survivor full retirement age. Children add 50% (living) or 75% (survivor) subject to the family pool.</p>
+          <p style="margin:0.35rem 0 0;">Presets follow Trustees Report Low-Cost (Alt. I), Intermediate (Alt. II), and High-Cost (Alt. III). Household caps use Social Security's 2027 family-cap brackets. Survivor early reduction scales linearly from 71.5% at age 60 (or disabled age 50–59) to 100% at Survivor FRA. Children add 50% (living) or 75% (survivor) subject to the family pool.</p>
         </details>
       </div>
 
@@ -1043,7 +969,7 @@
     </div>
 
     <div class="disclaimer">
-      <strong>Disclaimer:</strong> This tool is for planning and education only—official Social Security checks can differ. It uses Social Security wage caps, average wage history, cost-of-living raises, and benefit brackets through 2027. Medicare surcharge estimates use built-in 2026/2027 tables (or your pasted table) with a two-year income lookback and do not model special appeals; tax estimates use standard IRS rules; and the optimizer uses a fast search rather than checking every possible combination.
+      <strong>Disclaimer:</strong> This tool is for planning and education only—official Social Security checks can differ. It uses Social Security wage caps, average wage history, cost-of-living raises, and benefit brackets through 2027. Medicare surcharge estimates use built-in 2026/2027 tables (or your pasted table) with a two-year income lookback and do not model special appeals; tax estimates use standard IRS rules; and the optimizer uses a fast search rather than checking every possible combination. Work-incentive and offset estimates are simplified monthly snapshots and do not model exact calendar-month Trial Work counts, self-employment hours, reverse workers'-comp offsets, or official Social Security determinations.
     </div>
   </div>
 
@@ -1179,40 +1105,14 @@
     );
   }
 
-  function computeBenefitSet(pia, birthYear, opts = {}) {
-    const fraMo = getFraMonths(birthYear);
-    const basePia = toDime(pia);
-    const mfbYr = opts.mfbYear || 2027;
-    const mfb = calcRetirementMFB(basePia, mfbYr);
-    const pool = Math.max(0, mfb - basePia);
-    const claimSpecs = opts.claimSpecs || [
-      { key: "62", mo: 62 * 12 },
-      { key: "fra", mo: fraMo },
-      { key: "70", mo: 70 * 12 }
-    ];
-    const checks = {};
-    claimSpecs.forEach(s => {
-      const fac = s.mo < fraMo
-        ? getEarlyReductionFactor(fraMo - s.mo)
-        : (s.mo > fraMo ? getDrcFactor(s.mo - fraMo) : 1);
-      checks[s.key] = {
-        factor: fac,
-        exact: toDime(basePia * fac),
-        rounded: Math.floor(basePia * fac)
-      };
-    });
-    return { fraMo, basePia, mfb, pool, checks };
-  }
-
-
   // === HELP POPUP ===
   const HELP_TEXT = {
     grace: { title: "First-Year Monthly Earnings Rule", desc: "In the first year you retire, Social Security can look at your monthly paycheck instead of your full-year total so you can still get full benefits for months under the monthly limit.", tip: "Select this if you plan to retire mid-year and start benefits right away." },
-    frayr: { title: "Full Retirement Age Year Rule", desc: "In the calendar year you reach Full Retirement Age (full retirement age), only earnings before your birthday month count, the limit is higher, and $1 is withheld for every $3 over.", tip: "Select this if you plan to keep working in your full retirement age year." },
+    frayr: { title: "Full Retirement Age Year Rule", desc: "In the calendar year you reach Full Retirement Age (FRA), only earnings before your birthday month count, the limit is higher, and $1 is withheld for every $3 over.", tip: "Select this if you plan to keep working in your FRA year." },
     cut: { title: "Projected Trust Fund Shortfall Cut", desc: "Applies a flat stress-test reduction (83% of scheduled benefits) to model a potential future shortfall.", tip: "Select this if you want a conservative what-if test." },
     tax: { title: "Estimated Income Tax on Benefits", desc: "Up to 50% or 85% of benefits may be taxable depending on combined income.", tip: "Select this if you will have pension, IRA, or 401(k) income." },
-    irmaa: { title: "Higher-Income Medicare Surcharge (Medicare surcharge)", desc: "Higher-income Medicare enrollees pay an extra monthly surcharge on Part B and Part D premiums.", tip: "Select this if your income is near or above Medicare surcharge brackets." },
-    arf: { title: "Recalculation Boost at full retirement age (work-credit recalculation)", desc: "Checks withheld due to working before full retirement age aren't lost—Social Security recalculates your benefit upward at full retirement age as if you claimed fewer months early.", tip: "Select this if you claim before full retirement age and keep working." }
+    irmaa: { title: "Higher-Income Medicare Surcharge (IRMAA)", desc: "Higher-income Medicare enrollees pay an extra monthly surcharge on Part B and Part D premiums.", tip: "Select this if your income is near or above Medicare surcharge brackets." },
+    arf: { title: "Recalculation Boost at FRA (ARF)", desc: "Checks withheld due to working before FRA aren't lost—Social Security recalculates your benefit upward at FRA as if you claimed fewer months early.", tip: "Select this if you claim before FRA and keep working." }
   };
   document.querySelectorAll(".help-btn").forEach(btn => {
     btn.addEventListener("click", (e) => {
@@ -1232,12 +1132,6 @@
   let mode = "full";
   let indexingYearTouched = false;
   let lastCalculatedPIA = 0;
-
-  let lastBasePIA = 0;
-  let lastEligYear = 2026;
-  let lastColaMode = "with";
-  let projManualOverride = false;
-
 
   function populateEligYears() {
     const sel = $("eligYear");
@@ -1376,24 +1270,15 @@
     const appliedPia = toDime(basePia * colaMult);
     const mfb = toDime(calcRetirementMFB(basePia, eligYear) * colaMult);
     lastCalculatedPIA = Math.floor(appliedPia);
-    lastBasePIA = Math.floor(basePia);
-    lastEligYear = eligYear;
-    lastColaMode = colaMode;
 
     const early62 = toDime(appliedPia * getEarlyReductionFactor(fraMo - 62 * 12));
     const delayed70 = toDime(appliedPia * getDrcFactor(70 * 12 - fraMo));
 
     $("outLabel").textContent = colaMode === "without"
-      ? "Estimated Base Retirement Benefit at full retirement age (Without past raises)"
-      : "Estimated 2027 Monthly Benefit at full retirement age (With past raises)";
+      ? "Estimated Base Retirement Benefit at FRA (Without COLAs)"
+      : "Estimated 2027 Monthly Benefit at FRA (With COLAs)";
     $("outFinal").textContent = fmt(appliedPia);
-        if ($("maxBenefitRef")) {
-      const m62 = toDime(4188 * getEarlyReductionFactor(Math.max(0, fraMo - 62 * 12)));
-      const mFra = 4188;
-      const m70 = toDime(4188 * getDrcFactor(Math.max(0, 70 * 12 - fraMo)));
-      $("maxBenefitRef").innerHTML = `<strong>2027 Max-Benefit Reference (illustrative):</strong> Age 62: ~${fmtMoney(m62)}/mo · Full age (${Math.floor(fraMo/12)}y): ~${fmtMoney(mFra)}/mo · Age 70: ~${fmtMoney(m70)}/mo — almost nobody hits these maximums.`;
-    }
-    $("outSub").textContent = `Base check (before past raises): ${fmt(basePia)} • Monthly average: $${aime.toLocaleString()} • Household cap: ${fmt(mfb)}`;
+    $("outSub").textContent = `Base PIA: ${fmt(basePia)} • AIME: $${aime.toLocaleString()} • Household cap: ${fmt(mfb)}`;
     $("kpi62").textContent = fmt(early62);
     $("kpiFra").textContent = fmt(appliedPia);
     $("kpi70").textContent = fmt(delayed70);
@@ -1411,7 +1296,7 @@
     $("tblCola").textContent = colaMode === "without" ? "1.0000x (Disabled)" : `${colaMult.toFixed(4)}x (+${((colaMult - 1) * 100).toFixed(1)}%)`;
     $("tblFinal").textContent = fmt(appliedPia);
 
-    // Auxiliary / Spousal family cap table
+    // Auxiliary / Spousal MFB table
     const spouses = Math.max(0, parseInt($("auxSpouses").value, 10) || 0);
     const children = Math.max(0, parseInt($("auxChildren").value, 10) || 0);
     const divorced = Math.max(0, parseInt($("divorcedSpouses").value, 10) || 0);
@@ -1442,10 +1327,10 @@
         const capNote = cappedTopUp < rawTopUp
           ? ` After the family cap, about <strong>${fmt(cappedTopUp)}/mo</strong> would be payable.`
           : "";
-        noticeEl.innerHTML = `<strong>Spousal top-up possible for Spouse:</strong> 50% of your full retirement age benefit is <strong>${fmt(fullSpousalRate)}/mo</strong> (<strong>${fmt(reducedSpousalRate)}/mo</strong> at the selected claiming rate). Compared to Spouse's own check (<strong>${fmt(spouseOwn)}/mo</strong>), estimated top-up before family cap is <strong>${fmt(rawTopUp)}/mo</strong>.${capNote}`;
+        noticeEl.innerHTML = `<strong>Spousal top-up possible for Spouse:</strong> 50% of your FRA benefit is <strong>${fmt(fullSpousalRate)}/mo</strong> (<strong>${fmt(reducedSpousalRate)}/mo</strong> at the selected claiming rate). Compared to Spouse's own check (<strong>${fmt(spouseOwn)}/mo</strong>), estimated top-up before family cap is <strong>${fmt(rawTopUp)}/mo</strong>.${capNote}`;
       } else {
         noticeEl.classList.remove("eligible");
-        noticeEl.innerHTML = `<strong>No spousal top-up indicated for Spouse:</strong> Spouse's own check (<strong>${fmt(spouseOwn)}/mo</strong>) already meets or exceeds the spousal share at the selected rate (<strong>${fmt(reducedSpousalRate)}/mo</strong>; 50% full retirement age is <strong>${fmt(fullSpousalRate)}/mo</strong>).`;
+        noticeEl.innerHTML = `<strong>No spousal top-up indicated for Spouse:</strong> Spouse's own check (<strong>${fmt(spouseOwn)}/mo</strong>) already meets or exceeds the spousal share at the selected rate (<strong>${fmt(reducedSpousalRate)}/mo</strong>; 50% FRA is <strong>${fmt(fullSpousalRate)}/mo</strong>).`;
       }
     } else {
       noticeEl.classList.add("hidden");
@@ -1503,7 +1388,7 @@
   });
 
   // === CLAIMING OPTIMIZER (MONTHLY ENGINE UPGRADE) ===
-  function calcSurvivorWithCap(deceasedPia, deceasedActualBenefit, claimAgeMonths, fraMonths) {
+  function calcSurvivorWithRibLim(deceasedPia, deceasedActualBenefit, claimAgeMonths, fraMonths) {
     const clamped = Math.max(60 * 12, Math.min(fraMonths, claimAgeMonths));
     const monthsEarly = fraMonths - clamped;
     const rawFactor = 1 - 0.285 * (monthsEarly / Math.max(1, fraMonths - 60 * 12));
@@ -1593,7 +1478,7 @@
     return { combined, taxable, pct: (taxable / ssTotal) * 100 };
   }
 
-  // Monthly monthly discount & raise helpers
+  // Monthly monthly discount & COLA helpers
   function monthlyRateFromAnnual(annualPct) {
     return Math.pow(1 + (annualPct || 0) / 100, 1 / 12) - 1;
   }
@@ -1626,7 +1511,7 @@
         const isFraYr = cfg.rFraYr && (fraIdx - idx) <= 12 && fraIdx > idx;
         const exempt = isFraYr ? p.aetUpper : p.aetLower;
         const moExempt = isFraYr ? p.aetUpperMo : p.aetLowerMo;
-        const useMet = (cfg.metMode !== "yearly_only") && useGrace && idx === claimIdx;
+        const useMet = (cfg.metMode !== "aet_only") && useGrace && idx === claimIdx;
         if (useMet) {
           metTriggered = true;
           const actualMoPay = (moWages && moWages > 0) ? moWages : (wages / 12);
@@ -1640,7 +1525,7 @@
         const proratedExempt = monthsActive < 12 ? exempt * (monthsActive / 12) : exempt;
         total += Math.min(Math.max(0, proratedWages - proratedExempt) / (isFraYr ? 3 : 2), moBase * monthsActive);
       }
-      if (metTriggered && cfg.metMode !== "yearly_only") {
+      if (metTriggered && cfg.metMode !== "aet_only") {
         total = Math.min(total, moBase * Math.max(0, -claimOff - 1));
       }
       return Math.min(-claimOff, Math.ceil(total / moBase));
@@ -1710,7 +1595,7 @@
         if (exA > 0) auxA = toDime(exA * getSpousalReductionFactor(Math.max(0, -claimAOffset)));
       }
 
-      // Enforce household family cap pool on living auxiliary benefits for married couples
+      // Enforce household MFB pool on living auxiliary benefits for married couples
       if (!isDivorced && aliveA && aliveB && (auxA > 0 || auxB > 0)) {
         const poolA = Math.max(0, mfbA - payA);
         const poolB = Math.max(0, mfbB - payB);
@@ -1721,10 +1606,10 @@
       payB = toDime(payB + auxB);
 
       if (divSurvivorAllowed && aliveB && !aliveA) {
-        payB = Math.max(payB, calcSurvivorWithCap(cfg.a.pia, actualAtDeathA, idx - birthIdxB, fraB));
+        payB = Math.max(payB, calcSurvivorWithRibLim(cfg.a.pia, actualAtDeathA, idx - birthIdxB, fraB));
       }
       if (!isDivorced && divSurvivorAllowed && aliveA && !aliveB) {
-        payA = Math.max(payA, calcSurvivorWithCap(cfg.b.pia, actualAtDeathB, idx - birthIdxA, fraA));
+        payA = Math.max(payA, calcSurvivorWithRibLim(cfg.b.pia, actualAtDeathB, idx - birthIdxA, fraA));
       }
       return { aliveA, aliveB, payA, payB };
     }
@@ -1876,7 +1761,7 @@
     const baseline = simFn(cfg, cfg.compare === "both62" ? minOffA : 0, cfg.compare === "both62" ? minOffB : 0);
     const gain = lastBest.pv - baseline.pv;
     $("opt-kpis").innerHTML = `
-      <div class="kpi"><div class="lbl">Best Household Value</div><div class="val">${fmtMoney(lastBest.pv)}</div><div class="muted">${gain >= 0 ? "+" : ""}${fmtMoney(gain)} ${cfg.compare === "both62" ? "vs. both at 62" : "vs. both at full retirement age"}</div></div>
+      <div class="kpi"><div class="lbl">Best Household Value</div><div class="val">${fmtMoney(lastBest.pv)}</div><div class="muted">${gain >= 0 ? "+" : ""}${fmtMoney(gain)} ${cfg.compare === "both62" ? "vs. both at 62" : "vs. both at FRA"}</div></div>
       <div class="kpi"><div class="lbl">Primary Wage Earner Claim</div><div class="val">${fmtAgeFromFra(fraA, lastBest.claimAOffset)}</div><div class="muted">${fmtYM(lastBest.claimIdxA)}</div></div>
       <div class="kpi"><div class="lbl">Spouse Claim</div><div class="val">${fmtAgeFromFra(fraB, lastBest.claimBOffset)}</div><div class="muted">${fmtYM(lastBest.claimIdxB)}</div></div>
       <div class="kpi"><div class="lbl">Withheld Checks Restored</div><div class="val">${lastBest.withheldA} / ${lastBest.withheldB} mo</div><div class="muted">Primary Wage Earner / Spouse</div></div>
@@ -1906,7 +1791,7 @@
     const pia = lastCfg ? lastCfg.a.pia : (+$("a-pia").value || 3200);
     const actual = +$("m-actual").value;
     const ribLim = Math.max(pia * 0.825, actual);
-    const surv = calcSurvivorWithCap(pia, actual, Math.round(+$("m-wage").value * 12), Math.round(+$("m-wfra").value * 12));
+    const surv = calcSurvivorWithRibLim(pia, actual, Math.round(+$("m-wage").value * 12), Math.round(+$("m-wfra").value * 12));
     $("surv-kpis").innerHTML = `
       <div class="kpi"><div class="lbl">Highest Surviving Check Allowed</div><div class="val">${fmt(ribLim)}</div><div class="muted">Higher of 82.5% of base check or actual check</div></div>
       <div class="kpi"><div class="lbl">Survivor Benefit</div><div class="val">${fmt(surv)}</div><div class="muted">At claiming age ${(+$("m-wage").value).toFixed(2)}</div></div>
@@ -1961,11 +1846,6 @@
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       btn.classList.add("active");
       $("tab-" + btn.dataset.tab).classList.add("active");
-      if (btn.dataset.tab === "projections" && !projManualOverride && lastCalculatedPIA > 0) {
-        $("proj-pia").value = lastCalculatedPIA;
-        $("proj-birth-year").value = $("birthYear").value;
-        renderProjectionsTab();
-      }
     });
   });
 
@@ -1989,9 +1869,20 @@
     const by = parseInt($("proj-birth-year").value, 10) || 1965;
     const fraMo = getFraMonths(by);
     $("proj-fra-hint").textContent = `Full retirement age: ${Math.floor(fraMo / 12)}y ${fraMo % 12}m`;
+    if (scenario === "ssdi" && $("proj-life-exp") && horizonMode !== "custom") {
+      $("proj-life-exp").value = String(lifeExp);
+    }
 
     const pia = Math.max(0, parseFloat($("proj-pia").value) || 0);
-    const lifeExp = Math.max(65, Math.min(105, parseInt($("proj-life-exp").value, 10) || 95));
+    const curAgeEst = Math.max(18, Math.min(99, 2026 - by));
+    const fraYears = Math.floor(fraMo / 12);
+    const horizonMode = ($("proj-ssdi-horizon") && $("proj-ssdi-horizon").value) || "fra";
+    let lifeExp = Math.max(65, Math.min(105, parseInt($("proj-life-exp").value, 10) || 95));
+    if (scenario === "ssdi") {
+      if (horizonMode === "fra") lifeExp = Math.max(curAgeEst + 1, fraYears);
+      else if (horizonMode === "1") lifeExp = Math.min(105, curAgeEst + 1);
+      else if (horizonMode === "3") lifeExp = Math.min(105, curAgeEst + 3);
+    }
     const colaPct = parseFloat($("proj-cola").value) || 0;
     const discPct = parseFloat($("proj-disc").value) || 0;
     const spousePia = Math.max(0, parseFloat($("proj-spouse-pia").value) || 0);
@@ -2015,69 +1906,31 @@
       b.classList.toggle("active", b.dataset.projPreset === projMode);
     });
 
-    const mfbYr = ($("proj-mfb-year") && $("proj-mfb-year").value === "elig") ? lastEligYear : 2027;
-    const ssdiUseFamCap = $("proj-ssdi-fam-cap") ? $("proj-ssdi-fam-cap").checked : true;
-    const estAime = Math.max(0, parseFloat($("manualAime") && $("manualAime").value) || (pia / 0.35));
-    function calcSsdiFamilyCap(piaVal, aimeVal) {
-      const cap150 = toDime(piaVal * 1.50);
-      const cap85 = toDime(aimeVal * 0.85);
-      return toDime(Math.min(cap150, Math.max(piaVal, cap85)));
-    }
-    const benefitSet = computeBenefitSet(pia, by, { mfbYear: mfbYr });
-    const mfbMo = (scenario === "ssdi" && ssdiUseFamCap) ? calcSsdiFamilyCap(pia, estAime) : benefitSet.mfb;
-    const colaCtx = $("proj-cola-context");
-    if (colaCtx) {
-      const syncLabel = projManualOverride ? "Custom override active" : (lastCalculatedPIA > 0 ? "Synced with Benefit Estimator" : "Standalone defaults");
-      const doubleNote = (lastColaMode === "with" && colaPct > 0 && !projManualOverride)
-        ? " Note: Your estimate already includes past cost-of-living raises; setting future raises to 0% avoids stacking them again."
-        : "";
-      colaCtx.innerHTML = `<strong>Sync &amp; Raise Context:</strong> ${syncLabel} · Cap brackets: <strong>${mfbYr}</strong> · Base check ref: <strong>${fmtMoney(lastBasePIA || pia)}</strong>.${doubleNote}`;
-    }
+    const mfbMo = calcRetirementMFB(pia, 2027);
     const poolMo = Math.max(0, mfbMo - pia);
-    const capTag = (scenario === "ssdi" && ssdiUseFamCap) ? "SSDI 85%/150% cap" : "Household cap";
-    $("proj-mfb-summary").textContent = `${capTag}: ${fmtMoney(mfbMo)}/mo (Extra Family Pool: ${fmtMoney(poolMo)}/mo)`;
+    $("proj-mfb-summary").textContent = `Household cap: ${fmtMoney(mfbMo)}/mo (Aux Pool: ${fmtMoney(poolMo)}/mo)`;
 
-    const ssdiStartAge = Math.max(18, Math.min(66, parseInt($("proj-ssdi-start-age").value, 10) || 55));
-    const ssdiAuxRate = parseFloat($("proj-ssdi-aux-rate").value);
-    const ssdiAuxPct = isNaN(ssdiAuxRate) ? 0.50 : ssdiAuxRate;
-    const ssdiGrossEarn = Math.max(0, parseFloat($("proj-ssdi-gross-earn") && $("proj-ssdi-gross-earn").value) || 0);
+    const ssdiGross = Math.max(0, parseFloat($("proj-ssdi-gross-earn") && $("proj-ssdi-gross-earn").value) || 0);
     const ssdiIrwe = Math.max(0, parseFloat($("proj-ssdi-irwe") && $("proj-ssdi-irwe").value) || 0);
     const ssdiStage = ($("proj-ssdi-stage") && $("proj-ssdi-stage").value) || "trial";
-    const ssdiSgaThresh = Math.max(0, parseFloat($("proj-ssdi-sga-thresh") && $("proj-ssdi-sga-thresh").value) || 1690);
-    const ssdiWorkersComp = Math.max(0, parseFloat($("proj-ssdi-workers-comp") && $("proj-ssdi-workers-comp").value) || 0);
-    const ssdiAceInput = parseFloat($("proj-ssdi-avg-ace") && $("proj-ssdi-avg-ace").value);
-    const ssdiAceRef = (!isNaN(ssdiAceInput) && ssdiAceInput > 0) ? ssdiAceInput : estAime;
-    const countableEarn = Math.max(0, ssdiGrossEarn - ssdiIrwe);
-    const exceedsSga = countableEarn > ssdiSgaThresh;
-    let ssdiOffsetMo = 0;
-    const wcCap = ssdiAceRef * 0.80;
-    if (ssdiWorkersComp > 0 && wcCap > 0) {
-      const combined = pia + ssdiWorkersComp;
-      if (combined > wcCap) ssdiOffsetMo += Math.min(pia, combined - wcCap);
+    const ssdiSga = Math.max(0, parseFloat($("proj-ssdi-sga-thresh") && $("proj-ssdi-sga-thresh").value) || 1690);
+    const ssdiWc = Math.max(0, parseFloat($("proj-ssdi-workers-comp") && $("proj-ssdi-workers-comp").value) || 0);
+    const ssdiAceIn = parseFloat($("proj-ssdi-avg-ace") && $("proj-ssdi-avg-ace").value);
+    const ssdiAce = (!isNaN(ssdiAceIn) && ssdiAceIn > 0) ? ssdiAceIn : (pia / 0.35);
+    const ssdiCountable = Math.max(0, ssdiGross - ssdiIrwe);
+    const ssdiOverSga = ssdiCountable > ssdiSga;
+    let ssdiOffset = 0;
+    if (ssdiWc > 0 && ssdiAce > 0) {
+      const cap = ssdiAce * 0.80;
+      if (pia + ssdiWc > cap) ssdiOffset = Math.min(pia, (pia + ssdiWc) - cap);
     }
-    let ssdiWorkStatus = "Full check protected";
-    if (ssdiStage === "trial") {
-      ssdiWorkStatus = "In your 9-month test window — your full check stays on even if earnings pass the limit.";
-    } else if (ssdiStage === "grace") {
-      ssdiWorkStatus = "In your 3-month grace period — your full check is still paid.";
-    } else if (ssdiStage === "extended") {
-      ssdiWorkStatus = exceedsSga
-        ? "Over the work limit during extended coverage — check pauses for that month (can restart if pay drops)."
-        : "Under the work limit during extended coverage — your check stays on.";
-    } else if (exceedsSga) {
-      ssdiWorkStatus = "Countable pay is over the work limit — check would normally stop for that month.";
-    }
-    const effectiveSsdiWorker = (scenario === "ssdi" && ssdiStage === "sga" && exceedsSga)
-      ? 0
-      : Math.max(0, Math.floor(pia - ssdiOffsetMo));
-    if ($("proj-ssdi-work-summary")) {
-      const wcNote = ssdiOffsetMo > 0 ? ` Workers' comp/public offset trims ~${fmtMoney(ssdiOffsetMo)}/mo.` : "";
-      $("proj-ssdi-work-summary").innerHTML = `<strong>Work check estimate:</strong> Countable pay is <strong>${fmtMoney(countableEarn)}/mo</strong> (after ${fmtMoney(ssdiIrwe)}/mo disability costs). ${ssdiWorkStatus}${wcNote} Estimated worker check: <strong>${fmtMoney(effectiveSsdiWorker)}/mo</strong>.`;
-    }
-    if ($("proj-ssdi-controls")) {
-      $("proj-ssdi-controls").classList.toggle("hidden", scenario !== "ssdi");
-    }
-    const startBaseAge = scenario === "survivor" ? (disabledWidow ? 50 : 60) : (scenario === "ssdi" ? Math.min(45, ssdiStartAge) : 62);
+    const ssdiWorkerSgaStop = ssdiOverSga ? 0 : Math.max(0, Math.floor(pia - ssdiOffset));
+    const ssdiWorkerProtected = Math.max(0, Math.floor(pia - ssdiOffset));
+    const ssdiWorkerCurrent = (ssdiStage === "sga" && ssdiOverSga) ? ssdiWorkerSgaStop : ssdiWorkerProtected;
+
+    const startBaseAge = scenario === "survivor"
+      ? (disabledWidow ? 50 : 60)
+      : (scenario === "ssdi" ? Math.min(curAgeEst, fraYears) : 62);
     const claimSpecs = scenario === "survivor"
       ? [
           { key: "62", mo: disabledWidow ? 50 * 12 : 60 * 12, label: disabledWidow ? "Age 50 (Disabled)" : "Age 60" },
@@ -2086,9 +1939,9 @@
         ]
       : (scenario === "ssdi"
         ? [
-            { key: "62", mo: 45 * 12, label: "Onset 45" },
-            { key: "fra", mo: ssdiStartAge * 12, label: `Onset ${ssdiStartAge}` },
-            { key: "70", mo: 62 * 12, label: "Onset 62" }
+            { key: "62", mo: startBaseAge * 12, label: "Current Check" },
+            { key: "fra", mo: startBaseAge * 12, label: "Work Test / Grace" },
+            { key: "70", mo: fraMo, label: `FRA Handoff (${fraYears}y)` }
           ]
         : [
             { key: "62", mo: 62 * 12, label: "Age 62" },
@@ -2121,19 +1974,20 @@
         const divAdd = divorced * Math.floor(pia * sFac);
         stats[s.key] = { worker: widCheck, aux: cappedKids + divAdd, kids: cappedKids, hh: widCheck + cappedKids + divAdd, ageYr: s.mo / 12 };
       } else if (scenario === "ssdi") {
-        const worker = effectiveSsdiWorker;
-        const rawSpouseAux = incSpouse ? Math.max(0, pia * ssdiAuxPct - spousePia) : 0;
-        const rawKidsAux = children * pia * ssdiAuxPct;
+        const worker = s.key === "62" ? ssdiWorkerCurrent : (s.key === "fra" ? ssdiWorkerProtected : Math.floor(pia));
+        const rawSpouseAux = incSpouse ? Math.max(0, pia * 0.5 - spousePia) : 0;
+        const rawKidsAux = children * pia * 0.5;
+        const capPool = Math.max(0, Math.min(pia * 1.5, pia / 0.35 * 0.85) - worker);
         const totalGrossAux = rawSpouseAux + rawKidsAux;
-        const capFactor = (totalGrossAux > poolMo && totalGrossAux > 0) ? (poolMo / totalGrossAux) : 1;
+        const capFactor = (totalGrossAux > capPool && totalGrossAux > 0) ? (capPool / totalGrossAux) : 1;
         const spouseAux = Math.floor(rawSpouseAux * capFactor);
         const kidsAux = Math.floor(rawKidsAux * capFactor);
-        const divAdd = divorced * Math.floor(pia * ssdiAuxPct);
+        const divAdd = divorced * Math.floor(pia * 0.5);
         const spouseCheck = incSpouse ? Math.floor(spousePia) + spouseAux : 0;
-        stats[s.key] = { worker, aux: spouseCheck + kidsAux + divAdd, kids: kidsAux, hh: worker + spouseCheck + kidsAux + divAdd, ageYr: s.mo / 12 };
+        stats[s.key] = { worker, aux: spouseCheck + kidsAux + divAdd, kids: kidsAux, hh: worker + spouseCheck + kidsAux + divAdd, ageYr: fraYears };
       } else {
         const fac = s.mo < fraMo ? getEarlyReductionFactor(fraMo - s.mo) : (s.mo > fraMo ? getDrcFactor(s.mo - fraMo) : 1);
-        const worker = benefitSet.checks[s.key] ? benefitSet.checks[s.key].rounded : Math.floor(pia * fac);
+        const worker = Math.floor(pia * fac);
         const rawSpouseAux = incSpouse ? Math.max(0, pia * 0.5 - spousePia) : 0;
         const rawKidsAux = children * pia * 0.5;
         const totalGrossAux = rawSpouseAux + rawKidsAux;
@@ -2174,14 +2028,9 @@
           const divSurvAmt = divorced * Math.floor(pia * calcSurvivorFactor(s.mo, fraMo, disabledWidow));
           moPay = (age >= st.ageYr ? st.worker : 0) + kidsAmt + divSurvAmt;
         } else if (scenario === "ssdi") {
-          if (incSpouse && survStep && age > deathAge) {
-            const survFloor = Math.floor(Math.max(st.worker, pia * 0.825, spousePia));
-            moPay = (age >= st.ageYr ? survFloor : spousePia) + kidsAmt;
-          } else if (age >= st.ageYr) {
-            moPay = st.hh - (kidsActive ? 0 : st.kids);
-          } else {
-            moPay = (incSpouse ? spousePia : 0) + (kidsActive ? st.kids : 0);
-          }
+          const postFraWorker = Math.floor(pia);
+          const baseWorker = age >= fraYears ? postFraWorker : st.worker;
+          moPay = baseWorker + (incSpouse ? Math.floor(spousePia) : 0) + kidsAmt;
         } else {
           if (incSpouse && survStep && age > deathAge) {
             const survFloor = Math.floor(Math.max(st.worker, pia * 0.825, spousePia));
@@ -2262,11 +2111,9 @@
     renderProjectionsTab();
   }));
   $("proj-reset-preset").addEventListener("click", () => applyProjPreset(projLastPreset));
-  $("proj-pull-pia").addEventListener("click", () => { projManualOverride = false; $("proj-pia").value = lastCalculatedPIA; $("proj-birth-year").value = $("birthYear").value; renderProjectionsTab(); });
-  ["proj-cola", "proj-wage", "proj-disc"].forEach(id => $(id).addEventListener("input", () => { projMode = "custom"; projManualOverride = true; renderProjectionsTab(); }));
-  ["proj-pia", "proj-birth-year", "proj-spouse-pia", "proj-mfb-year"].forEach(id => $(id).addEventListener("input", () => { projManualOverride = true; }));
-  $("proj-mfb-year").addEventListener("change", () => { projManualOverride = true; renderProjectionsTab(); });
-  ["proj-scenario", "proj-pia", "proj-birth-year", "proj-life-exp", "proj-spouse-pia", "proj-include-spouse", "proj-survivor", "proj-death-age", "proj-children", "proj-child-years", "proj-divorced", "proj-disabled-widow", "proj-actual-benefit", "proj-ssdi-start-age", "proj-ssdi-aux-rate", "proj-ssdi-fam-cap", "proj-ssdi-gross-earn", "proj-ssdi-irwe", "proj-ssdi-stage", "proj-ssdi-sga-thresh", "proj-ssdi-workers-comp", "proj-ssdi-avg-ace"].forEach(id => {
+  $("proj-pull-pia").addEventListener("click", () => { $("proj-pia").value = lastCalculatedPIA; renderProjectionsTab(); });
+  ["proj-cola", "proj-wage", "proj-disc"].forEach(id => $(id).addEventListener("input", () => { projMode = "custom"; renderProjectionsTab(); }));
+  ["proj-scenario", "proj-pia", "proj-birth-year", "proj-life-exp", "proj-spouse-pia", "proj-include-spouse", "proj-survivor", "proj-death-age", "proj-children", "proj-child-years", "proj-divorced", "proj-disabled-widow", "proj-actual-benefit"].forEach(id => {
     $(id).addEventListener("input", renderProjectionsTab);
     $(id).addEventListener("change", renderProjectionsTab);
   });
@@ -2306,7 +2153,7 @@
     $("proj-birth-year").value = $("birthYear").value;
     projMode = "custom";
     renderProjectionsTab();
-    setProjStatus("Synced birth year, raise, and discount rate from Calculator / Optimizer.");
+    setProjStatus("Synced birth year, COLA, and discount rate from Calculator / Optimizer.");
   });
 
   $("proj-copy-summary").addEventListener("click", async () => {
@@ -2315,7 +2162,7 @@
     const text = [
       `Social Security Projection Summary (${$("proj-scenario").value})`,
       `PIA: ${fmtMoney($("proj-pia").value)}/mo | Birth Year: ${$("proj-birth-year").value} | Through Age: ${$("proj-life-exp").value}`,
-      `Outlook: ${$("proj-mode-badge").textContent} (raise ${$("proj-cola").value}%, Today's Dollars ${$("proj-disc").value}%)`,
+      `Outlook: ${$("proj-mode-badge").textContent} (COLA ${$("proj-cola").value}%, Today's Dollars ${$("proj-disc").value}%)`,
       `Crossover: ${$("proj-be-badge").textContent}`,
       lastR ? `Totals at Age ${lastR.age}: ${fmtMoney(lastR.c62)} / ${fmtMoney(lastR.cfra)} / ${fmtMoney(lastR.c70)}` : ""
     ].filter(Boolean).join("\n");
@@ -2323,7 +2170,7 @@
       await navigator.clipboard.writeText(text);
       setProjStatus("Summary copied to clipboard.");
     } catch (_) {
-      setProjStatus("Could not copy automatically — you can copy it manually from the browser console.");
+      setProjStatus("Could not copy automatically — summary ready in console.");
     }
   });
 
@@ -2345,10 +2192,10 @@
   const STORAGE_KEY = "ss_calc_saved_inputs_v1";
   $("proj-save-local").addEventListener("click", () => {
     try {
-      const ids = ["birthYear","eligYear","colaMode","indexingYear","manualAime","auxSpouses","auxChildren","divorcedSpouses","spouseOwnBenefit","spouseFactor","proj-scenario","proj-pia","proj-birth-year","proj-life-exp","proj-cola","proj-disc","proj-wage","proj-death-age","proj-spouse-pia","proj-children","proj-child-years","proj-divorced","proj-actual-benefit","proj-ssdi-gross-earn","proj-ssdi-irwe","proj-ssdi-stage","proj-ssdi-sga-thresh","proj-ssdi-workers-comp","proj-ssdi-avg-ace"];
+      const ids = ["birthYear","eligYear","colaMode","indexingYear","manualAime","auxSpouses","auxChildren","divorcedSpouses","spouseOwnBenefit","spouseFactor","proj-scenario","proj-pia","proj-birth-year","proj-life-exp","proj-cola","proj-disc","proj-wage","proj-death-age","proj-spouse-pia","proj-children","proj-child-years","proj-divorced","proj-actual-benefit"];
       const payload = { values: {}, checks: {} };
       ids.forEach(id => { if ($(id)) payload.values[id] = $(id).value; });
-      ["proj-include-spouse","proj-survivor","proj-disabled-widow","proj-ssdi-fam-cap"].forEach(id => { if ($(id)) payload.checks[id] = $(id).checked; });
+      ["proj-include-spouse","proj-survivor","proj-disabled-widow"].forEach(id => { if ($(id)) payload.checks[id] = $(id).checked; });
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       setProjStatus("Saved inputs locally in this browser (nothing leaves your device).");
     } catch (_) {
@@ -2371,13 +2218,6 @@
     $("proj-include-spouse").checked = true;
     $("proj-survivor").checked = true;
     $("proj-disabled-widow").checked = false;
-    if ($("proj-ssdi-fam-cap")) $("proj-ssdi-fam-cap").checked = true;
-    if ($("proj-ssdi-gross-earn")) $("proj-ssdi-gross-earn").value = "0";
-    if ($("proj-ssdi-irwe")) $("proj-ssdi-irwe").value = "0";
-    if ($("proj-ssdi-stage")) $("proj-ssdi-stage").value = "trial";
-    if ($("proj-ssdi-sga-thresh")) $("proj-ssdi-sga-thresh").value = "1690";
-    if ($("proj-ssdi-workers-comp")) $("proj-ssdi-workers-comp").value = "0";
-    if ($("proj-ssdi-avg-ace")) $("proj-ssdi-avg-ace").value = "";
     applyProjPreset("medium");
     setProjStatus("Reset projection inputs to defaults.");
   });
@@ -2394,9 +2234,9 @@
     try {
       const parsed = JSON.parse($("g-cms-json").value || "{}");
       customCmsSchedules = parsed;
-      $("cms-status").textContent = "Applied custom Medicare schedule override.";
+      $("cms-status").textContent = "Applied custom CMS schedule override.";
     } catch (_) {
-      $("cms-status").textContent = "That pasted table didn't look like valid JSON, so the built-in Medicare surcharge table stayed active.";
+      $("cms-status").textContent = "Invalid JSON — keeping built-in CMS schedules.";
     }
   });
   // Init
@@ -2406,7 +2246,61 @@
   loadSample35();
   setMode("full");
   renderProjectionsTab();
+
+  (function wireSsdiWorkAndHorizon() {
+    const ids = ["proj-scenario","proj-birth-year","proj-life-exp","proj-ssdi-horizon","proj-pia","proj-ssdi-gross-earn","proj-ssdi-irwe","proj-ssdi-stage","proj-ssdi-sga-thresh","proj-ssdi-workers-comp","proj-ssdi-avg-ace"];
+    function refresh() {
+      const scenario = $("proj-scenario") ? $("proj-scenario").value : "retirement";
+      const isSsdi = scenario === "ssdi";
+      if ($("proj-ssdi-work-card")) $("proj-ssdi-work-card").classList.toggle("hidden", !isSsdi);
+      if ($("proj-ssdi-horizon-wrap")) $("proj-ssdi-horizon-wrap").classList.toggle("hidden", !isSsdi);
+      if ($("proj-life-exp-label")) $("proj-life-exp-label").textContent = isSsdi ? "Show totals through age (or handoff)" : "Plan through age";
+      if ($("proj-life-exp-hint")) $("proj-life-exp-hint").textContent = isSsdi ? "SSDI converts to retirement at full retirement age; pick a review window above or set a custom age." : "How far ahead to run totals.";
+      const by = parseInt($("proj-birth-year") && $("proj-birth-year").value, 10) || 1965;
+      const fra = getFraMonths ? Math.floor(getFraMonths(by) / 12) : 67;
+      const curAge = Math.max(18, Math.min(99, 2026 - by));
+      const hMode = ($("proj-ssdi-horizon") && $("proj-ssdi-horizon").value) || "fra";
+      if (isSsdi && $("proj-life-exp")) {
+        if (hMode === "fra") $("proj-life-exp").value = String(Math.max(curAge + 1, fra));
+        else if (hMode === "1") $("proj-life-exp").value = String(Math.min(105, curAge + 1));
+        else if (hMode === "3") $("proj-life-exp").value = String(Math.min(105, curAge + 3));
+      }
+      const pia = Math.max(0, parseFloat($("proj-pia") && $("proj-pia").value) || 0);
+      const gross = Math.max(0, parseFloat($("proj-ssdi-gross-earn") && $("proj-ssdi-gross-earn").value) || 0);
+      const irwe = Math.max(0, parseFloat($("proj-ssdi-irwe") && $("proj-ssdi-irwe").value) || 0);
+      const stage = ($("proj-ssdi-stage") && $("proj-ssdi-stage").value) || "trial";
+      const sga = Math.max(0, parseFloat($("proj-ssdi-sga-thresh") && $("proj-ssdi-sga-thresh").value) || 1690);
+      const wc = Math.max(0, parseFloat($("proj-ssdi-workers-comp") && $("proj-ssdi-workers-comp").value) || 0);
+      const aceIn = parseFloat($("proj-ssdi-avg-ace") && $("proj-ssdi-avg-ace").value);
+      const ace = (!isNaN(aceIn) && aceIn > 0) ? aceIn : (pia / 0.35);
+      const countable = Math.max(0, gross - irwe);
+      const overSga = countable > sga;
+      let offset = 0;
+      if (wc > 0 && ace > 0) {
+        const cap = ace * 0.80;
+        if (pia + wc > cap) offset = Math.min(pia, (pia + wc) - cap);
+      }
+      let status = "In your 9-month test window — your full check stays on even if earnings pass the limit.";
+      if (stage === "grace") status = "In your 3-month grace period — your full check is still paid.";
+      else if (stage === "extended") status = overSga ? "Over the work limit during extended coverage — check pauses for that month (can restart if pay drops)." : "Under the work limit during extended coverage — your check stays on.";
+      else if (stage === "sga") status = overSga ? "Countable pay is over the work limit — check would normally stop for that month." : "Countable pay is within the work limit.";
+      const worker = (isSsdi && stage === "sga" && overSga) ? 0 : Math.max(0, Math.floor(pia - offset));
+      if ($("proj-ssdi-work-summary")) {
+        const wcNote = offset > 0 ? ` Workers' comp/public offset trims ~${fmtMoney(offset)}/mo.` : "";
+        $("proj-ssdi-work-summary").innerHTML = `<strong>Work check estimate:</strong> Countable pay is <strong>${fmtMoney(countable)}/mo</strong> (after ${fmtMoney(irwe)}/mo disability costs). ${status}${wcNote} Estimated worker check: <strong>${fmtMoney(worker)}/mo</strong>.`;
+      }
+    }
+    ids.forEach(id => {
+      const el = $(id);
+      if (el) {
+        el.addEventListener("input", () => { refresh(); if (typeof renderProjectionsTab === "function") renderProjectionsTab(); });
+        el.addEventListener("change", () => { refresh(); if (typeof renderProjectionsTab === "function") renderProjectionsTab(); });
+      }
+    });
+    refresh();
+  })();
+
 })();
 </script>
 </body>
-</html>
+</html
