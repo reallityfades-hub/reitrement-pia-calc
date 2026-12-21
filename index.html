@@ -830,7 +830,7 @@
           </div>
           <div>
             <label for="proj-spouse-pia" title="Spouse or ex-spouse PIA">Spouse / ex-spouse own monthly check ($)</label>
-            <input type="number" id="proj-spouse-pia" min="0" step="10" value="1100">
+            <input type="number" id="proj-spouse-pia" min="0" step="10" value="0">
           </div>
         </div>
 
@@ -1992,9 +1992,15 @@
             { key: "70", mo: 70 * 12, label: "Age 70" }
           ]);
 
-    $("proj-card-1-lbl").textContent = `Start at ${claimSpecs[0].label}`;
-    $("proj-card-fra-lbl").textContent = `Start at ${claimSpecs[1].label}`;
-    $("proj-card-3-lbl").textContent = `Start at ${claimSpecs[2].label}`;
+    if (scenario === "ssdi") {
+      $("proj-card-1-lbl").textContent = claimSpecs[0].label;
+      $("proj-card-fra-lbl").textContent = claimSpecs[1].label;
+      $("proj-card-3-lbl").textContent = claimSpecs[2].label;
+    } else {
+      $("proj-card-1-lbl").textContent = `Start at ${claimSpecs[0].label}`;
+      $("proj-card-fra-lbl").textContent = `Start at ${claimSpecs[1].label}`;
+      $("proj-card-3-lbl").textContent = `Start at ${claimSpecs[2].label}`;
+    }
     if (scenario === "ssdi") {
       $("proj-leg-1").textContent = claimSpecs[0].label;
       $("proj-leg-2").textContent = claimSpecs[1].label;
@@ -2079,8 +2085,9 @@
           const postFraWorker = Math.floor(pia);
           const isPostFra = age >= fraYears;
           const baseWorker = isPostFra ? postFraWorker : st.worker;
+          const divPostAmt = divorced * Math.floor(pia * 0.5);
           const loopAux = isPostFra
-            ? (incSpouse ? Math.floor(spousePia) : 0) + kidsAmt
+            ? (incSpouse ? Math.floor(spousePia) : 0) + kidsAmt + divPostAmt
             : Math.max(0, st.aux - (kidsActive ? 0 : st.kids));
           moPay = baseWorker + loopAux;
         } else {
@@ -2103,9 +2110,16 @@
       rows.push({ age, yr: by + age, a62: ann["62"], afra: ann.fra, a70: ann["70"], c62: cum["62"], cfra: cum.fra, c70: cum["70"], lead });
     }
 
-    $("proj-be-badge").textContent =
-      (be12 ? `${claimSpecs[1].label} passes ${claimSpecs[0].label} at ${be12}` : `${claimSpecs[1].label} behind ${claimSpecs[0].label}`) + " · " +
-      (be23 ? `${claimSpecs[2].label} passes ${claimSpecs[1].label} at ${be23}` : `${claimSpecs[2].label} behind ${claimSpecs[1].label}`);
+    if (scenario === "ssdi") {
+      const stageLbl = ssdiStage === "trial" ? "9-mo Trial Work" : (ssdiStage === "grace" ? "3-mo Grace" : (ssdiStage === "extended" ? "Extended Period" : "Post-EPE SGA"));
+      const sgaNote = ssdiOverSga ? "Over SGA limit" : "Within SGA limit";
+      const wcNote = ssdiTotalOffset > 0 ? ` · WC offset ${fmtMoney(ssdiTotalOffset)}/mo` : "";
+      $("proj-be-badge").textContent = `SSDI: ${stageLbl} (${sgaNote})${wcNote} · Handoff ${fraYears}y`;
+    } else {
+      $("proj-be-badge").textContent =
+        (be12 ? `${claimSpecs[1].label} passes ${claimSpecs[0].label} at ${be12}` : `${claimSpecs[1].label} behind ${claimSpecs[0].label}`) + " · " +
+        (be23 ? `${claimSpecs[2].label} passes ${claimSpecs[1].label} at ${be23}` : `${claimSpecs[2].label} behind ${claimSpecs[1].label}`);
+    }
 
     const svg = $("proj-chart");
     const W = 820, H = 270, pL = 64, pR = 16, pT = 16, pB = 30;
@@ -2265,7 +2279,7 @@
     $("proj-birth-year").value = "1965";
     $("proj-life-exp").value = "95";
     $("proj-death-age").value = "84";
-    $("proj-spouse-pia").value = "1100";
+    $("proj-spouse-pia").value = "0";
     $("proj-children").value = "0";
     $("proj-child-years").value = "6";
     $("proj-divorced").value = "0";
@@ -2309,17 +2323,28 @@
       const isSsdi = scenario === "ssdi";
       if ($("proj-ssdi-work-card")) $("proj-ssdi-work-card").classList.toggle("hidden", !isSsdi);
       if ($("proj-ssdi-horizon-wrap")) $("proj-ssdi-horizon-wrap").classList.toggle("hidden", !isSsdi);
+      const widowChk = $("proj-disabled-widow");
+      if (widowChk) {
+        const widowWrap = widowChk.closest(".check-line") || widowChk.parentElement;
+        if (widowWrap) widowWrap.classList.toggle("hidden", isSsdi);
+        if (isSsdi) widowChk.checked = false;
+      }
+      const survChk = $("proj-survivor");
+      if (survChk) {
+        const survWrap = survChk.closest(".check-line") || survChk.parentElement;
+        if (survWrap) survWrap.classList.toggle("hidden", isSsdi);
+      }
+      const actualBen = $("proj-actual-benefit");
+      if (actualBen) {
+        const actualWrap = actualBen.parentElement;
+        if (actualWrap) actualWrap.classList.toggle("hidden", isSsdi);
+      }
       if ($("proj-life-exp-label")) $("proj-life-exp-label").textContent = isSsdi ? "Show totals through age (or handoff)" : "Plan through age";
       if ($("proj-life-exp-hint")) $("proj-life-exp-hint").textContent = isSsdi ? "SSDI converts to retirement at full retirement age; pick a review window above or set a custom age." : "How far ahead to run totals.";
       const by = parseInt($("proj-birth-year") && $("proj-birth-year").value, 10) || 1965;
       const fra = getFraMonths ? Math.floor(getFraMonths(by) / 12) : 67;
       const curAge = Math.max(18, Math.min(99, 2026 - by));
-      const hMode = ($("proj-ssdi-horizon") && $("proj-ssdi-horizon").value) || "fra";
-      if (isSsdi && $("proj-life-exp")) {
-        if (hMode === "fra") $("proj-life-exp").value = String(Math.max(curAge + 1, fra));
-        else if (hMode === "1") $("proj-life-exp").value = String(Math.min(105, curAge + 1));
-        else if (hMode === "3") $("proj-life-exp").value = String(Math.min(105, curAge + 3));
-      }
+
       const pia = Math.max(0, parseFloat($("proj-pia") && $("proj-pia").value) || 0);
       const gross = Math.max(0, parseFloat($("proj-ssdi-gross-earn") && $("proj-ssdi-gross-earn").value) || 0);
       const irwe = Math.max(0, parseFloat($("proj-ssdi-irwe") && $("proj-ssdi-irwe").value) || 0);
@@ -2333,10 +2358,14 @@
       const mfbEst = typeof calcRetirementMFB === "function" ? calcRetirementMFB(pia, 2027) : pia * 1.5;
       const famCap = Math.floor(Math.min(mfbEst, pia * 1.5));
       const combCap = ace > 0 ? Math.max(famCap, ace * 0.80) : famCap;
-      let offset = 0;
-      if (wc > 0 && combCap > 0) {
-        if (pia + wc > combCap) offset = Math.min(pia, (pia + wc) - combCap);
-      }
+      const incSpouseW = $("proj-include-spouse") ? $("proj-include-spouse").checked : true;
+      const spousePiaW = Math.max(0, parseFloat($("proj-spouse-pia") && $("proj-spouse-pia").value) || 0);
+      const kidsW = Math.max(0, parseInt($("proj-children") && $("proj-children").value, 10) || 0);
+      const rawSpouseAuxW = incSpouseW ? Math.max(0, pia * 0.5 - spousePiaW) : 0;
+      const rawKidsAuxW = kidsW * pia * 0.5;
+      const preOffsetTotalW = pia + rawSpouseAuxW + rawKidsAuxW;
+      const totalOffsetW = (wc > 0 && combCap > 0) ? Math.max(0, (preOffsetTotalW + wc) - combCap) : 0;
+      const offset = Math.min(pia, totalOffsetW);
       let status = "In your 9-month test window — your full check stays on even if earnings pass the limit.";
       if (stage === "grace") status = "In your 3-month grace period — your full check is still paid.";
       else if (stage === "extended") status = overSga ? "Over the work limit during extended coverage — check pauses for that month (can restart if pay drops)." : "Under the work limit during extended coverage — your check stays on.";
