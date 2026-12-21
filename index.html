@@ -1,3 +1,413 @@
+
+New chat
+Library
+Images
+Scheduled
+Customize
+
+More
+New notebook
+Social Security Optimizer
+PIA Calculator Projections
+CDR Tool Updates
+GitHub DLI Calculator Error
+SSDI DLI Spreadsheet Calculator
+Spreadsheet Styling Guide
+ALJ Hearing Appeal Policy Guide
+The Workers' Comp Reality
+Navigating SSA Bureaucracy
+Brand Style Setup
+SSI Spousal Deeming Explanation
+Weather Streamer Critique
+Fraction Solution Guide
+Orthopedic EKG Meme
+Spine MRI Review
+Workers' Comp Settlement & SSDI
+NYC Public Carry Debate
+Evaluating Combined Disabilities
+DDS Transmittance Sheet
+Managing IRMAA After Retirement
+IRMAA Retirement Appeal Guide
+Conversation with Gemini
+that still sounds confusing
+
+Imagine you’re trying to find the exact best spot to park along an 8-mile beach, and you can’t see the whole beach at once.
+
+Every 6 months = checking a parking spot every half-mile. Fast, gets you in the right area.
+
+Every 3 months = checking every quarter-mile.
+
+Full 1-month sweep = checking every single car-length from start to finish. Exact, takes longer.
+
+Smart exact = driving past every half-mile first, spotting the 6 best blocks, and then checking every single car-length inside just those blocks.
+
+That’s all it is: how many claiming-age combos the calculator checks to find the winner.
+
+no i mean the new label name
+
+Aha, got it—"How Detailed to Search" is still clunky. Something like Search Speed or Age Check Accuracy is much clearer at a glance.
+
+Here are a few cleaner options:
+
+Age Check Accuracy (or Check Ages Every...)
+
+Search Precision
+
+How Closely to Check
+
+Claiming Age Step
+
+If you want me to swap it in ss-pia-calculator_7.html (and tweak the dropdown text to match), just tell me which one you like best.
+
+whatever is simplest
+
+Your updated HTML file is ready .
+
+HTML icon
+ss-pia-calculator_8
+ HTML 
+I updated ss-pia-calculator_8.html to use Check Ages Every with shorter, plain-language dropdown options:
+
+Smart (fast & exact)
+
+1 month (most thorough)
+
+3 months (faster)
+
+6 months (quick preview)
+
+what happened to the test scenarios so people can see what it looks like before entering in info?
+
+They aren't in ss-pia-calculator_8.html—I don't see a Test Scenarios / preset-loader section in the current Claiming Optimizer tab. The only built-in sample left right now is the "Load Example 35-Year History" button inside the optional work-history section on the PIA Calculator tab, plus the Built-In Benchmark Tests tab.
+
+If you want people to be able to preview the optimizer with one click before typing in their own info, I can add a Try a Sample Scenario row right at the top of the Claiming Optimizer tab (with 3–4 realistic presets like High Earner + Lower Earner, Dual Equal Earners, Working Early Claimer (AET + ARF), and Divorced Ex-Spouse) that fills in the inputs and runs the optimization automatically.
+
+Want me to add those into ss-pia-calculator_9.html?
+
+yes
+
+Your updated HTML file is ready .
+
+HTML icon
+ss-pia-calculator_9
+ HTML 
+I added a Try a Sample Scenario card at the top of the Claiming Optimizer tab in ss-pia-calculator_9.html so first-time users can see a live result before typing their own details:
+
+Higher Earner + Lower Earner — shows spousal top-ups and survivor protection
+
+Two Similar Earners — shows mostly independent records
+
+Working Before Full Retirement — previews earnings withholdings and credit recovery
+
+Divorced Ex-Spouse (15 yrs) — populates the divorced-spouse fields and updates the optional rules note
+
+Clicking any button fills in the inputs, displays a short plain-language summary note, and runs the optimizer automatically.
+
+wait what happened to the pia calc?
+
+It didn't go anywhere—it's still in ss-pia-calculator_9.html as the first tab (PIA Calculator), and it's the one that opens by default.   
+ss-pia-calculator_9.html
+
+Inside that tab, you still have:
+
+PIA bend-point calculator (2026/2027 bend points, FRA lookup, early/delayed previews, and Send PIA to Spouse A / B buttons)
+
+Optional work-history estimator (paste yearly earnings to estimate AIME and fill the box above)
+
+Optional Family Maximum Cap checker
+
+
+ss-pia-calculator_9.html
+The Try a Sample Scenario card was only added to the Claiming Optimizer tab, so switching tabs may have made it look like the PIA view changed.   
+ss-pia-calculator_9.html
+
+it doesnt look lik it did before
+
+I just ran a line-by-line diff between ss-pia-calculator_6.html and ss-pia-calculator_9.html, and the PIA Calculator tab itself wasn't changed at all—every input, table, and <details> section in #tab-pia is identical.
+
+The only differences in _9.html are in the Claiming Optimizer tab:
+
+Added the Try a Sample Scenario card at the top (which pushes the Spouse A / Spouse B cards down)
+
+Shortened the dropdown option text for Check Ages Every
+
+Renamed those three labels (Check Ages Every, Value of Today's Dollars (%/yr), and What-If Benefit Cut)
+
+If it feels off visually, it's most likely either the extra preset card pushing the optimizer layout down, or your browser/GitHub Pages cache still serving an older build. Do you want me to:
+
+Move the sample scenario buttons into a compact strip (or onto the PIA tab) so the layout feels closer to before, or
+
+Roll back to the exact _6.html layout?
+
+no, the pia page doesnt look like it did before. it's missing quick vs full options etc
+
+You're right—I can't bring back a "Quick vs. Full" PIA mode from the files in this chat because it isn't in ss-pia-calculator_6.html (or any of the _7–_9 files) in the first place. Those earlier versions already had the single PIA card with the optional work-history and Family Maximum Cap <details> sections, so if your earlier build had a Quick vs. Full toggle, it lived in a file outside this conversation.
+
+If you still want a Quick vs. Full switch on the PIA tab, I can add one cleanly in a new file (ss-pia-calculator_10.html):
+
+Quick: just AIME, eligibility year, birth year, and the KPI/send-to-spouse buttons.
+
+Full: opens the bend-point breakdown table, work-history estimator, and Family Maximum Cap checker automatically.
+
+Want me to wire that up, or do you have the older file you'd rather paste/upload?
+
+it was based off this page but it just needs to be changed to account for retirees
+
+Got it—I rebuilt ss-pia-calculator_10.html using the exact Full vs. Quick layout and styling from your 2027 SSDI Primary Insurance Amount (PIA) Calculator.html page, updated for Social Security retirement rules while keeping the Claiming Optimizer and Built-In Benchmark Tests tabs intact.   
+2027 SSDI Primary Insurance Amount (PIA) Calculator.html
+
+Here is what changed for retirees:
+
+Full vs. Quick toggle: Switch between Full Retirement Calculation (Year-by-Year) and Quick Estimate (From Known AIME).
+
+35-year retirement computation period: Removed the SSDI 1-for-5 and child-care dropout rules and replaced them with the standard highest 35 years (divided by 420 months) rule, with Top 35 / Dropped badges on each year row.
+
+Age-62 eligibility & age-60 indexing: Defaults bend points to the year the worker turns 62 and the indexing year to age 60 (birth year + 60).
+
+Retirement Family Maximum (MFB): Uses the 150% / 272% / 134% / 175% retirement MFB bend-point formula instead of the SSDI 85% AIME / 150% PIA cap.
+
+Claiming previews & handoff: Adds Age 62, Full Retirement Age, and Age 70 preview cards plus Send This PIA to Spouse A / B buttons that jump straight into the optimizer.
+
+Pre-loaded sample 35-year history: Opens with a sample 35-year earnings record (plus Auto-Fill Years, Load Sample 35 Yrs, + Add Year, and Clear All buttons).
+
+HTML icon
+ss-pia-calculator_10
+ HTML 
+does it also include the aux benefits and everything else?
+
+Yes—ss-pia-calculator_10.html includes the auxiliary benefits section and the rest of the calculator suite:
+
+Section 4 — Spousal / Auxiliary Benefits & Family Maximum: Eligible spouses, eligible children, independently entitled divorced spouses, spouse's own monthly benefit (dual entitlement), spouse age/claiming factor, available family pool (retirement MFB minus worker PIA), gross auxiliary claims, family cap reduction factor, payable auxiliary total, and combined household benefit
+
+Retirement PIA tab: Full vs. Quick mode toggle, 35-year wage-indexed earnings rows, bend-point breakdown, COLA toggle, Age 62 / FRA / Age 70 KPI cards, and Send This PIA to Spouse A / B buttons
+
+Claiming Optimizer tab: Sample scenario presets, Spouse A/B cards, collapsible divorced/remarried rules, global assumptions, optional rule help popups (?), IRS Publication 915 combined-income tax worksheet, top-5 pairs, year-by-year schedule, filing timeline, and survivor benefit limit check
+
+Built-In Benchmark Tests tab & footer: Verification test runner plus the Ko-fi tip card and disclaimer   
+ss-pia-calculator_10.html
+
+One small caveat to watch for: the auxiliary/spousal family-cap math in Section 4 is a simplified preview (it uses the retirement MFB pool and applies a single cap factor across spouses/children, while divorced-spouse benefits are shown separately in the payable total rather than combined into the household check), and the Claiming Optimizer tab uses its own Spouse A/B PIA inputs rather than Section 4's auxiliary counts.   
+ss-pia-calculator_10.html
+
+okay we need to fix the ssdi portion. when ssdi is selected, theres a projection that references the aet/grace year, but ssdi doesnt have that. and it defaults to 6 for "years children remain eligible". can we also include dacs?
+
+I've updated ss-pia-calculator_10.html to fix the SSDI mode and add DAC support:
+
+No AET / grace-year references in SSDI mode: Selecting SSDI under Benefit Program hides the retirement claiming previews, displays an SSDI rules note (TWP/EPE instead of AET/grace-year withholding), and replaces the retirement projection with an SSDI Auxiliary Projection table that does not reference AET or grace years.
+
+SSDI computation & family max rules: Uses the 1-for-5 dropout rule (plus optional 0–3 child-care dropout years) and the SSDI family maximum cap instead of the 35-year retirement computation and retirement MFB bends.
+
+Years children remain eligible (defaults to 6): Added Years Children Remain Eligible, defaulting to 6 when SSDI is selected (and editable).
+
+Disabled Adult Children (DACs): Added a Disabled Adult Children (DACs) input in Section 4 so DACs are included in gross auxiliary claims, family-cap reduction, payable auxiliary totals, and the multi-year SSDI auxiliary projection.
+
+HTML icon
+ss-pia-calculator_10
+ HTML 
+should we also add something for veterans?
+
+Yes—adding a light, optional Veterans / Military Service section can be genuinely useful in a Social Security PIA calculator, as long as it stays in plain language and clearly separates actual SSA wage credits from VA disability compensation (since VA disability isn't FICA-taxed earnings and doesn't enter the AIME formula).
+
+What actually makes sense to add (and what to skip)
+Worth adding (in PIA / Earnings):
+
+Pre-2002 deemed military wage credits (for service between 1957 and 2001): a simple note/toggle reminding users to verify whether their statement already includes deemed credits, since post-2001 military pay is already reported as regular FICA wages.
+
+Active-duty / deployment gap note: a quick reminder that tax-free combat pay generally isn't subject to Social Security tax (though some special rules apply), so missing years on a statement may just reflect non-covered pay rather than a typo.
+
+Veteran SSDI / 100% P&T flag (informational only): a calm note explaining that VA 100% Permanent & Total ratings do not automatically qualify someone for SSDI (SSA still applies its own medical and work-credit rules), and that concurrent receipt rules are separate.
+
+Skip (or keep strictly as a separate link/note): Full VA disability rating tables, State/CRDP/CRSC offset math, or pension calculators—those quickly turn a clean PIA tool into a completely different product with heavy edge cases.
+
+Where it fits best in your current file
+Section 2 (Earnings & Computation Period): A small collapsible "Military Service Notes (Optional)" box—fits your calm, plain-language style without cluttering the earnings grid.
+
+Section 3 (Result Card — SSDI mode): One short line under the SSDI notice clarifying VA vs. SSA standards.
+
+If you'd like, I can patch that optional note/toggle into ss-pia-calculator_10_2.html next—would you prefer it as a compact note only or with a deemed-credits reminder toggle for pre-2002 service?
+
+whatever you think is best
+
+I went with a compact, collapsible Military Service & Veterans Notes (Optional) section plus the pre-2002 deemed-credits toggle, so it stays out of the way for non-veterans while giving veterans the exact reminders that matter for Social Security calculations.
+
+Here is what was added to ss-pia-calculator_10_3.html:
+
+Section 2 (Collapsible Military Service & Veterans Notes):
+
+Pre-2002 deemed wage credits checkbox: Toggles a plain-language reminder to check a my Social Security statement before manually adjusting any year from 1957–2001 (since post-2001 military pay is already reported as regular FICA wages).
+
+Combat pay & VA disability note: Clarifies that tax-free combat pay generally isn't FICA-taxed and that VA disability compensation doesn't enter the AIME formula.
+
+Section 3 (SSDI notice box): Added a single line noting that a VA 100% P&T rating does not automatically qualify someone for SSDI—SSA still applies its own medical and work-credit rules.
+
+HTML icon
+ss-pia-calculator_10_3
+ HTML 
+can we also change the "good to know" label to something else like helpful hint?
+
+
+
+also what does "value in todays dollars mean?"
+
+I checked ss-pia-calculator_10_3.html and there isn't a literal "Good to know" label in it right now—it uses "Note on Indexing:" and "Military Service & Veterans Notes (Optional)". If you're thinking of a different note/label (or one inside another version of the file), let me know which exact phrase you want swapped to "Helpful Hint", and I'll update it right away.
+
+What "Value of Today's Dollars (%/yr)" means
+In the Claiming Optimizer tab, Value of Today's Dollars (%/yr) is the discount rate (defaulted to 2.0%). It adjusts future Social Security checks so you can compare them on an apples-to-apples basis with money you spend today.
+
+Why it's there: A $3,000 check 15 years from now doesn't buy as much—and isn't worth as much to you today—as $3,000 in your hand right now, both because of inflation and because money received earlier could have been invested or used sooner.
+
+How the rate affects the optimizer:
+
+0%: Treats every future dollar the exact same as a dollar today (usually favors waiting until age 70 to maximize raw lifetime dollars).
+
+2.0% (default): Gently discounts future payments to reflect modest real-world purchasing power / time value.
+
+Higher (e.g., 4%–5%): Assumes you value money sooner much more—or could earn that return investing it—which makes claiming earlier (62–67) look relatively more attractive.
+
+If you'd like, I can also change that input label to something calmer and clearer in the app (like "Discount Rate (Today's Dollars %/yr)" with a one-line hint underneath) alongside any "Helpful Hint" rename.
+
+in the projection tools
+
+
+
+Good to know: Family checks (spouse and children) are capped by the household family limit, while eligible divorced ex-spouses are figured separately. In Survivor mode, checks start from the worker's benefit (with the 71.5% floor at age 60 or any early-claiming cap that applies).
+
+How the math works & SSA terms
+
+
+
+Good to know: These projections do not subtract income taxes or Medicare surcharges. The other tabs use fixed IRS tax rules, two-year income lookbacks for Medicare surcharges, and a fast search for claiming ages.
+
+Got it—those two "Good to know:" callouts are in the projection tools copy rather than ss-pia-calculator_10_3.html. Here are both updated with "Helpful hint:" in a calm, plain-language tone:
+
+Family / Survivor callout:
+
+Helpful hint: Family checks (spouse and children) are capped by the household family limit, while eligible divorced ex-spouses are figured separately. In Survivor mode, checks start from the worker's benefit (with the 71.5% floor at age 60 or any early-claiming cap that applies).
+
+Taxes / Medicare surcharges callout:
+
+Helpful hint: These projections do not subtract income taxes or Medicare surcharges. The other tabs use fixed IRS tax rules, two-year income lookbacks for Medicare surcharges, and a fast search for claiming ages.
+
+If you'd like to drop those into the actual HTML file here, paste the snippet or upload the projection-tools HTML file and I'll patch it right in for you.
+
+Your HTML file is ready 
+
+HTML icon
+Social Security Benefit & Claiming Estimator-v2
+ HTML 
+I replaced all 4 occurrences of Good to know: with Helpful hint: in Social Security Benefit & Claiming Estimator-v2.html:
+
+The two callouts in Project Future Benefits (family/survivor cap note and taxes/Medicare surcharges note)
+
+The matching Good to know: callouts in PIA Calc (#pia-caveats) and Claiming Optimizer (#opt-caveats) so the wording stays consistent across every tab   
+Social Security Benefit & Claiming Estimator.html
+
+If you'd also like Value of Today's Dollars (%/yr) relabeled or given a short plain-language hint underneath in the HTML, just say the word and I'll patch that in too.
+
+also what does "value in todays dollars mean?" people might not understand that
+
+"Value in today's dollars" is a plain-language way of saying what a future paycheck would actually buy at today's prices (in finance, this is called present value or the discount rate).
+
+Because of inflation, $1,000 twenty years from now won't buy as much groceries, gas, or rent as $1,000 does today. So if your calculator shows someone getting $3,000/month in 2045, that number can look bigger than it really feels.
+
+When that box is set to:
+
+0%: Shows the literal future dollar amount printed on the check (no adjustment).
+
+2%–3%: Shrinks future checks back down to match today's cost of living so you can compare "future money" to what things cost right now.
+
+Plain-language swaps for your UI
+If you want to make that field easier to understand at a glance, a shorter label paired with a one-line hint works well:
+
+Label: Adjust for inflation? (%/yr) or Compare to today's prices (%/yr)
+
+Hint underneath: Leave at 0% to see future dollar amounts, or use 2%–3% to see what those checks would buy at today's prices.
+
+If you'd like me to swap that label and hint into Social Security Benefit & Claiming Estimator-v2.html, just say the word.
+
+yes
+
+Your HTML file is ready 
+
+HTML icon
+Social Security Benefit & Claiming Estimator-v3
+ HTML 
+I updated both tabs in Social Security Benefit & Claiming Estimator-v3.html:
+
+Claiming Optimizer (#g-disc): Relabeled Value of Today's Dollars (%/yr) to Compare to Today's Prices (%/yr) with the plain-language hint underneath: "Leave at 0% to see future dollar amounts, or use 2%–3% to see what those checks would buy at today's prices."
+
+Project Future Benefits (#proj-disc): Relabeled Value of today's dollars (%/yr) to Compare to today's prices (%/yr) with the same hint underneath so both tabs match.   
+Social Security Benefit & Claiming Estimator-v2.html
+
+was a dac option added to the projection tool?
+
+No—not as a separate control or distinct rule. In Social Security Benefit & Claiming Estimator-v3.html, DAC only appears as text in the #proj-children label (Eligible Children (Under 18 / Student / DAC)), with no dedicated DAC toggle, onset age, or separate calculation logic.
+
+How children are currently handled in the projection tab
+Count: Uses #proj-children (children), where every selected child is grouped into the same auxiliary/survivor calculation.
+
+Duration: Drops off after #proj-child-years (t < childYears), so a DAC child who would stay eligible longer isn't modeled separately.
+
+Rate & cap: Adds up to 50% (living/SSDI) or 75% (survivor) before the household family maximum cap (MFB), matching the other child categories.
+
+If you want a real DAC option in the next build, the cleanest addition is a separate DAC count (or a "child stays eligible for full horizon" toggle) so it bypasses proj-child-years while still respecting the family cap.
+
+yes please, add it but also keep it as plain language
+
+Your HTML file is ready 
+
+HTML icon
+Social Security Benefit & Claiming Estimator-v4
+ HTML 
+I added a separate Adult Children with Disabilities (DAC) input in the Project Future Benefits tab of Social Security Benefit & Claiming Estimator-v4.html and kept all labels and hints in plain language:
+
+Eligible Children (Under 18 / Student): Updated the label to separate younger children from DAC so it's clear which ones drop off after the eligibility timer.
+
+Years Younger Children Stay Eligible: Drops off only the younger children's share after the selected number of years, leaving adult children with disabilities unaffected.
+
+Adult Children with Disabilities (DAC): Adds a dedicated count (#proj-dac) with the hint "Stays included for the full timeline (disability started before age 22; still shares the family cap)."
+
+Calculation logic: Both groups share the household family cap (up to 50% for living/SSDI or 75% for survivor before the cap), and DAC is now included in the SSDI work-check offset math, local save/reset, and live chart/table updates.
+
+okay and veterans are added to the projection tool?
+
+No—veterans aren't in the projection tool yet. In Social Security Benefit & Claiming Estimator-v4.html, there are no veteran, military service, or VA/disability-offset options anywhere in the UI or calculation logic.
+
+What would make sense to add in plain language
+VA disability pay note (separate from Social Security): A simple checkbox or note reminding users that VA disability payments are separate from Social Security and don't reduce SSDI or retirement checks.
+
+Military wage credits (historical / pre-2002): An optional flat adjustment for older service records if someone is modeling historical earnings rather than current statement amounts.
+
+Separate income line (for cash-flow context only): If you want to see total monthly money coming in without mixing VA rules into Social Security's family cap math.
+
+Want me to add a plain-language veterans option to the projection tab—and if so, should it just be a note/separate income field or also affect a specific scenario?
+
+whatever is most efficient and keepit plain language
+
+Your updated file is ready: 
+
+HTML icon
+Social Security Benefit & Claiming Estimator-v5
+ HTML 
+I added a lightweight VA Disability Pay ($/mo, Optional) field (#proj-va-benefit) to the Project Future Benefits tab in Social Security Benefit & Claiming Estimator-v5.html, keeping everything in plain language:
+
+New input: "VA Disability Pay ($/mo, Optional)" with the hint: "Shown separately for household context. It does not reduce Social Security or count toward the family cap."
+
+Separate readout: When an amount is entered, it displays next to the household cap line as VA pay (separate): $X/mo without altering Social Security's benefit, offset, or family cap math.
+
+Wired into controls: Included in live updates, Save Local, and Reset Defaults.
+
+(Note: Because this is a planning estimate, it treats VA disability pay separately from Social Security rather than modeling military wage credits for older pre-2002 service records.)
+
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+Processed and analyzed in code
 <!DOCTYPE html>
 <!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
@@ -1105,6 +1515,11 @@
             <label for="proj-divorced">Divorced Ex-Spouses (Counted Separately)</label>
             <input type="number" id="proj-divorced" min="0" max="5" value="0">
             <span class="hint">Does not shrink the current household's cap.</span>
+          </div>
+          <div>
+            <label for="proj-va-benefit">VA Disability Pay ($/mo, Optional)</label>
+            <input type="number" id="proj-va-benefit" min="0" step="10" value="0">
+            <span class="hint">Shown separately for household context. It does not reduce Social Security or count toward the family cap.</span>
           </div>
         </div>
         <div class="grid-3" style="margin-top:0.65rem;">
@@ -2386,7 +2801,9 @@
 
     const mfbMo = calcRetirementMFB(pia, 2027);
     const poolMo = Math.max(0, mfbMo - pia);
-    $("proj-mfb-summary").textContent = `Household cap: ${fmtMoney(mfbMo)}/mo (Aux Pool: ${fmtMoney(poolMo)}/mo)`;
+    const vaMo = Math.max(0, parseFloat($("proj-va-benefit") && $("proj-va-benefit").value) || 0);
+    const vaNote = vaMo > 0 ? ` · VA pay (separate): ${fmtMoney(vaMo)}/mo` : "";
+    $("proj-mfb-summary").textContent = `Household cap: ${fmtMoney(mfbMo)}/mo (Aux Pool: ${fmtMoney(poolMo)}/mo)${vaNote}`;
 
     const ssdiGross = Math.max(0, parseFloat($("proj-ssdi-gross-earn") && $("proj-ssdi-gross-earn").value) || 0);
     const ssdiIrwe = Math.max(0, parseFloat($("proj-ssdi-irwe") && $("proj-ssdi-irwe").value) || 0);
@@ -2630,7 +3047,7 @@
   $("proj-reset-preset").addEventListener("click", () => applyProjPreset(projLastPreset));
   $("proj-pull-pia").addEventListener("click", () => { $("proj-pia").value = lastCalculatedPIA; renderProjectionsTab(); });
   ["proj-cola", "proj-wage", "proj-disc"].forEach(id => $(id).addEventListener("input", () => { projMode = "custom"; renderProjectionsTab(); }));
-  ["proj-scenario", "proj-pia", "proj-birth-year", "proj-life-exp", "proj-spouse-pia", "proj-include-spouse", "proj-survivor", "proj-death-age", "proj-children", "proj-dac", "proj-child-years", "proj-divorced", "proj-disabled-widow", "proj-actual-benefit"].forEach(id => {
+  ["proj-scenario", "proj-pia", "proj-birth-year", "proj-life-exp", "proj-spouse-pia", "proj-include-spouse", "proj-survivor", "proj-death-age", "proj-children", "proj-dac", "proj-child-years", "proj-divorced", "proj-va-benefit", "proj-disabled-widow", "proj-actual-benefit"].forEach(id => {
     $(id).addEventListener("input", renderProjectionsTab);
     $(id).addEventListener("change", renderProjectionsTab);
   });
@@ -2711,7 +3128,7 @@
   const STORAGE_KEY = "ss_calc_saved_inputs_v1";
   $("proj-save-local").addEventListener("click", () => {
     try {
-      const ids = ["birthYear","eligYear","colaMode","indexingYear","manualAime","auxSpouses","auxChildren","divorcedSpouses","spouseOwnBenefit","spouseFactor","proj-scenario","proj-pia","proj-birth-year","proj-life-exp","proj-cola","proj-disc","proj-wage","proj-death-age","proj-spouse-pia","proj-children","proj-dac","proj-child-years","proj-divorced","proj-actual-benefit"];
+      const ids = ["birthYear","eligYear","colaMode","indexingYear","manualAime","auxSpouses","auxChildren","divorcedSpouses","spouseOwnBenefit","spouseFactor","proj-scenario","proj-pia","proj-birth-year","proj-life-exp","proj-cola","proj-disc","proj-wage","proj-death-age","proj-spouse-pia","proj-children","proj-dac","proj-child-years","proj-divorced","proj-va-benefit","proj-actual-benefit"];
       const payload = { values: {}, checks: {} };
       ids.forEach(id => { if ($(id)) payload.values[id] = $(id).value; });
       ["proj-include-spouse","proj-survivor","proj-disabled-widow"].forEach(id => { if ($(id)) payload.checks[id] = $(id).checked; });
@@ -2734,6 +3151,7 @@
     if ($("proj-dac")) $("proj-dac").value = "0";
     $("proj-child-years").value = "6";
     $("proj-divorced").value = "0";
+    if ($("proj-va-benefit")) $("proj-va-benefit").value = "0";
     $("proj-actual-benefit").value = "";
     $("proj-include-spouse").checked = false;
     $("proj-survivor").checked = true;
