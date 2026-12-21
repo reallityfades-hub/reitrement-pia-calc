@@ -1528,7 +1528,7 @@
     </div>
 
     <div class="disclaimer">
-      <strong>Disclaimer:</strong> This tool is for planning and education only—official Social Security checks can differ. It uses Social Security wage caps, average wage history, cost-of-living raises, and benefit brackets through 2027. Medicare surcharge estimates use built-in 2026/2027 tables (or your pasted table) with a two-year income lookback and do not model special appeals; tax estimates use standard IRS rules; and the optimizer uses a fast search rather than checking every possible combination. Work-incentive and offset estimates are simplified monthly snapshots and do not model exact calendar-month Trial Work counts, self-employment hours, reverse workers'-comp offsets, or official Social Security determinations.
+      <strong>Disclaimer:</strong> This tool is for planning and education only—official Social Security checks can differ. It uses Social Security wage caps, average wage history, cost-of-living raises, and benefit brackets through 2027. Medicare surcharge estimates use built-in 2026/2027 tables (or your pasted table) with a two-year income lookback and do not model special appeals; tax estimates use standard IRS rules; and the optimizer uses smart or coordinate/beam search refinements (with optional dual-spousal timing) rather than a brute-force search over every possible combination. Work-incentive and offset estimates are simplified monthly snapshots and do not model exact calendar-month Trial Work counts, self-employment hours, reverse workers'-comp offsets, or official Social Security determinations.
     </div>
   </div>
 
@@ -2143,8 +2143,8 @@
     const moBaseBForArf = claimBOffset < 0 ? toDime(cfg.b.pia * getEarlyReductionFactor(-claimBOffset)) : cfg.b.pia;
     const rawWithheldA = cfg.rArf ? calcWithheld(birthIdxA, fraA, claimAOffset, cfg.a.pia, cfg.a.wages, cfg.a.stop, cfg.grace && cfg.rGrace, cfg.a.moWages, cfg.a.seHrs) : 0;
     const rawWithheldB = cfg.rArf ? calcWithheld(birthIdxB, fraB, claimBOffset, cfg.b.pia, cfg.b.wages, cfg.b.stop, cfg.grace && cfg.rGrace, cfg.b.moWages, cfg.b.seHrs) : 0;
-    const withheldA = (cfg.rArf && claimAOffset < 0) ? calcArfRestoredMonthsV9(-claimAOffset, rawWithheldA * moBaseAForArf, moBaseAForArf) : rawWithheldA;
-    const withheldB = (cfg.rArf && claimBOffset < 0) ? calcArfRestoredMonthsV9(-claimBOffset, rawWithheldB * moBaseBForArf, moBaseBForArf) : rawWithheldB;
+    const withheldA = (cfg.rArf && claimAOffset < 0 && moBaseAForArf > 0) ? Math.min(-claimAOffset, calcArfRestoredMonthsV9(-claimAOffset, rawWithheldA, 1)) : rawWithheldA;
+    const withheldB = (cfg.rArf && claimBOffset < 0 && moBaseBForArf > 0) ? Math.min(-claimBOffset, calcArfRestoredMonthsV9(-claimBOffset, rawWithheldB, 1)) : rawWithheldB;
     const suspendA = cfg.a.suspend && claimAOffset <= 0, suspendB = cfg.b.suspend && claimBOffset <= 0;
     const suspMonthsA = suspendA ? 36 : 0, suspMonthsB = suspendB ? 36 : 0;
     const div = cfg.div || { status: "married", years: 0, since: 0, remarried: "no" };
@@ -2211,12 +2211,14 @@
         if (exA > 0) auxA = toDime(exA * getSpousalReductionFactor(Math.max(0, -spOffA)));
       }
       if (ex1Active && aliveA && idx >= spIdxA) {
-        if (ex1.status === "living_div" || ex1.status === "remarried_60") {
+        if (ex1.status === "living_div") {
           const ex1Sp = Math.max(0, ex1.pia * 0.5 - cfg.a.pia);
           if (ex1Sp > 0) auxA = Math.max(auxA, toDime(ex1Sp * getSpousalReductionFactor(Math.max(0, -spOffA))));
-        } else if (ex1.status === "deceased_div") {
-          const ex1Surv = calcSurvivorWithRibLim(ex1.pia, ex1.pia, idx - birthIdxA, fraA);
-          payA = Math.max(payA, ex1Surv);
+        } else if (ex1.status === "remarried_60" || ex1.status === "deceased_div") {
+          if (divSurvivorAllowed) {
+            const ex1Surv = calcSurvivorWithRibLim(ex1.pia, ex1.pia, idx - birthIdxA, fraA);
+            payA = Math.max(payA, ex1Surv);
+          }
         }
       }
 
@@ -2287,7 +2289,7 @@
       }
       if (cfg.rIrmaa && ann > 0) {
         const lookbackYr = yrIdx - 2;
-        const calLookbackYr = Math.floor(lookbackYr / 12);
+        const calLookbackYr = lookbackYr;
         const colaLookback = Math.pow(1 + (cfg.cola || 0) / 100, Math.max(0, lookbackYr - startYrIdx));
         const spikeAdd = (cfg.magiSpike && cfg.magiSpikeYr === calLookbackYr) ? cfg.magiSpike : 0;
         const magiLookback = (magiHist[lookbackYr] !== undefined
@@ -3103,74 +3105,69 @@
       $("cc-panel").classList.toggle("hidden", !$("cc-enable").checked);
     });
   }
-  const origRunBtn = $("btn-run");
-  if (origRunBtn) {
-    origRunBtn.addEventListener("click", () => {
-      setTimeout(() => {
-        if (!lastBest || !lastCfg) return;
-        const fraA = getFraMonths(lastCfg.a.by), fraB = getFraMonths(lastCfg.b.by);
-        const minOffA = 62 * 12 - fraA, maxOffA = 70 * 12 - fraA;
-        const minOffB = 62 * 12 - fraB, maxOffB = 70 * 12 - fraB;
-        const simFn = lastCfg.mode === "annual" ? simulateCoupleAnnual : simulateCoupleMonthly;
-        const b62 = simFn(lastCfg, minOffA, minOffB);
-        const bFra = simFn(lastCfg, 0, 0);
-        const b70 = simFn(lastCfg, maxOffA, maxOffB);
-        const calcBe = (base) => {
-          const diff = lastBest.pv - base.pv;
-          if (!lastBest.yearly || !base.yearly) return { diff, label: "Monthly mode only" };
-          const yrs = Object.keys(lastBest.yearly).map(Number).sort((a, b) => a - b);
-          let cOpt = 0, cBase = 0;
-          for (const y of yrs) {
-            const o = lastBest.yearly[y];
-            const bs = base.yearly[y] || { a: 0, b: 0, ageA: o.ageA, ageB: o.ageB };
-            cOpt += (o.a + o.b);
-            cBase += (bs.a + bs.b);
-            if (cOpt >= cBase && diff > 0) {
-              return { diff, label: `Year ${y} (Ages ${o.ageA} / ${o.ageB})` };
-            }
-          }
-          return { diff, label: diff > 0 ? "At end of horizon" : "Baseline higher" };
-        };
-        const rows = [
-          { name: "Both claim at 62", base: b62 },
-          { name: "Both claim at full retirement age", base: bFra },
-          { name: "Both claim at 70", base: b70 }
-        ].map(item => {
-          const r = calcBe(item.base);
-          return `<tr><td>${item.name}</td><td class="num">${fmtMoney(item.base.pv)}</td><td class="num">${r.diff >= 0 ? "+" : ""}${fmtMoney(r.diff)}</td><td>${r.label}</td></tr>`;
-        }).join("");
-        if ($("opt-breakeven")) $("opt-breakeven").innerHTML = rows;
-        const be62 = calcBe(b62);
-        if ($("opt-kpis") && be62) {
-          let beCard = $("opt-be-headline-kpi");
-          if (!beCard) {
-            beCard = document.createElement("div");
-            beCard.className = "kpi";
-            beCard.id = "opt-be-headline-kpi";
-            $("opt-kpis").appendChild(beCard);
-          }
-          beCard.innerHTML = `<div class="lbl">Break-Even vs. Both at 62</div><div class="val" style="font-size:1.05rem;">${be62.label}</div><div class="muted">${be62.diff >= 0 ? "+" : ""}${fmtMoney(be62.diff)} lifetime diff</div>`;
+  function renderOptBreakEvenAndNotes() {
+    if (!lastBest || !lastCfg) return;
+    const fraA = getFraMonths(lastCfg.a.by), fraB = getFraMonths(lastCfg.b.by);
+    const minOffA = 62 * 12 - fraA, maxOffA = 70 * 12 - fraA;
+    const minOffB = 62 * 12 - fraB, maxOffB = 70 * 12 - fraB;
+    const simFn = lastCfg.mode === "annual" ? simulateCoupleAnnual : simulateCoupleMonthly;
+    const b62 = simFn(lastCfg, minOffA, minOffB);
+    const bFra = simFn(lastCfg, 0, 0);
+    const b70 = simFn(lastCfg, maxOffA, maxOffB);
+    const calcBe = (base) => {
+      const diff = lastBest.pv - base.pv;
+      if (!lastBest.yearly || !base.yearly) return { diff, label: "Monthly mode only" };
+      const yrs = Object.keys(lastBest.yearly).map(Number).sort((a, b) => a - b);
+      let cOpt = 0, cBase = 0;
+      for (const y of yrs) {
+        const o = lastBest.yearly[y];
+        const bs = base.yearly[y] || { a: 0, b: 0, ageA: o.ageA, ageB: o.ageB };
+        cOpt += (o.a + o.b);
+        cBase += (bs.a + bs.b);
+        if (cOpt >= cBase && diff > 0) {
+          return { diff, label: `Year ${y} (Ages ${o.ageA} / ${o.ageB})` };
         }
-
-        // Complex Cases note in filing timeline if enabled
-        if ($("cc-enable") && $("cc-enable").checked && $("filing-timeline")) {
-          const ex1Yrs = +($("cc-ex1-yrs") && $("cc-ex1-yrs").value) || 0;
-          const ex1Pia = +($("cc-ex1-pia") && $("cc-ex1-pia").value) || 0;
-          const ex1St = ($("cc-ex1-status") && $("cc-ex1-status").value) || "living_div";
-          const kids = +($("cc-kids") && $("cc-kids").value) || 0;
-          const aetLim = getAetLimitsV9(lastCfg.year);
-          const extra = [];
-          if (ex1Yrs >= 10 && ex1Pia > 0) {
-            extra.push(`<li><strong>Prior Marriage:</strong> ${ex1Yrs} yrs (${ex1St.replace("_", " ")}), ex-spouse full monthly check ${fmt(ex1Pia)}/mo evaluated separately from current household cap.</li>`);
-          }
-          if (kids > 0) {
-            extra.push(`<li><strong>Household Family Cap:</strong> ${kids} child(ren) checked against the household cap; 2026/2027 work-earnings limits ($${aetLim.under.toLocaleString()} / $${aetLim.fraYear.toLocaleString()}) exposed.</li>`);
-          }
-          if (extra.length) $("filing-timeline").innerHTML += extra.join("");
-        }
-      }, 0);
-    });
+      }
+      return { diff, label: diff > 0 ? "At end of horizon" : "Baseline higher" };
+    };
+    const rows = [
+      { name: "Both claim at 62", base: b62 },
+      { name: "Both claim at full retirement age", base: bFra },
+      { name: "Both claim at 70", base: b70 }
+    ].map(item => {
+      const r = calcBe(item.base);
+      return `<tr><td>${item.name}</td><td class="num">${fmtMoney(item.base.pv)}</td><td class="num">${r.diff >= 0 ? "+" : ""}${fmtMoney(r.diff)}</td><td>${r.label}</td></tr>`;
+    }).join("");
+    if ($("opt-breakeven")) $("opt-breakeven").innerHTML = rows;
+    const be62 = calcBe(b62);
+    if ($("opt-kpis") && be62) {
+      let beCard = $("opt-be-headline-kpi");
+      if (!beCard) {
+        beCard = document.createElement("div");
+        beCard.className = "kpi";
+        beCard.id = "opt-be-headline-kpi";
+        $("opt-kpis").appendChild(beCard);
+      }
+      beCard.innerHTML = `<div class="lbl">Break-Even vs. Both at 62</div><div class="val" style="font-size:1.05rem;">${be62.label}</div><div class="muted">${be62.diff >= 0 ? "+" : ""}${fmtMoney(be62.diff)} lifetime diff</div>`;
+    }
+    if ($("cc-enable") && $("cc-enable").checked && $("filing-timeline")) {
+      const ex1Yrs = +($("cc-ex1-yrs") && $("cc-ex1-yrs").value) || 0;
+      const ex1Pia = +($("cc-ex1-pia") && $("cc-ex1-pia").value) || 0;
+      const ex1St = ($("cc-ex1-status") && $("cc-ex1-status").value) || "living_div";
+      const kids = +($("cc-kids") && $("cc-kids").value) || 0;
+      const aetLim = getAetLimitsV9(lastCfg.year);
+      const extra = [];
+      if (ex1Yrs >= 10 && ex1Pia > 0) {
+        extra.push(`<li><strong>Prior Marriage:</strong> ${ex1Yrs} yrs (${ex1St.replace("_", " ")}), ex-spouse full monthly check ${fmt(ex1Pia)}/mo evaluated separately from current household cap.</li>`);
+      }
+      if (kids > 0) {
+        extra.push(`<li><strong>Household Family Cap:</strong> ${kids} child(ren) checked against the household cap; 2026/2027 work-earnings limits ($${aetLim.under.toLocaleString()} / $${aetLim.fraYear.toLocaleString()}) exposed.</li>`);
+      }
+      if (extra.length) $("filing-timeline").innerHTML += extra.join("");
+    }
   }
+  const origRunBtn = $("btn-run");
+  if (origRunBtn) origRunBtn.addEventListener("click", renderOptBreakEvenAndNotes);
 
 })();
 </script>
