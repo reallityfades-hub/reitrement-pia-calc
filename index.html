@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -765,6 +764,10 @@
             <tr><td><strong>Final Estimated Monthly Benefit at FRA</strong></td><td class="num" id="tblFinal">$3,583.40</td></tr>
           </tbody>
         </table>
+        <details id="pia-stage-audit" style="margin-top:0.9rem; border-top:1px solid var(--border); padding-top:0.65rem;">
+          <summary style="cursor:pointer; font-size:0.88rem; font-weight:600; color:var(--primary);">Inspect Pure Engine Stages &amp; Rounding Boundaries</summary>
+          <pre id="pia-stage-audit-json" style="margin:0.55rem 0 0; padding:0.7rem 0.85rem; background:var(--bg); border:1px solid var(--border); border-radius:6px; font-size:0.78rem; line-height:1.4; max-height:280px; overflow:auto; white-space:pre-wrap;"></pre>
+        </details>
       </div>
 
             <div class="callout" id="pia-caveats">
@@ -1139,11 +1142,7 @@
       </div>
       <div class="card" id="opt-results" style="display: none;">
         <h2 id="opt-results-title">Optimal Strategy Summary</h2>
-        <div class="kpi-grid" id="opt-kpis"></div><div class="val">$1,579,086</div><div class="muted">+$184,448 vs. both at 62</div></div>
-      <div class="kpi"><div class="lbl">Primary Wage Earner Claim</div><div class="val">70y 0m</div><div class="muted">Feb 2033</div></div>
-      <div class="kpi"><div class="lbl">Spouse Claim</div><div class="val">62y 0m</div><div class="muted">Aug 2028</div></div>
-      <div class="kpi"><div class="lbl">Withheld Checks Restored</div><div class="val">0 / 0 mo</div><div class="muted">Primary Wage Earner / Spouse</div></div>
-    <div class="kpi" id="opt-be-headline-kpi"><div class="lbl">Break-Even vs. Both at 62</div><div class="val" style="font-size:1.05rem;">Year 2040 (Ages 76 / 73)</div><div class="muted">+$184,448 lifetime diff</div></div></div>
+        <div class="kpi-grid" id="opt-kpis"></div></div>
         <h3>Top 5 Claiming Pairs (Value in Today's Dollars)</h3>
         <table>
           <thead>
@@ -1722,6 +1721,164 @@
 <script>
 (function () {
   const REF_YEAR = 2026;
+
+  // =========================================================================
+  // PURE CALCULATION ENGINE (No DOM access, explicit rounding boundaries)
+  // =========================================================================
+  const SSEngine = {
+    version: "1.0.0-pure",
+    refYear: 2026,
+
+    // Explicit rounding policy helpers
+    round: {
+      downToDollar: (x) => Math.floor(Number(x) || 0),
+      downToDime: (x) => Math.floor(((Number(x) || 0) + 1e-9) * 10) / 10,
+      toNearestDollar: (x) => Math.round(Number(x) || 0),
+      toCents: (x) => Math.round((Number(x) || 0) * 100) / 100
+    },
+
+    // Stage 1: Full Retirement Age & Adjustment Factors
+    getFraMonths(by) {
+      if (by <= 1937) return 65 * 12;
+      if (by < 1943) return 65 * 12 + (by - 1937) * 2;
+      if (by <= 1954) return 66 * 12;
+      if (by < 1960) return 66 * 12 + (by - 1954) * 2;
+      return 67 * 12;
+    },
+
+    getEarlyReductionFactor(moEarly) {
+      if (moEarly <= 0) return 1;
+      const f36 = Math.min(36, moEarly);
+      const ex = Math.max(0, moEarly - 36);
+      return 1 - f36 * (5 / 900) - ex * (5 / 1200);
+    },
+
+    getDrcFactor(moDelayed) {
+      if (moDelayed <= 0) return 1;
+      return 1 + moDelayed * (2 / 300);
+    },
+
+    getSpousalReductionFactor(moEarly) {
+      if (moEarly <= 0) return 1;
+      const f36 = Math.min(36, moEarly);
+      const ex = Math.max(0, moEarly - 36);
+      return 1 - f36 * (25 / 3600) - ex * (5 / 1200);
+    },
+
+    // Stage 2: Indexed Earnings -> AIME (explicit truncation boundary)
+    computeIndexedEarnings(entries, indexingYear, wageGrowthPct = 3.5) {
+      const wg = (Number(wageGrowthPct) || 3.5) / 100;
+      const rows = (entries || []).map((e) => {
+        const y = parseInt(e.year, 10);
+        const raw = Math.max(0, parseFloat(e.raw) || 0);
+        if (!y) return { year: null, raw, valid: false, cap: null, capped: 0, awiRatio: 1, indexed: 0 };
+        const cap = TAX_MAX[y] !== undefined
+          ? TAX_MAX[y]
+          : (y > 2027 ? Math.round((TAX_MAX[2027] || 192300) * Math.pow(1 + wg, y - 2027) / 300) * 300 : Infinity);
+        const capped = Math.min(raw, cap);
+        const awiRatio = (y < indexingYear && AWI[y] && AWI[indexingYear]) ? (AWI[indexingYear] / AWI[y]) : 1;
+        const indexed = capped * awiRatio;
+        return { year: y, raw, valid: true, cap, capped, awiRatio, indexed };
+      });
+      const ranked = rows.filter(r => r.valid).sort((a, b) => b.indexed - a.indexed);
+      const top35Years = ranked.slice(0, 35).map(r => r.year);
+      const sumTop35 = ranked.slice(0, 35).reduce((acc, r) => acc + r.indexed, 0);
+      const rawAime = sumTop35 / 420;
+      const aime = SSEngine.round.downToDollar(rawAime); // Statutory boundary: floor to whole dollar
+      return {
+        rows,
+        top35Years,
+        rankedCount: ranked.length,
+        sumTop35,
+        rawAime,
+        aime,
+        roundingBoundary: "AIME floored down to nearest whole dollar (sumTop35 / 420)"
+      };
+    },
+
+    // Stage 3: Bend Points -> Base PIA -> COLA-adjusted PIA -> MFB
+    computePiaBreakdown(input) {
+      const birthYear = parseInt(input.birthYear, 10) || 1964;
+      const eligYear = parseInt(input.eligYear, 10) || 2026;
+      const indexingYear = parseInt(input.indexingYear, 10) || (eligYear - 2);
+      const colaMode = input.colaMode || "with";
+      const fraMo = SSEngine.getFraMonths(birthYear);
+      const bp = BEND_POINTS[eligYear] || BEND_POINTS[2026];
+
+      let aimeStage;
+      if (input.mode === "quick") {
+        const manual = Math.max(0, parseFloat(input.manualAime) || 0);
+        const aime = SSEngine.round.downToDollar(manual);
+        aimeStage = {
+          mode: "quick",
+          rows: [],
+          top35Years: [],
+          rankedCount: 0,
+          sumTop35: null,
+          rawAime: manual,
+          aime,
+          roundingBoundary: "Manual AIME floored down to nearest whole dollar"
+        };
+      } else {
+        aimeStage = {
+          mode: "full",
+          ...SSEngine.computeIndexedEarnings(input.entries || [], indexingYear, input.wageGrowthPct)
+        };
+      }
+
+      const aime = aimeStage.aime;
+      const part1Raw = Math.min(aime, bp[0]) * 0.90;
+      const part2Raw = Math.max(0, Math.min(aime, bp[1]) - bp[0]) * 0.32;
+      const part3Raw = Math.max(0, aime - bp[1]) * 0.15;
+      const basePiaRaw = part1Raw + part2Raw + part3Raw;
+      const basePia = SSEngine.round.downToDime(basePiaRaw); // Statutory boundary: floor to dime
+
+      const colaMult = getCohortColaMultiplier(eligYear, colaMode, 2027);
+      const appliedPiaRaw = basePia * colaMult;
+      const appliedPia = SSEngine.round.downToDime(appliedPiaRaw); // Statutory boundary: floor to dime
+
+      const mfbBase = calcRetirementMFB(basePia, eligYear);
+      const mfb = SSEngine.round.downToDime(mfbBase * colaMult);
+
+      const early62Raw = appliedPia * SSEngine.getEarlyReductionFactor(fraMo - 62 * 12);
+      const early62 = SSEngine.round.downToDime(early62Raw);
+      const delayed70Raw = appliedPia * SSEngine.getDrcFactor(70 * 12 - fraMo);
+      const delayed70 = SSEngine.round.downToDime(delayed70Raw);
+
+      return {
+        meta: {
+          engineVersion: SSEngine.version,
+          refYear: SSEngine.refYear,
+          tablesUsed: { bendPointYear: eligYear, bendPoints: bp, indexingYear, colaMode }
+        },
+        inputs: { birthYear, eligYear, indexingYear, colaMode, mode: input.mode || "full" },
+        stages: {
+          fraMonths: fraMo,
+          aimeStage,
+          bendPoints: { bp1: bp[0], bp2: bp[1], part1Raw, part2Raw, part3Raw, basePiaRaw, basePia },
+          cola: { colaMult, appliedPiaRaw, appliedPia },
+          mfb: { mfbBase, mfb },
+          claimingAges: {
+            age62: { raw: early62Raw, rounded: early62, factor: SSEngine.getEarlyReductionFactor(fraMo - 62 * 12) },
+            fra: { raw: appliedPiaRaw, rounded: appliedPia, factor: 1 },
+            age70: { raw: delayed70Raw, rounded: delayed70, factor: SSEngine.getDrcFactor(70 * 12 - fraMo) }
+          }
+        },
+        final: {
+          aime,
+          basePia,
+          appliedPia,
+          appliedPiaWholeDollar: SSEngine.round.downToDollar(appliedPia),
+          mfb,
+          early62,
+          delayed70
+        }
+      };
+    }
+  };
+  // Expose for console inspection & automated regression checks
+  window.SSEngine = SSEngine;
+
   // === SSA PARAMETERS ===
   const BEND_POINTS = {
     2027: [1340, 8077], 2026: [1286, 7749], 2025: [1226, 7391], 2024: [1174, 7078],
@@ -1954,81 +2111,66 @@
 
   function calcRetirementPIA() {
     const birthYear = parseInt($("birthYear").value, 10) || 1964;
-    const fraMo = getFraMonths(birthYear);
-    $("fraHint").textContent = `Full retirement age: ${Math.floor(fraMo / 12)}y ${fraMo % 12}m`;
-
     const eligYear = parseInt($("eligYear").value, 10) || 2026;
     const indexingYear = parseInt($("indexingYear").value, 10) || (eligYear - 2);
     const colaMode = $("colaMode").value;
-    const bp = BEND_POINTS[eligYear] || BEND_POINTS[2026];
+    const projWg = parseFloat($("proj-wage") && $("proj-wage").value) || 3.5;
 
-    let aime = 0;
+    // Collect raw inputs from DOM (presentation layer only)
+    const rowEls = Array.from(document.querySelectorAll("#earnings-rows .earnings-row"));
+    const entries = rowEls.map((row) => ({
+      year: row.querySelector(".field-year").value,
+      raw: row.querySelector(".field-earnings").value
+    }));
+
+    // Run pure calculation engine
+    const trace = SSEngine.computePiaBreakdown({
+      mode,
+      birthYear,
+      eligYear,
+      indexingYear,
+      colaMode,
+      manualAime: $("manualAime").value,
+      entries,
+      wageGrowthPct: projWg
+    });
+    window.__lastPiaTrace = trace;
+
+    const { fraMonths: fraMo, aimeStage, bendPoints, cola, mfb: mfbStage, claimingAges } = trace.stages;
+    const { aime, basePia, appliedPia, mfb, early62, delayed70 } = trace.final;
+    const bp = trace.meta.tablesUsed.bendPoints;
+    lastCalculatedPIA = trace.final.appliedPiaWholeDollar;
+
+    // Render DOM from pure engine trace
+    $("fraHint").textContent = `Full retirement age: ${Math.floor(fraMo / 12)}y ${fraMo % 12}m`;
+
     let yearsText = "Quick monthly-average entry";
-
-    if (mode === "quick") {
-      aime = Math.max(0, Math.floor(parseFloat($("manualAime").value) || 0));
-    } else {
-      const compYears = 35;
-      const entries = [];
-      document.querySelectorAll("#earnings-rows .earnings-row").forEach((row, idx) => {
-        const y = parseInt(row.querySelector(".field-year").value, 10);
-        const raw = Math.max(0, parseFloat(row.querySelector(".field-earnings").value) || 0);
+    if (mode === "full") {
+      const topSet = new Set(aimeStage.top35Years);
+      let usedCount = 0;
+      rowEls.forEach((row, idx) => {
+        const r = aimeStage.rows[idx];
         const cappedCell = row.querySelector(".capped-cell");
         const indexedCell = row.querySelector(".indexed-cell");
-        if (!y) {
+        const badge = row.querySelector(".comp-badge");
+        if (!r || !r.valid) {
           cappedCell.textContent = "—";
           indexedCell.innerHTML = "<strong>—</strong>";
-          entries.push({ row, idx, valid: false, indexed: 0 });
-          return;
-        }
-        const projWg = (parseFloat($("proj-wage") && $("proj-wage").value) || 3.5) / 100; const cap = TAX_MAX[y] !== undefined ? TAX_MAX[y] : (y > 2027 ? Math.round((TAX_MAX[2027] || 192300) * Math.pow(1 + projWg, y - 2027) / 300) * 300 : Infinity);
-        const capped = Math.min(raw, cap);
-        const indexed = (y < indexingYear && AWI[y] && AWI[indexingYear])
-          ? capped * (AWI[indexingYear] / AWI[y])
-          : capped;
-        cappedCell.textContent = "$" + Math.round(capped).toLocaleString();
-        indexedCell.innerHTML = "<strong>Indexed: $" + Math.round(indexed).toLocaleString() + "</strong>";
-        entries.push({ row, idx, valid: true, indexed });
-      });
-
-      const ranked = entries.filter(e => e.valid).sort((a, b) => b.indexed - a.indexed);
-      const compSet = new Set();
-      let sumTop = 0;
-      for (let i = 0; i < compYears; i++) {
-        if (ranked[i]) {
-          sumTop += ranked[i].indexed;
-          compSet.add(ranked[i].idx);
-        }
-      }
-      entries.forEach(e => {
-        const badge = e.row.querySelector(".comp-badge");
-        if (!e.valid) {
           badge.className = "comp-badge not-comp";
           badge.textContent = "—";
-          e.row.classList.remove("comp-year");
+          row.classList.remove("comp-year");
           return;
         }
-        const used = compSet.has(e.idx);
+        cappedCell.textContent = "$" + Math.round(r.capped).toLocaleString();
+        indexedCell.innerHTML = "<strong>Indexed: $" + Math.round(r.indexed).toLocaleString() + "</strong>";
+        const used = topSet.has(r.year) && usedCount < 35;
+        if (used) usedCount++;
         badge.className = "comp-badge " + (used ? "is-comp" : "not-comp");
         badge.textContent = used ? "Top 35" : "Dropped";
-        e.row.classList.toggle("comp-year", used);
+        row.classList.toggle("comp-year", used);
       });
-      aime = Math.floor(sumTop / 420);
-      yearsText = `Top ${Math.min(compYears, ranked.length)} of ${ranked.length} entered years (divided by 420 mo)`;
+      yearsText = `Top ${Math.min(35, aimeStage.rankedCount)} of ${aimeStage.rankedCount} entered years (divided by 420 mo)`;
     }
-
-    const part1 = Math.min(aime, bp[0]) * 0.90;
-    const part2 = Math.max(0, Math.min(aime, bp[1]) - bp[0]) * 0.32;
-    const part3 = Math.max(0, aime - bp[1]) * 0.15;
-    const basePia = toDime(part1 + part2 + part3);
-
-    const colaMult = getCohortColaMultiplier(eligYear, colaMode, 2027);
-    const appliedPia = toDime(basePia * colaMult);
-    const mfb = toDime(calcRetirementMFB(basePia, eligYear) * colaMult);
-    lastCalculatedPIA = Math.floor(appliedPia);
-
-    const early62 = toDime(appliedPia * getEarlyReductionFactor(fraMo - 62 * 12));
-    const delayed70 = toDime(appliedPia * getDrcFactor(70 * 12 - fraMo));
 
     $("outLabel").textContent = colaMode === "without"
       ? "Estimated Base Retirement Benefit at full retirement age (before cost-of-living raises)"
@@ -2043,14 +2185,46 @@
     $("tblYears").textContent = yearsText;
     $("tblAime").textContent = "$" + aime.toLocaleString();
     $("tblBp1Label").textContent = `90% of first formula tier ($${bp[0].toLocaleString()})`;
-    $("tblBp1").textContent = fmt(part1);
+    $("tblBp1").textContent = fmt(bendPoints.part1Raw);
     $("tblBp2Label").textContent = `32% between $${bp[0].toLocaleString()} and $${bp[1].toLocaleString()}`;
-    $("tblBp2").textContent = fmt(part2);
+    $("tblBp2").textContent = fmt(bendPoints.part2Raw);
     $("tblBp3Label").textContent = `15% over $${bp[1].toLocaleString()}`;
-    $("tblBp3").textContent = fmt(part3);
+    $("tblBp3").textContent = fmt(bendPoints.part3Raw);
     $("tblBasePia").textContent = fmt(basePia);
-    $("tblCola").textContent = colaMode === "without" ? "1.0000x (Disabled)" : `${colaMult.toFixed(4)}x (+${((colaMult - 1) * 100).toFixed(1)}%)`;
+    $("tblCola").textContent = colaMode === "without" ? "1.0000x (Disabled)" : `${cola.colaMult.toFixed(4)}x (+${((cola.colaMult - 1) * 100).toFixed(1)}%)`;
     $("tblFinal").textContent = fmt(appliedPia);
+
+    // Populate Stage Audit panel
+    const auditEl = $("pia-stage-audit-json");
+    if (auditEl) {
+      auditEl.textContent = JSON.stringify({
+        meta: trace.meta,
+        inputs: trace.inputs,
+        stages: {
+          fraMonths: fraMo,
+          aime: { rawAime: Number((aimeStage.rawAime || 0).toFixed(4)), roundedAime: aime, rule: aimeStage.roundingBoundary },
+          bendPoints: {
+            bp1: bendPoints.bp1, bp2: bendPoints.bp2,
+            part1: Number(bendPoints.part1Raw.toFixed(4)),
+            part2: Number(bendPoints.part2Raw.toFixed(4)),
+            part3: Number(bendPoints.part3Raw.toFixed(4)),
+            basePiaRaw: Number(bendPoints.basePiaRaw.toFixed(4)),
+            basePiaDime: basePia
+          },
+          cola: {
+            multiplier: Number(cola.colaMult.toFixed(6)),
+            appliedPiaRaw: Number(cola.appliedPiaRaw.toFixed(4)),
+            appliedPiaDime: appliedPia
+          },
+          mfb: { mfbBase: mfbStage.mfbBase, mfbFinal: mfb },
+          claimingAges: {
+            age62: { factor: Number(claimingAges.age62.factor.toFixed(6)), raw: Number(claimingAges.age62.raw.toFixed(4)), rounded: early62 },
+            age70: { factor: Number(claimingAges.age70.factor.toFixed(6)), raw: Number(claimingAges.age70.raw.toFixed(4)), rounded: delayed70 }
+          }
+        },
+        final: trace.final
+      }, null, 2);
+    }
 
     // Auxiliary / Spousal MFB table
     const spouses = Math.max(0, parseInt($("auxSpouses").value, 10) || 0);
@@ -3443,6 +3617,11 @@
 
         try {
           assertCond("REF_YEAR is 2026", typeof REF_YEAR !== "undefined" && REF_YEAR === 2026);
+          assertCond("SSEngine pure module exposed on window", typeof window.SSEngine === "object" && typeof SSEngine.computePiaBreakdown === "function");
+          if (window.SSEngine) {
+            const tQuick = SSEngine.computePiaBreakdown({ mode: "quick", birthYear: 1964, eligYear: 2026, colaMode: "without", manualAime: 5000.99 });
+            assertCond("SSEngine floors AIME & exposes stages", tQuick.final.aime === 5000 && tQuick.stages.bendPoints.basePia > 0 && tQuick.meta.tablesUsed.bendPointYear === 2026);
+          }
           assertCond("Single self-test button in DOM", document.querySelectorAll("#btn-self-test").length === 1);
 
           if (typeof getCohortColaMultiplier === "function") {
