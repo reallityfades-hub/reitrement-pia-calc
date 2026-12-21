@@ -2,7 +2,7 @@
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Social Security Benefit &amp; Claiming Estimator (v10.4)</title>
+<title>Social Security Benefit &amp; Claiming Estimator (v10.4-fixed)</title>
 <style>
   :root {
     --primary: #1e3a8a;
@@ -1141,8 +1141,11 @@
     </div>
 
     <div class="disclaimer">
-      <strong>Disclaimer:</strong> This tool (v10.4-v5) is for planning and education only — <strong>Last verified: Dec 2026</strong>—official Social Security checks can differ. It uses Social Security wage caps, average wage history, cost-of-living raises, and benefit brackets through 2027. Medicare surcharge estimates use built-in 2026/2027 tables (or your pasted table) with a two-year income lookback and do not model special appeals; tax estimates use standard IRS rules; and the optimizer uses smart or coordinate/beam search refinements (with optional dual-spousal timing) rather than a brute-force search over every possible combination. Work-incentive and offset estimates are simplified monthly snapshots and do not model exact calendar-month Trial Work counts, self-employment hours, reverse workers'-comp offsets, or official Social Security determinations.
-     Last verified: Dec 2026 (2026/2027 SSA &amp; CMS tables; verify upper IRMAA tiers against official CMS notices for exact surcharges).
+      <strong>Disclaimer:</strong> This tool (v10.4-fixed-v2) is for planning and education only — <strong>Last verified: Dec 2026</strong> — official Social Security checks can differ. It uses Social Security wage caps, average wage history, cost-of-living raises, and benefit brackets through 2027.
+      <strong>Claiming Optimizer (Annual Legacy mode):</strong> The year-by-year (Annual Legacy) engine is a rough approximation that skips exact IRMAA lookbacks, uses simplified AET/suspension math, and can rank pairs differently from the recommended Month-by-month engine.
+      <strong>Project Future Benefits (SSDI workers'-comp &amp; ACE fallbacks):</strong> When Average Current Earnings (ACE) is left blank, the calculator estimates ACE from your PIA (<code>PIA / 0.35</code>), and workers'-comp/public-disability offsets are simplified monthly snapshots that do not model exact calendar-month Trial Work counts, self-employment hours, reverse offsets, or state-specific rules.
+      Medicare surcharge estimates use built-in 2026/2027 tables (or your pasted table) with a two-year income lookback and do not model special appeals; tax estimates use standard IRS rules; and the optimizer uses smart or coordinate/beam search refinements rather than exhaustive brute-force search.
+      Verify upper IRMAA tiers and official benefit determinations with SSA and CMS notices.
     </div>
   </div>
 
@@ -1476,7 +1479,7 @@
 
     $("outLabel").textContent = colaMode === "without"
       ? "Estimated Base Retirement Benefit at full retirement age (before cost-of-living raises)"
-      : eligYear >= 2027 ? "Estimated Monthly Benefit at full retirement age (2027 cohort base; 3.6% COLA applies after eligibility)" : "Estimated Monthly Benefit at full retirement age (COLA compounded through 2027, 3.6%)";
+      : eligYear >= 2027 ? "Estimated Monthly Benefit at full retirement age (2027 cohort base; post-eligibility COLAs apply after 2027)" : "Estimated Monthly Benefit at full retirement age (COLA compounded through 2027, including 3.6%)";
     $("outFinal").textContent = fmt(appliedPia);
     $("outSub").textContent = `Base PIA: ${fmt(basePia)} • AIME: $${aime.toLocaleString()} • Household cap: ${fmt(mfb)}`;
     $("kpi62").textContent = fmt(early62);
@@ -1512,7 +1515,7 @@
     $("auxGross").textContent = fmt(grossAux);
     $("auxFactor").textContent = `${(capFactor * 100).toFixed(1)}%`;
     $("auxPayable").textContent = fmt(payableAux + divPayable);
-    $("auxTotalHh").textContent = fmt(Math.floor(appliedPia) + payableAux);
+    $("auxTotalHh").textContent = fmt(Math.floor(appliedPia) + payableAux + divPayable);
 
     // Spousal top-up notice for Spouse B (when at least 1 spouse is selected)
     const noticeEl = $("spouseTopUpNotice");
@@ -2096,6 +2099,7 @@
   const fmtAgeFromFra = (fraMo, off) => `${Math.floor((fraMo + off) / 12)}y ${(fraMo + off) % 12}m`;
 
   $("btn-run").addEventListener("click", () => {
+    const __v103 = validateV103JsonInputs();
     const cfg = {
       a: { by: +$("a-by").value, bm: +$("a-bm").value, bd: +($("a-bd") && $("a-bd").value) || 15, pia: +$("a-pia").value, le: +$("a-le").value, wages: +$("a-wages").value, moWages: parseFloat($("a-mo-wages").value) || 0, seHrs: parseFloat($("a-se-hrs").value) || 0, stop: +$("a-stop").value, suspend: $("a-suspend").checked, suspendMo: +($("a-suspend-mo") && $("a-suspend-mo").value) || 36 },
       b: { by: +$("b-by").value, bm: +$("b-bm").value, bd: +($("b-bd") && $("b-bd").value) || 15, pia: +$("b-pia").value, le: +$("b-le").value, wages: +$("b-wages").value, moWages: parseFloat($("b-mo-wages").value) || 0, seHrs: parseFloat($("b-se-hrs").value) || 0, stop: +$("b-stop").value, suspend: $("b-suspend").checked, suspendMo: +($("b-suspend-mo") && $("b-suspend-mo").value) || 36 },
@@ -2105,8 +2109,8 @@
       survSeq: $("v102-surv-seq") ? $("v102-surv-seq").value : "auto",
       taxTrans: $("v102-tax-trans") ? $("v102-tax-trans").value : "qss_then_single",
       kidSpan: $("v102-kid-span") ? $("v102-kid-span").value : "",
-      extraMarriages: (function(){ const v = validateV103JsonInputs(); return Array.isArray(v.marriages) ? v.marriages : []; })(),
-      magiSchedule: (function(){ const v = validateV103JsonInputs(); return v.magi || {}; })(),
+      extraMarriages: Array.isArray(__v103.marriages) ? __v103.marriages : [],
+      magiSchedule: __v103.magi || {},
       mode: $("g-mode").value, disc: +$("g-disc").value, cola: +$("g-cola").value || 0, compare: $("g-compare").value,
       otherInc: +$("g-other-inc").value || 0, exemptInc: (+$("g-exempt-inc").value || 0) || (+$("t-exempt").value || 0),
       taxStatus: $("t-status").value, taxRate: (+$("g-tax-rate").value || 0) || (+$("t-rate").value || 12),
@@ -2242,7 +2246,10 @@
     }
     lastBest = results[0]; lastCfg = cfg;
     $("opt-results").style.display = "block";
-    $("opt-results-title").textContent = `Optimal Strategy Summary (${cfg.mode === "monthly" ? "Monthly" : "Annual Legacy"} Engine)`;
+    $("opt-results-title").textContent = cfg.mode === "monthly" ? "Optimal Strategy Summary (Monthly Engine — Recommended)" : "Optimal Strategy Summary (Annual Legacy Approximation — Use Monthly for Accuracy)";
+    if ($("checklist-note") && cfg.mode !== "monthly") {
+      $("checklist-note").insertAdjacentHTML("beforeend", "<br><strong>Annual Legacy Caveat:</strong> Annual mode omits IRMAA lookbacks and uses simplified AET/suspension math; switch to Month-by-month for planning accuracy.");
+    }
     const baseline = simFn(cfg, cfg.compare === "both62" ? minOffA : 0, cfg.compare === "both62" ? minOffB : 0);
     const gain = lastBest.pv - baseline.pv;
     $("opt-kpis").innerHTML = `
@@ -2514,7 +2521,7 @@
         const capPool = Math.max(0, ssdiFamilyMax - workerForCap);
         const capFactor = (ssdiTotalGrossAux > capPool && ssdiTotalGrossAux > 0) ? (capPool / ssdiTotalGrossAux) : 1;
         const spouseAux = Math.max(0, Math.floor(ssdiRawSpouseAux * capFactor - (ssdiRawKidsAux > 0 ? 0 : wcAuxTrim)));
-        const kidsAux = Math.max(0, Math.floor(ssdiRawKidsAux * capFactor - (ssdiRawKidsAux > 0 ? wcAuxTrim : 0)));
+        const kidsAux = Math.max(0, Math.floor(Math.max(0, ssdiRawKidsAux * capFactor) - (ssdiRawKidsAux > 0 ? wcAuxTrim : 0)));
         const divAdd = divorced * Math.floor(pia * 0.5);
         const spouseCheck = incSpouse ? Math.floor(spousePia) + spouseAux : 0;
         const tempKids = totalKids > 0 ? Math.floor(kidsAux * (children / totalKids)) : 0;
@@ -2544,7 +2551,7 @@
     const yearsToFra = Math.max(0, fraYears - curAgeEst);
     const handoffCola = Math.pow(1 + colaPct / 100, yearsToFra);
     ["62", "fra", "70"].forEach(k => {
-      const cardCola = (scenario === "ssdi" && k === "70") ? handoffCola : 1;
+      const cardCola = (scenario === "ssdi" && k === "70") ? Math.pow(1 + colaPct / 100, Math.max(0, fraYears - startBaseAge)) : 1;
       const wVal = Math.floor(stats[k].worker * cardCola);
       const fVal = Math.floor(stats[k].aux * cardCola);
       $(`proj-card-${k}-hh`).textContent = fmtMoney(wVal + fVal) + "/mo";
@@ -2912,7 +2919,7 @@
       const sga = Math.max(0, parseFloat($("proj-ssdi-sga-thresh") && $("proj-ssdi-sga-thresh").value) || 1770);
       const wc = Math.max(0, parseFloat($("proj-ssdi-workers-comp") && $("proj-ssdi-workers-comp").value) || 0);
       const aceIn = parseFloat($("proj-ssdi-avg-ace") && $("proj-ssdi-avg-ace").value);
-      const ace = (!isNaN(aceIn) && aceIn > 0) ? aceIn : (pia / 0.35);
+      const aceIsEstimated = !( !isNaN(aceIn) && aceIn > 0 ); const ace = !aceIsEstimated ? aceIn : (pia / 0.35);
       const countable = Math.max(0, gross - irwe);
       const overSga = countable > sga;
       const mfbEst = typeof calcRetirementMFB === "function" ? calcRetirementMFB(pia, 2027) : pia * 1.5;
@@ -2933,7 +2940,8 @@
       const worker = (isSsdi && (stage === "extended" || stage === "sga") && overSga) ? 0 : Math.max(0, Math.floor(pia - offset));
       if ($("proj-ssdi-work-summary")) {
         const wcNote = offset > 0 ? ` Workers' comp/public offset trims ~${fmtMoney(offset)}/mo.` : "";
-        $("proj-ssdi-work-summary").innerHTML = `<strong>Work check estimate:</strong> Countable pay is <strong>${fmtMoney(countable)}/mo</strong> (after ${fmtMoney(irwe)}/mo disability costs). ${status}${wcNote} Estimated worker check: <strong>${fmtMoney(worker)}/mo</strong>.`;
+        const aceNote = (wc > 0 && aceIsEstimated) ? " (ACE estimated from PIA/0.35; enter actual ACE for tighter WC offset checks)" : "";
+        $("proj-ssdi-work-summary").innerHTML = `<strong>Work check estimate:</strong> Countable pay is <strong>${fmtMoney(countable)}/mo</strong> (after ${fmtMoney(irwe)}/mo disability costs). ${status}${wcNote}${aceNote} Estimated worker check: <strong>${fmtMoney(worker)}/mo</strong>.`;
       }
     }
     ids.forEach(id => {
