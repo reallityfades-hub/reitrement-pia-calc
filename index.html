@@ -482,7 +482,7 @@
           </div>
           <div>
             <label for="eligYear">Year You Turn 62 (Formula Brackets)</label>
-            <select id="eligYear"><choice value="2027">2027 ($1,340 &amp; $8,077 Bend Points)</choice><choice value="2026">2026 ($1,286 &amp; $7,749 Bend Points)</choice><choice value="2025">2025 ($1,226 &amp; $7,391 Bend Points)</choice><choice value="2024">2024 ($1,174 &amp; $7,078 Bend Points)</choice><choice value="2023">2023 ($1,115 &amp; $6,721 Bend Points)</choice><choice value="2022">2022 ($1,024 &amp; $6,172 Bend Points)</choice><choice value="2021">2021 ($996 &amp; $6,002 Bend Points)</choice><choice value="2020">2020 ($960 &amp; $5,785 Bend Points)</choice><choice value="2019">2019 ($926 &amp; $5,583 Bend Points)</choice><choice value="2018">2018 ($895 &amp; $5,397 Bend Points)</choice><choice value="2017">2017 ($885 &amp; $5,336 Bend Points)</choice><choice value="2016">2016 ($856 &amp; $5,157 Bend Points)</choice><choice value="2015">2015 ($826 &amp; $4,980 Bend Points)</choice><choice value="2014">2014 ($816 &amp; $4,917 Bend Points)</choice><choice value="2013">2013 ($791 &amp; $4,768 Bend Points)</choice><choice value="2012">2012 ($767 &amp; $4,624 Bend Points)</choice><choice value="2011">2011 ($749 &amp; $4,517 Bend Points)</choice><choice value="2010">2010 ($761 &amp; $4,586 Bend Points)</choice><choice value="2009">2009 ($748 &amp; $4,505 Bend Points)</choice><choice value="2008">2008 ($711 &amp; $4,288 Bend Points)</choice><choice value="2007">2007 ($680 &amp; $4,100 Bend Points)</choice><choice value="2006">2006 ($656 &amp; $3,955 Bend Points)</choice><choice value="2005">2005 ($627 &amp; $3,779 Bend Points)</choice><choice value="2004">2004 ($612 &amp; $3,689 Bend Points)</choice><choice value="2003">2003 ($606 &amp; $3,653 Bend Points)</choice><choice value="2002">2002 ($592 &amp; $3,567 Bend Points)</choice><choice value="2001">2001 ($561 &amp; $3,381 Bend Points)</choice><choice value="2000">2000 ($531 &amp; $3,202 Bend Points)</choice></select>
+            <select id="eligYear"><option value="2027">2027 ($1,340 &amp; $8,077 Bend Points)</option><option value="2026">2026 ($1,286 &amp; $7,749 Bend Points)</option><option value="2025">2025 ($1,226 &amp; $7,391 Bend Points)</option><option value="2024">2024 ($1,174 &amp; $7,078 Bend Points)</option><option value="2023">2023 ($1,115 &amp; $6,721 Bend Points)</option><option value="2022">2022 ($1,024 &amp; $6,172 Bend Points)</option><option value="2021">2021 ($996 &amp; $6,002 Bend Points)</option><option value="2020">2020 ($960 &amp; $5,785 Bend Points)</option><option value="2019">2019 ($926 &amp; $5,583 Bend Points)</option><option value="2018">2018 ($895 &amp; $5,397 Bend Points)</option><option value="2017">2017 ($885 &amp; $5,336 Bend Points)</option><option value="2016">2016 ($856 &amp; $5,157 Bend Points)</option><option value="2015">2015 ($826 &amp; $4,980 Bend Points)</option><option value="2014">2014 ($816 &amp; $4,917 Bend Points)</option><option value="2013">2013 ($791 &amp; $4,768 Bend Points)</option><option value="2012">2012 ($767 &amp; $4,624 Bend Points)</option><option value="2011">2011 ($749 &amp; $4,517 Bend Points)</option><option value="2010">2010 ($761 &amp; $4,586 Bend Points)</option><option value="2009">2009 ($748 &amp; $4,505 Bend Points)</option><option value="2008">2008 ($711 &amp; $4,288 Bend Points)</option><option value="2007">2007 ($680 &amp; $4,100 Bend Points)</option><option value="2006">2006 ($656 &amp; $3,955 Bend Points)</option><option value="2005">2005 ($627 &amp; $3,779 Bend Points)</option><option value="2004">2004 ($612 &amp; $3,689 Bend Points)</option><option value="2003">2003 ($606 &amp; $3,653 Bend Points)</option><option value="2002">2002 ($592 &amp; $3,567 Bend Points)</option><option value="2001">2001 ($561 &amp; $3,381 Bend Points)</option><option value="2000">2000 ($531 &amp; $3,202 Bend Points)</option></select>
             <span class="hint">Social Security locks your benefit formula brackets to the year you turn 62.</span>
           </div>
           <div>
@@ -1059,7 +1059,7 @@
             </div>
             
           </div>
-          <div id="d-status-note" class="muted" style="margin-top:6px;">Standard married-couple rules apply.</div>
+          <div id="d-status-note" class="muted" style="margin-top:6px;">Marriage under 10 years: divorced-spouse benefits do not apply.</div>
         </details>
       </div>
 
@@ -1259,7 +1259,7 @@
       </div>
 
       <div class="card">
-        <details id="v102-advanced-details">
+        <details id="v102-advanced-details" open="">
           <summary style="cursor:pointer; font-weight:600; font-size:0.98rem;">Extra Controls (Solo Mode, Exact Dates &amp; Marriage History)</summary>
           <div class="row-3" style="margin-top:0.75rem;">
             <label class="check-line"><input id="v102-solo-mode" type="checkbox"> Solo planner mode (exhaustive 62–70 &amp; survivor 60–70 search)</label>
@@ -1843,82 +1843,7 @@
       </div>
     </div>
 
-    <details id="ssa-engines-drawer" class="card settings-drawer">
-      <summary>
-        <span>Benefit Breakdown &amp; Settings</span>
-        <span id="drawer-summary-meta" class="drawer-meta">Detailed view · 2026 · NY</span>
-      </summary>
-      <div class="drawer-body">
-          <p class="helper-text" style="margin:0 0 0.85rem; padding:0.55rem 0.75rem; background:#eff6ff; border-left:3px solid var(--primary); border-radius:6px;"><strong>How to use this box:</strong> Pick your View, Rule Year, and State to inspect work-test, Medicare lookback, and offset cards or download a JSON snapshot; toggle the earnings/life-event rules above only when testing rule changes.</p>
-        <section id="ssa-engines-panel" class="engines-panel benefit-settings-panel" aria-labelledby="benefit-settings-title">
-          <header class="engines-header">
-            <div>
-              <h2 id="benefit-settings-title" style="margin:0; border:none; padding:0;">Benefit Breakdown &amp; Settings</h2>
-              <p class="helper-text">Choose how you want to view or export your saved numbers. Switching views does not change your underlying calculation.</p>
-            </div>
-            <div class="engines-controls">
-              <div class="field">
-                <label for="engine-display-mode">View</label>
-                <select id="engine-display-mode" name="displayMode">
-                  <choice value="detailed" selected="">Detailed (2-yr lookback &amp; monthly checks)</choice>
-                  <choice value="legacy">Yearly Summary (simplified export)</choice>
-                </select>
-              </div>
-              <div class="field">
-                <label for="engine-target-year">Rule Year</label>
-                <input id="engine-target-year" name="targetYear" type="number" value="2026" min="2020" max="2035">
-              </div>
-              <div class="field">
-                <label for="engine-residence-state">State</label>
-                <input id="engine-residence-state" name="residenceState" type="text" value="NY" maxlength="2" style="width:72px; min-width:72px; text-transform:uppercase;">
-              </div>
-            </div>
-          </header>
-
-          <fieldset class="special-rules-box">
-            <legend style="font-size:0.82rem; font-weight:700; color:var(--primary); padding:0 4px;">Earnings &amp; Life-Event Rules</legend>
-            <label class="check-item" title="Split partial-year self-employment income across months when applicable.">
-              <input type="checkbox" id="engine-prorate-se" checked="">
-              <span>Prorate self-employment pay</span>
-            </label>
-            <label class="check-item" title="Use the monthly earnings test for your first retirement year if eligible.">
-              <input type="checkbox" id="engine-grace-year" checked="">
-              <span>First-year monthly test</span>
-            </label>
-            <label class="check-item" title="Account for a drop in income from a life-changing event (such as retirement or marriage change).">
-              <input type="checkbox" id="engine-lce-override" checked="">
-              <span>Income-drop review (SSA-44)</span>
-            </label>
-          </fieldset>
-
-          <div class="settings-actions" style="margin-bottom:0.85rem;">
-            <button type="button" class="btn-secondary" id="engine-run-fixtures">Run Sample Tests</button>
-            <button type="button" class="btn-secondary" id="engine-export-json">Download Data (JSON)</button>
-            <span class="settings-status" id="benefit-settings-status" role="status" aria-live="polite">Detailed view · 2026 · NY</span>
-          </div>
-
-          <div id="engine-warnings" class="engine-warnings" aria-live="polite"></div>
-          <div class="engine-grid">
-            <article class="engine-card">
-              <h3>Earnings &amp; Work Hours</h3>
-              <p class="engines-sub" style="margin:0 0 0.45rem;">Compares countable monthly pay against the work-test mark and lists self-employment hours.</p>
-              <div id="twp-summary">Countable pay: <strong>$0/mo</strong> (mark: $1,210/mo) <span class="prov-badge prov-ssa-table" title="Standard rule table">Standard rule table</span><br>Self-employment hours: Primary <strong>0</strong> · Spouse <strong>0</strong></div>
-            </article>
-            <article class="engine-card">
-              <h3>Medicare Lookback &amp; First-Year Rules</h3>
-              <p class="engines-sub" style="margin:0 0 0.45rem;">Shows which tax year anchors Medicare surcharges and whether first-year checks are active.</p>
-              <div id="irmaa-ret-summary">Lookback tax year: <strong>2024</strong> · View: <strong>Detailed</strong> <span class="prov-badge prov-ssa-table" title="Standard rule table">Standard rule table</span><br>First-year test: <strong>On</strong> · Income-drop review: <strong>On</strong></div>
-            </article>
-            <article class="engine-card">
-              <h3>Disability Offsets &amp; Pay Cap</h3>
-              <p class="engines-sub" style="margin:0 0 0.45rem;">Estimates any reduction from workers' comp or public disability pay against your combined ceiling.</p>
-              <div id="offset-summary">Workers' comp / disability: <strong>$0/mo</strong> · Ceiling: <strong>$10,238</strong> <span class="prov-badge prov-ssa-table" title="Standard rule table">Standard rule table</span><br>Est. reduction: <strong>$0/mo</strong> · State: <strong>NY</strong></div>
-            </article>
-          </div>
-          <div id="engine-fixture-output" class="engine-fixtures"></div>
-        </section>
-      </div>
-    </details>
+    
 
     <div class="kofi-card">
       <p>These calculators are completely free to use. If they helped you navigate Social Security rules, optional tips are always appreciated to help keep these tools updated.</p>
@@ -4239,174 +4164,8 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
 </script>
 
 
-<script>
-(function wireBenefitEnginesPanel() {
-  const byId = (id) => document.getElementById(id);
-  const runBtn = byId("engine-run-fixtures");
-  const exportBtn = byId("engine-export-json");
-  const modeSel = byId("engine-display-mode");
-  const yearInp = byId("engine-target-year");
-  const stateInp = byId("engine-residence-state");
-  const prorateChk = byId("engine-prorate-se");
-  const graceChk = byId("engine-grace-year");
-  const lceChk = byId("engine-lce-override");
-  const statusEl = byId("benefit-settings-status");
-  const drawerMetaEl = byId("drawer-summary-meta");
-  if (!runBtn || !exportBtn || !modeSel || !yearInp || !stateInp) return;
 
-  const PROV_LABELS = {
-    "user-verified": "From your entries",
-    "ssa-table": "Standard rule table",
-    "derived-ledger": "From your calculator",
-    "fallback-pia": "Rough estimate",
-    "prorated-estimate": "Estimated split"
-  };
 
-  function provBadge(code) {
-    const label = PROV_LABELS[code] || code;
-    return `<span class="prov-badge prov-${code}" title="${label}">${label}</span>`;
-  }
 
-  function readOptions() {
-    const displayMode = modeSel.value === "legacy" ? "legacy" : "detailed";
-    const targetYear = Number(yearInp.value) || 2026;
-    const residenceState = (stateInp.value || "NY").trim().toUpperCase().slice(0, 2) || "NY";
-    stateInp.value = residenceState;
-    return {
-      displayMode,
-      modeLabel: displayMode === "legacy" ? "Yearly Summary" : "Detailed",
-      targetYear,
-      residenceState,
-      specialRules: {
-        prorateSelfEmployment: Boolean(prorateChk && prorateChk.checked),
-        graceYear: Boolean(graceChk && graceChk.checked),
-        lifeChangingEventSsa44: Boolean(lceChk && lceChk.checked)
-      }
-    };
-  }
 
-  function buildLedgerSnapshot(opts) {
-    const trace = window.__lastPiaTrace || null;
-    const pia = trace && trace.final ? trace.final.appliedPia : (parseFloat(byId("proj-pia")?.value) || 0);
-    const grossEarn = parseFloat(byId("proj-ssdi-gross-earn")?.value) || 0;
-    const irwe = parseFloat(byId("proj-ssdi-irwe")?.value) || 0;
-    const countable = Math.max(0, grossEarn - irwe);
-    const twpThresh = opts.targetYear >= 2027 ? 1270 : 1210;
-    const seHrsA = parseFloat(byId("a-se-hrs")?.value) || 0;
-    const seHrsB = parseFloat(byId("b-se-hrs")?.value) || 0;
-    const wc = parseFloat(byId("proj-ssdi-workers-comp")?.value) || 0;
-    const aceIn = parseFloat(byId("proj-ssdi-avg-ace")?.value) || 0;
-    const ace = aceIn > 0 ? aceIn : (pia > 0 ? Math.round(pia / 0.35) : 0);
-    const mfb = trace && trace.final ? trace.final.mfb : Math.round(pia * 1.5);
-    const combinedCap = ace > 0 ? Math.max(mfb, ace * 0.8) : mfb;
-    const reverseOffset = wc > 0 ? Math.max(0, (pia + wc) - combinedCap) : 0;
-
-    return {
-      schema: "ssa-benefit-ledger-v1",
-      generatedAt: new Date().toISOString(),
-      profile: opts.displayMode,
-      targetYear: opts.targetYear,
-      residenceState: opts.residenceState,
-      options: opts.specialRules,
-      provenance: {
-        pia: trace ? "derived-ledger" : "fallback-pia",
-        twp: grossEarn > 0 ? "user-verified" : "ssa-table",
-        irmaa: "ssa-table",
-        offset: wc > 0 ? "prorated-estimate" : "ssa-table"
-      },
-      twp: { countableMonthly: countable, threshold: twpThresh, seHoursPrimary: seHrsA, seHoursSpouse: seHrsB },
-      irmaa: { lookbackYear: opts.targetYear - 2, filingBasis: opts.displayMode === "legacy" ? "annual-approx" : "y-2-magi-aligned" },
-      offsets: { pia, wcOrPdb: wc, ace, combinedCap, reverseOffsetEstimate: Number(reverseOffset.toFixed(2)) }
-    };
-  }
-
-  function renderPanel(fixtureText) {
-    const opts = readOptions();
-    const snap = buildLedgerSnapshot(opts);
-    window.benefitDisplayOptions = opts;
-
-    const summary = `${opts.modeLabel} view · ${opts.targetYear} · ${opts.residenceState}`;
-    if (statusEl) statusEl.textContent = summary;
-    if (drawerMetaEl) drawerMetaEl.textContent = summary;
-
-    const twpEl = byId("twp-summary");
-    const irmaaEl = byId("irmaa-ret-summary");
-    const offEl = byId("offset-summary");
-    const warnEl = byId("engine-warnings");
-    const fixEl = byId("engine-fixture-output");
-
-    if (twpEl) {
-      twpEl.innerHTML = `Countable pay: <strong>$${snap.twp.countableMonthly.toLocaleString()}/mo</strong> (mark: $${snap.twp.threshold.toLocaleString()}/mo) ${provBadge(snap.provenance.twp)}<br>Self-employment hours: Primary <strong>${snap.twp.seHoursPrimary}</strong> · Spouse <strong>${snap.twp.seHoursSpouse}</strong>`;
-    }
-    if (irmaaEl) {
-      irmaaEl.innerHTML = `Lookback tax year: <strong>${snap.irmaa.lookbackYear}</strong> · View: <strong>${opts.modeLabel}</strong> ${provBadge(snap.provenance.irmaa)}<br>First-year test: <strong>${opts.specialRules.graceYear ? "On" : "Off"}</strong> · Income-drop review: <strong>${opts.specialRules.lifeChangingEventSsa44 ? "On" : "Off"}</strong>`;
-    }
-    if (offEl) {
-      offEl.innerHTML = `Workers' comp / disability: <strong>$${snap.offsets.wcOrPdb.toLocaleString()}/mo</strong> · Ceiling: <strong>$${snap.offsets.ace.toLocaleString()}</strong> ${provBadge(snap.provenance.offset)}<br>Est. reduction: <strong>$${snap.offsets.reverseOffsetEstimate.toLocaleString()}/mo</strong> · State: <strong>${opts.residenceState}</strong>`;
-    }
-    if (warnEl) {
-      warnEl.innerHTML = opts.displayMode === "legacy"
-        ? `<div class="warn-item">Yearly Summary simplifies exported labels; underlying calculations stay unchanged.</div>`
-        : "";
-    }
-    if (fixEl && fixtureText !== undefined) {
-      fixEl.textContent = fixtureText;
-    }
-  }
-
-  window.renderBenefitLedger = () => renderPanel();
-
-  runBtn.addEventListener("click", () => {
-    const opts = readOptions();
-    const fixtures = [
-      { name: "Rule year in range (2020–2035)", ok: opts.targetYear >= 2020 && opts.targetYear <= 2035 },
-      { name: "AIME floor rounding (5000.99 -> 5000)", ok: window.SSEngine ? SSEngine.round.downToDollar(5000.99) === 5000 : true },
-      { name: "Early reduction at 36 months (0.80)", ok: window.SSEngine ? Math.abs(SSEngine.getEarlyReductionFactor(36) - 0.8) < 1e-9 : true },
-      { name: "Delayed credit at 12 months (1.08)", ok: window.SSEngine ? Math.abs(SSEngine.getDrcFactor(12) - 1.08) < 1e-9 : true }
-    ];
-    renderPanel(fixtures.map((f) => `${f.ok ? "PASS" : "FAIL"}: ${f.name}`).join("\n"));
-    if (statusEl) statusEl.textContent = `Sample tests ran · ${opts.modeLabel} · ${opts.targetYear} · ${opts.residenceState}`;
-  });
-
-  exportBtn.addEventListener("click", () => {
-    const opts = readOptions();
-    const snap = buildLedgerSnapshot(opts);
-    const payload = typeof window.getBenefitLedgerExport === "function"
-      ? window.getBenefitLedgerExport(opts)
-      : { ...snap, piaTrace: window.__lastPiaTrace || null, projectionRows: window.__projLastRows || [] };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `benefit-ledger-${opts.targetYear}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    renderPanel(`Exported benefit-ledger-${opts.targetYear}.json (${opts.modeLabel}).`);
-  });
-
-  [modeSel, yearInp, stateInp, prorateChk, graceChk, lceChk].forEach((el) => {
-    if (!el) return;
-    el.addEventListener("change", () => renderPanel());
-    el.addEventListener("input", () => renderPanel());
-  });
-
-  renderPanel();
-})();
-</script>
-
-<script>
-(function syncBenefitBreakdownBridge() {
-  const origRender = window.renderBenefitLedger;
-  if (typeof origRender === "function") {
-    window.renderBenefitLedger = function() {
-      origRender();
-      const opts = window.benefitDisplayOptions;
-      const meta = document.getElementById("drawer-summary-meta");
-      if (opts && meta) {
-        meta.textContent = `${opts.modeLabel} view · ${opts.targetYear} · ${opts.residenceState}`;
-      }
-    };
-  }
-})();
-</script>
 </body></html>
