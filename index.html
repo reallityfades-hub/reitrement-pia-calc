@@ -1007,12 +1007,12 @@
       <div class="card">
         <h2 style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <span>Economic Outlook &amp; Scenario Mode</span>
-          <span id="proj-mode-badge" class="proj-badge">Low (faster growth)</span>
+          <span id="proj-mode-badge" class="proj-badge">Optimistic (higher growth)</span>
         </h2>
         <div class="proj-pills" style="margin-bottom:0.85rem;">
-          <button type="button" class="proj-pill active" data-proj-preset="low" title="Trustees Report Low-Cost (Alt. I)">Low — Faster growth</button>
-          <button type="button" class="proj-pill" data-proj-preset="medium" title="Trustees Report Intermediate (Alt. II)">Medium — Middle path</button>
-          <button type="button" class="proj-pill" data-proj-preset="high" title="Trustees Report High-Cost (Alt. III)">High — Slower growth</button>
+          <button type="button" class="proj-pill active" data-proj-preset="low" title="Trustees Report Low-Cost (Alt. I)">Optimistic — Higher growth</button>
+          <button type="button" class="proj-pill" data-proj-preset="medium" title="Trustees Report Intermediate (Alt. II)">Baseline — Middle path</button>
+          <button type="button" class="proj-pill" data-proj-preset="high" title="Trustees Report High-Cost (Alt. III)">Conservative — Lower growth</button>
           <button type="button" class="btn-secondary" id="proj-reset-preset">Reset to Preset</button>
           <button type="button" class="btn-secondary" id="proj-pull-pia">Use Calculator PIA</button>
         </div>
@@ -2332,9 +2332,9 @@
 
   // === PROJECTIONS & SCENARIOS TAB ===
   const PROJ_PRESETS = {
-    low:    { label: "Low (faster growth)",  cola: 3.0, wage: 4.5, disc: 0.0 },
-    medium: { label: "Medium (middle path)", cola: 2.4, wage: 3.5, disc: 0.0 },
-    high:   { label: "High (slower growth)", cola: 1.8, wage: 2.3, disc: 0.0 }
+    low:    { label: "Optimistic (higher growth)",  cola: 3.0, wage: 4.5, disc: 0.0 },
+    medium: { label: "Baseline (middle path)", cola: 2.4, wage: 3.5, disc: 0.0 },
+    high:   { label: "Conservative (lower growth)", cola: 1.8, wage: 2.3, disc: 0.0 }
   };
   let projMode = "medium", projLastPreset = "medium";
 
