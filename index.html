@@ -232,9 +232,6 @@
   .modal-close { border: none; background: transparent; font-size: 1.35rem; color: var(--muted); cursor: pointer; line-height: 1; }
   .modal-tip { background: var(--primary-soft); border-left: 3px solid var(--primary); padding: 8px 12px; border-radius: 6px; font-size: 0.84rem; margin-top: 8px; }
   .callout { background: var(--primary-soft); border-left: 4px solid var(--primary); padding: 10px 14px; border-radius: 6px; font-size: 0.86rem; margin: 10px 0; }
-  .guide-list { margin: 0.5rem 0 0.85rem; padding-left: 1.2rem; font-size: 0.85rem; color: var(--muted); }
-  .guide-list li { margin-bottom: 0.32rem; }
-  .guide-list strong { color: var(--text); }
   .timeline { list-style: none; padding: 0; margin: 0; }
   .timeline li { border-left: 3px solid var(--primary); padding: 8px 12px; margin: 8px 0; background: var(--bg); border-radius: 0 6px 6px 0; font-size: 0.88rem; }
   .pill-pass { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: var(--success-bg); color: var(--success); }
@@ -275,6 +272,7 @@
   .proj-table-wrap table { margin-top: 0; }
   .proj-table-wrap th { position: sticky; top: 0; z-index: 1; }
   .proj-table.compact .proj-extra { display: none; }
+  .proj-table.ssdi-mode .proj-ssdi-mid { display: none; }
   details.proj-details { margin-top: 0.45rem; font-size: 0.82rem; color: var(--muted); }
   details.proj-details summary { cursor: pointer; font-weight: 600; color: var(--primary); }
   .proj-chart-readout {
@@ -792,15 +790,7 @@
 
       <div class="card">
         <details id="v102-advanced-details">
-          <summary style="cursor:pointer; font-weight:600; font-size:0.98rem;">Accuracy &amp; Validation: Solo Worker, Exact Dates, Multiple Marriages &amp; Survivor Order</summary>
-          <p class="muted" style="margin-top:8px;">Use these checks to verify your inputs and catch edge-case conflicts before you rely on a projection:</p>
-          <ul class="guide-list">
-            <li><strong>Solo Worker:</strong> Turn this on when calculating benefits for one earnings record only, so spousal or survivor cross-checks don't get in the way.</li>
-            <li><strong>Exact Dates:</strong> Enter full birth, marriage, divorce, onset, or claim dates (not just years) whenever a rule depends on age milestones or exact durations.</li>
-            <li><strong>Multiple Marriages:</strong> Add each marriage and end date in chronological order so overlapping windows, duration rules, and eligibility flags stay accurate.</li>
-            <li><strong>Survivor Order:</strong> List eligible claimants or benefit sequences in the order you want to compare them, making it easier to spot conflicts or priority rules.</li>
-            <li><strong>Validation:</strong> Review any inline warnings or prompts before exporting—they usually mean a date is out of order, a field is incomplete, or two rules need a second look.</li>
-          </ul>
+          <summary style="cursor:pointer; font-weight:600; font-size:0.98rem;">v10.4 Accuracy Controls: Solo Mode, Exact Dates, Multi-Marriage, Survivor Sequences &amp; Validation</summary>
           <div class="row-3" style="margin-top:0.75rem;">
             <label class="check-line"><input id="v102-solo-mode" type="checkbox"> Solo planner mode (exhaustive 62–70 &amp; survivor 60–70 search)</label>
             <div><label>Marriage Start Year (9-mo survivor guard)</label><input id="v102-marr-start" type="number" min="1950" max="2040" value="1995"></div>
@@ -1075,14 +1065,14 @@
           <div class="line"><span id="proj-card-1-flbl">Spouse / aux check</span><strong id="proj-card-62-f">$0/mo</strong></div>
         </div>
         <div class="proj-card cfra hidden" id="proj-card-fra-wrap">
-          <div class="lbl" id="proj-card-fra-lbl">Work Test / Grace</div>
+          <div class="lbl" id="proj-card-fra-lbl">Protected / Trial Work</div>
           <div class="amt" id="proj-card-fra-hh">$1,096/mo</div>
           <div class="muted" id="proj-card-2-sub">Household check (est. 1st year)</div>
           <div class="line"><span id="proj-card-2-wlbl">Worker check</span><strong id="proj-card-fra-w">$1,096/mo</strong></div>
           <div class="line"><span id="proj-card-2-flbl">Spouse / aux check</span><strong id="proj-card-fra-f">$0/mo</strong></div>
         </div>
         <div class="proj-card c70">
-          <div class="lbl" id="proj-card-3-lbl">Full Age Switch (67y)</div>
+          <div class="lbl" id="proj-card-3-lbl">Conversion to retirement at 67</div>
           <div class="amt" id="proj-card-70-hh">$1,712/mo</div>
           <div class="muted" id="proj-card-3-sub">Household check (est. 1st year)</div>
           <div class="line"><span id="proj-card-3-wlbl">Worker check</span><strong id="proj-card-70-w">$1,712/mo</strong></div>
@@ -1098,12 +1088,12 @@
         <svg id="proj-chart" viewBox="0 0 820 270" style="width:100%; height:auto; display:block;" aria-label="Total dollars received over time"></svg>
         <div class="proj-chart-readout" id="proj-chart-readout">
           <span>Hover or tap the chart to inspect an age.</span>
-          <span id="proj-readout-vals">SSDI through Age 67 (handoff 67y): <strong>Current Check</strong> $553,302 · <strong>Work Test / Grace</strong> $553,302 · <strong>Full Age Switch (67y)</strong> $553,302</span>
+          <span id="proj-readout-vals">SSDI through Age 67 (handoff 67y): <strong>Current Check</strong> $553,302 · <strong>Protected / Trial Work</strong> $553,302 · <strong>Conversion to retirement at 67</strong> $553,302</span>
         </div>
         <div class="proj-legend">
           <span><span class="proj-dot" style="background:#c05621;"></span><span id="proj-leg-1">Current Check</span></span>
-          <span id="proj-leg-2-wrap" class="hidden"><span class="proj-dot" style="background:#1e3a8a;"></span><span id="proj-leg-2">Work Test / Grace</span></span>
-          <span><span class="proj-dot" style="background:#047857;"></span><span id="proj-leg-3">Full Age Switch (67y)</span></span>
+          <span id="proj-leg-2-wrap" class="hidden"><span class="proj-dot" style="background:#1e3a8a;"></span><span id="proj-leg-2">Protected / Trial Work</span></span>
+          <span><span class="proj-dot" style="background:#047857;"></span><span id="proj-leg-3">Conversion to retirement at 67</span></span>
         </div>
       </div>
 
@@ -1131,11 +1121,11 @@
                 <th>Age</th>
                 <th class="proj-extra">Year</th>
                 <th class="num" id="proj-th-a1">Current Check Yr</th>
-                <th class="num" id="proj-th-a2">Work Test / Grace Yr</th>
-                <th class="num" id="proj-th-a3">Full Age Switch (67y) Yr</th>
+                <th class="num proj-ssdi-mid" id="proj-th-a2">Protected / Trial Work Yr</th>
+                <th class="num" id="proj-th-a3">Conversion to retirement at 67 Yr</th>
                 <th class="num" id="proj-th-c1">Current Check Total</th>
-                <th class="num" id="proj-th-c2">Work Test / Grace Total</th>
-                <th class="num" id="proj-th-c3">Full Age Switch (67y) Total</th>
+                <th class="num proj-ssdi-mid" id="proj-th-c2">Protected / Trial Work Total</th>
+                <th class="num" id="proj-th-c3">Conversion to retirement at 67 Total</th>
                 <th class="proj-extra">Highest So Far</th>
               </tr>
             </thead>
@@ -1302,6 +1292,7 @@
   }
   function getCohortColaMultiplier(eligYear, colaMode, refYear = 2027) {
     if (colaMode !== "with") return 1;
+    // SSA COLAs apply starting in the year after eligibility (or year of eligibility if already eligible prior to 2027)
     const startColaYr = Math.max(2000, Number(eligYear) || 2026);
     let mult = 1;
     for (let y = startColaYr; y <= refYear; y++) {
@@ -1434,8 +1425,7 @@
           entries.push({ row, idx, valid: false, indexed: 0 });
           return;
         }
-        const projWg = (parseFloat($("proj-wage") && $("proj-wage").value) || 3.5) / 100;
-        const cap = TAX_MAX[y] !== undefined ? TAX_MAX[y] : (y > 2027 ? Math.round((TAX_MAX[2027] || 192300) * Math.pow(1 + projWg, y - 2027) / 300) * 300 : Infinity);
+        const projWg = (parseFloat($("proj-wage") && $("proj-wage").value) || 3.5) / 100; const cap = TAX_MAX[y] !== undefined ? TAX_MAX[y] : (y > 2027 ? Math.round((TAX_MAX[2027] || 192300) * Math.pow(1 + projWg, y - 2027) / 300) * 300 : Infinity);
         const capped = Math.min(raw, cap);
         const indexed = (y < indexingYear && AWI[y] && AWI[indexingYear])
           ? capped * (AWI[indexingYear] / AWI[y])
@@ -1506,6 +1496,7 @@
     $("tblCola").textContent = colaMode === "without" ? "1.0000x (Disabled)" : `${colaMult.toFixed(4)}x (+${((colaMult - 1) * 100).toFixed(1)}%)`;
     $("tblFinal").textContent = fmt(appliedPia);
 
+    // Auxiliary / Spousal MFB table
     const spouses = Math.max(0, parseInt($("auxSpouses").value, 10) || 0);
     const children = Math.max(0, parseInt($("auxChildren").value, 10) || 0);
     const divorced = Math.max(0, parseInt($("divorcedSpouses").value, 10) || 0);
@@ -1523,6 +1514,7 @@
     $("auxPayable").textContent = fmt(payableAux + divPayable);
     $("auxTotalHh").textContent = fmt(Math.floor(appliedPia) + payableAux);
 
+    // Spousal top-up notice for Spouse B (when at least 1 spouse is selected)
     const noticeEl = $("spouseTopUpNotice");
     if (spouses > 0) {
       const fullSpousalRate = appliedPia * 0.5;
@@ -1565,6 +1557,7 @@
       });
       let added = 0;
       for (let y = yStart; y <= yEnd; y++) {
+        // Estimate wage cap past 2027 using wage growth assumption
         const cap = TAX_MAX[y] !== undefined ? TAX_MAX[y] : Math.round((TAX_MAX[2027] || 192300) * Math.pow(1 + wageGrowth, Math.max(0, y - 2027)) / 300) * 300;
         const cappedPay = Math.min(pay, cap);
         if (existingRows[y]) {
@@ -1643,12 +1636,20 @@
     document.querySelector('[data-tab="optimizer"]').click();
   });
 
-  // === CLAIMING OPTIMIZER ===
+  // === CLAIMING OPTIMIZER (MONTHLY ENGINE UPGRADE) ===
   function calcSurvivorWithRibLim(deceasedPia, deceasedActualBenefit, claimAgeMonths, fraMonths) {
     const clamped = Math.max(60 * 12, Math.min(fraMonths, claimAgeMonths));
     const monthsEarly = fraMonths - clamped;
     const rawFactor = 1 - 0.285 * (monthsEarly / Math.max(1, fraMonths - 60 * 12));
     return toDime(Math.min(deceasedPia * rawFactor, Math.max(deceasedPia * 0.825, deceasedActualBenefit)));
+  }
+  function calcOwnRetirementMonthly(pia, claimOff, withheld, curOff, suspMo) {
+    if (curOff < claimOff) return 0;
+    const origEarly = Math.max(0, -claimOff);
+    const effEarly = curOff >= 0 ? Math.max(0, origEarly - withheld) : origEarly;
+    const origDelayed = Math.max(0, claimOff) + suspMo;
+    const factor = origEarly > 0 && effEarly > 0 ? getEarlyReductionFactor(effEarly) : (origDelayed > 0 ? getDrcFactor(origDelayed) : 1);
+    return toDime(pia * factor);
   }
   const CMS_IRMAA_SCHEDULES = {
     2026: {
@@ -1726,6 +1727,7 @@
     return { combined, taxable, pct: (taxable / ssTotal) * 100 };
   }
 
+  // Monthly monthly discount & COLA helpers
   function monthlyRateFromAnnual(annualPct) {
     return Math.pow(1 + (annualPct || 0) / 100, 1 / 12) - 1;
   }
@@ -1733,14 +1735,19 @@
     const claimMo = fraMo + claimOff;
     return Math.max(0, Math.min(70 * 12, claimMo) - fraMo);
   }
+
+  function isFirstOfMonthSSA(dayOfMonth) {
+    return Number(dayOfMonth) === 1;
+  }
   function effectiveBirthIdxSSA(year, month, dayOfMonth) {
+    // SSA treats individuals born on the 1st/2nd as attaining age on the prior month for eligibility/FRA boundaries
     const d = Number(dayOfMonth || 15);
     const base = ymToIdx(year, month);
     return d <= 2 ? base - 1 : base;
   }
   function calcSurvivorBenefitV102(deceasedPia, deceasedActualBenefit, claimAgeMonths, fraMonths, isDisabledSurvivor, marriageMonths, isDivorcedSurvivor, remarriedAgeYears) {
     if (!isDivorcedSurvivor && marriageMonths !== undefined && marriageMonths > 0 && marriageMonths < 9) {
-      return 0;
+      return 0; // 9-month marriage duration rule for standard widow(er)s
     }
     if (remarriedAgeYears !== undefined && remarriedAgeYears > 0) {
       const minRemarriageAge = isDisabledSurvivor ? 50 : 60;
@@ -1750,6 +1757,7 @@
     const monthsEarly = Math.max(0, fraMonths - clamped);
     const span = Math.max(1, fraMonths - 60 * 12);
     const rawFactor = clamped < 60 * 12 ? 0.715 : (1 - 0.285 * (monthsEarly / span));
+    // Survivor benefits do not earn Delayed Retirement Credits past FRA
     const floor = Math.max(deceasedPia * 0.825, deceasedActualBenefit || 0);
     return toDime(Math.min(deceasedPia * rawFactor, Math.max(deceasedPia * 0.715, floor)));
   }
@@ -1791,6 +1799,10 @@
       }
     }
     return { marriages, magi, valid: errors.length === 0 };
+  }
+  function parseJsonSafeV102(raw, fallback) {
+    if (!raw || !raw.trim()) return fallback;
+    try { return JSON.parse(raw); } catch (_) { return fallback; }
   }
   function parseKidSpanV102(raw) {
     if (!raw || !raw.trim()) return null;
@@ -1933,6 +1945,7 @@
         }
       }
 
+      // Wire optional children & child-in-care spouse into the live monthly household MFB pool
       let auxKidsA = 0;
       if (cfg.ccEnable && aliveA && idx >= claimIdxA && (cfg.ccKids || 0) > 0) {
         auxKidsA = toDime(cfg.ccKids * cfg.a.pia * 0.5);
@@ -1940,6 +1953,7 @@
           auxB = toDime(cfg.a.pia * 0.5);
         }
       }
+      // Enforce household MFB pool on living auxiliary benefits for married couples
       const enforcePool = !cfg.ccEnable || cfg.ccMfbPool !== false;
       if (enforcePool && !isDivorced && aliveA && (auxA > 0 || auxB > 0 || auxKidsA > 0)) {
         const poolA = Math.max(0, mfbA - payA);
@@ -2124,6 +2138,7 @@
         results.push(simFn(cfg, oA, minOffB));
       }
     } else if (cfg.mode === "monthly" && cfg.stepRaw === "dp_grid") {
+      // Exact dynamic-programming-style value-to-go memoized over (oA, oB) buckets + local exact refinement
       const memo = new Map();
       const evalMemo = (oA, oB) => {
         const key = `${oA}:${oB}`;
@@ -2262,7 +2277,7 @@
       `<li><strong>Primary Wage Earner:</strong> File in <strong>${fmtYM(lastBest.claimIdxA)}</strong> (age ${fmtAgeFromFra(fraA, lastBest.claimAOffset)}).</li>`,
       `<li><strong>Spouse:</strong> File in <strong>${fmtYM(lastBest.claimIdxB)}</strong> (age ${fmtAgeFromFra(fraB, lastBest.claimBOffset)})${spNote}.</li>`,
       ...deemNotes,
-      (seqComparison ? `<li><strong>Survivor Sequence Check:</strong> Survivor-early → Own-at-70 PV: <strong>${fmtMoney(seqComparison.seqA.pv)}</strong> vs. Own-early → Survivor-at-FRA PV: <strong>${fmtMoney(seqComparison.seqB.pv)}</strong> (selected mode: <em>${cfg.survSeq}</em>).</li>` : "")
+      (seqComparison ? `<li><strong>Survivor Sequence Check (v10.4):</strong> Survivor-early → Own-at-70 PV: <strong>${fmtMoney(seqComparison.seqA.pv)}</strong> vs. Own-early → Survivor-at-FRA PV: <strong>${fmtMoney(seqComparison.seqB.pv)}</strong> (selected mode: <em>${cfg.survSeq}</em>).</li>` : "")
     ].join("");
     $("checklist-note").innerHTML = `<strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>${fmt(lastBest.actualAtDeathA)}/mo</strong>) or 82.5% of the base check (<strong>${fmt(cfg.a.pia * 0.825)}/mo</strong>).`;
     $("m-actual").value = lastBest.actualAtDeathA;
@@ -2414,8 +2429,7 @@
     const ssdiGross = Math.max(0, parseFloat($("proj-ssdi-gross-earn") && $("proj-ssdi-gross-earn").value) || 0);
     const ssdiIrwe = Math.max(0, parseFloat($("proj-ssdi-irwe") && $("proj-ssdi-irwe").value) || 0);
     const ssdiStage = ($("proj-ssdi-stage") && $("proj-ssdi-stage").value) || "trial";
-    const ssdiSgaRaw = parseFloat($("proj-ssdi-sga-thresh") && $("proj-ssdi-sga-thresh").value);
-    const ssdiSga = isNaN(ssdiSgaRaw) ? 0 : Math.max(0, ssdiSgaRaw);
+    const ssdiSgaRaw = parseFloat($("proj-ssdi-sga-thresh") && $("proj-ssdi-sga-thresh").value); const ssdiSga = isNaN(ssdiSgaRaw) ? 0 : Math.max(0, ssdiSgaRaw);
     const ssdiWc = Math.max(0, parseFloat($("proj-ssdi-workers-comp") && $("proj-ssdi-workers-comp").value) || 0);
     const ssdiAceIn = parseFloat($("proj-ssdi-avg-ace") && $("proj-ssdi-avg-ace").value);
     const ssdiTwpThresh = (cfg_yr = 2027) => (cfg_yr >= 2027 ? 1270 : 1210);
@@ -2447,8 +2461,8 @@
       : (scenario === "ssdi"
         ? [
             { key: "62", mo: startBaseAge * 12, label: "Current Check" },
-            { key: "fra", mo: startBaseAge * 12, label: "Work Test / Grace" },
-            { key: "70", mo: fraMo, label: `Full Age Switch (${fraYears}y)` }
+            { key: "fra", mo: startBaseAge * 12, label: "Protected / Trial Work" },
+            { key: "70", mo: fraMo, label: `Conversion to retirement at ${fraYears}` }
           ]
         : [
             { key: "62", mo: 62 * 12, label: "Age 62" },
@@ -2465,9 +2479,15 @@
       $("proj-card-fra-lbl").textContent = `Start at ${claimSpecs[1].label}`;
       $("proj-card-3-lbl").textContent = `Start at ${claimSpecs[2].label}`;
     }
-    $("proj-leg-1").textContent = scenario === "ssdi" ? claimSpecs[0].label : `Start at ${claimSpecs[0].label}`;
-    $("proj-leg-2").textContent = scenario === "ssdi" ? claimSpecs[1].label : `Start at ${claimSpecs[1].label}`;
-    $("proj-leg-3").textContent = scenario === "ssdi" ? claimSpecs[2].label : `Start at ${claimSpecs[2].label}`;
+    if (scenario === "ssdi") {
+      $("proj-leg-1").textContent = claimSpecs[0].label;
+      $("proj-leg-2").textContent = claimSpecs[1].label;
+      $("proj-leg-3").textContent = claimSpecs[2].label;
+    } else {
+      $("proj-leg-1").textContent = `Start at ${claimSpecs[0].label}`;
+      $("proj-leg-2").textContent = `Start at ${claimSpecs[1].label}`;
+      $("proj-leg-3").textContent = `Start at ${claimSpecs[2].label}`;
+    }
     $("proj-th-a1").textContent = `${claimSpecs[0].label} Yr`;
     $("proj-th-a2").textContent = `${claimSpecs[1].label} Yr`;
     $("proj-th-a3").textContent = `${claimSpecs[2].label} Yr`;
@@ -2806,13 +2826,15 @@
     }
   });
 
-  // Init
+
+    // Init
   populateEligYears();
   updateDivorceNote();
   runTaxCalc();
   loadSample35();
   setMode("full");
   renderProjectionsTab();
+
 
   (function wireBrowserSelfTest() {
     const btn = $("btn-self-test");
@@ -2858,9 +2880,7 @@
         const sgaEl = $("proj-ssdi-sga-thresh");
         if (sgaEl && !sgaEl.value) sgaEl.value = "1770";
       }
-      if ($("proj-ssdi-work-card")) $("proj-ssdi-work-card").classList.toggle("hidden", !isSsdi);
-      if ($("proj-card-fra-wrap")) $("proj-card-fra-wrap").classList.toggle("hidden", isSsdi);
-      if ($("proj-leg-2-wrap")) $("proj-leg-2-wrap").classList.toggle("hidden", isSsdi);
+      if ($("proj-ssdi-work-card")) $("proj-ssdi-work-card").classList.toggle("hidden", !isSsdi); if ($("proj-card-fra-wrap")) $("proj-card-fra-wrap").classList.toggle("hidden", isSsdi); if ($("proj-leg-2-wrap")) $("proj-leg-2-wrap").classList.toggle("hidden", isSsdi);
       if ($("proj-ssdi-horizon-wrap")) $("proj-ssdi-horizon-wrap").classList.toggle("hidden", !isSsdi);
       const widowChk = $("proj-disabled-widow");
       if (widowChk) {
@@ -2926,6 +2946,7 @@
     refresh();
   })();
 
+  // === v9 UPGRADES: AET/ARF helper, Complex Cases toggle, Break-Even & Checklist ===
   function getAetLimitsV9(year) {
     if (year <= 2026) return { under: 24480, fraYear: 65160, underMo: 2040, fraYearMo: 5430 };
     if (year === 2027) return { under: 25560, fraYear: 67920, underMo: 2130, fraYearMo: 5660 };
@@ -2936,6 +2957,13 @@
       underMo: Math.round((2130 * g) / 10) * 10,
       fraYearMo: Math.round((5660 * g) / 10) * 10
     };
+  }
+  function calcArfRestoredMonthsV9(earlyMonths, withheldTotalDollars, moBase) {
+    if (earlyMonths <= 0 || moBase <= 0 || withheldTotalDollars <= 0) return 0;
+    const wholeMonths = Math.floor(withheldTotalDollars / moBase);
+    const remainder = withheldTotalDollars - wholeMonths * moBase;
+    const credit = wholeMonths + (remainder >= moBase * 0.5 ? 1 : 0);
+    return Math.min(earlyMonths, credit);
   }
   if ($("cc-enable")) {
     $("cc-enable").addEventListener("change", () => {
@@ -3014,6 +3042,8 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   return mode === 'month' ? Math.pow(1 + r, yearsOrMonths / 12) : Math.pow(1 + r, yearsOrMonths);
 }
 </script>
+
+
 
     <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
       <button type="button" class="btn-secondary" id="btn-self-test">Run Browser Self-Test</button>
