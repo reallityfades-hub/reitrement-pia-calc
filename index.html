@@ -604,6 +604,18 @@
               <option value="2027" selected>2027 ($25,560 / $67,920)</option>
             </select>
           </div>
+          <div><label>CMS IRMAA Schedule</label>
+            <select id="g-cms-year">
+              <option value="2026">2026 CMS Schedule</option>
+              <option value="2027" selected>2027 CMS Schedule</option>
+            </select>
+          </div>
+          <div><label>MET Grace-Year Test</label>
+            <select id="g-met-mode">
+              <option value="auto" selected>MET Grace Year + AET Fallback</option>
+              <option value="aet_only">AET Only (Annual Earnings Test)</option>
+            </select>
+          </div>
           <div><label>What-If Funding Cut</label>
             <select id="g-haircut">
               <option value="1.00" selected>None (100% scheduled benefits)</option>
@@ -647,6 +659,16 @@
           </div>
         </div>
 
+                <details style="margin:0.5rem 0 0.85rem;">
+          <summary style="cursor:pointer; font-size:0.86rem; font-weight:600; color:var(--primary);">Optional: Import Custom CMS Part B/D JSON Override</summary>
+          <div style="margin-top:0.45rem;">
+            <textarea id="g-cms-json" rows="2" placeholder='{"2027":{"single":[...],"mfj":[...]}}'></textarea>
+            <div class="btn-row" style="margin-top:0.35rem;">
+              <button type="button" class="btn-secondary" id="btn-apply-cms-json">Apply CMS Override</button>
+              <span class="muted" id="cms-status">Using built-in versioned CMS 2026/2027 schedules.</span>
+            </div>
+          </div>
+        </details>
         <button class="btn" id="btn-run">Find Best Claiming Ages</button>
       </div>
 
@@ -1362,21 +1384,64 @@
     const factor = origEarly > 0 && effEarly > 0 ? getEarlyReductionFactor(effEarly) : (origDelayed > 0 ? getDrcFactor(origDelayed) : 1);
     return toDime(pia * factor);
   }
-  function getIrmaaHaircutFactor(magi, status, colaYr) {
+  const CMS_IRMAA_SCHEDULES = {
+    2026: {
+      basePartB: 202.90,
+      single: [
+        [109000, 0, 0],
+        [137000, 81.20, 14.50],
+        [171000, 202.90, 37.50],
+        [205000, 324.60, 60.40],
+        [500000, 446.30, 83.30],
+        [Infinity, 487.00, 91.00]
+      ],
+      mfj: [
+        [218000, 0, 0],
+        [274000, 81.20, 14.50],
+        [342000, 202.90, 37.50],
+        [410000, 324.60, 60.40],
+        [750000, 446.30, 83.30],
+        [Infinity, 487.00, 91.00]
+      ]
+    },
+    2027: {
+      basePartB: 209.40,
+      single: [
+        [112000, 0, 0],
+        [140000, 83.80, 15.40],
+        [175000, 209.40, 39.70],
+        [210000, 335.00, 64.00],
+        [500000, 460.70, 88.30],
+        [Infinity, 502.60, 96.40]
+      ],
+      mfj: [
+        [224000, 0, 0],
+        [280000, 83.80, 15.40],
+        [350000, 209.40, 39.70],
+        [420000, 335.00, 64.00],
+        [750000, 460.70, 88.30],
+        [Infinity, 502.60, 96.40]
+      ]
+    }
+  };
+  let customCmsSchedules = null;
+  function getCmsSchedule(yr) {
+    if (customCmsSchedules && customCmsSchedules[yr]) return customCmsSchedules[yr];
+    return CMS_IRMAA_SCHEDULES[yr] || CMS_IRMAA_SCHEDULES[2027];
+  }
+  function getIrmaaHaircutFactor(magi, status, colaYr, cmsYear) {
     const scale = Math.max(1, colaYr || 1);
     const isSingle = status === "single" || status === "mfs_lived";
-    const t1 = (isSingle ? 109000 : 218000) * scale;
-    const t2 = (isSingle ? 137000 : 274000) * scale;
-    const t3 = (isSingle ? 171000 : 342000) * scale;
-    const t4 = (isSingle ? 205000 : 410000) * scale;
-    const t5 = (isSingle ? 500000 : 750000) * scale;
-    let surchargeAnnual = 0;
-    if (magi > t5) surchargeAnnual = isSingle ? 7800 : 15600;
-    else if (magi > t4) surchargeAnnual = isSingle ? 6500 : 13000;
-    else if (magi > t3) surchargeAnnual = isSingle ? 5200 : 10400;
-    else if (magi > t2) surchargeAnnual = isSingle ? 3600 : 7200;
-    else if (magi > t1) surchargeAnnual = isSingle ? 1400 : 2800;
-    return surchargeAnnual;
+    const sched = getCmsSchedule(cmsYear || 2027);
+    const tiers = isSingle ? sched.single : sched.mfj;
+    const enrollees = isSingle ? 1 : 2;
+    for (const [cap, partBSur, partDSur] of tiers) {
+      if (magi <= cap * scale) {
+        return (partBSur + partDSur) * 12 * enrollees;
+      }
+    }
+    const last = tiers[tiers.length - 1];
+    return (last[1] + last[2]) * 12 * enrollees;
   }
   function calcIrsTaxableSS(ssTotal, otherTaxable, taxExempt, status) {
     if (ssTotal <= 0) return { combined: 0, taxable: 0, pct: 0 };
@@ -1411,15 +1476,30 @@
       const moBase = toDime(pia * getEarlyReductionFactor(-claimOff));
       if (moBase <= 0) return 0;
       let total = 0;
+      let metTriggered = false;
       for (let idx = claimIdx; idx < Math.min(fraIdx, stopIdx); idx += 12) {
         const yrEnd = Math.min(fraIdx, stopIdx, idx + 12);
         const monthsActive = yrEnd - idx;
         const isFraYr = cfg.rFraYr && (fraIdx - idx) <= 12 && fraIdx > idx;
         const exempt = isFraYr ? p.aetUpper : p.aetLower;
-        if (useGrace && idx === claimIdx && (wages / 12) <= (isFraYr ? p.aetUpperMo : p.aetLowerMo)) continue;
+        const moExempt = isFraYr ? p.aetUpperMo : p.aetLowerMo;
+        const useMet = (cfg.metMode !== "aet_only") && useGrace && idx === claimIdx;
+        if (useMet) {
+          metTriggered = true;
+          const estMonthlyPay = wages / 12;
+          if (estMonthlyPay <= moExempt) continue;
+          const nonServiceMonths = Math.max(0, monthsActive - 1);
+          const excessMo = Math.max(0, estMonthlyPay - moExempt);
+          total += Math.min(excessMo / (isFraYr ? 3 : 2), moBase * nonServiceMonths);
+          continue;
+        }
         const proratedWages = monthsActive < 12 ? wages * (monthsActive / 12) : wages;
         const proratedExempt = monthsActive < 12 ? exempt * (monthsActive / 12) : exempt;
         total += Math.min(Math.max(0, proratedWages - proratedExempt) / (isFraYr ? 3 : 2), moBase * monthsActive);
+      }
+      if (metTriggered && cfg.metMode !== "aet_only") {
+        // MET grace-year applies to initial claiming year; remaining withholding is capped
+        total = Math.min(total, moBase * Math.max(0, -claimOff - 1));
       }
       return Math.min(-claimOff, Math.ceil(total / moBase));
     }
@@ -1474,7 +1554,7 @@
       }
       if (cfg.rIrmaa && ann > 0) {
         const magiEst = (cfg.otherInc || 0) * colaYr + (cfg.exemptInc || 0) * colaYr + ann * 0.85;
-        const surMo = getIrmaaHaircutFactor(magiEst, cfg.taxStatus || "mfj", colaYr) / 12;
+        const surMo = getIrmaaHaircutFactor(magiEst, cfg.taxStatus || "mfj", colaYr, cfg.cmsYear) / 12;
         irmaaDrag = Math.max(0.75, 1 - surMo / Math.max(1, nomA + nomB));
       }
       const nf = netFactorBase * taxDrag * irmaaDrag;
@@ -1526,7 +1606,7 @@
       b: { by: +$("b-by").value, bm: +$("b-bm").value, pia: +$("b-pia").value, le: +$("b-le").value, wages: +$("b-wages").value, stop: +$("b-stop").value, suspend: $("b-suspend").checked },
       mode: $("g-mode").value, disc: +$("g-disc").value, cola: +$("g-cola").value || 0, compare: $("g-compare").value,
       otherInc: +$("g-other-inc").value || 0, exemptInc: +$("t-exempt").value || 0, taxStatus: $("t-status").value, taxRate: +$("t-rate").value || 12,
-      year: +$("g-year").value, stepRaw: $("g-step").value, step: $("g-step").value === "smart" ? 1 : +$("g-step").value,
+      year: +$("g-year").value, cmsYear: +$("g-cms-year").value, metMode: $("g-met-mode").value, stepRaw: $("g-step").value, step: $("g-step").value === "smart" ? 1 : +$("g-step").value,
       haircut: +$("g-haircut").value, grace: $("g-grace").value === "1",
       div: {
         status: $("d-status").value,
@@ -2009,6 +2089,15 @@
     }
   } catch (_) {}
 
+  $("btn-apply-cms-json").addEventListener("click", () => {
+    try {
+      const parsed = JSON.parse($("g-cms-json").value || "{}");
+      customCmsSchedules = parsed;
+      $("cms-status").textContent = "Applied custom CMS schedule override.";
+    } catch (_) {
+      $("cms-status").textContent = "Invalid JSON — keeping built-in CMS schedules.";
+    }
+  });
   // Init
   populateEligYears();
   updateDivorceNote();
@@ -2019,4 +2108,4 @@
 })();
 </script>
 </body>
-</html>
+</html
