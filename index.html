@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -291,9 +290,9 @@
   </header>
 
   <nav class="tabs">
-    <button class="tab-btn active" data-tab="pia">Base Benefit Estimator</button>
-    <button class="tab-btn" data-tab="optimizer">Couple Timing Planner</button>
-    <button class="tab-btn" data-tab="projections">Long-Term Scenarios</button>
+    <button class="tab-btn active" data-tab="pia">PIA Calc</button>
+    <button class="tab-btn" data-tab="optimizer">Claiming Optimizer</button>
+    <button class="tab-btn" data-tab="projections">Project Future Benefits</button>
   </nav>
 
   <div class="container">
@@ -461,7 +460,7 @@
       </div>
     </div>
 
-    <!-- TAB 2: CLAIMING OPTIMIZER (UNCHANGED) -->
+    <!-- TAB 2: CLAIMING OPTIMIZER -->
     <div id="tab-optimizer" class="panel">
       <div class="card">
         <h2>Try a Sample Scenario</h2>
@@ -483,7 +482,7 @@
             <div><label>Birth Month (1–12)</label><input id="a-bm" type="number" min="1" max="12" value="6"></div>
           </div>
           <div class="row">
-            <div><label>PIA at FRA ($/mo)</label><input id="a-pia" type="number" value="3200"></div>
+            <div><label>Base monthly check at full age (PIA, $/mo)</label><input id="a-pia" type="number" value="3200"></div>
             <div><label>Life Expectancy (Age)</label><input id="a-le" type="number" value="88"></div>
           </div>
           <div class="row">
@@ -500,14 +499,14 @@
             <div><label>Birth Month (1–12)</label><input id="b-bm" type="number" min="1" max="12" value="9"></div>
           </div>
           <div class="row">
-            <div><label>PIA at FRA ($/mo)</label><input id="b-pia" type="number" value="1400"></div>
+            <div><label>Base monthly check at full age (PIA, $/mo)</label><input id="b-pia" type="number" value="1400"></div>
             <div><label>Life Expectancy (Age)</label><input id="b-le" type="number" value="92"></div>
           </div>
           <div class="row">
             <div><label>Pre-FRA Annual Wages ($)</label><input id="b-wages" type="number" value="0"></div>
             <div><label>Stop Working (Age)</label><input id="b-stop" type="number" value="62"></div>
           </div>
-          <label class="check-line"><input id="b-suspend" type="checkbox"> Allow Voluntary Suspension at FRA</label>
+          <label class="check-line"><input id="b-suspend" type="checkbox"> Allow pausing checks at full retirement age to grow them</label>
         </div>
       </div>
 
@@ -618,7 +617,7 @@
           </div>
         </div>
 
-        <button class="btn" id="btn-run">Run Optimization</button>
+        <button class="btn" id="btn-run">Find Best Claiming Ages</button>
       </div>
 
       <div class="card">
@@ -649,18 +648,18 @@
       </div>
 
       <div class="card" id="opt-results" style="display:none;">
-        <h2 id="opt-results-title">Optimal Strategy Summary</h2>
+        <h2 id="opt-results-title">Best Claiming Timing Summary</h2>
         <div class="kpi-grid" id="opt-kpis"></div>
-        <h3>Top 5 Claiming Pairs (Present Value)</h3>
+        <h3>Top 5 Claiming Pairs (Value in Today's Dollars)</h3>
         <table>
           <thead>
             <tr>
               <th>Rank</th>
               <th>Spouse A Claim</th>
               <th>Spouse B Claim</th>
-              <th>A AET Mo. Withheld</th>
-              <th>B AET Mo. Withheld</th>
-              <th class="num">Total Household PV</th>
+              <th>A Earnings-Test Mo. Withheld</th>
+              <th>B Earnings-Test Mo. Withheld</th>
+              <th class="num">Total Household Value (Today's $)</th>
             </tr>
           </thead>
           <tbody id="opt-top5"></tbody>
@@ -1451,10 +1450,10 @@
     const baseline = simFn(cfg, cfg.compare === "both62" ? minOffA : 0, cfg.compare === "both62" ? minOffB : 0);
     const gain = lastBest.pv - baseline.pv;
     $("opt-kpis").innerHTML = `
-      <div class="kpi"><div class="lbl">Best Household PV</div><div class="val">${fmtMoney(lastBest.pv)}</div><div class="muted">${gain >= 0 ? "+" : ""}${fmtMoney(gain)} ${cfg.compare === "both62" ? "vs. both at 62" : "vs. both at FRA"}</div></div>
+      <div class="kpi"><div class="lbl">Best Household Value</div><div class="val">${fmtMoney(lastBest.pv)}</div><div class="muted">${gain >= 0 ? "+" : ""}${fmtMoney(gain)} ${cfg.compare === "both62" ? "vs. both at 62" : "vs. both at FRA"}</div></div>
       <div class="kpi"><div class="lbl">Spouse A Claim</div><div class="val">${fmtAgeFromFra(fraA, lastBest.claimAOffset)}</div><div class="muted">${fmtYM(lastBest.claimIdxA)}</div></div>
       <div class="kpi"><div class="lbl">Spouse B Claim</div><div class="val">${fmtAgeFromFra(fraB, lastBest.claimBOffset)}</div><div class="muted">${fmtYM(lastBest.claimIdxB)}</div></div>
-      <div class="kpi"><div class="lbl">ARF Credits Restored</div><div class="val">${lastBest.withheldA} / ${lastBest.withheldB} mo</div><div class="muted">Spouse A / Spouse B</div></div>
+      <div class="kpi"><div class="lbl">Withheld Checks Restored</div><div class="val">${lastBest.withheldA} / ${lastBest.withheldB} mo</div><div class="muted">Spouse A / Spouse B</div></div>
     `;
     $("opt-top5").innerHTML = results.slice(0, 5).map((r, i) => `
       <tr><td>#${i + 1}</td><td>${fmtAgeFromFra(fraA, r.claimAOffset)} (${fmtYM(r.claimIdxA)})</td><td>${fmtAgeFromFra(fraB, r.claimBOffset)} (${fmtYM(r.claimIdxB)})</td><td>${cfg.mode === "annual" ? "—" : r.withheldA + " mo"}</td><td>${cfg.mode === "annual" ? "—" : r.withheldB + " mo"}</td><td class="num"><strong>${fmtMoney(r.pv)}</strong></td></tr>
