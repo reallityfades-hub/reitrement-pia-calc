@@ -1191,7 +1191,7 @@
           <div class="line"><span id="proj-card-1-wlbl">Worker check</span><strong id="proj-card-62-w">$1,096/mo</strong></div>
           <div class="line"><span id="proj-card-1-flbl">Spouse / aux check</span><strong id="proj-card-62-f">$0/mo</strong></div>
         </div>
-        <div class="proj-card cfra">
+        <div class="proj-card cfra" id="proj-card-fra-wrap">
           <div class="lbl" id="proj-card-fra-lbl">Work Test / Grace</div>
           <div class="amt" id="proj-card-fra-hh">$1,096/mo</div>
           <div class="muted" id="proj-card-2-sub">Household check (est. 1st year)</div>
@@ -1219,7 +1219,7 @@
         </div>
         <div class="proj-legend">
           <span><span class="proj-dot" style="background:#c05621;"></span><span id="proj-leg-1">Current Check</span></span>
-          <span><span class="proj-dot" style="background:#1e3a8a;"></span><span id="proj-leg-2">Work Test / Grace</span></span>
+          <span id="proj-leg-2-wrap"><span class="proj-dot" style="background:#1e3a8a;"></span><span id="proj-leg-2">Work Test / Grace</span></span>
           <span><span class="proj-dot" style="background:#047857;"></span><span id="proj-leg-3">FRA Handoff (67y)</span></span>
         </div>
       </div>
@@ -2796,7 +2796,7 @@
           if (el) el.value = "";
         });
       }
-      if ($("proj-ssdi-work-card")) $("proj-ssdi-work-card").classList.toggle("hidden", !isSsdi);
+      if ($("proj-ssdi-work-card")) $("proj-ssdi-work-card").classList.toggle("hidden", !isSsdi); if ($("proj-card-fra-wrap")) $("proj-card-fra-wrap").classList.toggle("hidden", isSsdi); if ($("proj-leg-2-wrap")) $("proj-leg-2-wrap").classList.toggle("hidden", isSsdi);
       if ($("proj-ssdi-horizon-wrap")) $("proj-ssdi-horizon-wrap").classList.toggle("hidden", !isSsdi);
       const widowChk = $("proj-disabled-widow");
       if (widowChk) {
