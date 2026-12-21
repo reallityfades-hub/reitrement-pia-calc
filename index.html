@@ -2,7 +2,7 @@
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Social Security Benefit &amp; Claiming Estimator (v10.4-fixed)</title>
+<title>Social Security Benefit &amp; Claiming Estimator</title>
 <style>
   :root {
     --primary: #1e3a8a;
@@ -305,14 +305,14 @@
   </header>
 
   <nav class="tabs" role="tablist">
-    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="pia">PIA Calc</button>
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="optimizer">Claiming Optimizer</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="pia">PIA Calc</button>
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="optimizer">Claiming Optimizer</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="projections">Project Future Benefits</button>
   </nav>
 
   <div class="container">
     <!-- TAB 1: RETIREMENT PIA CALCULATOR (Full vs. Quick) -->
-    <div id="tab-pia" class="panel active">
+    <div id="tab-pia" class="panel">
       <div class="mode-toggle" role="tablist">
         <button type="button" class="mode-btn active" id="tab-full">
           Detailed Year-by-Year Estimate
@@ -389,7 +389,252 @@
           <span style="text-align:right">Indexed ($)</span>
           <span></span>
         </div>
-        <div id="earnings-rows" class="earnings-rows"></div>
+        <div id="earnings-rows" class="earnings-rows"><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1986">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="24000">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$24,000</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $96,775</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1987">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="25650">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$25,650</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $97,228</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1988">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="27300">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$27,300</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $98,625</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1989">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="28950">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$28,950</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $100,602</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1990">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="30600">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$30,600</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $101,641</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1991">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="32250">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$32,250</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $103,273</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1992">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="33900">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$33,900</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $103,238</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1993">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="35550">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$35,550</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $107,339</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1994">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="37200">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$37,200</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $109,386</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1995">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="38850">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$38,850</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $109,835</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1996">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="40500">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$40,500</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $109,161</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1997">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="42150">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$42,150</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $107,345</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1998">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="43800">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$43,800</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $105,999</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1999">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="45450">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$45,450</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $104,186</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2000">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="47100">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$47,100</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $102,310</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2001">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="48750">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$48,750</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $103,427</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2002">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="50400">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$50,400</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $105,866</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2003">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="52050">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$52,050</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $106,723</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2004">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="53700">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$53,700</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $105,215</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2005">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="55350">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$55,350</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $104,620</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2006">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="57000">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$57,000</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $103,004</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2007">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="58650">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$58,650</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $101,385</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2008">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="60300">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$60,300</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $101,893</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2009">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="61950">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$61,950</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $106,284</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2010">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="63600">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$63,600</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $106,595</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2011">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="65250">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$65,250</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $106,038</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2012">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="66900">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$66,900</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $105,428</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2013">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="68550">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$68,550</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $106,665</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2014">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="70200">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$70,200</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $105,488</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2015">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="71850">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$71,850</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $104,337</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2016">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="73500">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$73,500</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $105,541</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2017">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="75150">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$75,150</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $104,308</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2018">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="76800">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$76,800</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $102,870</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2019">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="78450">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$78,450</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $101,284</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div><div class="earnings-row comp-year">
+      <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2020">
+      <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="80100">
+      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="num-cell capped-cell">$80,100</div>
+      <div class="num-cell indexed-cell"><strong>Indexed: $100,573</strong></div>
+      <button type="button" class="btn-remove" aria-label="Remove year">×</button>
+    </div></div>
 
         <div style="margin-top:0.9rem; padding:0.85rem; background:#f0f9ff; border:1px solid #bae6fd; border-radius:8px;">
           <div style="font-size:0.88rem; font-weight:700; color:var(--primary); margin-bottom:0.4rem;">Project Future Work / Part-Time Earnings (Before or After Claiming)</div>
@@ -422,15 +667,15 @@
       <div class="card">
         <h2>3. Estimated Monthly Check</h2>
         <div class="result-box">
-          <div class="label" id="outLabel">Estimated Monthly Benefit at full retirement age (COLA compounded through 2026)</div>
-          <div class="amount" id="outFinal">$3,458.90</div>
-          <div style="font-size:0.86rem; color:#065f46;" id="outSub">Base monthly check: $3,364.70 • AIME: $8,677 • Household cap: $6,052.40</div>
+          <div class="label" id="outLabel">Estimated Monthly Benefit at full retirement age (COLA compounded through 2027, including 3.6%)</div>
+          <div class="amount" id="outFinal">$3,583.40</div>
+          <div style="font-size:0.86rem; color:#065f46;" id="outSub">Base PIA: $3,364.70 • AIME: $8,677 • Household cap: $6,270.30</div>
         </div>
 
         <div class="kpi-grid" style="margin-top:0.9rem;">
-          <div class="kpi"><div class="lbl">Claim Early (Age 62)</div><div class="val" id="kpi62">$2,421.20</div><div class="muted" id="kpi62Sub">Reduced</div></div>
-          <div class="kpi"><div class="lbl">At Full Retirement Age</div><div class="val" id="kpiFra">$3,458.90</div><div class="muted" id="kpiFraSub">Age 67y 0m</div></div>
-          <div class="kpi"><div class="lbl">Delay to Age 70</div><div class="val" id="kpi70">$4,289.00</div><div class="muted" id="kpi70Sub">Includes delayed-claiming boosts</div></div>
+          <div class="kpi"><div class="lbl">Claim Early (Age 62)</div><div class="val" id="kpi62">$2,508.30</div><div class="muted" id="kpi62Sub">Reduced</div></div>
+          <div class="kpi"><div class="lbl">At Full Retirement Age</div><div class="val" id="kpiFra">$3,583.40</div><div class="muted" id="kpiFraSub">Age 67y 0m</div></div>
+          <div class="kpi"><div class="lbl">Delay to Age 70</div><div class="val" id="kpi70">$4,443.40</div><div class="muted" id="kpi70Sub">Includes delayed-claiming boosts</div></div>
         </div>
 
         <div class="btn-row" style="justify-content:center; margin-bottom:0.75rem;">
@@ -446,8 +691,8 @@
             <tr><td id="tblBp2Label">32% between $1,286 and $7,749</td><td class="num" id="tblBp2">$2,068.16</td></tr>
             <tr><td id="tblBp3Label">15% over $7,749</td><td class="num" id="tblBp3">$139.20</td></tr>
             <tr><td>Base monthly check (rounded down to the next dime)</td><td class="num" id="tblBasePia">$3,364.70</td></tr>
-            <tr><td>Cost-of-living adjustment applied</td><td class="num" id="tblCola">1.0280x (+2.8%)</td></tr>
-            <tr><td><strong>Final Estimated Monthly Benefit at FRA</strong></td><td class="num" id="tblFinal">$3,458.90</td></tr>
+            <tr><td>Cost-of-living adjustment applied</td><td class="num" id="tblCola">1.0650x (+6.5%)</td></tr>
+            <tr><td><strong>Final Estimated Monthly Benefit at FRA</strong></td><td class="num" id="tblFinal">$3,583.40</td></tr>
           </tbody>
         </table>
       </div>
@@ -491,11 +736,11 @@
         </div>
         <table>
           <tbody>
-            <tr><td>Room Left Under Family Cap (Cap minus Your Check)</td><td class="num" id="auxPool">$2,593.50</td></tr>
+            <tr><td>Room Left Under Family Cap (Cap minus Your Check)</td><td class="num" id="auxPool">$2,686.90</td></tr>
             <tr><td>Total Family Checks Before Cap</td><td class="num" id="auxGross">$0.00</td></tr>
             <tr><td>Share Paid After Family Cap</td><td class="num" id="auxFactor">100.0%</td></tr>
             <tr><td>Estimated Family Checks Paid</td><td class="num" id="auxPayable">$0.00</td></tr>
-            <tr><td><strong>Estimated Household Total</strong></td><td class="num" id="auxTotalHh">$3,458.00</td></tr>
+            <tr><td><strong>Estimated Household Total</strong></td><td class="num" id="auxTotalHh">$3,583.00</td></tr>
           </tbody>
         </table>
         <div id="spouseTopUpNotice" class="spouse-notice hidden" role="status" aria-live="polite"></div>
@@ -503,7 +748,7 @@
     </div>
 
     <!-- TAB 2: CLAIMING OPTIMIZER -->
-    <div id="tab-optimizer" class="panel">
+    <div id="tab-optimizer" class="panel active">
       <div class="card">
         <h2>Try a Sample Scenario</h2>
         <p class="muted" style="margin-top:0;">Not sure what to type yet? Pick an example below to fill in the boxes—or use the buttons on the <strong>PIA Calc</strong> tab to send your calculated check here.</p>
@@ -513,7 +758,7 @@
           <button type="button" class="btn-secondary" data-preset="working_early">Working Before Full Retirement</button>
           <button type="button" class="btn-secondary" data-preset="divorced_ex">Divorced Ex-Spouse (15 yrs)</button>
         </div>
-        <div id="preset-note" class="muted" style="margin-top:8px;"></div>
+        <div id="preset-note" class="muted" style="margin-top:8px;">Example: Spouse A claims early while still working.</div>
       </div>
 
       <div class="grid">
@@ -819,8 +1064,9 @@
           </div>
         </details>
       </div>
-      <div class="card" id="opt-results" style="display:none;">
-        <h2 id="opt-results-title">Best Claiming Timing Summary</h2>
+      <div id="opt-error-banner" class="note-box hidden" role="alert" style="background:var(--err-soft);border-color:#fca5a5;color:var(--danger);margin-bottom:0.85rem;"></div>
+      <div class="card" id="opt-results" style="display: none;">
+        <h2 id="opt-results-title">Optimal Strategy Summary (Monthly Engine — Recommended)</h2>
         <div class="kpi-grid" id="opt-kpis"></div>
         <h3>Top 5 Claiming Pairs (Value in Today's Dollars)</h3>
         <table>
@@ -859,7 +1105,7 @@
         </table>
         <h3 style="margin-top:18px;">Step-by-Step Filing Plan</h3>
         <ul class="timeline" id="filing-timeline"></ul>
-        <div class="callout" id="checklist-note"></div>
+        <div class="callout hidden" id="checklist-note"></div>
         <details style="margin-top:14px; border-top:1px solid var(--border); padding-top:10px;">
           <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Check If One Spouse Passes Away First</summary>
           <div class="row-3" style="margin-top:8px;">
@@ -879,12 +1125,12 @@
       <div class="card">
         <h2 style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <span>Economic Outlook &amp; Scenario Mode</span>
-          <span id="proj-mode-badge" class="proj-badge">High (slower growth)</span>
+          <span id="proj-mode-badge" class="proj-badge">Medium (middle path)</span>
         </h2>
         <div class="proj-pills" style="margin-bottom:0.85rem;">
           <button type="button" class="proj-pill" data-proj-preset="low" title="Trustees Report Low-Cost (Alt. I)">Low — Faster growth</button>
-          <button type="button" class="proj-pill" data-proj-preset="medium" title="Trustees Report Intermediate (Alt. II)">Medium — Middle path</button>
-          <button type="button" class="proj-pill active" data-proj-preset="high" title="Trustees Report High-Cost (Alt. III)">High — Slower growth</button>
+          <button type="button" class="proj-pill active" data-proj-preset="medium" title="Trustees Report Intermediate (Alt. II)">Medium — Middle path</button>
+          <button type="button" class="proj-pill" data-proj-preset="high" title="Trustees Report High-Cost (Alt. III)">High — Slower growth</button>
           <button type="button" class="btn-secondary" id="proj-reset-preset">Reset to Preset</button>
           <button type="button" class="btn-secondary" id="proj-pull-pia">Use check from calculator</button>
         </div>
@@ -985,7 +1231,7 @@
           </div>
         </div>
         <div class="grid-3" style="margin-top:0.65rem;">
-          <div class="hidden">
+          <div class="">
             <label for="proj-actual-benefit">Late Spouse's Actual Check ($/mo, Optional)</label>
             <input type="number" id="proj-actual-benefit" min="0" step="10" placeholder="Auto (uses PIA floor)">
             <span class="hint">Caps survivor checks if the late spouse took a reduced benefit.</span>
@@ -1009,11 +1255,11 @@
         <div id="proj-status-msg" class="muted" style="margin-top:0.55rem; font-weight:600;" aria-live="polite"></div>
         <div class="grid-2" style="margin-top:0.5rem;">
           <label class="check-line"><input type="checkbox" id="proj-include-spouse"> Include spouse or ex-spouse check in household total</label>
-          <label class="check-line hidden"><input type="checkbox" id="proj-survivor" checked=""> Step up surviving spouse's check after death (82.5% floor)</label>
+          <label class="check-line"><input type="checkbox" id="proj-survivor" checked=""> Step up surviving spouse's check after death (82.5% floor)</label>
         </div>
         <div class="grid-2" style="margin-top:0.3rem;">
-          <label class="check-line hidden"><input type="checkbox" id="proj-disabled-widow"> Surviving spouse has a disability (can claim at ages 50–59)</label>
-          <span class="muted" id="proj-mfb-summary" style="align-self:center; font-weight:600;">Household cap: $1,644/mo (Room for family checks: $548/mo)</span>
+          <label class="check-line"><input type="checkbox" id="proj-disabled-widow"> Surviving spouse has a disability (can claim at ages 50–59)</label>
+          <span class="muted" id="proj-mfb-summary" style="align-self:center; font-weight:600;">Household cap: $0/mo (Room for family checks: $0/mo)</span>
         </div>
       </div>
 
@@ -1053,29 +1299,29 @@
             <input type="number" id="proj-ssdi-avg-ace" min="0" step="50" placeholder="Auto-estimated from your check">
           </div>
         </div>
-        <div class="callout" id="proj-ssdi-work-summary" style="margin-top:0.75rem;"><strong>Work check estimate:</strong> Countable pay is <strong>$0/mo</strong> (after $0/mo disability costs). In your 9-month test window — your full check stays on even if earnings pass the limit. Estimated worker check: <strong>$1,096/mo</strong>.</div>
+        <div class="callout" id="proj-ssdi-work-summary" style="margin-top:0.75rem;"><strong>Work check estimate:</strong> Countable pay is <strong>$0/mo</strong> (after $0/mo disability costs). In your 9-month test window — your full check stays on even if earnings pass the limit. Estimated worker check: <strong>$0/mo</strong>.</div>
       </div>
 
             <div class="proj-cards">
         <div class="proj-card c62">
-          <div class="lbl" id="proj-card-1-lbl">Current Check</div>
-          <div class="amt" id="proj-card-62-hh">$1,096/mo</div>
+          <div class="lbl" id="proj-card-1-lbl">Start at Age 62</div>
+          <div class="amt" id="proj-card-62-hh">$0/mo</div>
           <div class="muted" id="proj-card-1-sub">Household check (est. 1st year)</div>
-          <div class="line"><span id="proj-card-1-wlbl">Worker check</span><strong id="proj-card-62-w">$1,096/mo</strong></div>
+          <div class="line"><span id="proj-card-1-wlbl">Worker check</span><strong id="proj-card-62-w">$0/mo</strong></div>
           <div class="line"><span id="proj-card-1-flbl">Spouse / aux check</span><strong id="proj-card-62-f">$0/mo</strong></div>
         </div>
-        <div class="proj-card cfra hidden" id="proj-card-fra-wrap">
-          <div class="lbl" id="proj-card-fra-lbl">Protected / Trial Work</div>
-          <div class="amt" id="proj-card-fra-hh">$1,096/mo</div>
+        <div class="proj-card cfra" id="proj-card-fra-wrap">
+          <div class="lbl" id="proj-card-fra-lbl">Start at Full Age (67y)</div>
+          <div class="amt" id="proj-card-fra-hh">$0/mo</div>
           <div class="muted" id="proj-card-2-sub">Household check (est. 1st year)</div>
-          <div class="line"><span id="proj-card-2-wlbl">Worker check</span><strong id="proj-card-fra-w">$1,096/mo</strong></div>
+          <div class="line"><span id="proj-card-2-wlbl">Worker check</span><strong id="proj-card-fra-w">$0/mo</strong></div>
           <div class="line"><span id="proj-card-2-flbl">Spouse / aux check</span><strong id="proj-card-fra-f">$0/mo</strong></div>
         </div>
         <div class="proj-card c70">
-          <div class="lbl" id="proj-card-3-lbl">Conversion to retirement at 67</div>
-          <div class="amt" id="proj-card-70-hh">$1,712/mo</div>
+          <div class="lbl" id="proj-card-3-lbl">Start at Age 70</div>
+          <div class="amt" id="proj-card-70-hh">$0/mo</div>
           <div class="muted" id="proj-card-3-sub">Household check (est. 1st year)</div>
-          <div class="line"><span id="proj-card-3-wlbl">Worker check</span><strong id="proj-card-70-w">$1,712/mo</strong></div>
+          <div class="line"><span id="proj-card-3-wlbl">Worker check</span><strong id="proj-card-70-w">$0/mo</strong></div>
           <div class="line"><span id="proj-card-3-flbl">Spouse / aux check</span><strong id="proj-card-70-f">$0/mo</strong></div>
         </div>
       </div>
@@ -1083,17 +1329,17 @@
       <div class="card">
         <h2 style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <span>Total Dollars Received Over Time</span>
-          <span id="proj-be-badge" class="proj-badge">SSDI: 9-mo Trial Work (Within work limit) · Handoff 67y</span>
+          <span id="proj-be-badge" class="proj-badge">Full Age (67y) behind Age 62 · Age 70 behind Full Age (67y)</span>
         </h2>
-        <svg id="proj-chart" viewBox="0 0 820 270" style="width:100%; height:auto; display:block;" aria-label="Total dollars received over time"></svg>
+        <svg id="proj-chart" viewBox="0 0 820 270" style="width:100%; height:auto; display:block;" aria-label="Total dollars received over time"><rect x="0" y="0" width="820" height="270" fill="#fff"></rect><line x1="64" y1="240.0" x2="804" y2="240.0" stroke="#e2e8f0"></line><text x="58" y="244" text-anchor="end" font-size="11" fill="#475569">$0k</text><line x1="64" y1="184.0" x2="804" y2="184.0" stroke="#e2e8f0"></line><text x="58" y="188" text-anchor="end" font-size="11" fill="#475569">$0k</text><line x1="64" y1="128.0" x2="804" y2="128.0" stroke="#e2e8f0"></line><text x="58" y="132" text-anchor="end" font-size="11" fill="#475569">$1k</text><line x1="64" y1="72.0" x2="804" y2="72.0" stroke="#e2e8f0"></line><text x="58" y="76" text-anchor="end" font-size="11" fill="#475569">$1k</text><line x1="64" y1="16.0" x2="804" y2="16.0" stroke="#e2e8f0"></line><text x="58" y="20" text-anchor="end" font-size="11" fill="#475569">$1k</text><text x="64.0" y="262" text-anchor="middle" font-size="11" fill="#475569">62</text><text x="176.1" y="262" text-anchor="middle" font-size="11" fill="#475569">67</text><text x="288.2" y="262" text-anchor="middle" font-size="11" fill="#475569">72</text><text x="400.4" y="262" text-anchor="middle" font-size="11" fill="#475569">77</text><text x="512.5" y="262" text-anchor="middle" font-size="11" fill="#475569">82</text><text x="624.6" y="262" text-anchor="middle" font-size="11" fill="#475569">87</text><text x="736.7" y="262" text-anchor="middle" font-size="11" fill="#475569">92</text><polyline fill="none" stroke="#c05621" stroke-width="2.5" points="64.0,240.0 86.4,240.0 108.8,240.0 131.3,240.0 153.7,240.0 176.1,240.0 198.5,240.0 221.0,240.0 243.4,240.0 265.8,240.0 288.2,240.0 310.7,240.0 333.1,240.0 355.5,240.0 377.9,240.0 400.4,240.0 422.8,240.0 445.2,240.0 467.6,240.0 490.1,240.0 512.5,240.0 534.9,240.0 557.3,240.0 579.8,240.0 602.2,240.0 624.6,240.0 647.0,240.0 669.5,240.0 691.9,240.0 714.3,240.0 736.7,240.0 759.2,240.0 781.6,240.0 804.0,240.0"></polyline><polyline fill="none" stroke="#1e3a8a" stroke-width="2.5" points="64.0,240.0 86.4,240.0 108.8,240.0 131.3,240.0 153.7,240.0 176.1,240.0 198.5,240.0 221.0,240.0 243.4,240.0 265.8,240.0 288.2,240.0 310.7,240.0 333.1,240.0 355.5,240.0 377.9,240.0 400.4,240.0 422.8,240.0 445.2,240.0 467.6,240.0 490.1,240.0 512.5,240.0 534.9,240.0 557.3,240.0 579.8,240.0 602.2,240.0 624.6,240.0 647.0,240.0 669.5,240.0 691.9,240.0 714.3,240.0 736.7,240.0 759.2,240.0 781.6,240.0 804.0,240.0"></polyline><polyline fill="none" stroke="#047857" stroke-width="2.5" points="64.0,240.0 86.4,240.0 108.8,240.0 131.3,240.0 153.7,240.0 176.1,240.0 198.5,240.0 221.0,240.0 243.4,240.0 265.8,240.0 288.2,240.0 310.7,240.0 333.1,240.0 355.5,240.0 377.9,240.0 400.4,240.0 422.8,240.0 445.2,240.0 467.6,240.0 490.1,240.0 512.5,240.0 534.9,240.0 557.3,240.0 579.8,240.0 602.2,240.0 624.6,240.0 647.0,240.0 669.5,240.0 691.9,240.0 714.3,240.0 736.7,240.0 759.2,240.0 781.6,240.0 804.0,240.0"></polyline><line id="proj-hover-line" x1="64" y1="16" x2="64" y2="240" stroke="#64748b" stroke-dasharray="4 3" opacity="0"></line></svg>
         <div class="proj-chart-readout" id="proj-chart-readout">
           <span>Hover or tap the chart to inspect an age.</span>
-          <span id="proj-readout-vals">SSDI through Age 67 (handoff 67y): <strong>Current Check</strong> $553,302 · <strong>Protected / Trial Work</strong> $553,302 · <strong>Conversion to retirement at 67</strong> $553,302</span>
+          <span id="proj-readout-vals">Age 95: <strong>Age 62</strong> $0 · <strong>Full Age (67y)</strong> $0 · <strong>Age 70</strong> $0</span>
         </div>
         <div class="proj-legend">
-          <span><span class="proj-dot" style="background:#c05621;"></span><span id="proj-leg-1">Current Check</span></span>
-          <span id="proj-leg-2-wrap" class="hidden"><span class="proj-dot" style="background:#1e3a8a;"></span><span id="proj-leg-2">Protected / Trial Work</span></span>
-          <span><span class="proj-dot" style="background:#047857;"></span><span id="proj-leg-3">Conversion to retirement at 67</span></span>
+          <span><span class="proj-dot" style="background:#c05621;"></span><span id="proj-leg-1">Start at Age 62</span></span>
+          <span id="proj-leg-2-wrap" class=""><span class="proj-dot" style="background:#1e3a8a;"></span><span id="proj-leg-2">Start at Full Age (67y)</span></span>
+          <span><span class="proj-dot" style="background:#047857;"></span><span id="proj-leg-3">Start at Age 70</span></span>
         </div>
       </div>
 
@@ -1120,16 +1366,254 @@
               <tr>
                 <th>Age</th>
                 <th class="proj-extra">Year</th>
-                <th class="num" id="proj-th-a1">Current Check Yr</th>
-                <th class="num proj-ssdi-mid" id="proj-th-a2">Protected / Trial Work Yr</th>
-                <th class="num" id="proj-th-a3">Conversion to retirement at 67 Yr</th>
-                <th class="num" id="proj-th-c1">Current Check Total</th>
-                <th class="num proj-ssdi-mid" id="proj-th-c2">Protected / Trial Work Total</th>
-                <th class="num" id="proj-th-c3">Conversion to retirement at 67 Total</th>
+                <th class="num" id="proj-th-a1">Age 62 Yr</th>
+                <th class="num proj-ssdi-mid" id="proj-th-a2">Full Age (67y) Yr</th>
+                <th class="num" id="proj-th-a3">Age 70 Yr</th>
+                <th class="num" id="proj-th-c1">Age 62 Total</th>
+                <th class="num proj-ssdi-mid" id="proj-th-c2">Full Age (67y) Total</th>
+                <th class="num" id="proj-th-c3">Age 70 Total</th>
                 <th class="proj-extra">Highest So Far</th>
               </tr>
             </thead>
-            <tbody id="proj-tbody"></tbody>
+            <tbody id="proj-tbody">
+      <tr>
+        <td>62</td><td class="proj-extra">2027</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>63</td><td class="proj-extra">2028</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>64</td><td class="proj-extra">2029</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>65</td><td class="proj-extra">2030</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>66</td><td class="proj-extra">2031</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>67</td><td class="proj-extra">2032</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>68</td><td class="proj-extra">2033</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>69</td><td class="proj-extra">2034</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>70</td><td class="proj-extra">2035</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>71</td><td class="proj-extra">2036</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>72</td><td class="proj-extra">2037</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>73</td><td class="proj-extra">2038</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>74</td><td class="proj-extra">2039</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>75</td><td class="proj-extra">2040</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>76</td><td class="proj-extra">2041</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>77</td><td class="proj-extra">2042</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>78</td><td class="proj-extra">2043</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>79</td><td class="proj-extra">2044</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>80</td><td class="proj-extra">2045</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>81</td><td class="proj-extra">2046</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>82</td><td class="proj-extra">2047</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>83</td><td class="proj-extra">2048</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>84</td><td class="proj-extra">2049</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>85</td><td class="proj-extra">2050</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>86</td><td class="proj-extra">2051</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>87</td><td class="proj-extra">2052</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>88</td><td class="proj-extra">2053</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>89</td><td class="proj-extra">2054</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>90</td><td class="proj-extra">2055</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>91</td><td class="proj-extra">2056</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>92</td><td class="proj-extra">2057</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>93</td><td class="proj-extra">2058</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>94</td><td class="proj-extra">2059</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    
+      <tr>
+        <td>95</td><td class="proj-extra">2060</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 70</strong></td>
+      </tr>
+    </tbody>
           </table>
         </div>
       </div>
@@ -1141,7 +1625,7 @@
     </div>
 
     <div class="disclaimer">
-      <strong>Disclaimer:</strong> This tool (v10.4-fixed-v2) is for planning and education only — <strong>Last verified: Dec 2026</strong> — official Social Security checks can differ. It uses Social Security wage caps, average wage history, cost-of-living raises, and benefit brackets through 2027.
+      <strong>Disclaimer:</strong> This tool is for planning and education only — <strong>Last verified: Dec 2026</strong> — official Social Security checks can differ. It uses Social Security wage caps, average wage history, cost-of-living raises, and benefit brackets through 2027.
       <strong>Claiming Optimizer (Annual Legacy mode):</strong> The year-by-year (Annual Legacy) engine is a rough approximation that skips exact IRMAA lookbacks, uses simplified AET/suspension math, and can rank pairs differently from the recommended Month-by-month engine.
       <strong>Project Future Benefits (SSDI workers'-comp &amp; ACE fallbacks):</strong> When Average Current Earnings (ACE) is left blank, the calculator estimates ACE from your PIA (<code>PIA / 0.35</code>), and workers'-comp/public-disability offsets are simplified monthly snapshots that do not model exact calendar-month Trial Work counts, self-employment hours, reverse offsets, or state-specific rules.
       Medicare surcharge estimates use built-in 2026/2027 tables (or your pasted table) with a two-year income lookback and do not model special appeals; tax estimates use standard IRS rules; and the optimizer uses smart or coordinate/beam search refinements rather than exhaustive brute-force search.
@@ -2098,7 +2582,33 @@
   let lastBest = null, lastCfg = null;
   const fmtAgeFromFra = (fraMo, off) => `${Math.floor((fraMo + off) / 12)}y ${(fraMo + off) % 12}m`;
 
+  
+  function resetOptimizerResults() {
+    lastBest = null;
+    lastCfg = null;
+    if ($("opt-results")) $("opt-results").style.display = "none";
+    if ($("opt-error-banner")) {
+      $("opt-error-banner").classList.add("hidden");
+      $("opt-error-banner").textContent = "";
+    }
+    if ($("opt-kpis")) $("opt-kpis").innerHTML = "";
+    if ($("opt-top5")) $("opt-top5").innerHTML = "";
+    if ($("opt-yearly")) $("opt-yearly").innerHTML = "";
+    if ($("opt-breakeven")) $("opt-breakeven").innerHTML = "";
+    if ($("filing-timeline")) $("filing-timeline").innerHTML = "";
+    if ($("checklist-note")) {
+      $("checklist-note").innerHTML = "";
+      $("checklist-note").classList.add("hidden");
+    }
+    if ($("surv-kpis")) $("surv-kpis").innerHTML = "";
+  }
+
+  resetOptimizerResults();
+
   $("btn-run").addEventListener("click", () => {
+    const errBanner = $("opt-error-banner");
+    if (errBanner) { errBanner.classList.add("hidden"); errBanner.textContent = ""; }
+    try {
     const __v103 = validateV103JsonInputs();
     const cfg = {
       a: { by: +$("a-by").value, bm: +$("a-bm").value, bd: +($("a-bd") && $("a-bd").value) || 15, pia: +$("a-pia").value, le: +$("a-le").value, wages: +$("a-wages").value, moWages: parseFloat($("a-mo-wages").value) || 0, seHrs: parseFloat($("a-se-hrs").value) || 0, stop: +$("a-stop").value, suspend: $("a-suspend").checked, suspendMo: +($("a-suspend-mo") && $("a-suspend-mo").value) || 36 },
@@ -2163,7 +2673,10 @@
         }
         if (bestRow) dpTable.set(`${oA}:${minOffB}`, bestRow.sim);
       }
-      results.sort((x, y) => y.pv - x.pv);
+      if (!results.length) {
+      results.push(simFn(cfg, 0, 0));
+    }
+    results.sort((x, y) => (Number.isFinite(y.pv) ? y.pv : -Infinity) - (Number.isFinite(x.pv) ? x.pv : -Infinity));
       const seen = new Set(results.map(r => `${r.claimAOffset}:${r.claimBOffset}`));
       results.slice(0, 18).forEach(c => {
         for (let oA = Math.max(minOffA, c.claimAOffset - 3); oA <= Math.min(maxOffA, c.claimAOffset + 3); oA++) {
@@ -2286,10 +2799,19 @@
       ...deemNotes,
       (seqComparison ? `<li><strong>Survivor Sequence Check (v10.4):</strong> Survivor-early → Own-at-70 PV: <strong>${fmtMoney(seqComparison.seqA.pv)}</strong> vs. Own-early → Survivor-at-FRA PV: <strong>${fmtMoney(seqComparison.seqB.pv)}</strong> (selected mode: <em>${cfg.survSeq}</em>).</li>` : "")
     ].join("");
+    $("checklist-note").classList.remove("hidden");
     $("checklist-note").innerHTML = `<strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>${fmt(lastBest.actualAtDeathA)}/mo</strong>) or 82.5% of the base check (<strong>${fmt(cfg.a.pia * 0.825)}/mo</strong>).`;
-    $("m-actual").value = lastBest.actualAtDeathA;
+    $("m-actual").value = Number.isFinite(lastBest.actualAtDeathA) ? lastBest.actualAtDeathA : 0;
     $("m-wage").value = ((fraB + lastBest.claimBOffset) / 12).toFixed(2);
     $("m-wfra").value = (fraB / 12).toFixed(2);
+    } catch (err) {
+      console.error("Claiming optimizer error:", err);
+      if (errBanner) {
+        errBanner.classList.remove("hidden");
+        errBanner.textContent = "Could not compute claiming ages: " + (err && err.message ? err.message : String(err));
+      }
+      if ($("opt-results")) $("opt-results").style.display = "none";
+    }
   });
 
   $("btn-surv").addEventListener("click", () => {
@@ -2668,6 +3190,7 @@
     projMode = key; projLastPreset = key;
     $("proj-cola").value = p.cola; $("proj-wage").value = p.wage; $("proj-disc").value = p.disc;
     renderProjectionsTab();
+  resetOptimizerResults();
   }
   document.querySelectorAll("[data-proj-preset]").forEach(b => b.addEventListener("click", () => applyProjPreset(b.dataset.projPreset)));
   document.querySelectorAll("[data-death-preset]").forEach(b => b.addEventListener("click", () => {
@@ -3040,7 +3563,15 @@
     }
   }
   const origRunBtn = $("btn-run");
-  if (origRunBtn) origRunBtn.addEventListener("click", renderOptBreakEvenAndNotes);
+  if (origRunBtn) {
+    origRunBtn.addEventListener("click", () => {
+      try {
+        renderOptBreakEvenAndNotes();
+      } catch (err) {
+        console.error("Break-even render error:", err);
+      }
+    });
+  }
 
 })();
 
@@ -3057,5 +3588,6 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
       <button type="button" class="btn-secondary" id="btn-self-test">Run Browser Self-Test</button>
       <span id="self-test-status" class="muted"></span>
     </div>
+
 
 </body></html>
