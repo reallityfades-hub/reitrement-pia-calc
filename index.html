@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -759,7 +758,7 @@
           <button type="button" class="btn-secondary" data-preset="working_early">Working Before Full Retirement</button>
           <button type="button" class="btn-secondary" data-preset="divorced_ex">Divorced Ex-Spouse (15 yrs)</button>
         </div>
-        <div id="preset-note" class="muted" style="margin-top:8px;">Example: Spouse A claims early while still working.</div>
+        <div id="preset-note" class="muted" style="margin-top:8px;">Example: Divorced after 15 years of marriage.</div>
       </div>
 
       <div class="grid">
@@ -838,7 +837,7 @@
             </div>
             
           </div>
-          <div id="d-status-note" class="muted" style="margin-top:6px;">Standard married-couple rules apply.</div>
+          <div id="d-status-note" class="muted" style="margin-top:6px;">Divorced 2+ years: can claim independently on the ex-spouse's record.</div>
         </details>
       </div>
 
@@ -998,7 +997,7 @@
         </details>
         <div class="btn-row" style="margin-top:0.5rem;">
           <button class="btn" id="btn-run">Recalculate Now</button>
-          <span class="muted" id="opt-run-status" role="status" aria-live="polite">Ready</span>
+          <span class="muted" id="opt-run-status" role="status" aria-live="polite">Updated at 11:27:24 AM (manual)</span>
         </div>
       </div>
 
@@ -1039,7 +1038,7 @@
 
       <div class="card">
         <details id="v102-advanced-details">
-          <summary style="cursor:pointer; font-weight:600; font-size:0.98rem;">v10.4 Accuracy Controls: Solo Mode, Exact Dates, Multi-Marriage, Survivor Sequences &amp; Validation</summary>
+          <summary style="cursor:pointer; font-weight:600; font-size:0.98rem;">current build Accuracy Controls: Solo Mode, Exact Dates, Multi-Marriage, Survivor Sequences &amp; Validation</summary>
           <div class="row-3" style="margin-top:0.75rem;">
             <label class="check-line"><input id="v102-solo-mode" type="checkbox"> Solo planner mode (exhaustive 62–70 &amp; survivor 60–70 search)</label>
             <div><label>Marriage Start Year (9-mo survivor guard)</label><input id="v102-marr-start" type="number" min="1950" max="2040" value="1995"></div>
@@ -1071,11 +1070,11 @@
       <div class="card" id="opt-results" style="display: block;">
         <h2 id="opt-results-title">Optimal Strategy Summary (Monthly Engine — Recommended)</h2>
         <div class="kpi-grid" id="opt-kpis">
-      <div class="kpi"><div class="lbl">Best Household Value</div><div class="val">$1,301,517</div><div class="muted">+$109,570 vs. both at 62</div></div>
-      <div class="kpi"><div class="lbl">Primary Wage Earner Claim</div><div class="val">69y 6m</div><div class="muted">Oct 2034</div></div>
-      <div class="kpi"><div class="lbl">Spouse Claim</div><div class="val">69y 9m</div><div class="muted">Aug 2036</div></div>
+      <div class="kpi"><div class="lbl">Best Household Value</div><div class="val">$1,579,086</div><div class="muted">+$184,448 vs. both at 62</div></div>
+      <div class="kpi"><div class="lbl">Primary Wage Earner Claim</div><div class="val">70y 0m</div><div class="muted">Feb 2033</div></div>
+      <div class="kpi"><div class="lbl">Spouse Claim</div><div class="val">62y 0m</div><div class="muted">Aug 2028</div></div>
       <div class="kpi"><div class="lbl">Withheld Checks Restored</div><div class="val">0 / 0 mo</div><div class="muted">Primary Wage Earner / Spouse</div></div>
-    <div class="kpi" id="opt-be-headline-kpi"><div class="lbl">Break-Even vs. Both at 62</div><div class="val" style="font-size:1.05rem;">Year 2039 (Ages 73 / 72)</div><div class="muted">+$109,570 lifetime diff</div></div></div>
+    <div class="kpi" id="opt-be-headline-kpi"><div class="lbl">Break-Even vs. Both at 62</div><div class="val" style="font-size:1.05rem;">Year 2040 (Ages 76 / 73)</div><div class="muted">+$184,448 lifetime diff</div></div></div>
         <h3>Top 5 Claiming Pairs (Value in Today's Dollars)</h3>
         <table>
           <thead>
@@ -1089,15 +1088,15 @@
             </tr>
           </thead>
           <tbody id="opt-top5">
-      <tr><td>#1</td><td>69y 6m (Oct 2034)</td><td>69y 9m (Aug 2036)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,301,517</strong></td></tr>
+      <tr><td>#1</td><td>70y 0m (Feb 2033)</td><td>62y 0m (Aug 2028)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,579,086</strong></td></tr>
     
-      <tr><td>#2</td><td>69y 5m (Sep 2034)</td><td>69y 9m (Aug 2036)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,301,512</strong></td></tr>
+      <tr><td>#2</td><td>69y 11m (Jan 2033)</td><td>62y 0m (Aug 2028)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,579,013</strong></td></tr>
     
-      <tr><td>#3</td><td>69y 6m (Oct 2034)</td><td>69y 10m (Sep 2036)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,301,499</strong></td></tr>
+      <tr><td>#3</td><td>70y 0m (Feb 2033)</td><td>62y 1m (Sep 2028)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,579,002</strong></td></tr>
     
-      <tr><td>#4</td><td>69y 5m (Sep 2034)</td><td>69y 10m (Sep 2036)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,301,494</strong></td></tr>
+      <tr><td>#4</td><td>69y 11m (Jan 2033)</td><td>62y 1m (Sep 2028)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,578,929</strong></td></tr>
     
-      <tr><td>#5</td><td>69y 6m (Oct 2034)</td><td>69y 8m (Jul 2036)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,301,494</strong></td></tr>
+      <tr><td>#5</td><td>70y 0m (Feb 2033)</td><td>62y 2m (Oct 2028)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,578,927</strong></td></tr>
     </tbody>
         </table>
         <h3 style="margin-top:18px;">Year-by-Year Household Benefit Schedule (Optimal Strategy)</h3>
@@ -1106,7 +1105,7 @@
             <thead>
               <tr><th>Year</th><th>Ages (Primary Earner / Spouse)</th><th class="num">Primary Wage Earner ($)</th><th class="num">Spouse ($)</th><th class="num">Total ($)</th></tr>
             </thead>
-            <tbody id="opt-yearly"><tr><td>2034</td><td>69 / 67</td><td class="num">$10,101</td><td class="num">$0</td><td class="num"><strong>$10,101</strong></td></tr><tr><td>2035</td><td>69 / 68</td><td class="num">$41,032</td><td class="num">$0</td><td class="num"><strong>$41,032</strong></td></tr><tr><td>2036</td><td>70 / 69</td><td class="num">$42,058</td><td class="num">$10,254</td><td class="num"><strong>$52,312</strong></td></tr><tr><td>2037</td><td>71 / 70</td><td class="num">$43,110</td><td class="num">$25,045</td><td class="num"><strong>$68,154</strong></td></tr><tr><td>2038</td><td>72 / 71</td><td class="num">$44,187</td><td class="num">$25,671</td><td class="num"><strong>$69,858</strong></td></tr><tr><td>2039</td><td>73 / 72</td><td class="num">$45,292</td><td class="num">$26,313</td><td class="num"><strong>$71,605</strong></td></tr><tr><td>2040</td><td>74 / 73</td><td class="num">$46,424</td><td class="num">$26,970</td><td class="num"><strong>$73,395</strong></td></tr><tr><td>2041</td><td>75 / 74</td><td class="num">$47,585</td><td class="num">$27,645</td><td class="num"><strong>$75,230</strong></td></tr><tr><td>2042</td><td>76 / 75</td><td class="num">$48,775</td><td class="num">$28,336</td><td class="num"><strong>$77,110</strong></td></tr><tr><td>2043</td><td>77 / 76</td><td class="num">$49,994</td><td class="num">$29,044</td><td class="num"><strong>$79,038</strong></td></tr><tr><td>2044</td><td>78 / 77</td><td class="num">$51,244</td><td class="num">$29,770</td><td class="num"><strong>$81,014</strong></td></tr><tr><td>2045</td><td>79 / 78</td><td class="num">$52,525</td><td class="num">$30,515</td><td class="num"><strong>$83,040</strong></td></tr><tr><td>2046</td><td>80 / 79</td><td class="num">$53,838</td><td class="num">$31,277</td><td class="num"><strong>$85,116</strong></td></tr><tr><td>2047</td><td>81 / 80</td><td class="num">$55,184</td><td class="num">$32,059</td><td class="num"><strong>$87,243</strong></td></tr><tr><td>2048</td><td>82 / 81</td><td class="num">$56,564</td><td class="num">$32,861</td><td class="num"><strong>$89,425</strong></td></tr><tr><td>2049</td><td>83 / 82</td><td class="num">$57,978</td><td class="num">$33,682</td><td class="num"><strong>$91,660</strong></td></tr><tr><td>2050</td><td>84 / 83</td><td class="num">$59,427</td><td class="num">$34,524</td><td class="num"><strong>$93,952</strong></td></tr><tr><td>2051</td><td>85 / 84</td><td class="num">$20,137</td><td class="num">$45,678</td><td class="num"><strong>$65,816</strong></td></tr><tr><td>2052</td><td>86 / 85</td><td class="num">$0</td><td class="num">$52,030</td><td class="num"><strong>$52,030</strong></td></tr><tr><td>2053</td><td>87 / 86</td><td class="num">$0</td><td class="num">$53,331</td><td class="num"><strong>$53,331</strong></td></tr><tr><td>2054</td><td>88 / 87</td><td class="num">$0</td><td class="num">$54,664</td><td class="num"><strong>$54,664</strong></td></tr><tr><td>2055</td><td>89 / 88</td><td class="num">$0</td><td class="num">$56,030</td><td class="num"><strong>$56,030</strong></td></tr><tr><td>2056</td><td>90 / 89</td><td class="num">$0</td><td class="num">$57,431</td><td class="num"><strong>$57,431</strong></td></tr><tr><td>2057</td><td>91 / 90</td><td class="num">$0</td><td class="num">$53,906</td><td class="num"><strong>$53,906</strong></td></tr></tbody>
+            <tbody id="opt-yearly"><tr><td>2028</td><td>65 / 62</td><td class="num">$0</td><td class="num">$5,824</td><td class="num"><strong>$5,824</strong></td></tr><tr><td>2029</td><td>65 / 62</td><td class="num">$0</td><td class="num">$14,224</td><td class="num"><strong>$14,224</strong></td></tr><tr><td>2030</td><td>66 / 63</td><td class="num">$0</td><td class="num">$14,580</td><td class="num"><strong>$14,580</strong></td></tr><tr><td>2031</td><td>67 / 64</td><td class="num">$0</td><td class="num">$14,944</td><td class="num"><strong>$14,944</strong></td></tr><tr><td>2032</td><td>68 / 65</td><td class="num">$0</td><td class="num">$15,318</td><td class="num"><strong>$15,318</strong></td></tr><tr><td>2033</td><td>69 / 66</td><td class="num">$52,363</td><td class="num">$15,701</td><td class="num"><strong>$68,065</strong></td></tr><tr><td>2034</td><td>70 / 67</td><td class="num">$58,492</td><td class="num">$16,094</td><td class="num"><strong>$74,585</strong></td></tr><tr><td>2035</td><td>71 / 68</td><td class="num">$59,954</td><td class="num">$16,496</td><td class="num"><strong>$76,450</strong></td></tr><tr><td>2036</td><td>72 / 69</td><td class="num">$61,453</td><td class="num">$16,908</td><td class="num"><strong>$78,361</strong></td></tr><tr><td>2037</td><td>73 / 70</td><td class="num">$62,989</td><td class="num">$17,331</td><td class="num"><strong>$80,320</strong></td></tr><tr><td>2038</td><td>74 / 71</td><td class="num">$64,564</td><td class="num">$17,764</td><td class="num"><strong>$82,328</strong></td></tr><tr><td>2039</td><td>75 / 72</td><td class="num">$66,178</td><td class="num">$18,208</td><td class="num"><strong>$84,387</strong></td></tr><tr><td>2040</td><td>76 / 73</td><td class="num">$67,833</td><td class="num">$18,664</td><td class="num"><strong>$86,496</strong></td></tr><tr><td>2041</td><td>77 / 74</td><td class="num">$69,528</td><td class="num">$19,130</td><td class="num"><strong>$88,659</strong></td></tr><tr><td>2042</td><td>78 / 75</td><td class="num">$71,267</td><td class="num">$19,608</td><td class="num"><strong>$90,875</strong></td></tr><tr><td>2043</td><td>79 / 76</td><td class="num">$73,048</td><td class="num">$20,099</td><td class="num"><strong>$93,147</strong></td></tr><tr><td>2044</td><td>80 / 77</td><td class="num">$74,875</td><td class="num">$20,601</td><td class="num"><strong>$95,476</strong></td></tr><tr><td>2045</td><td>81 / 78</td><td class="num">$76,746</td><td class="num">$21,116</td><td class="num"><strong>$97,863</strong></td></tr><tr><td>2046</td><td>82 / 79</td><td class="num">$78,665</td><td class="num">$21,644</td><td class="num"><strong>$100,309</strong></td></tr><tr><td>2047</td><td>83 / 80</td><td class="num">$80,632</td><td class="num">$22,185</td><td class="num"><strong>$102,817</strong></td></tr><tr><td>2048</td><td>84 / 81</td><td class="num">$13,633</td><td class="num">$59,408</td><td class="num"><strong>$73,041</strong></td></tr><tr><td>2049</td><td>85 / 82</td><td class="num">$0</td><td class="num">$68,317</td><td class="num"><strong>$68,317</strong></td></tr><tr><td>2050</td><td>86 / 83</td><td class="num">$0</td><td class="num">$70,025</td><td class="num"><strong>$70,025</strong></td></tr><tr><td>2051</td><td>87 / 84</td><td class="num">$0</td><td class="num">$71,776</td><td class="num"><strong>$71,776</strong></td></tr><tr><td>2052</td><td>88 / 85</td><td class="num">$0</td><td class="num">$73,570</td><td class="num"><strong>$73,570</strong></td></tr><tr><td>2053</td><td>89 / 86</td><td class="num">$0</td><td class="num">$75,410</td><td class="num"><strong>$75,410</strong></td></tr><tr><td>2054</td><td>90 / 87</td><td class="num">$0</td><td class="num">$77,295</td><td class="num"><strong>$77,295</strong></td></tr><tr><td>2055</td><td>91 / 88</td><td class="num">$0</td><td class="num">$79,227</td><td class="num"><strong>$79,227</strong></td></tr><tr><td>2056</td><td>92 / 89</td><td class="num">$0</td><td class="num">$81,208</td><td class="num"><strong>$81,208</strong></td></tr><tr><td>2057</td><td>93 / 90</td><td class="num">$0</td><td class="num">$83,238</td><td class="num"><strong>$83,238</strong></td></tr><tr><td>2058</td><td>94 / 91</td><td class="num">$0</td><td class="num">$56,645</td><td class="num"><strong>$56,645</strong></td></tr></tbody>
           </table>
         </div>
         <h3 style="margin-top:18px;">Break-Even &amp; Baseline Comparison</h3>
@@ -1119,11 +1118,11 @@
               <th>Break-Even Age (Primary / Spouse)</th>
             </tr>
           </thead>
-          <tbody id="opt-breakeven"><tr><td>Both claim at 62</td><td class="num">$1,191,947</td><td class="num">+$109,570</td><td>Year 2039 (Ages 73 / 72)</td></tr><tr><td>Both claim at full retirement age</td><td class="num">$1,272,120</td><td class="num">+$29,397</td><td>Year 2044 (Ages 78 / 77)</td></tr><tr><td>Both claim at 70</td><td class="num">$1,300,609</td><td class="num">+$908</td><td>Year 2034 (Ages 69 / 67)</td></tr></tbody>
+          <tbody id="opt-breakeven"><tr><td>Both claim at 62</td><td class="num">$1,394,638</td><td class="num">+$184,448</td><td>Year 2040 (Ages 76 / 73)</td></tr><tr><td>Both claim at full retirement age</td><td class="num">$1,565,003</td><td class="num">+$14,083</td><td>Year 2028 (Ages 65 / 62)</td></tr><tr><td>Both claim at 70</td><td class="num">$1,550,588</td><td class="num">+$28,498</td><td>Year 2028 (Ages 65 / 62)</td></tr></tbody>
         </table>
         <h3 style="margin-top:18px;">Step-by-Step Filing Plan</h3>
-        <ul class="timeline" id="filing-timeline"><li><strong>Primary Wage Earner:</strong> File in <strong>Oct 2034</strong> (age 69y 6m).</li><li><strong>Spouse:</strong> File in <strong>Aug 2036</strong> (age 69y 9m).</li><li><strong>Deemed Filing Rule:</strong> Because both spouses were born on or after Jan 2, 1954, filing for your own retirement benefit automatically files you for spousal benefits too (restricted application is no longer available).</li><li><strong>Survivor Sequence Check (v10.4):</strong> Survivor-early → Own-at-70 PV: <strong>$1,244,702</strong> vs. Own-early → Survivor-at-FRA PV: <strong>$1,297,412</strong> (selected mode: <em>auto</em>).</li></ul>
-        <div class="callout" id="checklist-note"><strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>$3,360.00/mo</strong>) or 82.5% of the base check (<strong>$2,310.00/mo</strong>).</div>
+        <ul class="timeline" id="filing-timeline"><li><strong>Primary Wage Earner:</strong> File in <strong>Feb 2033</strong> (age 70y 0m).</li><li><strong>Spouse:</strong> File in <strong>Aug 2028</strong> (age 62y 0m).</li><li><strong>Deemed Filing Rule:</strong> Because both spouses were born on or after Jan 2, 1954, filing for your own retirement benefit automatically files you for spousal benefits too (restricted application is no longer available).</li><li><strong>Filing Order Check:</strong> Claim survivor early, switch to own at 70 (<strong>$1,400,742</strong> in today's dollars) vs. claim own early, switch to survivor at full retirement age (<strong>$1,573,979</strong> in today's dollars) — selected path: <em>auto</em>.</li></ul>
+        <div class="callout" id="checklist-note"><strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>$4,216.00/mo</strong>) or 82.5% of the base check (<strong>$2,805.00/mo</strong>).</div>
         <details style="margin-top:14px; border-top:1px solid var(--border); padding-top:10px;">
           <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Check If One Spouse Passes Away First</summary>
           <div class="row-3" style="margin-top:8px;">
@@ -1643,7 +1642,7 @@
     </div>
 
     <div class="disclaimer">
-      <strong>Disclaimer:</strong> This tool (v10.4-fixed-v2) is for planning and education only — <strong>Last verified: Dec 2026</strong> — official Social Security checks can differ. It uses Social Security wage caps, average wage history, cost-of-living raises, and benefit brackets through 2027.
+      <strong>Disclaimer:</strong> This tool (This tool) is for planning and education only — <strong>Last verified: Dec 2026</strong> — official Social Security checks can differ. It uses Social Security wage caps, average wage history, cost-of-living raises, and benefit brackets through 2027.
       <strong>Claiming Optimizer (Annual Legacy mode):</strong> The year-by-year (Annual Legacy) engine is a rough approximation that skips exact IRMAA lookbacks, uses simplified AET/suspension math, and can rank pairs differently from the recommended Month-by-month engine.
       <strong>Project Future Benefits (SSDI workers'-comp &amp; ACE fallbacks):</strong> When Average Current Earnings (ACE) is left blank, the calculator estimates ACE from your PIA (<code>PIA / 0.35</code>), and workers'-comp/public-disability offsets are simplified monthly snapshots that do not model exact calendar-month Trial Work counts, self-employment hours, reverse offsets, or state-specific rules.
       Medicare surcharge estimates use built-in 2026/2027 tables (or your pasted table) with a two-year income lookback and do not model special appeals; tax estimates use standard IRS rules; and the optimizer uses smart or coordinate/beam search refinements rather than exhaustive brute-force search.
@@ -2271,6 +2270,9 @@
     const floor = Math.max(deceasedPia * 0.825, deceasedActualBenefit || 0);
     return toDime(Math.min(deceasedPia * rawFactor, Math.max(deceasedPia * 0.715, floor)));
   }
+  function escapeHtml(s) {
+    return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
   function validateV103JsonInputs() {
     const errors = [];
     const mRaw = $("v102-marriages-json") ? $("v102-marriages-json").value : "";
@@ -2302,7 +2304,7 @@
         banner.style.background = "var(--err-soft)";
         banner.style.borderColor = "#fca5a5";
         banner.style.color = "var(--danger)";
-        banner.innerHTML = "<strong>JSON Validation Warning:</strong> " + errors.join(" ") + " Falling back to safe defaults for invalid fields.";
+        banner.innerHTML = "<strong>JSON Validation Warning:</strong> " + escapeHtml(errors.join(" ")) + " Falling back to safe defaults for invalid fields.";
       } else {
         banner.classList.add("hidden");
         banner.innerHTML = "";
@@ -2800,7 +2802,7 @@
       `<li><strong>Primary Wage Earner:</strong> File in <strong>${fmtYM(lastBest.claimIdxA)}</strong> (age ${fmtAgeFromFra(fraA, lastBest.claimAOffset)}).</li>`,
       `<li><strong>Spouse:</strong> File in <strong>${fmtYM(lastBest.claimIdxB)}</strong> (age ${fmtAgeFromFra(fraB, lastBest.claimBOffset)})${spNote}.</li>`,
       ...deemNotes,
-      (seqComparison ? `<li><strong>Survivor Sequence Check (v10.4):</strong> Survivor-early → Own-at-70 PV: <strong>${fmtMoney(seqComparison.seqA.pv)}</strong> vs. Own-early → Survivor-at-FRA PV: <strong>${fmtMoney(seqComparison.seqB.pv)}</strong> (selected mode: <em>${cfg.survSeq}</em>).</li>` : "")
+      (seqComparison ? `<li><strong>Filing Order Check:</strong> Claim survivor early, switch to own at 70 (<strong>${fmtMoney(seqComparison.seqA.pv)}</strong> in today's dollars) vs. claim own early, switch to survivor at full retirement age (<strong>${fmtMoney(seqComparison.seqB.pv)}</strong> in today's dollars) — selected path: <em>${escapeHtml(seqComparison.mode)}</em>.</li>` : "")
     ].join("");
     $("checklist-note").innerHTML = `<strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>${fmt(lastBest.actualAtDeathA)}/mo</strong>) or 82.5% of the base check (<strong>${fmt(cfg.a.pia * 0.825)}/mo</strong>).`;
     $("m-actual").value = lastBest.actualAtDeathA;
@@ -3432,7 +3434,7 @@
       const gross = Math.max(0, parseFloat($("proj-ssdi-gross-earn") && $("proj-ssdi-gross-earn").value) || 0);
       const irwe = Math.max(0, parseFloat($("proj-ssdi-irwe") && $("proj-ssdi-irwe").value) || 0);
       const stage = ($("proj-ssdi-stage") && $("proj-ssdi-stage").value) || "trial";
-      const sga = Math.max(0, parseFloat($("proj-ssdi-sga-thresh") && $("proj-ssdi-sga-thresh").value) || 1770);
+      const sgaRaw = parseFloat($("proj-ssdi-sga-thresh") && $("proj-ssdi-sga-thresh").value); const sga = Number.isFinite(sgaRaw) ? Math.max(0, sgaRaw) : 1770;
       const wc = Math.max(0, parseFloat($("proj-ssdi-workers-comp") && $("proj-ssdi-workers-comp").value) || 0);
       const aceIn = parseFloat($("proj-ssdi-avg-ace") && $("proj-ssdi-avg-ace").value);
       const aceIsEstimated = !( !isNaN(aceIn) && aceIn > 0 ); const ace = !aceIsEstimated ? aceIn : (pia / 0.35);
@@ -3557,18 +3559,26 @@
   }
   const origRunBtn = $("btn-run");
   let optRunTimer = null;
+  let isRunningOptimizer = false;
   function runOptimizerWithFeedback(sourceLabel) {
+    if (isRunningOptimizer) return;
     const btn = $("btn-run");
     const st = $("opt-run-status");
+    isRunningOptimizer = true;
     if (btn) { btn.disabled = true; btn.textContent = "Calculating…"; }
     if (st) st.textContent = "Updating results…";
     window.setTimeout(() => {
       try {
-        if (origRunBtn) origRunBtn.click();
+        if (origRunBtn) {
+          origRunBtn.dataset.bypassFeedback = "1";
+          origRunBtn.click();
+        }
         renderOptBreakEvenAndNotes();
         const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         if (st) st.textContent = `Updated at ${now}${sourceLabel ? " (" + sourceLabel + ")" : ""}`;
       } finally {
+        if (origRunBtn) delete origRunBtn.dataset.bypassFeedback;
+        isRunningOptimizer = false;
         if (btn) { btn.disabled = false; btn.textContent = "Recalculate Now"; }
       }
     }, 0);
@@ -3581,8 +3591,9 @@
   }
   if (origRunBtn) {
     origRunBtn.addEventListener("click", (e) => {
-      if (e.isTrusted) {
+      if (e.isTrusted && origRunBtn && !origRunBtn.dataset.bypassFeedback) {
         e.preventDefault();
+        e.stopImmediatePropagation();
         runOptimizerWithFeedback("manual");
       }
     });
@@ -3635,4 +3646,5 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   }
 })();
 </script>
+
 </body></html>
