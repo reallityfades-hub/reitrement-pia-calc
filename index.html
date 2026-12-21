@@ -346,7 +346,7 @@
         </div>
         <div id="quickAimeWrap" class="hidden" style="margin-top:0.75rem; max-width:340px;">
           <label for="manualAime">Average Monthly Earnings (Inflation-Adjusted) ($)</label>
-          <input type="number" id="manualAime" inputmode="numeric" value="5500" min="0" step="1">
+          <input type="number" id="manualAime" inputmode="numeric" value="0" min="0" step="1">
           <span class="hint">Rounded down to nearest whole dollar.</span>
         </div>
       </div>
@@ -502,11 +502,11 @@
             <div><label>Birth Month (1–12)</label><input id="a-bm" type="number" min="1" max="12" value="6"></div>
           </div>
           <div class="row">
-            <div><label>Base monthly check at full age (PIA, $/mo)</label><input id="a-pia" type="number" value="3200"></div>
+            <div><label>Base monthly check at full age (PIA, $/mo)</label><input id="a-pia" type="number" value="0"></div>
             <div><label>Life Expectancy (Age)</label><input id="a-le" type="number" value="88"></div>
           </div>
           <div class="row">
-            <div><label>Pre-FRA Annual Wages ($)</label><input id="a-wages" type="number" value="40000"></div>
+            <div><label>Pre-FRA Annual Wages ($)</label><input id="a-wages" type="number" value="0"></div>
             <div><label>Stop Working (Age)</label><input id="a-stop" type="number" value="65"></div>
           </div>
           <div class="row">
@@ -523,7 +523,7 @@
             <div><label>Birth Month (1–12)</label><input id="b-bm" type="number" min="1" max="12" value="9"></div>
           </div>
           <div class="row">
-            <div><label>Base monthly check at full age (PIA, $/mo)</label><input id="b-pia" type="number" value="1400"></div>
+            <div><label>Base monthly check at full age (PIA, $/mo)</label><input id="b-pia" type="number" value="0"></div>
             <div><label>Life Expectancy (Age)</label><input id="b-le" type="number" value="92"></div>
           </div>
           <div class="row">
@@ -692,8 +692,8 @@
                 <option value="mfs_lived">Married Filing Separately (lived together)</option>
               </select>
             </div>
-            <div><label>Annual Social Security Benefits ($)</label><input id="t-ss" type="number" min="0" value="48000"></div>
-            <div><label>Other Taxable Income ($/yr)</label><input id="t-other" type="number" min="0" value="35000"></div>
+            <div><label>Annual Social Security Benefits ($)</label><input id="t-ss" type="number" min="0" value="0"></div>
+            <div><label>Other Taxable Income ($/yr)</label><input id="t-other" type="number" min="0" value="0"></div>
           </div>
           <div class="row-3">
             <div><label>Tax-Exempt Interest ($/yr)</label><input id="t-exempt" type="number" min="0" value="0"></div>
@@ -743,7 +743,7 @@
         <details style="margin-top:14px; border-top:1px solid var(--border); padding-top:10px;">
           <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Check If One Spouse Passes Away First</summary>
           <div class="row-3" style="margin-top:8px;">
-            <div><label>Partner's Actual Monthly Check ($/mo)</label><input id="m-actual" type="number" value="2350"></div>
+            <div><label>Partner's Actual Monthly Check ($/mo)</label><input id="m-actual" type="number" value="0"></div>
             <div><label>Partner's Age When Claiming (Years)</label><input id="m-wage" type="number" step="0.25" value="65"></div>
             <div><label>Partner's Full Retirement Age (Years)</label><input id="m-wfra" type="number" step="0.0833" value="67"></div>
           </div>
@@ -780,7 +780,7 @@
           </div>
           <div>
             <label for="proj-pia" title="Primary Insurance Amount (PIA) at Full Retirement Age">Base monthly benefit at full age ($)</label>
-            <input type="number" id="proj-pia" min="0" step="10" value="2800">
+            <input type="number" id="proj-pia" min="0" step="10" value="0">
             <span class="hint">Your full monthly check before early or late changes.</span>
           </div>
           <div>
@@ -889,11 +889,11 @@
         <div class="grid-3">
           <div>
             <label for="proj-ssdi-gross-earn">Gross Monthly Earnings ($)</label>
-            <input type="number" id="proj-ssdi-gross-earn" min="0" step="25" value="0">
+            <input type="number" id="proj-ssdi-gross-earn" min="0" step="25">
           </div>
           <div>
             <label for="proj-ssdi-irwe">Impairment-Related Work Expenses (IRWE, $/mo)</label>
-            <input type="number" id="proj-ssdi-irwe" min="0" step="10" value="0">
+            <input type="number" id="proj-ssdi-irwe" min="0" step="10">
           </div>
           <div>
             <label for="proj-ssdi-stage">Work-Incentive Stage</label>
@@ -908,12 +908,12 @@
         <div class="grid-3" style="margin-top:0.65rem;">
           <div>
             <label for="proj-ssdi-sga-thresh">Monthly SGA Threshold ($)</label>
-            <input type="number" id="proj-ssdi-sga-thresh" min="0" step="10" value="1770">
+            <input type="number" id="proj-ssdi-sga-thresh" min="0" step="10">
             <span class="hint">2027 non-blind SGA default ($1,770/mo; 2026 was $1,690/mo).</span>
           </div>
           <div>
             <label for="proj-ssdi-workers-comp">Workers' Comp / Public Disability ($/mo)</label>
-            <input type="number" id="proj-ssdi-workers-comp" min="0" step="25" value="0">
+            <input type="number" id="proj-ssdi-workers-comp" min="0" step="25">
           </div>
           <div>
             <label for="proj-ssdi-avg-ace">Average Current Earnings (ACE, $/mo, Optional)</label>
@@ -1952,7 +1952,7 @@
     const ssdiGross = Math.max(0, parseFloat($("proj-ssdi-gross-earn") && $("proj-ssdi-gross-earn").value) || 0);
     const ssdiIrwe = Math.max(0, parseFloat($("proj-ssdi-irwe") && $("proj-ssdi-irwe").value) || 0);
     const ssdiStage = ($("proj-ssdi-stage") && $("proj-ssdi-stage").value) || "trial";
-    const ssdiSga = Math.max(0, parseFloat($("proj-ssdi-sga-thresh") && $("proj-ssdi-sga-thresh").value) || 1770);
+    const ssdiSgaRaw = parseFloat($("proj-ssdi-sga-thresh") && $("proj-ssdi-sga-thresh").value); const ssdiSga = isNaN(ssdiSgaRaw) ? 0 : Math.max(0, ssdiSgaRaw);
     const ssdiWc = Math.max(0, parseFloat($("proj-ssdi-workers-comp") && $("proj-ssdi-workers-comp").value) || 0);
     const ssdiAceIn = parseFloat($("proj-ssdi-avg-ace") && $("proj-ssdi-avg-ace").value);
     const ssdiAce = (!isNaN(ssdiAceIn) && ssdiAceIn > 0) ? ssdiAceIn : (pia / 0.35);
@@ -2275,7 +2275,7 @@
   $("proj-reset-all").addEventListener("click", () => {
     try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
     $("proj-scenario").value = "retirement";
-    $("proj-pia").value = "2800";
+    $("proj-pia").value = "0";
     $("proj-birth-year").value = "1965";
     $("proj-life-exp").value = "95";
     $("proj-death-age").value = "84";
@@ -2308,7 +2308,16 @@
       $("cms-status").textContent = "Invalid JSON — keeping built-in CMS schedules.";
     }
   });
-  // Init
+  $("proj-scenario").addEventListener("change", () => {
+    if ($("proj-scenario").value === "ssdi") {
+      ["proj-ssdi-gross-earn","proj-ssdi-irwe","proj-ssdi-sga-thresh","proj-ssdi-workers-comp","proj-ssdi-avg-ace"].forEach(id => {
+        const el = $(id);
+        if (el) el.value = "";
+      });
+    }
+  });
+
+    // Init
   populateEligYears();
   updateDivorceNote();
   runTaxCalc();
@@ -2321,6 +2330,13 @@
     function refresh() {
       const scenario = $("proj-scenario") ? $("proj-scenario").value : "retirement";
       const isSsdi = scenario === "ssdi";
+      if (isSsdi && !window.__ssdiPrefillCleared) {
+        window.__ssdiPrefillCleared = true;
+        ["proj-ssdi-gross-earn","proj-ssdi-irwe","proj-ssdi-sga-thresh","proj-ssdi-workers-comp","proj-ssdi-avg-ace"].forEach(id => {
+          const el = $(id);
+          if (el) el.value = "";
+        });
+      }
       if ($("proj-ssdi-work-card")) $("proj-ssdi-work-card").classList.toggle("hidden", !isSsdi);
       if ($("proj-ssdi-horizon-wrap")) $("proj-ssdi-horizon-wrap").classList.toggle("hidden", !isSsdi);
       const widowChk = $("proj-disabled-widow");
