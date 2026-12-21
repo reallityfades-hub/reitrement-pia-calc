@@ -3,7 +3,7 @@
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Social Security Benefit &amp; Claiming Estimator — v9a (Plain Language)</title>
+<title>Social Security Benefit &amp; Claiming Estimator</title>
 <style>
   :root {
     --primary: #1e3a8a;
@@ -305,14 +305,14 @@
   </header>
 
   <nav class="tabs">
-    <button class="tab-btn" data-tab="pia">Monthly Check Calc</button>
+    <button class="tab-btn active" data-tab="pia">PIA Calc</button>
     <button class="tab-btn" data-tab="optimizer">Claiming Optimizer</button>
-    <button class="tab-btn active" data-tab="projections">Project Future Benefits</button>
+    <button class="tab-btn" data-tab="projections">Project Future Benefits</button>
   </nav>
 
   <div class="container">
     <!-- TAB 1: RETIREMENT PIA CALCULATOR (Full vs. Quick) -->
-    <div id="tab-pia" class="panel">
+    <div id="tab-pia" class="panel active">
       <div class="mode-toggle" role="tablist">
         <button type="button" class="mode-btn active" id="tab-full">
           Detailed Year-by-Year Estimate
@@ -636,8 +636,7 @@
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div></div>
 
-        <div id="proj-status-msg" class="muted" style="margin-bottom:0.65rem; font-weight:600;" aria-live="polite"></div>
-      <div class="note-box">
+        <div class="note-box">
           <strong>How wage adjustment works:</strong> Enter your actual yearly Social Security–taxed pay from your statement. Earlier years are scaled up to match average wage growth by age 60; later years count as entered (up to the yearly cap).
         </div>
       </div>
@@ -729,7 +728,7 @@
     <div id="tab-optimizer" class="panel">
       <div class="card">
         <h2>Try a Sample Scenario</h2>
-        <p class="muted" style="margin-top:0;">Not sure what to type yet? Pick an example below to fill in the boxes and run a preview right away.</p>
+        <p class="muted" style="margin-top:0;">Not sure what to type yet? Pick an example below to fill in the boxes—or use the buttons on the <strong>PIA Calc</strong> tab to send your calculated check here.</p>
         <div class="btn-row" style="margin-top:8px;">
           <button type="button" class="btn-secondary" data-preset="couple_gap">Higher Earner + Lower Earner</button>
           <button type="button" class="btn-secondary" data-preset="dual_equal">Two Similar Earners</button>
@@ -805,7 +804,7 @@
                 <option value="60plus">Yes, at age 60 or older</option>
               </select>
             </div>
-            <div><label class="check-line" style="margin-top:22px;"><input id="r-prior-wep" type="checkbox"> Include older government-pension offset note (historical only)</label></div>
+            
           </div>
           <div id="d-status-note" class="muted" style="margin-top:6px;">Standard married-couple rules apply.</div>
         </details>
@@ -1050,7 +1049,7 @@
     </div>
 
     <!-- TAB: PROJECTIONS & SCENARIOS (COMPREHENSIVE) -->
-    <div id="tab-projections" class="panel active">
+    <div id="tab-projections" class="panel">
       <div class="card">
         <h2 style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <span>Economic Outlook &amp; Scenario Mode</span>
@@ -1075,7 +1074,7 @@
             <span class="hint">Switch to compare early widow(er) checks vs. waiting.</span>
           </div>
           <div>
-            <label for="proj-pia" id="proj-pia-label" title="Full monthly check at full retirement age">Monthly disability check (SSDI, $)</label>
+            <label for="proj-pia" id="proj-pia-label" title="Full monthly check at full retirement age">Base monthly benefit at full age ($)</label>
             <input type="number" id="proj-pia" min="0" step="10" value="0">
             <span class="hint">Your full monthly check before early or late changes.</span>
           </div>
@@ -1088,10 +1087,10 @@
 
         <div class="grid-3" style="margin-top:0.75rem;">
           <div>
-            <label for="proj-life-exp" id="proj-life-exp-label">Show totals through age (or handoff)</label>
+            <label for="proj-life-exp" id="proj-life-exp-label">Plan through age</label>
             <input type="number" id="proj-life-exp" min="65" max="105" value="95">
-            <span class="hint" id="proj-life-exp-hint">SSDI converts to retirement at full retirement age; pick a review window above or set a custom age.</span>
-            <div id="proj-ssdi-horizon-wrap" class="" style="margin-top:0.35rem;">
+            <span class="hint" id="proj-life-exp-hint">How far ahead to run totals.</span>
+            <div id="proj-ssdi-horizon-wrap" class="hidden" style="margin-top:0.35rem;">
               <label for="proj-ssdi-horizon" style="font-size:0.76rem;">SSDI Review Window</label>
               <select id="proj-ssdi-horizon" style="padding:0.35rem 0.5rem; font-size:0.84rem;">
                 <option value="fra" selected="">Until Full Retirement Age (handoff)</option>
@@ -1181,6 +1180,7 @@
             </div>
           </div>
         </div>
+        <div id="proj-status-msg" class="muted" style="margin-top:0.55rem; font-weight:600;" aria-live="polite"></div>
         <div class="grid-2" style="margin-top:0.5rem;">
           <label class="check-line"><input type="checkbox" id="proj-include-spouse"> Include spouse or ex-spouse check in household total</label>
           <label class="check-line hidden"><input type="checkbox" id="proj-survivor" checked=""> Step up surviving spouse's check after death (82.5% floor)</label>
@@ -1191,7 +1191,7 @@
         </div>
       </div>
 
-      <div class="card" id="proj-ssdi-work-card">
+      <div class="card hidden" id="proj-ssdi-work-card">
         <h2>SSDI Work Incentives &amp; Offset Check</h2>
         <div class="grid-3">
           <div>
