@@ -1087,14 +1087,19 @@
         <h3 style="margin-top:1rem;">Family / Auxiliary Benefits &amp; Survivor Rules</h3>
         <div class="grid-3">
           <div>
-            <label for="proj-children">Eligible Children (Under 18 / Student / DAC)</label>
+            <label for="proj-children">Eligible Children (Under 18 / Student)</label>
             <input type="number" id="proj-children" min="0" max="10" value="0">
-            <span class="hint">Each eligible child adds up to 50% (living) or 75% (survivor) before family cap.</span>
+            <span class="hint">Each adds up to 50% (living) or 75% (survivor) before the family cap.</span>
           </div>
           <div>
-            <label for="proj-child-years">Years Children Remain Eligible</label>
+            <label for="proj-child-years">Years Younger Children Stay Eligible</label>
             <input type="number" id="proj-child-years" min="0" max="25" value="6">
-            <span class="hint">Drops off automatically after this many years.</span>
+            <span class="hint">Drops off after this many years (does not affect adult children with disabilities).</span>
+          </div>
+          <div>
+            <label for="proj-dac">Adult Children with Disabilities (DAC)</label>
+            <input type="number" id="proj-dac" min="0" max="10" value="0">
+            <span class="hint">Stays included for the full timeline (disability started before age 22; still shares the family cap).</span>
           </div>
           <div>
             <label for="proj-divorced">Divorced Ex-Spouses (Counted Separately)</label>
@@ -2361,6 +2366,8 @@
     const survStep = $("proj-survivor").checked;
     const deathAge = parseInt($("proj-death-age").value, 10) || 84;
     const children = Math.max(0, parseInt($("proj-children").value, 10) || 0);
+    const dacChildren = Math.max(0, parseInt($("proj-dac") && $("proj-dac").value, 10) || 0);
+    const totalKids = children + dacChildren;
     const childYears = Math.max(0, parseInt($("proj-child-years").value, 10) || 0);
     const divorced = Math.max(0, parseInt($("proj-divorced").value, 10) || 0);
     const disabledWidow = $("proj-disabled-widow").checked;
@@ -2393,7 +2400,7 @@
     const ssdiFamilyMax = Math.floor(Math.min(mfbMo, pia * 1.5));
     const ssdiCombinedCap = ssdiAce > 0 ? Math.max(ssdiFamilyMax, ssdiAce * 0.80) : ssdiFamilyMax;
     const ssdiRawSpouseAux = incSpouse ? Math.max(0, pia * 0.5 - spousePia) : 0;
-    const ssdiRawKidsAux = children * pia * 0.5;
+    const ssdiRawKidsAux = totalKids * pia * 0.5;
     const ssdiTotalGrossAux = ssdiRawSpouseAux + ssdiRawKidsAux;
     const ssdiPreOffsetTotal = pia + ssdiTotalGrossAux;
     const ssdiTotalOffset = ssdiWc > 0 ? Math.max(0, (ssdiPreOffsetTotal + ssdiWc) - ssdiCombinedCap) : 0;
@@ -2456,10 +2463,11 @@
         const actualRaw = parseFloat($("proj-actual-benefit").value);
         const ribLimCap = (!isNaN(actualRaw) && actualRaw > 0) ? Math.min(pia * sFac, Math.max(pia * 0.825, actualRaw)) : pia * sFac;
         const widCheck = Math.floor(Math.max(spousePia, ribLimCap));
-        const grossKids = children * pia * 0.75;
+        const grossKids = totalKids * pia * 0.75;
         const cappedKids = grossKids > mfbMo ? Math.floor(Math.max(0, Math.min(grossKids, mfbMo - widCheck))) : Math.floor(grossKids);
+        const tempKids = totalKids > 0 ? Math.floor(cappedKids * (children / totalKids)) : 0;
         const divAdd = divorced * Math.floor(pia * sFac);
-        stats[s.key] = { worker: widCheck, aux: cappedKids + divAdd, kids: cappedKids, hh: widCheck + cappedKids + divAdd, ageYr: s.mo / 12 };
+        stats[s.key] = { worker: widCheck, aux: cappedKids + divAdd, kids: cappedKids, tempKids, hh: widCheck + cappedKids + divAdd, ageYr: s.mo / 12 };
       } else if (scenario === "ssdi") {
         const worker = s.key === "62" ? ssdiWorkerCurrent : (s.key === "fra" ? ssdiWorkerProtected : Math.floor(pia));
         const workerForCap = s.key === "70" ? Math.floor(pia) : worker;
@@ -2470,19 +2478,21 @@
         const kidsAux = Math.max(0, Math.floor(ssdiRawKidsAux * capFactor - (ssdiRawKidsAux > 0 ? wcAuxTrim : 0)));
         const divAdd = divorced * Math.floor(pia * 0.5);
         const spouseCheck = incSpouse ? Math.floor(spousePia) + spouseAux : 0;
-        stats[s.key] = { worker, aux: spouseCheck + kidsAux + divAdd, kids: kidsAux, hh: worker + spouseCheck + kidsAux + divAdd, ageYr: fraYears };
+        const tempKids = totalKids > 0 ? Math.floor(kidsAux * (children / totalKids)) : 0;
+        stats[s.key] = { worker, aux: spouseCheck + kidsAux + divAdd, kids: kidsAux, tempKids, hh: worker + spouseCheck + kidsAux + divAdd, ageYr: fraYears };
       } else {
         const fac = s.mo < fraMo ? getEarlyReductionFactor(fraMo - s.mo) : (s.mo > fraMo ? getDrcFactor(s.mo - fraMo) : 1);
         const worker = Math.floor(pia * fac);
         const rawSpouseAux = incSpouse ? Math.max(0, pia * 0.5 - spousePia) : 0;
-        const rawKidsAux = children * pia * 0.5;
+        const rawKidsAux = totalKids * pia * 0.5;
         const totalGrossAux = rawSpouseAux + rawKidsAux;
         const capFactor = (totalGrossAux > poolMo && totalGrossAux > 0) ? (poolMo / totalGrossAux) : 1;
         const spouseAux = Math.floor(rawSpouseAux * capFactor);
         const kidsAux = Math.floor(rawKidsAux * capFactor);
+        const tempKids = totalKids > 0 ? Math.floor(kidsAux * (children / totalKids)) : 0;
         const divAdd = divorced * Math.floor(pia * 0.5);
         const spouseCheck = incSpouse ? Math.floor(spousePia) + spouseAux : 0;
-        stats[s.key] = { worker, aux: spouseCheck + kidsAux + divAdd, kids: kidsAux, hh: worker + spouseCheck + kidsAux + divAdd, ageYr: s.mo / 12 };
+        stats[s.key] = { worker, aux: spouseCheck + kidsAux + divAdd, kids: kidsAux, tempKids, hh: worker + spouseCheck + kidsAux + divAdd, ageYr: s.mo / 12 };
       }
     });
 
@@ -2513,7 +2523,8 @@
       const ann = {};
       claimSpecs.forEach(s => {
         const st = stats[s.key];
-        const kidsAmt = kidsActive ? st.kids : 0;
+        const kidsAmt = kidsActive ? st.kids : Math.max(0, st.kids - (st.tempKids || 0));
+        const droppedKids = kidsActive ? 0 : (st.tempKids || 0);
         let moPay = 0;
         if (scenario === "survivor") {
           const divSurvAmt = divorced * Math.floor(pia * calcSurvivorFactor(s.mo, fraMo, disabledWidow));
@@ -2527,16 +2538,16 @@
           const auxGrowth = isPostFra ? colaGrowth : 1;
           const loopAux = isPostFra
             ? (incSpouse ? Math.floor(spousePia * auxGrowth) : 0) + Math.floor(kidsAmt * auxGrowth) + divPostAmt
-            : Math.max(0, st.aux - (kidsActive ? 0 : st.kids));
+            : Math.max(0, st.aux - droppedKids);
           moPay = baseWorker + loopAux;
         } else {
           if (incSpouse && survStep && age > deathAge) {
             const survFloor = Math.floor(Math.max(st.worker, pia * 0.825, spousePia));
             moPay = (age >= st.ageYr ? survFloor : spousePia) + kidsAmt;
           } else if (age >= st.ageYr) {
-            moPay = st.hh - (kidsActive ? 0 : st.kids);
+            moPay = st.hh - droppedKids;
           } else {
-            moPay = (incSpouse ? spousePia : 0) + (kidsActive ? st.kids : 0);
+            moPay = (incSpouse ? spousePia : 0) + kidsAmt;
           }
         }
         ann[s.key] = moPay * 12 * mult;
@@ -2619,7 +2630,7 @@
   $("proj-reset-preset").addEventListener("click", () => applyProjPreset(projLastPreset));
   $("proj-pull-pia").addEventListener("click", () => { $("proj-pia").value = lastCalculatedPIA; renderProjectionsTab(); });
   ["proj-cola", "proj-wage", "proj-disc"].forEach(id => $(id).addEventListener("input", () => { projMode = "custom"; renderProjectionsTab(); }));
-  ["proj-scenario", "proj-pia", "proj-birth-year", "proj-life-exp", "proj-spouse-pia", "proj-include-spouse", "proj-survivor", "proj-death-age", "proj-children", "proj-child-years", "proj-divorced", "proj-disabled-widow", "proj-actual-benefit"].forEach(id => {
+  ["proj-scenario", "proj-pia", "proj-birth-year", "proj-life-exp", "proj-spouse-pia", "proj-include-spouse", "proj-survivor", "proj-death-age", "proj-children", "proj-dac", "proj-child-years", "proj-divorced", "proj-disabled-widow", "proj-actual-benefit"].forEach(id => {
     $(id).addEventListener("input", renderProjectionsTab);
     $(id).addEventListener("change", renderProjectionsTab);
   });
@@ -2700,7 +2711,7 @@
   const STORAGE_KEY = "ss_calc_saved_inputs_v1";
   $("proj-save-local").addEventListener("click", () => {
     try {
-      const ids = ["birthYear","eligYear","colaMode","indexingYear","manualAime","auxSpouses","auxChildren","divorcedSpouses","spouseOwnBenefit","spouseFactor","proj-scenario","proj-pia","proj-birth-year","proj-life-exp","proj-cola","proj-disc","proj-wage","proj-death-age","proj-spouse-pia","proj-children","proj-child-years","proj-divorced","proj-actual-benefit"];
+      const ids = ["birthYear","eligYear","colaMode","indexingYear","manualAime","auxSpouses","auxChildren","divorcedSpouses","spouseOwnBenefit","spouseFactor","proj-scenario","proj-pia","proj-birth-year","proj-life-exp","proj-cola","proj-disc","proj-wage","proj-death-age","proj-spouse-pia","proj-children","proj-dac","proj-child-years","proj-divorced","proj-actual-benefit"];
       const payload = { values: {}, checks: {} };
       ids.forEach(id => { if ($(id)) payload.values[id] = $(id).value; });
       ["proj-include-spouse","proj-survivor","proj-disabled-widow"].forEach(id => { if ($(id)) payload.checks[id] = $(id).checked; });
@@ -2720,6 +2731,7 @@
     $("proj-death-age").value = "84";
     $("proj-spouse-pia").value = "0";
     $("proj-children").value = "0";
+    if ($("proj-dac")) $("proj-dac").value = "0";
     $("proj-child-years").value = "6";
     $("proj-divorced").value = "0";
     $("proj-actual-benefit").value = "";
@@ -2816,7 +2828,7 @@
       const combCap = ace > 0 ? Math.max(famCap, ace * 0.80) : famCap;
       const incSpouseW = $("proj-include-spouse") ? $("proj-include-spouse").checked : true;
       const spousePiaW = Math.max(0, parseFloat($("proj-spouse-pia") && $("proj-spouse-pia").value) || 0);
-      const kidsW = Math.max(0, parseInt($("proj-children") && $("proj-children").value, 10) || 0);
+      const kidsW = Math.max(0, parseInt($("proj-children") && $("proj-children").value, 10) || 0) + Math.max(0, parseInt($("proj-dac") && $("proj-dac").value, 10) || 0);
       const rawSpouseAuxW = incSpouseW ? Math.max(0, pia * 0.5 - spousePiaW) : 0;
       const rawKidsAuxW = kidsW * pia * 0.5;
       const preOffsetTotalW = pia + rawSpouseAuxW + rawKidsAuxW;
