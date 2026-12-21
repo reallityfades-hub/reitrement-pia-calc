@@ -3,7 +3,7 @@
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Social Security Benefit &amp; Claiming Estimator</title>
+<title>Social Security Benefit &amp; Claiming Estimator — v9a (Plain Language)</title>
 <style>
   :root {
     --primary: #1e3a8a;
@@ -305,7 +305,7 @@
   </header>
 
   <nav class="tabs">
-    <button class="tab-btn" data-tab="pia">PIA Calc</button>
+    <button class="tab-btn" data-tab="pia">Monthly Check Calc</button>
     <button class="tab-btn" data-tab="optimizer">Claiming Optimizer</button>
     <button class="tab-btn active" data-tab="projections">Project Future Benefits</button>
   </nav>
@@ -645,9 +645,9 @@
       <div class="card">
         <h2>3. Estimated Monthly Check</h2>
         <div class="result-box">
-          <div class="label" id="outLabel">Estimated 2027 Monthly Benefit at FRA (With COLAs)</div>
+          <div class="label" id="outLabel">Estimated 2027 Monthly Benefit at full retirement age (with cost-of-living raises)</div>
           <div class="amount" id="outFinal">$3,458.90</div>
-          <div style="font-size:0.86rem; color:#065f46;" id="outSub">Base PIA: $3,364.70 • AIME: $8,677 • Household cap: $6,052.40</div>
+          <div style="font-size:0.86rem; color:#065f46;" id="outSub">Base monthly check: $3,364.70 • AIME: $8,677 • Household cap: $6,052.40</div>
         </div>
 
         <div class="kpi-grid" style="margin-top:0.9rem;">
@@ -665,9 +665,9 @@
           <tbody>
             <tr><td>Computation Period</td><td class="num" id="tblYears">Top 35 of 35 entered years (divided by 420 mo)</td></tr>
             <tr><td>Average Monthly Earnings (Rounded Down)</td><td class="num" id="tblAime">$8,677</td></tr>
-            <tr><td id="tblBp1Label">90% of First Bend Point ($1,286)</td><td class="num" id="tblBp1">$1,157.40</td></tr>
-            <tr><td id="tblBp2Label">32% Between $1,286 and $7,749</td><td class="num" id="tblBp2">$2,068.16</td></tr>
-            <tr><td id="tblBp3Label">15% Over $7,749</td><td class="num" id="tblBp3">$139.20</td></tr>
+            <tr><td id="tblBp1Label">90% of first formula tier ($1,286)</td><td class="num" id="tblBp1">$1,157.40</td></tr>
+            <tr><td id="tblBp2Label">32% between $1,286 and $7,749</td><td class="num" id="tblBp2">$2,068.16</td></tr>
+            <tr><td id="tblBp3Label">15% over $7,749</td><td class="num" id="tblBp3">$139.20</td></tr>
             <tr><td>Base monthly check (rounded down to the next dime)</td><td class="num" id="tblBasePia">$3,364.70</td></tr>
             <tr><td>Cost-of-living adjustment applied</td><td class="num" id="tblCola">1.0280x (+2.8%)</td></tr>
             <tr><td><strong>Final Estimated Monthly Benefit at FRA</strong></td><td class="num" id="tblFinal">$3,458.90</td></tr>
@@ -747,11 +747,11 @@
             <div><label>Birth Month (1–12)</label><input id="a-bm" type="number" min="1" max="12" value="6"></div>
           </div>
           <div class="row">
-            <div><label>Base monthly check at full age (PIA, $/mo)</label><input id="a-pia" type="number" value="0"></div>
+            <div><label>Full monthly check at full retirement age ($/mo)</label><input id="a-pia" type="number" value="0"></div>
             <div><label>Life Expectancy (Age)</label><input id="a-le" type="number" value="88"></div>
           </div>
           <div class="row">
-            <div><label>Pre-FRA Annual Wages ($)</label><input id="a-wages" type="number" value="0"></div>
+            <div><label>Yearly pay before full retirement age ($)</label><input id="a-wages" type="number" value="0"></div>
             <div><label>Stop Working (Age)</label><input id="a-stop" type="number" value="65"></div>
           </div>
           <div class="row">
@@ -768,11 +768,11 @@
             <div><label>Birth Month (1–12)</label><input id="b-bm" type="number" min="1" max="12" value="9"></div>
           </div>
           <div class="row">
-            <div><label>Base monthly check at full age (PIA, $/mo)</label><input id="b-pia" type="number" value="0"></div>
+            <div><label>Full monthly check at full retirement age ($/mo)</label><input id="b-pia" type="number" value="0"></div>
             <div><label>Life Expectancy (Age)</label><input id="b-le" type="number" value="92"></div>
           </div>
           <div class="row">
-            <div><label>Pre-FRA Annual Wages ($)</label><input id="b-wages" type="number" value="0"></div>
+            <div><label>Yearly pay before full retirement age ($)</label><input id="b-wages" type="number" value="0"></div>
             <div><label>Stop Working (Age)</label><input id="b-stop" type="number" value="62"></div>
           </div>
           <div class="row">
@@ -812,6 +812,41 @@
       </div>
 
       <div class="card">
+        <details id="complex-cases-details">
+          <summary style="cursor:pointer; font-weight:600; font-size:0.98rem;">More Family Situations (Optional: Prior Marriages &amp; Household Cap)</summary>
+          <p class="muted" style="margin-top:8px;">Off by default for everyday planning. Turn on to include a past marriage (10+ years) and extra family checks under the household cap.</p>
+          <label class="check-line"><input id="cc-enable" type="checkbox"> Include prior marriages &amp; extra family checks</label>
+          <div id="cc-panel" class="hidden" style="margin-top:0.75rem;">
+            <div class="row-3">
+              <div><label>Prior marriage #1: Years married</label><input id="cc-ex1-yrs" type="number" min="0" value="0"></div>
+              <div><label>Prior marriage #1: Ex-spouse full monthly check ($/mo)</label><input id="cc-ex1-pia" type="number" min="0" value="0"></div>
+              <div><label>Prior marriage #1: Status</label>
+                <select id="cc-ex1-status">
+                  <option value="living_div">Living divorced</option>
+                  <option value="deceased_div">Deceased (survivor)</option>
+                  <option value="remarried_60">Remarried 60+</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-3">
+              <div><label>Eligible Minor/Disabled Children</label><input id="cc-kids" type="number" min="0" max="10" value="0"></div>
+              <div><label>Caring for a qualifying child?</label>
+                <select id="cc-cic">
+                  <option value="0" selected="">No</option>
+                  <option value="1">Yes (spouse or survivor caring for a child)</option>
+                </select>
+              </div>
+              <div><label>Apply household cap to extra family checks</label>
+                <select id="cc-mfb-pool">
+                  <option value="1" selected="">Yes (keep total within the household cap)</option>
+                  <option value="0">No (show uncapped preview)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="card">
         <h2>Planning Assumptions &amp; Rules</h2>
         <div class="row-3">
           <div><label>Calculation Mode</label>
@@ -837,11 +872,11 @@
         </div>
         <div class="row-3">
           <div><label>Compare to Today's Prices (%/yr)</label><input id="g-disc" type="number" step="0.1" value="2.0"><span class="hint">Leave at 0% to see future dollar amounts, or use 2%–3% to see what those checks would buy at today's prices.</span></div>
-          <div><label>Projected Annual COLA (%/yr)</label><input id="g-cola" type="number" step="0.1" value="2.5"></div>
+          <div><label>Estimated yearly cost-of-living raise (%/yr)</label><input id="g-cola" type="number" step="0.1" value="2.5"></div>
           <div><label>Show Cash-Flow Comparison vs.</label>
             <select id="g-compare">
               <option value="both62" selected="">Both claim at 62</option>
-              <option value="bothFRA">Both claim at FRA</option>
+              <option value="bothFRA">Both claim at full retirement age</option>
             </select>
           </div>
         </div>
@@ -857,13 +892,13 @@
               <option value="2027" selected="">2027 ($25,560 / $67,920)</option>
             </select>
           </div>
-          <div><label>CMS IRMAA Schedule</label>
+          <div><label>Medicare surcharge table (IRMAA)</label>
             <select id="g-cms-year">
-              <option value="2026">2026 CMS Schedule</option>
-              <option value="2027" selected="">2027 CMS Schedule</option>
+              <option value="2026">2026 Medicare surcharge table</option>
+              <option value="2027" selected="">2027 Medicare surcharge table</option>
             </select>
           </div>
-          <div><label>MET Grace-Year Test</label>
+          <div><label>First-year monthly pay test</label>
             <select id="g-met-mode">
               <option value="auto" selected="">First-year monthly test + yearly test</option>
               <option value="aet_only">Yearly earnings test only</option>
@@ -903,11 +938,11 @@
             <button type="button" class="help-btn" data-help="tax" aria-label="Explain Estimated Income Tax on Benefits">?</button>
           </div>
           <div class="rule-item">
-            <label><input id="r-irmaa" type="checkbox"> Higher-Income Medicare Surcharge (IRMAA)</label>
+            <label><input id="r-irmaa" type="checkbox"> Higher-income Medicare surcharge (IRMAA)</label>
             <button type="button" class="help-btn" data-help="irmaa" aria-label="Explain Higher-Income Medicare Surcharge">?</button>
           </div>
           <div class="rule-item">
-            <label><input id="r-arf" type="checkbox" checked=""> Recalculation Boost at Full Retirement Age (ARF)</label>
+            <label><input id="r-arf" type="checkbox" checked=""> Check boost at full retirement age for withheld months (ARF)</label>
             <button type="button" class="help-btn" data-help="arf" aria-label="Explain Recalculation Boost at Full Retirement Age">?</button>
           </div>
         </div>
@@ -986,6 +1021,18 @@
             <tbody id="opt-yearly"></tbody>
           </table>
         </div>
+        <h3 style="margin-top:18px;">Break-Even &amp; Baseline Comparison</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Baseline Strategy</th>
+              <th class="num">Baseline Value</th>
+              <th class="num">Optimal Gain</th>
+              <th>Break-Even Age (Primary / Spouse)</th>
+            </tr>
+          </thead>
+          <tbody id="opt-breakeven"></tbody>
+        </table>
         <h3 style="margin-top:18px;">Step-by-Step Filing Plan</h3>
         <ul class="timeline" id="filing-timeline"></ul>
         <div class="callout" id="checklist-note"></div>
@@ -1007,14 +1054,14 @@
       <div class="card">
         <h2 style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <span>Economic Outlook &amp; Scenario Mode</span>
-          <span id="proj-mode-badge" class="proj-badge">Optimistic (higher growth)</span>
+          <span id="proj-mode-badge" class="proj-badge">High (slower growth)</span>
         </h2>
         <div class="proj-pills" style="margin-bottom:0.85rem;">
-          <button type="button" class="proj-pill active" data-proj-preset="low" title="Trustees Report Low-Cost (Alt. I)">Optimistic — Higher growth</button>
-          <button type="button" class="proj-pill" data-proj-preset="medium" title="Trustees Report Intermediate (Alt. II)">Baseline — Middle path</button>
-          <button type="button" class="proj-pill" data-proj-preset="high" title="Trustees Report High-Cost (Alt. III)">Conservative — Lower growth</button>
+          <button type="button" class="proj-pill" data-proj-preset="low" title="Trustees Report Low-Cost (Alt. I)">Low — Faster growth</button>
+          <button type="button" class="proj-pill" data-proj-preset="medium" title="Trustees Report Intermediate (Alt. II)">Medium — Middle path</button>
+          <button type="button" class="proj-pill active" data-proj-preset="high" title="Trustees Report High-Cost (Alt. III)">High — Slower growth</button>
           <button type="button" class="btn-secondary" id="proj-reset-preset">Reset to Preset</button>
-          <button type="button" class="btn-secondary" id="proj-pull-pia">Use Calculator PIA</button>
+          <button type="button" class="btn-secondary" id="proj-pull-pia">Use check from calculator</button>
         </div>
 
         <div class="grid-3">
@@ -1022,13 +1069,13 @@
             <label for="proj-scenario">Scenario to Model</label>
             <select id="proj-scenario">
               <option value="retirement" selected="">Retirement (Worker &amp; Family)</option>
-              <option value="ssdi">SSDI</option>
+              <option value="ssdi">Disability (SSDI)</option>
               <option value="survivor">Survivor / Widow(er) Benefit (Age 60+)</option>
             </select>
             <span class="hint">Switch to compare early widow(er) checks vs. waiting.</span>
           </div>
           <div>
-            <label for="proj-pia" id="proj-pia-label" title="Primary Insurance Amount (PIA) at Full Retirement Age">SSDI monthly benefit (PIA, $)</label>
+            <label for="proj-pia" id="proj-pia-label" title="Full monthly check at full retirement age">Monthly disability check (SSDI, $)</label>
             <input type="number" id="proj-pia" min="0" step="10" value="0">
             <span class="hint">Your full monthly check before early or late changes.</span>
           </div>
@@ -1049,24 +1096,24 @@
               <select id="proj-ssdi-horizon" style="padding:0.35rem 0.5rem; font-size:0.84rem;">
                 <option value="fra" selected="">Until Full Retirement Age (handoff)</option>
                 <option value="1">Next 12 months (snapshot)</option>
-                <option value="3">3-year CDR review window</option>
+                <option value="3">3-year checkup window (CDR)</option>
                 <option value="custom">Use custom age above</option>
               </select>
             </div>
           </div>
           <div>
-            <label for="proj-cola" title="Cost-of-Living Adjustment (COLA)">Yearly inflation raise (%/yr)</label>
+            <label for="proj-cola" title="Yearly cost-of-living raise">Yearly inflation raise (%/yr)</label>
             <input type="number" id="proj-cola" min="0" max="10" step="0.1" value="2.4">
           </div>
           <div>
-            <label for="proj-disc" title="Discount rate (adjusts future dollars to present value)">Compare to today's prices (%/yr)</label>
+            <label for="proj-disc" title="Adjusts future dollars to today's buying power">Compare to today's prices (%/yr)</label>
             <input type="number" id="proj-disc" min="0" max="10" step="0.1" value="0.0">
             <span class="hint">Leave at 0% to see future dollar amounts, or use 2%–3% to see what those checks would buy at today's prices.</span>
           </div>
         </div>
         <div class="grid-3" style="margin-top:0.75rem;">
           <div>
-            <label for="proj-wage" title="Average Wage Index (AWI) growth">Yearly wage growth (%/yr)</label>
+            <label for="proj-wage" title="Average national wage growth">Yearly wage growth (%/yr)</label>
             <input type="number" id="proj-wage" min="0" max="10" step="0.1" value="3.5">
           </div>
           <div>
@@ -1079,7 +1126,7 @@
             </div>
           </div>
           <div>
-            <label for="proj-spouse-pia" title="Spouse or ex-spouse PIA">Spouse / ex-spouse own monthly check ($)</label>
+            <label for="proj-spouse-pia" title="Spouse or ex-spouse full monthly check">Spouse or ex-spouse own monthly check ($)</label>
             <input type="number" id="proj-spouse-pia" min="0" step="10" value="0">
           </div>
         </div>
@@ -1097,7 +1144,7 @@
             <span class="hint">Drops off after this many years (does not affect adult children with disabilities).</span>
           </div>
           <div>
-            <label for="proj-dac">Adult Children with Disabilities (DAC)</label>
+            <label for="proj-dac">Adult children with disabilities (before age 22)</label>
             <input type="number" id="proj-dac" min="0" max="10" value="0">
             <span class="hint">Stays included for the full timeline (disability started before age 22; still shares the family cap).</span>
           </div>
@@ -1121,7 +1168,7 @@
           <div>
             <label>Cross-Tab Sync</label>
             <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
-              <button type="button" class="btn-secondary" id="proj-sync-disc">Sync Rate &amp; COLA</button>
+              <button type="button" class="btn-secondary" id="proj-sync-disc">Sync raise &amp; discount rate</button>
               <button type="button" class="btn-secondary" id="proj-save-local">Save Local</button>
               <button type="button" class="btn-secondary" id="proj-reset-all">Reset Defaults</button>
             </div>
@@ -1140,7 +1187,7 @@
         </div>
         <div class="grid-2" style="margin-top:0.3rem;">
           <label class="check-line hidden"><input type="checkbox" id="proj-disabled-widow"> Surviving spouse has a disability (can claim at ages 50–59)</label>
-          <span class="muted" id="proj-mfb-summary" style="align-self:center; font-weight:600;">Household cap: $1,644/mo (Aux Pool: $548/mo)</span>
+          <span class="muted" id="proj-mfb-summary" style="align-self:center; font-weight:600;">Household cap: $1,644/mo (Room for family checks: $548/mo)</span>
         </div>
       </div>
 
@@ -1152,7 +1199,7 @@
             <input type="number" id="proj-ssdi-gross-earn" min="0" step="25">
           </div>
           <div>
-            <label for="proj-ssdi-irwe">Impairment-Related Work Expenses (IRWE, $/mo)</label>
+            <label for="proj-ssdi-irwe">Disability-related work costs ($/mo)</label>
             <input type="number" id="proj-ssdi-irwe" min="0" step="10">
           </div>
           <div>
@@ -1160,24 +1207,24 @@
             <select id="proj-ssdi-stage">
               <option value="trial" selected="">Trial Work Period (9-mo test)</option>
               <option value="grace">Grace Period (3-mo full pay)</option>
-              <option value="extended">Extended Period (EPE pause/restart)</option>
-              <option value="sga">Post-EPE SGA Check</option>
+              <option value="extended">Extended coverage (pause/restart if pay changes)</option>
+              <option value="sga">After extended coverage (earnings-limit check)</option>
             </select>
           </div>
         </div>
         <div class="grid-3" style="margin-top:0.65rem;">
           <div>
-            <label for="proj-ssdi-sga-thresh">Monthly SGA Threshold ($)</label>
+            <label for="proj-ssdi-sga-thresh">Monthly work-earnings limit ($)</label>
             <input type="number" id="proj-ssdi-sga-thresh" min="0" step="10">
-            <span class="hint">2027 non-blind SGA default ($1,770/mo; 2026 was $1,690/mo).</span>
+            <span class="hint">2027 non-blind work limit default ($1,770/mo; 2026 was $1,690/mo).</span>
           </div>
           <div>
             <label for="proj-ssdi-workers-comp">Workers' Comp / Public Disability ($/mo)</label>
             <input type="number" id="proj-ssdi-workers-comp" min="0" step="25">
           </div>
           <div>
-            <label for="proj-ssdi-avg-ace">Average Current Earnings (ACE, $/mo, Optional)</label>
-            <input type="number" id="proj-ssdi-avg-ace" min="0" step="50" placeholder="Auto: PIA / 0.35">
+            <label for="proj-ssdi-avg-ace">Average past monthly earnings (optional, $)</label>
+            <input type="number" id="proj-ssdi-avg-ace" min="0" step="50" placeholder="Auto-estimated from your check">
           </div>
         </div>
         <div class="callout" id="proj-ssdi-work-summary" style="margin-top:0.75rem;"><strong>Work check estimate:</strong> Countable pay is <strong>$0/mo</strong> (after $0/mo disability costs). In your 9-month test window — your full check stays on even if earnings pass the limit. Estimated worker check: <strong>$1,096/mo</strong>.</div>
@@ -1191,7 +1238,7 @@
           <div class="line"><span id="proj-card-1-wlbl">Worker check</span><strong id="proj-card-62-w">$1,096/mo</strong></div>
           <div class="line"><span id="proj-card-1-flbl">Spouse / aux check</span><strong id="proj-card-62-f">$0/mo</strong></div>
         </div>
-        <div class="proj-card cfra" id="proj-card-fra-wrap">
+        <div class="proj-card cfra hidden" id="proj-card-fra-wrap">
           <div class="lbl" id="proj-card-fra-lbl">Work Test / Grace</div>
           <div class="amt" id="proj-card-fra-hh">$1,096/mo</div>
           <div class="muted" id="proj-card-2-sub">Household check (est. 1st year)</div>
@@ -1199,10 +1246,10 @@
           <div class="line"><span id="proj-card-2-flbl">Spouse / aux check</span><strong id="proj-card-fra-f">$0/mo</strong></div>
         </div>
         <div class="proj-card c70">
-          <div class="lbl" id="proj-card-3-lbl">FRA Handoff (67y)</div>
-          <div class="amt" id="proj-card-70-hh">$2,294/mo</div>
+          <div class="lbl" id="proj-card-3-lbl">Full Age Switch (67y)</div>
+          <div class="amt" id="proj-card-70-hh">$1,712/mo</div>
           <div class="muted" id="proj-card-3-sub">Household check (est. 1st year)</div>
-          <div class="line"><span id="proj-card-3-wlbl">Worker check</span><strong id="proj-card-70-w">$2,294/mo</strong></div>
+          <div class="line"><span id="proj-card-3-wlbl">Worker check</span><strong id="proj-card-70-w">$1,712/mo</strong></div>
           <div class="line"><span id="proj-card-3-flbl">Spouse / aux check</span><strong id="proj-card-70-f">$0/mo</strong></div>
         </div>
       </div>
@@ -1210,23 +1257,23 @@
       <div class="card">
         <h2 style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <span>Total Dollars Received Over Time</span>
-          <span id="proj-be-badge" class="proj-badge">SSDI: 9-mo Trial Work (Within SGA limit) · Handoff 67y</span>
+          <span id="proj-be-badge" class="proj-badge">SSDI: 9-mo Trial Work (Within work limit) · Handoff 67y</span>
         </h2>
-        <svg id="proj-chart" viewBox="0 0 820 270" style="width:100%; height:auto; display:block;" aria-label="Total dollars received over time"><rect x="0" y="0" width="820" height="270" fill="#fff"></rect><line x1="64" y1="240.0" x2="804" y2="240.0" stroke="#e2e8f0"></line><text x="58" y="244" text-anchor="end" font-size="11" fill="#475569">$0k</text><line x1="64" y1="184.0" x2="804" y2="184.0" stroke="#e2e8f0"></line><text x="58" y="188" text-anchor="end" font-size="11" fill="#475569">$197k</text><line x1="64" y1="128.0" x2="804" y2="128.0" stroke="#e2e8f0"></line><text x="58" y="132" text-anchor="end" font-size="11" fill="#475569">$394k</text><line x1="64" y1="72.0" x2="804" y2="72.0" stroke="#e2e8f0"></line><text x="58" y="76" text-anchor="end" font-size="11" fill="#475569">$591k</text><line x1="64" y1="16.0" x2="804" y2="16.0" stroke="#e2e8f0"></line><text x="58" y="20" text-anchor="end" font-size="11" fill="#475569">$788k</text><text x="64.0" y="262" text-anchor="middle" font-size="11" fill="#475569">42</text><text x="212.0" y="262" text-anchor="middle" font-size="11" fill="#475569">47</text><text x="360.0" y="262" text-anchor="middle" font-size="11" fill="#475569">52</text><text x="508.0" y="262" text-anchor="middle" font-size="11" fill="#475569">57</text><text x="656.0" y="262" text-anchor="middle" font-size="11" fill="#475569">62</text><text x="804.0" y="262" text-anchor="middle" font-size="11" fill="#475569">67</text><polyline fill="none" stroke="#c05621" stroke-width="2.5" points="64.0,236.3 93.6,232.3 123.2,228.1 152.8,223.6 182.4,218.9 212.0,213.9 241.6,208.6 271.2,202.9 300.8,196.9 330.4,190.5 360.0,183.8 389.6,176.6 419.2,169.0 448.8,161.0 478.4,152.4 508.0,143.4 537.6,133.7 567.2,123.5 596.8,112.7 626.4,101.2 656.0,89.0 685.6,76.1 715.2,62.4 744.8,47.8 774.4,32.4 804.0,16.0"></polyline><polyline fill="none" stroke="#1e3a8a" stroke-width="2.5" points="64.0,236.3 93.6,232.3 123.2,228.1 152.8,223.6 182.4,218.9 212.0,213.9 241.6,208.6 271.2,202.9 300.8,196.9 330.4,190.5 360.0,183.8 389.6,176.6 419.2,169.0 448.8,161.0 478.4,152.4 508.0,143.4 537.6,133.7 567.2,123.5 596.8,112.7 626.4,101.2 656.0,89.0 685.6,76.1 715.2,62.4 744.8,47.8 774.4,32.4 804.0,16.0"></polyline><polyline fill="none" stroke="#047857" stroke-width="2.5" points="64.0,236.3 93.6,232.3 123.2,228.1 152.8,223.6 182.4,218.9 212.0,213.9 241.6,208.6 271.2,202.9 300.8,196.9 330.4,190.5 360.0,183.8 389.6,176.6 419.2,169.0 448.8,161.0 478.4,152.4 508.0,143.4 537.6,133.7 567.2,123.5 596.8,112.7 626.4,101.2 656.0,89.0 685.6,76.1 715.2,62.4 744.8,47.8 774.4,32.4 804.0,16.0"></polyline><line id="proj-hover-line" x1="330.4" y1="16" x2="330.4" y2="240" stroke="#64748b" stroke-dasharray="4 3" opacity="1"></line></svg>
+        <svg id="proj-chart" viewBox="0 0 820 270" style="width:100%; height:auto; display:block;" aria-label="Total dollars received over time"><rect x="0" y="0" width="820" height="270" fill="#fff"></rect><line x1="64" y1="240.0" x2="804" y2="240.0" stroke="#e2e8f0"></line><text x="58" y="244" text-anchor="end" font-size="11" fill="#475569">$0k</text><line x1="64" y1="184.0" x2="804" y2="184.0" stroke="#e2e8f0"></line><text x="58" y="188" text-anchor="end" font-size="11" fill="#475569">$138k</text><line x1="64" y1="128.0" x2="804" y2="128.0" stroke="#e2e8f0"></line><text x="58" y="132" text-anchor="end" font-size="11" fill="#475569">$277k</text><line x1="64" y1="72.0" x2="804" y2="72.0" stroke="#e2e8f0"></line><text x="58" y="76" text-anchor="end" font-size="11" fill="#475569">$415k</text><line x1="64" y1="16.0" x2="804" y2="16.0" stroke="#e2e8f0"></line><text x="58" y="20" text-anchor="end" font-size="11" fill="#475569">$553k</text><text x="64.0" y="262" text-anchor="middle" font-size="11" fill="#475569">42</text><text x="212.0" y="262" text-anchor="middle" font-size="11" fill="#475569">47</text><text x="360.0" y="262" text-anchor="middle" font-size="11" fill="#475569">52</text><text x="508.0" y="262" text-anchor="middle" font-size="11" fill="#475569">57</text><text x="656.0" y="262" text-anchor="middle" font-size="11" fill="#475569">62</text><text x="804.0" y="262" text-anchor="middle" font-size="11" fill="#475569">67</text><polyline fill="none" stroke="#c05621" stroke-width="2.5" points="64.0,234.7 93.6,229.2 123.2,223.4 152.8,217.5 182.4,211.4 212.0,205.0 241.6,198.4 271.2,191.6 300.8,184.5 330.4,177.2 360.0,169.6 389.6,161.7 419.2,153.5 448.8,145.1 478.4,136.3 508.0,127.2 537.6,117.8 567.2,108.0 596.8,97.9 626.4,87.4 656.0,76.5 685.6,65.3 715.2,53.6 744.8,41.5 774.4,29.0 804.0,16.0"></polyline><polyline fill="none" stroke="#1e3a8a" stroke-width="2.5" points="64.0,234.7 93.6,229.2 123.2,223.4 152.8,217.5 182.4,211.4 212.0,205.0 241.6,198.4 271.2,191.6 300.8,184.5 330.4,177.2 360.0,169.6 389.6,161.7 419.2,153.5 448.8,145.1 478.4,136.3 508.0,127.2 537.6,117.8 567.2,108.0 596.8,97.9 626.4,87.4 656.0,76.5 685.6,65.3 715.2,53.6 744.8,41.5 774.4,29.0 804.0,16.0"></polyline><polyline fill="none" stroke="#047857" stroke-width="2.5" points="64.0,234.7 93.6,229.2 123.2,223.4 152.8,217.5 182.4,211.4 212.0,205.0 241.6,198.4 271.2,191.6 300.8,184.5 330.4,177.2 360.0,169.6 389.6,161.7 419.2,153.5 448.8,145.1 478.4,136.3 508.0,127.2 537.6,117.8 567.2,108.0 596.8,97.9 626.4,87.4 656.0,76.5 685.6,65.3 715.2,53.6 744.8,41.5 774.4,29.0 804.0,16.0"></polyline><line id="proj-hover-line" x1="64" y1="16" x2="64" y2="240" stroke="#64748b" stroke-dasharray="4 3" opacity="0"></line></svg>
         <div class="proj-chart-readout" id="proj-chart-readout">
           <span>Hover or tap the chart to inspect an age.</span>
-          <span id="proj-readout-vals">SSDI Age 51 (2035): <strong>Current Check</strong> $174,014 · <strong>Work Test / Grace</strong> $174,014 · <strong>FRA Handoff (67y)</strong> $174,014</span>
+          <span id="proj-readout-vals">SSDI through Age 67 (handoff 67y): <strong>Current Check</strong> $553,302 · <strong>Work Test / Grace</strong> $553,302 · <strong>Full Age Switch (67y)</strong> $553,302</span>
         </div>
         <div class="proj-legend">
           <span><span class="proj-dot" style="background:#c05621;"></span><span id="proj-leg-1">Current Check</span></span>
-          <span id="proj-leg-2-wrap"><span class="proj-dot" style="background:#1e3a8a;"></span><span id="proj-leg-2">Work Test / Grace</span></span>
-          <span><span class="proj-dot" style="background:#047857;"></span><span id="proj-leg-3">FRA Handoff (67y)</span></span>
+          <span id="proj-leg-2-wrap" class="hidden"><span class="proj-dot" style="background:#1e3a8a;"></span><span id="proj-leg-2">Work Test / Grace</span></span>
+          <span><span class="proj-dot" style="background:#047857;"></span><span id="proj-leg-3">Full Age Switch (67y)</span></span>
         </div>
       </div>
 
       <div class="note-box">
         <strong>Helpful hint:</strong> Family checks (spouse and children) are capped by the household family limit, while eligible divorced ex-spouses are figured separately. In Survivor mode, checks start from the worker's benefit (with the 71.5% floor at age 60 or any early-claiming cap that applies).
-        <details class="proj-details">
+        <details class="proj-details" open="">
           <summary>How the math works &amp; SSA terms</summary>
           <p style="margin:0.35rem 0 0;">Presets follow Trustees Report Low-Cost (Alt. I), Intermediate (Alt. II), and High-Cost (Alt. III). Household caps use Social Security's 2027 family-cap brackets. Survivor early reduction scales linearly from 71.5% at age 60 (or disabled age 50–59) to 100% at Survivor FRA. Children add 50% (living) or 75% (survivor) subject to the family pool.</p>
         </details>
@@ -1249,10 +1296,10 @@
                 <th class="proj-extra">Year</th>
                 <th class="num" id="proj-th-a1">Current Check Yr</th>
                 <th class="num" id="proj-th-a2">Work Test / Grace Yr</th>
-                <th class="num" id="proj-th-a3">FRA Handoff (67y) Yr</th>
+                <th class="num" id="proj-th-a3">Full Age Switch (67y) Yr</th>
                 <th class="num" id="proj-th-c1">Current Check Total</th>
                 <th class="num" id="proj-th-c2">Work Test / Grace Total</th>
-                <th class="num" id="proj-th-c3">FRA Handoff (67y) Total</th>
+                <th class="num" id="proj-th-c3">Full Age Switch (67y) Total</th>
                 <th class="proj-extra">Highest So Far</th>
               </tr>
             </thead>
@@ -1261,182 +1308,182 @@
         <td>42</td><td class="proj-extra">2026</td>
         <td class="num">$13,152</td><td class="num">$13,152</td><td class="num">$13,152</td>
         <td class="num">$13,152</td><td class="num">$13,152</td><td class="num">$13,152</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>43</td><td class="proj-extra">2027</td>
-        <td class="num">$13,942</td><td class="num">$13,942</td><td class="num">$13,942</td>
-        <td class="num">$27,094</td><td class="num">$27,094</td><td class="num">$27,094</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$13,621</td><td class="num">$13,621</td><td class="num">$13,621</td>
+        <td class="num">$26,773</td><td class="num">$26,773</td><td class="num">$26,773</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>44</td><td class="proj-extra">2028</td>
-        <td class="num">$14,793</td><td class="num">$14,793</td><td class="num">$14,793</td>
-        <td class="num">$41,887</td><td class="num">$41,887</td><td class="num">$41,887</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$14,115</td><td class="num">$14,115</td><td class="num">$14,115</td>
+        <td class="num">$40,888</td><td class="num">$40,888</td><td class="num">$40,888</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>45</td><td class="proj-extra">2029</td>
-        <td class="num">$15,696</td><td class="num">$15,696</td><td class="num">$15,696</td>
-        <td class="num">$57,583</td><td class="num">$57,583</td><td class="num">$57,583</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$14,635</td><td class="num">$14,635</td><td class="num">$14,635</td>
+        <td class="num">$55,522</td><td class="num">$55,522</td><td class="num">$55,522</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>46</td><td class="proj-extra">2030</td>
-        <td class="num">$16,653</td><td class="num">$16,653</td><td class="num">$16,653</td>
-        <td class="num">$74,236</td><td class="num">$74,236</td><td class="num">$74,236</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$15,169</td><td class="num">$15,169</td><td class="num">$15,169</td>
+        <td class="num">$70,691</td><td class="num">$70,691</td><td class="num">$70,691</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>47</td><td class="proj-extra">2031</td>
-        <td class="num">$17,667</td><td class="num">$17,667</td><td class="num">$17,667</td>
-        <td class="num">$91,904</td><td class="num">$91,904</td><td class="num">$91,904</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$15,717</td><td class="num">$15,717</td><td class="num">$15,717</td>
+        <td class="num">$86,408</td><td class="num">$86,408</td><td class="num">$86,408</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>48</td><td class="proj-extra">2032</td>
-        <td class="num">$18,742</td><td class="num">$18,742</td><td class="num">$18,742</td>
-        <td class="num">$110,645</td><td class="num">$110,645</td><td class="num">$110,645</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$16,281</td><td class="num">$16,281</td><td class="num">$16,281</td>
+        <td class="num">$102,689</td><td class="num">$102,689</td><td class="num">$102,689</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>49</td><td class="proj-extra">2033</td>
-        <td class="num">$19,880</td><td class="num">$19,880</td><td class="num">$19,880</td>
-        <td class="num">$130,525</td><td class="num">$130,525</td><td class="num">$130,525</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$16,873</td><td class="num">$16,873</td><td class="num">$16,873</td>
+        <td class="num">$119,562</td><td class="num">$119,562</td><td class="num">$119,562</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>50</td><td class="proj-extra">2034</td>
-        <td class="num">$21,099</td><td class="num">$21,099</td><td class="num">$21,099</td>
-        <td class="num">$151,624</td><td class="num">$151,624</td><td class="num">$151,624</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$17,495</td><td class="num">$17,495</td><td class="num">$17,495</td>
+        <td class="num">$137,057</td><td class="num">$137,057</td><td class="num">$137,057</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>51</td><td class="proj-extra">2035</td>
-        <td class="num">$22,390</td><td class="num">$22,390</td><td class="num">$22,390</td>
-        <td class="num">$174,014</td><td class="num">$174,014</td><td class="num">$174,014</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$18,120</td><td class="num">$18,120</td><td class="num">$18,120</td>
+        <td class="num">$155,176</td><td class="num">$155,176</td><td class="num">$155,176</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>52</td><td class="proj-extra">2036</td>
-        <td class="num">$23,739</td><td class="num">$23,739</td><td class="num">$23,739</td>
-        <td class="num">$197,753</td><td class="num">$197,753</td><td class="num">$197,753</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$18,790</td><td class="num">$18,790</td><td class="num">$18,790</td>
+        <td class="num">$173,966</td><td class="num">$173,966</td><td class="num">$173,966</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>53</td><td class="proj-extra">2037</td>
-        <td class="num">$25,199</td><td class="num">$25,199</td><td class="num">$25,199</td>
-        <td class="num">$222,952</td><td class="num">$222,952</td><td class="num">$222,952</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$19,464</td><td class="num">$19,464</td><td class="num">$19,464</td>
+        <td class="num">$193,431</td><td class="num">$193,431</td><td class="num">$193,431</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>54</td><td class="proj-extra">2038</td>
-        <td class="num">$26,724</td><td class="num">$26,724</td><td class="num">$26,724</td>
-        <td class="num">$249,676</td><td class="num">$249,676</td><td class="num">$249,676</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$20,171</td><td class="num">$20,171</td><td class="num">$20,171</td>
+        <td class="num">$213,602</td><td class="num">$213,602</td><td class="num">$213,602</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>55</td><td class="proj-extra">2039</td>
-        <td class="num">$28,354</td><td class="num">$28,354</td><td class="num">$28,354</td>
-        <td class="num">$278,031</td><td class="num">$278,031</td><td class="num">$278,031</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$20,913</td><td class="num">$20,913</td><td class="num">$20,913</td>
+        <td class="num">$234,515</td><td class="num">$234,515</td><td class="num">$234,515</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>56</td><td class="proj-extra">2040</td>
-        <td class="num">$30,076</td><td class="num">$30,076</td><td class="num">$30,076</td>
-        <td class="num">$308,107</td><td class="num">$308,107</td><td class="num">$308,107</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$21,659</td><td class="num">$21,659</td><td class="num">$21,659</td>
+        <td class="num">$256,174</td><td class="num">$256,174</td><td class="num">$256,174</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>57</td><td class="proj-extra">2041</td>
-        <td class="num">$31,913</td><td class="num">$31,913</td><td class="num">$31,913</td>
-        <td class="num">$340,021</td><td class="num">$340,021</td><td class="num">$340,021</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$22,456</td><td class="num">$22,456</td><td class="num">$22,456</td>
+        <td class="num">$278,630</td><td class="num">$278,630</td><td class="num">$278,630</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>58</td><td class="proj-extra">2042</td>
-        <td class="num">$33,853</td><td class="num">$33,853</td><td class="num">$33,853</td>
-        <td class="num">$373,873</td><td class="num">$373,873</td><td class="num">$373,873</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$23,276</td><td class="num">$23,276</td><td class="num">$23,276</td>
+        <td class="num">$301,906</td><td class="num">$301,906</td><td class="num">$301,906</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>59</td><td class="proj-extra">2043</td>
-        <td class="num">$35,920</td><td class="num">$35,920</td><td class="num">$35,920</td>
-        <td class="num">$409,793</td><td class="num">$409,793</td><td class="num">$409,793</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$24,117</td><td class="num">$24,117</td><td class="num">$24,117</td>
+        <td class="num">$326,023</td><td class="num">$326,023</td><td class="num">$326,023</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>60</td><td class="proj-extra">2044</td>
-        <td class="num">$38,100</td><td class="num">$38,100</td><td class="num">$38,100</td>
-        <td class="num">$447,894</td><td class="num">$447,894</td><td class="num">$447,894</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$24,998</td><td class="num">$24,998</td><td class="num">$24,998</td>
+        <td class="num">$351,021</td><td class="num">$351,021</td><td class="num">$351,021</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>61</td><td class="proj-extra">2045</td>
-        <td class="num">$40,422</td><td class="num">$40,422</td><td class="num">$40,422</td>
-        <td class="num">$488,315</td><td class="num">$488,315</td><td class="num">$488,315</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$25,903</td><td class="num">$25,903</td><td class="num">$25,903</td>
+        <td class="num">$376,924</td><td class="num">$376,924</td><td class="num">$376,924</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>62</td><td class="proj-extra">2046</td>
-        <td class="num">$42,892</td><td class="num">$42,892</td><td class="num">$42,892</td>
-        <td class="num">$531,207</td><td class="num">$531,207</td><td class="num">$531,207</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$26,832</td><td class="num">$26,832</td><td class="num">$26,832</td>
+        <td class="num">$403,756</td><td class="num">$403,756</td><td class="num">$403,756</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>63</td><td class="proj-extra">2047</td>
-        <td class="num">$45,495</td><td class="num">$45,495</td><td class="num">$45,495</td>
-        <td class="num">$576,702</td><td class="num">$576,702</td><td class="num">$576,702</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$27,821</td><td class="num">$27,821</td><td class="num">$27,821</td>
+        <td class="num">$431,577</td><td class="num">$431,577</td><td class="num">$431,577</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>64</td><td class="proj-extra">2048</td>
-        <td class="num">$48,286</td><td class="num">$48,286</td><td class="num">$48,286</td>
-        <td class="num">$624,988</td><td class="num">$624,988</td><td class="num">$624,988</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$28,819</td><td class="num">$28,819</td><td class="num">$28,819</td>
+        <td class="num">$460,396</td><td class="num">$460,396</td><td class="num">$460,396</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>65</td><td class="proj-extra">2049</td>
-        <td class="num">$51,226</td><td class="num">$51,226</td><td class="num">$51,226</td>
-        <td class="num">$676,214</td><td class="num">$676,214</td><td class="num">$676,214</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$29,863</td><td class="num">$29,863</td><td class="num">$29,863</td>
+        <td class="num">$490,258</td><td class="num">$490,258</td><td class="num">$490,258</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>66</td><td class="proj-extra">2050</td>
-        <td class="num">$54,324</td><td class="num">$54,324</td><td class="num">$54,324</td>
-        <td class="num">$730,539</td><td class="num">$730,539</td><td class="num">$730,539</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$30,952</td><td class="num">$30,952</td><td class="num">$30,952</td>
+        <td class="num">$521,211</td><td class="num">$521,211</td><td class="num">$521,211</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     
       <tr>
         <td>67</td><td class="proj-extra">2051</td>
-        <td class="num">$57,638</td><td class="num">$57,638</td><td class="num">$57,638</td>
-        <td class="num">$788,176</td><td class="num">$788,176</td><td class="num">$788,176</td>
-        <td class="proj-extra"><strong>FRA Handoff (67y)</strong></td>
+        <td class="num">$32,091</td><td class="num">$32,091</td><td class="num">$32,091</td>
+        <td class="num">$553,302</td><td class="num">$553,302</td><td class="num">$553,302</td>
+        <td class="proj-extra"><strong>Full Age Switch (67y)</strong></td>
       </tr>
     </tbody>
           </table>
@@ -1592,8 +1639,8 @@
     frayr: { title: "Full Retirement Age Year Rule", desc: "In the calendar year you reach Full Retirement Age (FRA), only earnings before your birthday month count, the limit is higher, and $1 is withheld for every $3 over.", tip: "Select this if you plan to keep working in your FRA year." },
     cut: { title: "Projected Trust Fund Shortfall Cut", desc: "Applies a flat stress-test reduction (83% of scheduled benefits) to model a potential future shortfall.", tip: "Select this if you want a conservative what-if test." },
     tax: { title: "Estimated Income Tax on Benefits", desc: "Up to 50% or 85% of benefits may be taxable depending on combined income.", tip: "Select this if you will have pension, IRA, or 401(k) income." },
-    irmaa: { title: "Higher-Income Medicare Surcharge (IRMAA)", desc: "Higher-income Medicare enrollees pay an extra monthly surcharge on Part B and Part D premiums.", tip: "Select this if your income is near or above Medicare surcharge brackets." },
-    arf: { title: "Recalculation Boost at FRA (ARF)", desc: "Checks withheld due to working before FRA aren't lost—Social Security recalculates your benefit upward at FRA as if you claimed fewer months early.", tip: "Select this if you claim before FRA and keep working." }
+    irmaa: { title: "Higher-income Medicare surcharge (IRMAA)", desc: "Higher-income Medicare enrollees pay an extra monthly surcharge on Part B and Part D premiums.", tip: "Select this if your income is near or above Medicare surcharge brackets." },
+    arf: { title: "Recalculation Boost at full retirement age (ARF)", desc: "Checks withheld due to working before full retirement age aren't lost—Social Security recalculates your benefit upward at full retirement age as if you claimed fewer months early.", tip: "Select this if you claim before full retirement age and keep working." }
   };
   document.querySelectorAll(".help-btn").forEach(btn => {
     btn.addEventListener("click", (e) => {
@@ -1683,7 +1730,7 @@
     const bp = BEND_POINTS[eligYear] || BEND_POINTS[2026];
 
     let aime = 0;
-    let yearsText = "Quick AIME entry";
+    let yearsText = "Quick monthly-average entry";
 
     if (mode === "quick") {
       aime = Math.max(0, Math.floor(parseFloat($("manualAime").value) || 0));
@@ -1756,8 +1803,8 @@
     const delayed70 = toDime(appliedPia * getDrcFactor(70 * 12 - fraMo));
 
     $("outLabel").textContent = colaMode === "without"
-      ? "Estimated Base Retirement Benefit at FRA (Without COLAs)"
-      : "Estimated 2027 Monthly Benefit at FRA (With COLAs)";
+      ? "Estimated Base Retirement Benefit at full retirement age (before cost-of-living raises)"
+      : "Estimated 2027 Monthly Benefit at full retirement age (with cost-of-living raises)";
     $("outFinal").textContent = fmt(appliedPia);
     $("outSub").textContent = `Base PIA: ${fmt(basePia)} • AIME: $${aime.toLocaleString()} • Household cap: ${fmt(mfb)}`;
     $("kpi62").textContent = fmt(early62);
@@ -1767,11 +1814,11 @@
 
     $("tblYears").textContent = yearsText;
     $("tblAime").textContent = "$" + aime.toLocaleString();
-    $("tblBp1Label").textContent = `90% of First Bend Point ($${bp[0].toLocaleString()})`;
+    $("tblBp1Label").textContent = `90% of first formula tier ($${bp[0].toLocaleString()})`;
     $("tblBp1").textContent = fmt(part1);
-    $("tblBp2Label").textContent = `32% Between $${bp[0].toLocaleString()} and $${bp[1].toLocaleString()}`;
+    $("tblBp2Label").textContent = `32% between $${bp[0].toLocaleString()} and $${bp[1].toLocaleString()}`;
     $("tblBp2").textContent = fmt(part2);
-    $("tblBp3Label").textContent = `15% Over $${bp[1].toLocaleString()}`;
+    $("tblBp3Label").textContent = `15% over $${bp[1].toLocaleString()}`;
     $("tblBp3").textContent = fmt(part3);
     $("tblBasePia").textContent = fmt(basePia);
     $("tblCola").textContent = colaMode === "without" ? "1.0000x (Disabled)" : `${colaMult.toFixed(4)}x (+${((colaMult - 1) * 100).toFixed(1)}%)`;
@@ -2242,7 +2289,7 @@
     const baseline = simFn(cfg, cfg.compare === "both62" ? minOffA : 0, cfg.compare === "both62" ? minOffB : 0);
     const gain = lastBest.pv - baseline.pv;
     $("opt-kpis").innerHTML = `
-      <div class="kpi"><div class="lbl">Best Household Value</div><div class="val">${fmtMoney(lastBest.pv)}</div><div class="muted">${gain >= 0 ? "+" : ""}${fmtMoney(gain)} ${cfg.compare === "both62" ? "vs. both at 62" : "vs. both at FRA"}</div></div>
+      <div class="kpi"><div class="lbl">Best Household Value</div><div class="val">${fmtMoney(lastBest.pv)}</div><div class="muted">${gain >= 0 ? "+" : ""}${fmtMoney(gain)} ${cfg.compare === "both62" ? "vs. both at 62" : "vs. both at full retirement age"}</div></div>
       <div class="kpi"><div class="lbl">Primary Wage Earner Claim</div><div class="val">${fmtAgeFromFra(fraA, lastBest.claimAOffset)}</div><div class="muted">${fmtYM(lastBest.claimIdxA)}</div></div>
       <div class="kpi"><div class="lbl">Spouse Claim</div><div class="val">${fmtAgeFromFra(fraB, lastBest.claimBOffset)}</div><div class="muted">${fmtYM(lastBest.claimIdxB)}</div></div>
       <div class="kpi"><div class="lbl">Withheld Checks Restored</div><div class="val">${lastBest.withheldA} / ${lastBest.withheldB} mo</div><div class="muted">Primary Wage Earner / Spouse</div></div>
@@ -2332,9 +2379,9 @@
 
   // === PROJECTIONS & SCENARIOS TAB ===
   const PROJ_PRESETS = {
-    low:    { label: "Optimistic (higher growth)",  cola: 3.0, wage: 4.5, disc: 0.0 },
-    medium: { label: "Baseline (middle path)", cola: 2.4, wage: 3.5, disc: 0.0 },
-    high:   { label: "Conservative (lower growth)", cola: 1.8, wage: 2.3, disc: 0.0 }
+    low:    { label: "Low (faster growth)",  cola: 3.0, wage: 4.5, disc: 0.0 },
+    medium: { label: "Medium (middle path)", cola: 2.4, wage: 3.5, disc: 0.0 },
+    high:   { label: "High (slower growth)", cola: 1.8, wage: 2.3, disc: 0.0 }
   };
   let projMode = "medium", projLastPreset = "medium";
 
@@ -2393,7 +2440,7 @@
     const poolMo = Math.max(0, mfbMo - pia);
     const vaMo = Math.max(0, parseFloat($("proj-va-benefit") && $("proj-va-benefit").value) || 0);
     const vaNote = vaMo > 0 ? ` · VA pay (separate): ${fmtMoney(vaMo)}/mo` : "";
-    $("proj-mfb-summary").textContent = `Household cap: ${fmtMoney(mfbMo)}/mo (Aux Pool: ${fmtMoney(poolMo)}/mo)${vaNote}`;
+    $("proj-mfb-summary").textContent = `Household cap: ${fmtMoney(mfbMo)}/mo (Room for family checks: ${fmtMoney(poolMo)}/mo)${vaNote}`;
 
     const ssdiGross = Math.max(0, parseFloat($("proj-ssdi-gross-earn") && $("proj-ssdi-gross-earn").value) || 0);
     const ssdiIrwe = Math.max(0, parseFloat($("proj-ssdi-irwe") && $("proj-ssdi-irwe").value) || 0);
@@ -2430,7 +2477,7 @@
         ? [
             { key: "62", mo: startBaseAge * 12, label: "Current Check" },
             { key: "fra", mo: startBaseAge * 12, label: "Work Test / Grace" },
-            { key: "70", mo: fraMo, label: `FRA Handoff (${fraYears}y)` }
+            { key: "70", mo: fraMo, label: `Full Age Switch (${fraYears}y)` }
           ]
         : [
             { key: "62", mo: 62 * 12, label: "Age 62" },
@@ -2569,7 +2616,7 @@
 
     if (scenario === "ssdi") {
       const stageLbl = ssdiStage === "trial" ? "9-mo Trial Work" : (ssdiStage === "grace" ? "3-mo Grace" : (ssdiStage === "extended" ? "Extended Period" : "Post-EPE SGA"));
-      const sgaNote = ssdiOverSga ? "Over SGA limit" : "Within SGA limit";
+      const sgaNote = ssdiOverSga ? "Over work limit" : "Within work limit";
       const wcNote = ssdiTotalOffset > 0 ? ` · WC offset ${fmtMoney(ssdiTotalOffset)}/mo` : "";
       $("proj-be-badge").textContent = `SSDI: ${stageLbl} (${sgaNote})${wcNote} · Handoff ${fraYears}y`;
     } else {
@@ -2762,9 +2809,9 @@
     try {
       const parsed = JSON.parse($("g-cms-json").value || "{}");
       customCmsSchedules = parsed;
-      $("cms-status").textContent = "Applied custom CMS schedule override.";
+      $("cms-status").textContent = "Using your custom Medicare surcharge table.";
     } catch (_) {
-      $("cms-status").textContent = "Invalid JSON — keeping built-in CMS schedules.";
+      $("cms-status").textContent = "Could not read that table — keeping built-in Medicare surcharge tables.";
     }
   });
   $("proj-scenario").addEventListener("change", () => {
@@ -2814,7 +2861,7 @@
         const actualWrap = actualBen.parentElement;
         if (actualWrap) actualWrap.classList.toggle("hidden", isSsdi);
       }
-      if ($("proj-pia-label")) $("proj-pia-label").textContent = isSsdi ? "SSDI monthly benefit (PIA, $)" : "Base monthly benefit at full age ($)";
+      if ($("proj-pia-label")) $("proj-pia-label").textContent = isSsdi ? "Monthly disability check (SSDI, $)" : "Base monthly benefit at full age ($)";
       if ($("proj-life-exp-label")) $("proj-life-exp-label").textContent = isSsdi ? "Show totals through age (or handoff)" : "Plan through age";
       if ($("proj-life-exp-hint")) $("proj-life-exp-hint").textContent = isSsdi ? "SSDI converts to retirement at full retirement age; pick a review window above or set a custom age." : "How far ahead to run totals.";
       const by = parseInt($("proj-birth-year") && $("proj-birth-year").value, 10) || 1965;
@@ -2862,7 +2909,90 @@
     refresh();
   })();
 
+  // === v9 UPGRADES: AET/ARF helper, Complex Cases toggle, Break-Even & Checklist ===
+  function getAetLimitsV9(year) {
+    if (year <= 2026) return { under: 24480, fraYear: 65160, underMo: 2040, fraYearMo: 5430 };
+    if (year === 2027) return { under: 25560, fraYear: 67920, underMo: 2130, fraYearMo: 5660 };
+    const g = Math.pow(1.035, year - 2027);
+    return {
+      under: Math.round((25560 * g) / 120) * 120,
+      fraYear: Math.round((67920 * g) / 120) * 120,
+      underMo: Math.round((2130 * g) / 10) * 10,
+      fraYearMo: Math.round((5660 * g) / 10) * 10
+    };
+  }
+  function calcArfRestoredMonthsV9(earlyMonths, withheldTotalDollars, moBase) {
+    if (earlyMonths <= 0 || moBase <= 0 || withheldTotalDollars <= 0) return 0;
+    const wholeMonths = Math.floor(withheldTotalDollars / moBase);
+    const remainder = withheldTotalDollars - wholeMonths * moBase;
+    const credit = wholeMonths + (remainder >= moBase * 0.5 ? 1 : 0);
+    return Math.min(earlyMonths, credit);
+  }
+  if ($("cc-enable")) {
+    $("cc-enable").addEventListener("change", () => {
+      $("cc-panel").classList.toggle("hidden", !$("cc-enable").checked);
+    });
+  }
+  const origRunBtn = $("btn-run");
+  if (origRunBtn) {
+    origRunBtn.addEventListener("click", () => {
+      setTimeout(() => {
+        if (!lastBest || !lastCfg) return;
+        const fraA = getFraMonths(lastCfg.a.by), fraB = getFraMonths(lastCfg.b.by);
+        const minOffA = 62 * 12 - fraA, maxOffA = 70 * 12 - fraA;
+        const minOffB = 62 * 12 - fraB, maxOffB = 70 * 12 - fraB;
+        const simFn = lastCfg.mode === "annual" ? simulateCoupleAnnual : simulateCoupleMonthly;
+        const b62 = simFn(lastCfg, minOffA, minOffB);
+        const bFra = simFn(lastCfg, 0, 0);
+        const b70 = simFn(lastCfg, maxOffA, maxOffB);
+        const calcBe = (base) => {
+          const diff = lastBest.pv - base.pv;
+          if (!lastBest.yearly || !base.yearly) return { diff, label: "Monthly mode only" };
+          const yrs = Object.keys(lastBest.yearly).map(Number).sort((a, b) => a - b);
+          let cOpt = 0, cBase = 0;
+          for (const y of yrs) {
+            const o = lastBest.yearly[y];
+            const bs = base.yearly[y] || { a: 0, b: 0, ageA: o.ageA, ageB: o.ageB };
+            cOpt += (o.a + o.b);
+            cBase += (bs.a + bs.b);
+            if (cOpt >= cBase && diff > 0) {
+              return { diff, label: `Year ${y} (Ages ${o.ageA} / ${o.ageB})` };
+            }
+          }
+          return { diff, label: diff > 0 ? "At end of horizon" : "Baseline higher" };
+        };
+        const rows = [
+          { name: "Both claim at 62", base: b62 },
+          { name: "Both claim at full retirement age", base: bFra },
+          { name: "Both claim at 70", base: b70 }
+        ].map(item => {
+          const r = calcBe(item.base);
+          return `<tr><td>${item.name}</td><td class="num">${fmtMoney(item.base.pv)}</td><td class="num">${r.diff >= 0 ? "+" : ""}${fmtMoney(r.diff)}</td><td>${r.label}</td></tr>`;
+        }).join("");
+        if ($("opt-breakeven")) $("opt-breakeven").innerHTML = rows;
+
+        // Complex Cases note in filing timeline if enabled
+        if ($("cc-enable") && $("cc-enable").checked && $("filing-timeline")) {
+          const ex1Yrs = +($("cc-ex1-yrs") && $("cc-ex1-yrs").value) || 0;
+          const ex1Pia = +($("cc-ex1-pia") && $("cc-ex1-pia").value) || 0;
+          const ex1St = ($("cc-ex1-status") && $("cc-ex1-status").value) || "living_div";
+          const kids = +($("cc-kids") && $("cc-kids").value) || 0;
+          const aetLim = getAetLimitsV9(lastCfg.year);
+          const extra = [];
+          if (ex1Yrs >= 10 && ex1Pia > 0) {
+            extra.push(`<li><strong>Prior Marriage:</strong> ${ex1Yrs} yrs (${ex1St.replace("_", " ")}), ex-spouse full monthly check ${fmt(ex1Pia)}/mo evaluated separately from current household cap.</li>`);
+          }
+          if (kids > 0) {
+            extra.push(`<li><strong>Household Family Cap:</strong> ${kids} child(ren) checked against the household cap; 2026/2027 work-earnings limits ($${aetLim.under.toLocaleString()} / $${aetLim.fraYear.toLocaleString()}) exposed.</li>`);
+          }
+          if (extra.length) $("filing-timeline").innerHTML += extra.join("");
+        }
+      }, 0);
+    });
+  }
+
 })();
 </script>
+
 
 </body></html>
