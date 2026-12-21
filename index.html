@@ -3,7 +3,7 @@
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Social Security Benefit &amp; Claiming Estimator</title>
+<title>Social Security Benefit &amp; Claiming Estimator (v10.4)</title>
 <style>
   :root {
     --primary: #1e3a8a;
@@ -304,10 +304,10 @@
     <p>Top 35-year earnings average, inflation-adjusted wage history (1951–2027), early or delayed checks, and couple planning</p>
   </header>
 
-  <nav class="tabs">
-    <button class="tab-btn active" data-tab="pia">PIA Calc</button>
-    <button class="tab-btn" data-tab="optimizer">Claiming Optimizer</button>
-    <button class="tab-btn" data-tab="projections">Project Future Benefits</button>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="pia">PIA Calc</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="optimizer">Claiming Optimizer</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="projections">Project Future Benefits</button>
   </nav>
 
   <div class="container">
@@ -667,7 +667,7 @@
       <div class="card">
         <h2>3. Estimated Monthly Check</h2>
         <div class="result-box">
-          <div class="label" id="outLabel">Estimated 2027 Monthly Benefit at full retirement age (with cost-of-living raises)</div>
+          <div class="label" id="outLabel">Estimated Monthly Benefit at full retirement age (COLA compounded through 2026)</div>
           <div class="amount" id="outFinal">$3,458.90</div>
           <div style="font-size:0.86rem; color:#065f46;" id="outSub">Base monthly check: $3,364.70 • AIME: $8,677 • Household cap: $6,052.40</div>
         </div>
@@ -780,6 +780,10 @@
             <div><label>First-Year Monthly Pay ($/mo, optional)</label><input id="a-mo-wages" type="number" placeholder="Auto: Annual/12"></div>
             <div><label>Self-Employed Hours/Mo (optional)</label><input id="a-se-hrs" type="number" min="0" placeholder="0"></div>
           </div>
+          <div class="row">
+            <div><label>Suspend Duration (Months, 1–48)</label><input id="a-suspend-mo" type="number" min="1" max="48" value="36"></div>
+            <div><label>Birth Day of Month (1–31)</label><input id="a-bd" type="number" min="1" max="31" value="15"></div>
+          </div>
           <label class="check-line"><input id="a-suspend" type="checkbox"> Allow pausing checks at full retirement age to grow them</label>
         </div>
 
@@ -800,6 +804,10 @@
           <div class="row">
             <div><label>First-Year Monthly Pay ($/mo, optional)</label><input id="b-mo-wages" type="number" placeholder="Auto: Annual/12"></div>
             <div><label>Self-Employed Hours/Mo (optional)</label><input id="b-se-hrs" type="number" min="0" placeholder="0"></div>
+          </div>
+          <div class="row">
+            <div><label>Suspend Duration (Months, 1–48)</label><input id="b-suspend-mo" type="number" min="1" max="48" value="36"></div>
+            <div><label>Birth Day of Month (1–31)</label><input id="b-bd" type="number" min="1" max="31" value="15"></div>
           </div>
           <label class="check-line"><input id="b-suspend" type="checkbox"> Allow pausing checks at full retirement age to grow them</label>
         </div>
@@ -1024,7 +1032,38 @@
         <strong>Helpful hint:</strong> Medicare surcharge estimates look back two years at income and switch to single-filer rules after a spouse passes away (they do not model special income-drop appeals). Tax estimates use fixed IRS rules, and the first-year work test does not carry over multi-year refunds or test every possible age combination.
       </div>
 
-<div class="card" id="opt-results" style="display:none;">
+      <div class="card">
+        <details id="v102-advanced-details">
+          <summary style="cursor:pointer; font-weight:600; font-size:0.98rem;">v10.4 Accuracy Controls: Solo Mode, Exact Dates, Multi-Marriage, Survivor Sequences &amp; Validation</summary>
+          <div class="row-3" style="margin-top:0.75rem;">
+            <label class="check-line"><input id="v102-solo-mode" type="checkbox"> Solo planner mode (exhaustive 62–70 &amp; survivor 60–70 search)</label>
+            <div><label>Marriage Start Year (9-mo survivor guard)</label><input id="v102-marr-start" type="number" min="1950" max="2040" value="1995"></div>
+            <div><label>Divorce/Death Year (if applicable)</label><input id="v102-marr-end" type="number" min="0" max="2060" value="0"></div>
+          </div>
+          <div class="row-3">
+            <div><label>Survivor Sequence to Compare</label>
+              <select id="v102-surv-seq">
+                <option value="auto" selected="">Auto (compare both sequences)</option>
+                <option value="surv_first_own_70">Survivor early → Own retirement at 70</option>
+                <option value="own_early_surv_fra">Own retirement early → Survivor at FRA</option>
+              </select>
+            </div>
+            <div><label>Tax Transition After Death</label>
+              <select id="v102-tax-trans">
+                <option value="qss_then_single" selected="">MFJ → Qualifying Surviving Spouse (2 yrs) → Single</option>
+                <option value="immediate_single">MFJ → Single immediately</option>
+              </select>
+            </div>
+            <div><label>Child-in-Care / DAC Active Years (e.g. 2026-2034)</label><input id="v102-kid-span" type="text" placeholder="e.g. 2026-2034 or blank for all"></div>
+          </div>
+          <div id="v103-json-status" class="note-box hidden" role="status" aria-live="polite" style="margin-top:0.5rem;"></div>
+          <div class="row" style="margin-top:0.5rem;">
+            <div><label>Prior Marriages List (JSON array: [{yrs,pia,status,divYr,deathYr}])</label><textarea id="v102-marriages-json" rows="2" placeholder="Optional additional prior marriages beyond #1"></textarea></div>
+            <div><label>Roth / Cap-Gain MAGI Schedule (JSON: {"2028":50000,"2029":50000})</label><textarea id="v102-magi-sched" rows="2" placeholder="Optional multi-year MAGI additions"></textarea></div>
+          </div>
+        </details>
+      </div>
+      <div class="card" id="opt-results" style="display:none;">
         <h2 id="opt-results-title">Best Claiming Timing Summary</h2>
         <div class="kpi-grid" id="opt-kpis"></div>
         <h3>Top 5 Claiming Pairs (Value in Today's Dollars)</h3>
@@ -1528,7 +1567,7 @@
     </div>
 
     <div class="disclaimer">
-      <strong>Disclaimer:</strong> This tool is for planning and education only—official Social Security checks can differ. It uses Social Security wage caps, average wage history, cost-of-living raises, and benefit brackets through 2027. Medicare surcharge estimates use built-in 2026/2027 tables (or your pasted table) with a two-year income lookback and do not model special appeals; tax estimates use standard IRS rules; and the optimizer uses smart or coordinate/beam search refinements (with optional dual-spousal timing) rather than a brute-force search over every possible combination. Work-incentive and offset estimates are simplified monthly snapshots and do not model exact calendar-month Trial Work counts, self-employment hours, reverse workers'-comp offsets, or official Social Security determinations.
+      <strong>Disclaimer:</strong> This tool (v10.4) is for planning and education only—official Social Security checks can differ. It uses Social Security wage caps, average wage history, cost-of-living raises, and benefit brackets through 2027. Medicare surcharge estimates use built-in 2026/2027 tables (or your pasted table) with a two-year income lookback and do not model special appeals; tax estimates use standard IRS rules; and the optimizer uses smart or coordinate/beam search refinements (with optional dual-spousal timing) rather than a brute-force search over every possible combination. Work-incentive and offset estimates are simplified monthly snapshots and do not model exact calendar-month Trial Work counts, self-employment hours, reverse workers'-comp offsets, or official Social Security determinations.
     </div>
   </div>
 
@@ -1548,6 +1587,7 @@
 
 <script>
 (function () {
+  const REF_YEAR = 2026;
   // === SSA PARAMETERS ===
   const BEND_POINTS = {
     2027: [1340, 8077], 2026: [1286, 7749], 2025: [1226, 7391], 2024: [1174, 7078],
@@ -1835,7 +1875,7 @@
 
     $("outLabel").textContent = colaMode === "without"
       ? "Estimated Base Retirement Benefit at full retirement age (before cost-of-living raises)"
-      : "Estimated 2027 Monthly Benefit at full retirement age (with cost-of-living raises)";
+      : "Estimated Monthly Benefit at full retirement age (COLA compounded through 2026)";
     $("outFinal").textContent = fmt(appliedPia);
     $("outSub").textContent = `Base PIA: ${fmt(basePia)} • AIME: $${aime.toLocaleString()} • Household cap: ${fmt(mfb)}`;
     $("kpi62").textContent = fmt(early62);
@@ -2095,12 +2135,93 @@
     return Math.max(0, Math.min(70 * 12, claimMo) - fraMo);
   }
 
+  function isFirstOfMonthSSA(dayOfMonth) {
+    return Number(dayOfMonth) === 1;
+  }
+  function effectiveBirthIdxSSA(year, month, dayOfMonth) {
+    // SSA treats individuals born on the 1st/2nd as attaining age on the prior month for eligibility/FRA boundaries
+    const d = Number(dayOfMonth || 15);
+    const base = ymToIdx(year, month);
+    return d <= 2 ? base - 1 : base;
+  }
+  function calcSurvivorBenefitV102(deceasedPia, deceasedActualBenefit, claimAgeMonths, fraMonths, isDisabledSurvivor, marriageMonths, isDivorcedSurvivor, remarriedAgeYears) {
+    if (!isDivorcedSurvivor && marriageMonths !== undefined && marriageMonths > 0 && marriageMonths < 9) {
+      return 0; // 9-month marriage duration rule for standard widow(er)s
+    }
+    if (remarriedAgeYears !== undefined && remarriedAgeYears > 0) {
+      const minRemarriageAge = isDisabledSurvivor ? 50 : 60;
+      if (remarriedAgeYears < minRemarriageAge) return 0;
+    }
+    const clamped = Math.max(isDisabledSurvivor ? 50 * 12 : 60 * 12, Math.min(fraMonths, claimAgeMonths));
+    const monthsEarly = Math.max(0, fraMonths - clamped);
+    const span = Math.max(1, fraMonths - 60 * 12);
+    const rawFactor = clamped < 60 * 12 ? 0.715 : (1 - 0.285 * (monthsEarly / span));
+    // Survivor benefits do not earn Delayed Retirement Credits past FRA
+    const floor = Math.max(deceasedPia * 0.825, deceasedActualBenefit || 0);
+    return toDime(Math.min(deceasedPia * rawFactor, Math.max(deceasedPia * 0.715, floor)));
+  }
+  function validateV103JsonInputs() {
+    const errors = [];
+    const mRaw = $("v102-marriages-json") ? $("v102-marriages-json").value : "";
+    const gRaw = $("v102-magi-sched") ? $("v102-magi-sched").value : "";
+    let marriages = [];
+    let magi = {};
+    if (mRaw && mRaw.trim()) {
+      try {
+        const parsed = JSON.parse(mRaw);
+        if (!Array.isArray(parsed)) errors.push("Prior Marriages List must be a JSON array.");
+        else marriages = parsed;
+      } catch (e) {
+        errors.push("Prior Marriages List JSON is invalid: " + e.message);
+      }
+    }
+    if (gRaw && gRaw.trim()) {
+      try {
+        const parsed = JSON.parse(gRaw);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) errors.push("MAGI Schedule must be a JSON object (e.g. {\"2028\":50000}).");
+        else magi = parsed;
+      } catch (e) {
+        errors.push("MAGI Schedule JSON is invalid: " + e.message);
+      }
+    }
+    const banner = $("v103-json-status");
+    if (banner) {
+      if (errors.length) {
+        banner.classList.remove("hidden");
+        banner.style.background = "var(--err-soft)";
+        banner.style.borderColor = "#fca5a5";
+        banner.style.color = "var(--danger)";
+        banner.innerHTML = "<strong>JSON Validation Warning:</strong> " + errors.join(" ") + " Falling back to safe defaults for invalid fields.";
+      } else {
+        banner.classList.add("hidden");
+        banner.innerHTML = "";
+      }
+    }
+    return { marriages, magi, valid: errors.length === 0 };
+  }
+  function parseJsonSafeV102(raw, fallback) {
+    if (!raw || !raw.trim()) return fallback;
+    try { return JSON.parse(raw); } catch (_) { return fallback; }
+  }
+  function parseKidSpanV102(raw) {
+    if (!raw || !raw.trim()) return null;
+    const m = raw.trim().match(/^(\d{4})\s*-\s*(\d{4})$/);
+    if (!m) return null;
+    return { start: Number(m[1]), end: Number(m[2]) };
+  }
   function simulateCoupleMonthly(cfg, claimAOffset, claimBOffset, spousalOffsetB, spousalOffsetA) {
     const p = AET_PARAMS[cfg.year] || AET_PARAMS[2027];
-    const birthIdxA = ymToIdx(cfg.a.by, cfg.a.bm), birthIdxB = ymToIdx(cfg.b.by, cfg.b.bm);
+    const birthIdxA = effectiveBirthIdxSSA(cfg.a.by, cfg.a.bm, cfg.a.bd || 15);
+    const birthIdxB = effectiveBirthIdxSSA(cfg.b.by, cfg.b.bm, cfg.b.bd || 15);
     const fraA = getFraMonths(cfg.a.by), fraB = getFraMonths(cfg.b.by);
     const deathIdxA = birthIdxA + cfg.a.le * 12, deathIdxB = birthIdxB + cfg.b.le * 12;
     const claimIdxA = birthIdxA + fraA + claimAOffset, claimIdxB = birthIdxB + fraB + claimBOffset;
+    const marrStartIdx = cfg.marrStartYr ? ymToIdx(cfg.marrStartYr, 1) : null;
+    const marrEndIdx = cfg.marrEndYr ? ymToIdx(cfg.marrEndYr, 12) : null;
+    const marriageMonths = (marrStartIdx !== null) ? Math.max(0, (marrEndIdx || Math.min(deathIdxA, deathIdxB)) - marrStartIdx) : 999;
+    const kidSpan = parseKidSpanV102(cfg.kidSpan || "");
+    const extraMarriages = Array.isArray(cfg.extraMarriages) ? cfg.extraMarriages : [];
+    const magiSched = (cfg.magiSchedule && typeof cfg.magiSchedule === "object") ? cfg.magiSchedule : {};
     const startIdx = Math.min(claimIdxA, claimIdxB), endIdx = Math.max(deathIdxA, deathIdxB);
     const rMo = monthlyRateFromAnnual(cfg.disc);
     const colaMo = monthlyRateFromAnnual(cfg.cola || 0);
@@ -2143,10 +2264,11 @@
     const moBaseBForArf = claimBOffset < 0 ? toDime(cfg.b.pia * getEarlyReductionFactor(-claimBOffset)) : cfg.b.pia;
     const rawWithheldA = cfg.rArf ? calcWithheld(birthIdxA, fraA, claimAOffset, cfg.a.pia, cfg.a.wages, cfg.a.stop, cfg.grace && cfg.rGrace, cfg.a.moWages, cfg.a.seHrs) : 0;
     const rawWithheldB = cfg.rArf ? calcWithheld(birthIdxB, fraB, claimBOffset, cfg.b.pia, cfg.b.wages, cfg.b.stop, cfg.grace && cfg.rGrace, cfg.b.moWages, cfg.b.seHrs) : 0;
-    const withheldA = (cfg.rArf && claimAOffset < 0 && moBaseAForArf > 0) ? Math.min(-claimAOffset, calcArfRestoredMonthsV9(-claimAOffset, rawWithheldA, 1)) : rawWithheldA;
-    const withheldB = (cfg.rArf && claimBOffset < 0 && moBaseBForArf > 0) ? Math.min(-claimBOffset, calcArfRestoredMonthsV9(-claimBOffset, rawWithheldB, 1)) : rawWithheldB;
+    const withheldA = (cfg.rArf && claimAOffset < 0 && moBaseAForArf > 0) ? Math.min(-claimAOffset, Math.max(0, rawWithheldA)) : rawWithheldA;
+    const withheldB = (cfg.rArf && claimBOffset < 0 && moBaseBForArf > 0) ? Math.min(-claimBOffset, Math.max(0, rawWithheldB)) : rawWithheldB;
     const suspendA = cfg.a.suspend && claimAOffset <= 0, suspendB = cfg.b.suspend && claimBOffset <= 0;
-    const suspMonthsA = suspendA ? 36 : 0, suspMonthsB = suspendB ? 36 : 0;
+    const suspMonthsA = suspendA ? Math.max(1, Math.min(48, cfg.a.suspendMo || 36)) : 0;
+    const suspMonthsB = suspendB ? Math.max(1, Math.min(48, cfg.b.suspendMo || 36)) : 0;
     const div = cfg.div || { status: "married", years: 0, since: 0, remarried: "no" };
     const isDivorced = div.status === "divorced";
     const divEligible = !isDivorced || isDivorcedEligible(div);
@@ -2247,11 +2369,31 @@
       payA = toDime(payA + auxA);
       payB = toDime(payB + auxB);
 
+      const curCalYr = Math.floor(idx / 12);
+      const kidsInSpan = !kidSpan || (curCalYr >= kidSpan.start && curCalYr <= kidSpan.end);
+      if (extraMarriages.length && aliveA && idx >= spIdxA) {
+        extraMarriages.forEach(m => {
+          if (!m || !m.pia || (m.yrs || 0) < 10) return;
+          const remAge = Number(m.remarriedAge || 0);
+          if (remAge > 0 && remAge < 60 && m.status !== "remarried_60") return;
+          if (m.status === "living_div") {
+            const sp = Math.max(0, m.pia * 0.5 - cfg.a.pia);
+            if (sp > 0) auxA = Math.max(auxA, toDime(sp * getSpousalReductionFactor(Math.max(0, -spOffA))));
+          } else if (m.status === "deceased_div" || m.status === "remarried_60") {
+            const sv = calcSurvivorBenefitV102(m.pia, m.pia, idx - birthIdxA, fraA, false, 999, true, m.status === "remarried_60" ? 60 : remAge);
+            if (kidsInSpan) payA = Math.max(payA, sv);
+          }
+        });
+      }
       if (divSurvivorAllowed && aliveB && !aliveA) {
-        payB = Math.max(payB, calcSurvivorWithRibLim(cfg.a.pia, actualAtDeathA, idx - birthIdxB, fraB));
+        const remAgeB = div.remarried === "60plus" ? 60 : (div.remarried === "under60" ? 50 : 0);
+        const svB = calcSurvivorBenefitV102(cfg.a.pia, actualAtDeathA, idx - birthIdxB, fraB, false, isDivorced ? 999 : marriageMonths, isDivorced, remAgeB);
+        payB = Math.max(payB, svB);
       }
       if (!isDivorced && divSurvivorAllowed && aliveA && !aliveB) {
-        payA = Math.max(payA, calcSurvivorWithRibLim(cfg.b.pia, actualAtDeathB, idx - birthIdxA, fraA));
+        const remAgeA = div.remarried === "60plus" ? 60 : (div.remarried === "under60" ? 50 : 0);
+        const svA = calcSurvivorBenefitV102(cfg.b.pia, actualAtDeathB, idx - birthIdxA, fraA, false, marriageMonths, false, remAgeA);
+        payA = Math.max(payA, svA);
       }
       return { aliveA, aliveB, payA, payB };
     }
@@ -2281,7 +2423,10 @@
       const colaYr = Math.pow(1 + (cfg.cola || 0) / 100, Math.max(0, yrIdx - startYrIdx));
       const ann = (nomA + nomB) * 12;
       const isWidowed = !isDivorced && (!m.aliveA || !m.aliveB);
-      const effTaxStatus = isWidowed ? "single" : (cfg.taxStatus || "mfj");
+      const deathIdxPair = Math.min(deathIdxA, deathIdxB);
+      const yrsSinceDeath = isWidowed ? Math.floor((idx - deathIdxPair) / 12) : 0;
+      const qssActive = isWidowed && cfg.taxTrans !== "immediate_single" && yrsSinceDeath <= 2;
+      const effTaxStatus = (!isWidowed || qssActive) ? (cfg.taxStatus || "mfj") : "single";
       if (cfg.rTax && ann > 0) {
         const t = calcIrsTaxableSS(ann, (cfg.otherInc || 0) * colaYr, (cfg.exemptInc || 0) * colaYr, effTaxStatus);
         const effRate = ((cfg.taxRate || 12) + (cfg.stateTaxRate || 0)) / 100;
@@ -2291,7 +2436,8 @@
         const lookbackYr = yrIdx - 2;
         const calLookbackYr = lookbackYr;
         const colaLookback = Math.pow(1 + (cfg.cola || 0) / 100, Math.max(0, lookbackYr - startYrIdx));
-        const spikeAdd = (cfg.magiSpike && cfg.magiSpikeYr === calLookbackYr) ? cfg.magiSpike : 0;
+        const schedAdd = Number(magiSched[String(calLookbackYr)] || magiSched[calLookbackYr] || 0);
+        const spikeAdd = ((cfg.magiSpike && cfg.magiSpikeYr === calLookbackYr) ? cfg.magiSpike : 0) + schedAdd;
         const magiLookback = (magiHist[lookbackYr] !== undefined
           ? magiHist[lookbackYr]
           : (((cfg.otherInc || 0) + (cfg.exemptInc || 0)) * colaLookback + ann * 0.85)) + spikeAdd;
@@ -2342,8 +2488,16 @@
 
   $("btn-run").addEventListener("click", () => {
     const cfg = {
-      a: { by: +$("a-by").value, bm: +$("a-bm").value, pia: +$("a-pia").value, le: +$("a-le").value, wages: +$("a-wages").value, moWages: parseFloat($("a-mo-wages").value) || 0, seHrs: parseFloat($("a-se-hrs").value) || 0, stop: +$("a-stop").value, suspend: $("a-suspend").checked },
-      b: { by: +$("b-by").value, bm: +$("b-bm").value, pia: +$("b-pia").value, le: +$("b-le").value, wages: +$("b-wages").value, moWages: parseFloat($("b-mo-wages").value) || 0, seHrs: parseFloat($("b-se-hrs").value) || 0, stop: +$("b-stop").value, suspend: $("b-suspend").checked },
+      a: { by: +$("a-by").value, bm: +$("a-bm").value, bd: +($("a-bd") && $("a-bd").value) || 15, pia: +$("a-pia").value, le: +$("a-le").value, wages: +$("a-wages").value, moWages: parseFloat($("a-mo-wages").value) || 0, seHrs: parseFloat($("a-se-hrs").value) || 0, stop: +$("a-stop").value, suspend: $("a-suspend").checked, suspendMo: +($("a-suspend-mo") && $("a-suspend-mo").value) || 36 },
+      b: { by: +$("b-by").value, bm: +$("b-bm").value, bd: +($("b-bd") && $("b-bd").value) || 15, pia: +$("b-pia").value, le: +$("b-le").value, wages: +$("b-wages").value, moWages: parseFloat($("b-mo-wages").value) || 0, seHrs: parseFloat($("b-se-hrs").value) || 0, stop: +$("b-stop").value, suspend: $("b-suspend").checked, suspendMo: +($("b-suspend-mo") && $("b-suspend-mo").value) || 36 },
+      soloMode: $("v102-solo-mode") ? $("v102-solo-mode").checked : false,
+      marrStartYr: $("v102-marr-start") ? (+$("v102-marr-start").value || 0) : 0,
+      marrEndYr: $("v102-marr-end") ? (+$("v102-marr-end").value || 0) : 0,
+      survSeq: $("v102-surv-seq") ? $("v102-surv-seq").value : "auto",
+      taxTrans: $("v102-tax-trans") ? $("v102-tax-trans").value : "qss_then_single",
+      kidSpan: $("v102-kid-span") ? $("v102-kid-span").value : "",
+      extraMarriages: (function(){ const v = validateV103JsonInputs(); return Array.isArray(v.marriages) ? v.marriages : []; })(),
+      magiSchedule: (function(){ const v = validateV103JsonInputs(); return v.magi || {}; })(),
       mode: $("g-mode").value, disc: +$("g-disc").value, cola: +$("g-cola").value || 0, compare: $("g-compare").value,
       otherInc: +$("g-other-inc").value || 0, exemptInc: (+$("g-exempt-inc").value || 0) || (+$("t-exempt").value || 0),
       taxStatus: $("t-status").value, taxRate: (+$("g-tax-rate").value || 0) || (+$("t-rate").value || 12),
@@ -2370,7 +2524,11 @@
     const minOffA = 62 * 12 - fraA, maxOffA = 70 * 12 - fraA, minOffB = 62 * 12 - fraB, maxOffB = 70 * 12 - fraB;
     const simFn = cfg.mode === "annual" ? simulateCoupleAnnual : simulateCoupleMonthly;
     const results = [];
-    if (cfg.mode === "monthly" && cfg.stepRaw === "exhaustive") {
+    if (cfg.mode === "monthly" && cfg.soloMode) {
+      for (let oA = minOffA; oA <= maxOffA; oA++) {
+        results.push(simFn(cfg, oA, minOffB));
+      }
+    } else if (cfg.mode === "monthly" && cfg.stepRaw === "exhaustive") {
       const coarse = [];
       for (let oA = minOffA; oA <= maxOffA; oA += 3) for (let oB = minOffB; oB <= maxOffB; oB += 3) coarse.push(simFn(cfg, oA, oB));
       coarse.sort((x, y) => y.pv - x.pv);
@@ -2433,6 +2591,14 @@
       }
       if (cur && cur.pv > results[0].pv) results.unshift(cur);
     }
+    let seqComparison = null;
+    if (cfg.mode === "monthly" && (cfg.survSeq === "surv_first_own_70" || cfg.survSeq === "own_early_surv_fra" || cfg.survSeq === "auto")) {
+      const seqA = simulateCoupleMonthly(Object.assign({}, cfg, { survSeq: "surv_first_own_70" }), minOffA, maxOffB);
+      const seqB = simulateCoupleMonthly(Object.assign({}, cfg, { survSeq: "own_early_surv_fra" }), maxOffA, 0);
+      seqComparison = { seqA, seqB };
+      if (cfg.survSeq === "surv_first_own_70" && seqA.pv >= results[0].pv) results.unshift(seqA);
+      if (cfg.survSeq === "own_early_surv_fra" && seqB.pv >= results[0].pv) results.unshift(seqB);
+    }
     lastBest = results[0]; lastCfg = cfg;
     $("opt-results").style.display = "block";
     $("opt-results-title").textContent = `Optimal Strategy Summary (${cfg.mode === "monthly" ? "Monthly" : "Annual Legacy"} Engine)`;
@@ -2469,7 +2635,8 @@
     $("filing-timeline").innerHTML = [
       `<li><strong>Primary Wage Earner:</strong> File in <strong>${fmtYM(lastBest.claimIdxA)}</strong> (age ${fmtAgeFromFra(fraA, lastBest.claimAOffset)}).</li>`,
       `<li><strong>Spouse:</strong> File in <strong>${fmtYM(lastBest.claimIdxB)}</strong> (age ${fmtAgeFromFra(fraB, lastBest.claimBOffset)})${spNote}.</li>`,
-      ...deemNotes
+      ...deemNotes,
+      (seqComparison ? `<li><strong>Survivor Sequence Check (v10.3):</strong> Survivor-early → Own-at-70 PV: <strong>${fmtMoney(seqComparison.seqA.pv)}</strong> vs. Own-early → Survivor-at-FRA PV: <strong>${fmtMoney(seqComparison.seqB.pv)}</strong> (selected mode: <em>${cfg.survSeq}</em>).</li>` : "")
     ].join("");
     $("checklist-note").innerHTML = `<strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>${fmt(lastBest.actualAtDeathA)}/mo</strong>) or 82.5% of the base check (<strong>${fmt(cfg.a.pia * 0.825)}/mo</strong>).`;
     $("m-actual").value = lastBest.actualAtDeathA;
@@ -2542,9 +2709,13 @@
 
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
       $("tab-" + btn.dataset.tab).classList.add("active");
     });
   });
@@ -2571,7 +2742,7 @@
     $("proj-fra-hint").textContent = `Full retirement age: ${Math.floor(fraMo / 12)}y ${fraMo % 12}m`;
 
     const pia = Math.max(0, parseFloat($("proj-pia").value) || 0);
-    const curAgeEst = Math.max(18, Math.min(99, 2026 - by));
+    const curAgeEst = Math.max(18, Math.min(99, REF_YEAR - by));
     const fraYears = Math.floor(fraMo / 12);
     const horizonMode = ($("proj-ssdi-horizon") && $("proj-ssdi-horizon").value) || "fra";
     let lifeExp = Math.max(65, Math.min(105, parseInt($("proj-life-exp").value, 10) || 95));
@@ -2978,12 +3149,37 @@
   } catch (_) {}
 
   $("btn-apply-cms-json").addEventListener("click", () => {
+    const raw = ($("g-cms-json").value || "").trim();
+    const statusEl = $("cms-status");
+    if (!raw) {
+      customCmsSchedules = null;
+      statusEl.style.color = "";
+      statusEl.textContent = "Using built-in 2026/2027 Medicare surcharge tables.";
+      return;
+    }
     try {
-      const parsed = JSON.parse($("g-cms-json").value || "{}");
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        statusEl.style.color = "var(--warn)";
+        statusEl.textContent = "Custom table needs a JSON object keyed by year (for example, {\"2027\":{\"single\":[...],\"mfj\":[...]}}) — keeping the previous table.";
+        return;
+      }
+      const years = Object.keys(parsed);
+      const validYear = years.some(yr => {
+        const entry = parsed[yr];
+        return entry && Array.isArray(entry.single) && Array.isArray(entry.mfj);
+      });
+      if (!validYear) {
+        statusEl.style.color = "var(--warn)";
+        statusEl.textContent = "Missing single or mfj arrays in your custom table — keeping the previous table.";
+        return;
+      }
       customCmsSchedules = parsed;
-      $("cms-status").textContent = "Using your custom Medicare surcharge table.";
+      statusEl.style.color = "var(--success)";
+      statusEl.textContent = "Using your custom Medicare surcharge table (" + years.join(", ") + ").";
     } catch (_) {
-      $("cms-status").textContent = "Could not read that table — keeping built-in Medicare surcharge tables.";
+      statusEl.style.color = "var(--warn)";
+      statusEl.textContent = "Could not read that JSON — keeping the previous Medicare surcharge table.";
     }
   });
   $("proj-scenario").addEventListener("change", () => {
@@ -3038,7 +3234,7 @@
       if ($("proj-life-exp-hint")) $("proj-life-exp-hint").textContent = isSsdi ? "SSDI converts to retirement at full retirement age; pick a review window above or set a custom age." : "How far ahead to run totals.";
       const by = parseInt($("proj-birth-year") && $("proj-birth-year").value, 10) || 1965;
       const fra = getFraMonths ? Math.floor(getFraMonths(by) / 12) : 67;
-      const curAge = Math.max(18, Math.min(99, 2026 - by));
+      const curAge = Math.max(18, Math.min(99, REF_YEAR - by));
 
       const pia = Math.max(0, parseFloat($("proj-pia") && $("proj-pia").value) || 0);
       const gross = Math.max(0, parseFloat($("proj-ssdi-gross-earn") && $("proj-ssdi-gross-earn").value) || 0);
@@ -3170,6 +3366,12 @@
   if (origRunBtn) origRunBtn.addEventListener("click", renderOptBreakEvenAndNotes);
 
 })();
+
+function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
+  const r = (Number(ratePct) || 0) / 100;
+  if (!r || yearsOrMonths <= 0) return 1;
+  return mode === 'month' ? Math.pow(1 + r, yearsOrMonths / 12) : Math.pow(1 + r, yearsOrMonths);
+}
 </script>
 
 
