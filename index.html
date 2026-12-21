@@ -773,13 +773,13 @@
             <label for="proj-scenario">Scenario to Model</label>
             <select id="proj-scenario">
               <option value="retirement" selected>Retirement (Worker &amp; Family)</option>
-              <option value="ssdi">Disability / SSDI (Work Check &amp; Handoff)</option>
+              <option value="ssdi">SSDI</option>
               <option value="survivor">Survivor / Widow(er) Benefit (Age 60+)</option>
             </select>
             <span class="hint">Switch to compare early widow(er) checks vs. waiting.</span>
           </div>
           <div>
-            <label for="proj-pia" title="Primary Insurance Amount (PIA) at Full Retirement Age">Base monthly benefit at full age ($)</label>
+            <label for="proj-pia" id="proj-pia-label" title="Primary Insurance Amount (PIA) at Full Retirement Age">Base monthly benefit at full age ($)</label>
             <input type="number" id="proj-pia" min="0" step="10" value="0">
             <span class="hint">Your full monthly check before early or late changes.</span>
           </div>
@@ -875,7 +875,7 @@
           </div>
         </div>
         <div class="grid-2" style="margin-top:0.5rem;">
-          <label class="check-line"><input type="checkbox" id="proj-include-spouse" checked> Include spouse or ex-spouse check in household total</label>
+          <label class="check-line"><input type="checkbox" id="proj-include-spouse"> Include spouse or ex-spouse check in household total</label>
           <label class="check-line"><input type="checkbox" id="proj-survivor" checked> Step up surviving spouse's check after death (82.5% floor)</label>
         </div>
         <div class="grid-2" style="margin-top:0.3rem;">
@@ -2060,10 +2060,15 @@
       $(`proj-card-${n}-wlbl`).textContent = wLbl;
       $(`proj-card-${n}-flbl`).textContent = fLbl;
     });
+    const yearsToFra = Math.max(0, fraYears - curAgeEst);
+    const handoffCola = Math.pow(1 + colaPct / 100, yearsToFra);
     ["62", "fra", "70"].forEach(k => {
-      $(`proj-card-${k}-hh`).textContent = fmtMoney(stats[k].hh) + "/mo";
-      $(`proj-card-${k}-w`).textContent = fmtMoney(stats[k].worker) + "/mo";
-      $(`proj-card-${k}-f`).textContent = fmtMoney(stats[k].aux) + "/mo";
+      const cardCola = (scenario === "ssdi" && k === "70") ? handoffCola : 1;
+      const wVal = Math.floor(stats[k].worker * cardCola);
+      const fVal = Math.floor(stats[k].aux * cardCola);
+      $(`proj-card-${k}-hh`).textContent = fmtMoney(wVal + fVal) + "/mo";
+      $(`proj-card-${k}-w`).textContent = fmtMoney(wVal) + "/mo";
+      $(`proj-card-${k}-f`).textContent = fmtMoney(fVal) + "/mo";
     });
 
     const cum = { "62": 0, fra: 0, "70": 0 };
@@ -2082,12 +2087,14 @@
           const divSurvAmt = divorced * Math.floor(pia * calcSurvivorFactor(s.mo, fraMo, disabledWidow));
           moPay = (age >= st.ageYr ? st.worker : 0) + kidsAmt + divSurvAmt;
         } else if (scenario === "ssdi") {
-          const postFraWorker = Math.floor(pia);
+          const colaGrowth = Math.pow(1 + colaPct / 100, t);
+          const postFraWorker = Math.floor(pia * colaGrowth);
           const isPostFra = age >= fraYears;
-          const baseWorker = isPostFra ? postFraWorker : st.worker;
-          const divPostAmt = divorced * Math.floor(pia * 0.5);
+          const baseWorker = isPostFra ? postFraWorker : Math.floor(st.worker * colaGrowth);
+          const divPostAmt = divorced * Math.floor(pia * colaGrowth * 0.5);
+          const auxGrowth = isPostFra ? colaGrowth : 1;
           const loopAux = isPostFra
-            ? (incSpouse ? Math.floor(spousePia) : 0) + kidsAmt + divPostAmt
+            ? (incSpouse ? Math.floor(spousePia * auxGrowth) : 0) + Math.floor(kidsAmt * auxGrowth) + divPostAmt
             : Math.max(0, st.aux - (kidsActive ? 0 : st.kids));
           moPay = baseWorker + loopAux;
         } else {
@@ -2284,7 +2291,7 @@
     $("proj-child-years").value = "6";
     $("proj-divorced").value = "0";
     $("proj-actual-benefit").value = "";
-    $("proj-include-spouse").checked = true;
+    $("proj-include-spouse").checked = false;
     $("proj-survivor").checked = true;
     $("proj-disabled-widow").checked = false;
     applyProjPreset("medium");
@@ -2355,6 +2362,7 @@
         const actualWrap = actualBen.parentElement;
         if (actualWrap) actualWrap.classList.toggle("hidden", isSsdi);
       }
+      if ($("proj-pia-label")) $("proj-pia-label").textContent = isSsdi ? "SSDI monthly benefit (PIA, $)" : "Base monthly benefit at full age ($)";
       if ($("proj-life-exp-label")) $("proj-life-exp-label").textContent = isSsdi ? "Show totals through age (or handoff)" : "Plan through age";
       if ($("proj-life-exp-hint")) $("proj-life-exp-hint").textContent = isSsdi ? "SSDI converts to retirement at full retirement age; pick a review window above or set a custom age." : "How far ahead to run totals.";
       const by = parseInt($("proj-birth-year") && $("proj-birth-year").value, 10) || 1965;
@@ -2405,4 +2413,4 @@
 })();
 </script>
 </body>
-</html>
+</html
