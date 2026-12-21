@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
@@ -295,6 +296,75 @@
     .earnings-row .comp-cell { grid-area: comp; justify-self: start; }
     .earnings-row .capped-cell { display: none; }
     .earnings-row .indexed-cell { grid-area: meta; text-align: right; font-size: 0.82rem; }
+  }
+
+  /* Ensure optimizer tables scroll internally instead of widening the page */
+  #opt-top5,
+  #opt-breakeven {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #opt-top5 table,
+  #opt-breakeven table {
+    min-width: 520px;
+  }
+
+  /* Smoother sticky table headers on iOS Safari */
+  .proj-table-wrap {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .proj-table-wrap thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-clip: padding-box;
+    transform: translateZ(0);
+  }
+
+  /* Comfortable tap targets & grid stacking on narrow phones (< 600px) */
+  @media (max-width: 600px) {
+    .grid-2,
+    .grid-3 {
+      grid-template-columns: 1fr !important;
+      gap: 12px;
+    }
+    .btn,
+    .btn-secondary,
+    .tab-btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tabs,
+    .tab-bar {
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+    .help-btn {
+      position: relative;
+      min-width: 28px;
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .help-btn::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+    }
+    .proj-table-wrap {
+      max-height: 420px;
+    }
   }
 </style>
 </head>
@@ -765,24 +835,24 @@
         <div class="card">
           <h2>Primary Wage Earner</h2>
           <div class="row">
-            <div><label>Birth Year</label><input id="a-by" type="number" value="1965"></div>
-            <div><label>Birth Month (1–12)</label><input id="a-bm" type="number" min="1" max="12" value="6"></div>
+            <div><label for="a-by">Birth Year</label><input id="a-by" type="number" value="1965"></div>
+            <div><label for="a-bm">Birth Month (1–12)</label><input id="a-bm" type="number" min="1" max="12" value="6"></div>
           </div>
           <div class="row">
-            <div><label>Full monthly check at full retirement age ($/mo)</label><input id="a-pia" type="number" value="0"></div>
-            <div><label>Life Expectancy (Age)</label><input id="a-le" type="number" value="88"></div>
+            <div><label for="a-pia">Full monthly check at full retirement age ($/mo)</label><input id="a-pia" type="number" value="0"></div>
+            <div><label for="a-le">Life Expectancy (Age)</label><input id="a-le" type="number" value="88"></div>
           </div>
           <div class="row">
-            <div><label>Yearly pay before full retirement age ($)</label><input id="a-wages" type="number" value="0"></div>
-            <div><label>Stop Working (Age)</label><input id="a-stop" type="number" value="65"></div>
+            <div><label for="a-wages">Yearly pay before full retirement age ($)</label><input id="a-wages" type="number" value="0"></div>
+            <div><label for="a-stop">Stop Working (Age)</label><input id="a-stop" type="number" value="65"></div>
           </div>
           <div class="row">
-            <div><label>First-Year Monthly Pay ($/mo, optional)</label><input id="a-mo-wages" type="number" placeholder="Auto: Annual/12"></div>
-            <div><label>Self-Employed Hours/Mo (optional)</label><input id="a-se-hrs" type="number" min="0" placeholder="0"></div>
+            <div><label for="a-mo-wages">First-Year Monthly Pay ($/mo, optional)</label><input id="a-mo-wages" type="number" placeholder="Auto: Annual/12"></div>
+            <div><label for="a-se-hrs">Self-Employed Hours/Mo (optional)</label><input id="a-se-hrs" type="number" min="0" placeholder="0"></div>
           </div>
           <div class="row">
-            <div><label>Suspend Duration (Months, 1–48)</label><input id="a-suspend-mo" type="number" min="1" max="48" value="36"></div>
-            <div><label>Birth Day of Month (1–31)</label><input id="a-bd" type="number" min="1" max="31" value="15"></div>
+            <div><label for="a-suspend-mo">Suspend Duration (Months, 1–48)</label><input id="a-suspend-mo" type="number" min="1" max="48" value="36"></div>
+            <div><label for="a-bd">Birth Day of Month (1–31)</label><input id="a-bd" type="number" min="1" max="31" value="15"></div>
           </div>
           <label class="check-line"><input id="a-suspend" type="checkbox"> Allow pausing checks at full retirement age to grow them</label>
         </div>
@@ -790,24 +860,24 @@
         <div class="card">
           <h2>Spouse</h2>
           <div class="row">
-            <div><label>Birth Year</label><input id="b-by" type="number" value="1968"></div>
-            <div><label>Birth Month (1–12)</label><input id="b-bm" type="number" min="1" max="12" value="9"></div>
+            <div><label for="b-by">Birth Year</label><input id="b-by" type="number" value="1968"></div>
+            <div><label for="b-bm">Birth Month (1–12)</label><input id="b-bm" type="number" min="1" max="12" value="9"></div>
           </div>
           <div class="row">
-            <div><label>Full monthly check at full retirement age ($/mo)</label><input id="b-pia" type="number" value="0"></div>
-            <div><label>Life Expectancy (Age)</label><input id="b-le" type="number" value="92"></div>
+            <div><label for="b-pia">Full monthly check at full retirement age ($/mo)</label><input id="b-pia" type="number" value="0"></div>
+            <div><label for="b-le">Life Expectancy (Age)</label><input id="b-le" type="number" value="92"></div>
           </div>
           <div class="row">
-            <div><label>Yearly pay before full retirement age ($)</label><input id="b-wages" type="number" value="0"></div>
-            <div><label>Stop Working (Age)</label><input id="b-stop" type="number" value="62"></div>
+            <div><label for="b-wages">Yearly pay before full retirement age ($)</label><input id="b-wages" type="number" value="0"></div>
+            <div><label for="b-stop">Stop Working (Age)</label><input id="b-stop" type="number" value="62"></div>
           </div>
           <div class="row">
-            <div><label>First-Year Monthly Pay ($/mo, optional)</label><input id="b-mo-wages" type="number" placeholder="Auto: Annual/12"></div>
-            <div><label>Self-Employed Hours/Mo (optional)</label><input id="b-se-hrs" type="number" min="0" placeholder="0"></div>
+            <div><label for="b-mo-wages">First-Year Monthly Pay ($/mo, optional)</label><input id="b-mo-wages" type="number" placeholder="Auto: Annual/12"></div>
+            <div><label for="b-se-hrs">Self-Employed Hours/Mo (optional)</label><input id="b-se-hrs" type="number" min="0" placeholder="0"></div>
           </div>
           <div class="row">
-            <div><label>Suspend Duration (Months, 1–48)</label><input id="b-suspend-mo" type="number" min="1" max="48" value="36"></div>
-            <div><label>Birth Day of Month (1–31)</label><input id="b-bd" type="number" min="1" max="31" value="15"></div>
+            <div><label for="b-suspend-mo">Suspend Duration (Months, 1–48)</label><input id="b-suspend-mo" type="number" min="1" max="48" value="36"></div>
+            <div><label for="b-bd">Birth Day of Month (1–31)</label><input id="b-bd" type="number" min="1" max="31" value="15"></div>
           </div>
           <label class="check-line"><input id="b-suspend" type="checkbox"> Allow pausing checks at full retirement age to grow them</label>
         </div>
@@ -824,8 +894,8 @@
                 <option value="divorced">Divorced from Primary Wage Earner</option>
               </select>
             </div>
-            <div><label>Years Married</label><input id="d-years" type="number" min="0" value="15"></div>
-            <div><label>Years Since Divorce</label><input id="d-since" type="number" min="0" value="3"></div>
+            <div><label for="d-years">Years Married</label><input id="d-years" type="number" min="0" value="15"></div>
+            <div><label for="d-since">Years Since Divorce</label><input id="d-since" type="number" min="0" value="3"></div>
           </div>
           <div class="row">
             <div><label>Has Spouse Remarried?</label>
@@ -837,7 +907,7 @@
             </div>
             
           </div>
-          <div id="d-status-note" class="muted" style="margin-top:6px;">Divorced 2+ years: can claim independently on the ex-spouse's record.</div>
+          <div id="d-status-note" class="muted" style="margin-top:6px;">Standard married-couple rules apply.</div>
         </details>
       </div>
 
@@ -904,8 +974,8 @@
           </div>
         </div>
         <div class="row-3">
-          <div><label>Compare to Today's Prices (%/yr)</label><input id="g-disc" type="number" step="0.1" value="2.0"><span class="hint">Leave at 0% to see future dollar amounts, or use 2%–3% to see what those checks would buy at today's prices.</span></div>
-          <div><label>Estimated yearly cost-of-living raise (%/yr)</label><input id="g-cola" type="number" step="0.1" value="2.5"></div>
+          <div><label for="g-disc">Compare to Today's Prices (%/yr)</label><input id="g-disc" type="number" step="0.1" value="2.0"><span class="hint">Leave at 0% to see future dollar amounts, or use 2%–3% to see what those checks would buy at today's prices.</span></div>
+          <div><label for="g-cola">Estimated yearly cost-of-living raise (%/yr)</label><input id="g-cola" type="number" step="0.1" value="2.5"></div>
           <div><label>Show Cash-Flow Comparison vs.</label>
             <select id="g-compare">
               <option value="both62" selected="">Both claim at 62</option>
@@ -914,14 +984,14 @@
           </div>
         </div>
         <div class="row-3">
-          <div><label>Primary Wage Earner Annual Other Income ($)</label><input id="g-other-inc" type="number" value="0" placeholder="Pension/IRA for tax est."></div>
-          <div><label>Tax-Exempt Interest ($/yr)</label><input id="g-exempt-inc" type="number" value="0" placeholder="Muni bonds"></div>
-          <div><label>Marginal Tax Rate (%)</label><input id="g-tax-rate" type="number" min="0" max="37" value="12"></div>
+          <div><label for="g-other-inc">Primary Wage Earner Annual Other Income ($)</label><input id="g-other-inc" type="number" value="0" placeholder="Pension/IRA for tax est."></div>
+          <div><label for="g-exempt-inc">Tax-Exempt Interest ($/yr)</label><input id="g-exempt-inc" type="number" value="0" placeholder="Muni bonds"></div>
+          <div><label for="g-tax-rate">Marginal Tax Rate (%)</label><input id="g-tax-rate" type="number" min="0" max="37" value="12"></div>
         </div>
         <div class="row-3">
-          <div><label>Est. State Tax on Benefits (%)</label><input id="g-state-tax" type="number" min="0" max="15" step="0.5" value="0"></div>
-          <div><label>One-Time MAGI Spike ($)</label><input id="g-magi-spike" type="number" min="0" step="5000" value="0" placeholder="Roth/cap-gain spike"></div>
-          <div><label>MAGI Spike Year</label><input id="g-magi-spike-yr" type="number" min="2025" max="2065" value="2028"></div>
+          <div><label for="g-state-tax">Est. State Tax on Benefits (%)</label><input id="g-state-tax" type="number" min="0" max="15" step="0.5" value="0"></div>
+          <div><label for="g-magi-spike">One-Time MAGI Spike ($)</label><input id="g-magi-spike" type="number" min="0" step="5000" value="0" placeholder="Roth/cap-gain spike"></div>
+          <div><label for="g-magi-spike-yr">MAGI Spike Year</label><input id="g-magi-spike-yr" type="number" min="2025" max="2065" value="2028"></div>
         </div>
         <div class="row-3">
           <div><label>Earnings-Limit Year</label>
@@ -1068,7 +1138,7 @@
         </details>
       </div>
       <div class="card" id="opt-results" style="display: block;">
-        <h2 id="opt-results-title">Optimal Strategy Summary (Monthly Engine — Recommended)</h2>
+        <h2 id="opt-results-title">Optimal Strategy Summary (Sample Output — Click Recalculate)</h2>
         <div class="kpi-grid" id="opt-kpis">
       <div class="kpi"><div class="lbl">Best Household Value</div><div class="val">$1,579,086</div><div class="muted">+$184,448 vs. both at 62</div></div>
       <div class="kpi"><div class="lbl">Primary Wage Earner Claim</div><div class="val">70y 0m</div><div class="muted">Feb 2033</div></div>
@@ -1642,7 +1712,7 @@
     </div>
 
     <div class="disclaimer">
-      <strong>Disclaimer:</strong> This tool (This tool) is for planning and education only — <strong>Last verified: Dec 2026</strong> — official Social Security checks can differ. It uses Social Security wage caps, average wage history, cost-of-living raises, and benefit brackets through 2027.
+      <strong>Disclaimer:</strong> This tool is for planning and education only — <strong>Last verified: Dec 2026</strong> — official Social Security checks can differ. It uses Social Security wage caps, average wage history, cost-of-living raises, and benefit brackets through 2027.
       <strong>Claiming Optimizer (Annual Legacy mode):</strong> The year-by-year (Annual Legacy) engine is a rough approximation that skips exact IRMAA lookbacks, uses simplified AET/suspension math, and can rank pairs differently from the recommended Month-by-month engine.
       <strong>Project Future Benefits (SSDI workers'-comp &amp; ACE fallbacks):</strong> When Average Current Earnings (ACE) is left blank, the calculator estimates ACE from your PIA (<code>PIA / 0.35</code>), and workers'-comp/public-disability offsets are simplified monthly snapshots that do not model exact calendar-month Trial Work counts, self-employment hours, reverse offsets, or state-specific rules.
       Medicare surcharge estimates use built-in 2026/2027 tables (or your pasted table) with a two-year income lookback and do not model special appeals; tax estimates use standard IRS rules; and the optimizer uses smart or coordinate/beam search refinements rather than exhaustive brute-force search.
@@ -1767,14 +1837,7 @@
     return true;
   }
   function safeRetirementMFB(pia, yr) {
-    if (typeof calcRetirementMFB === "function") {
-      try {
-        return calcRetirementMFB(pia, yr);
-      } catch (_) {
-        return calcRetirementMFB(pia, 2027);
-      }
-    }
-    return pia;
+    return calcRetirementMFB(pia, MFB_BEND_RECENT[yr] ? yr : 2027);
   }
   function getAlignedMagiForMonth(magiHist, magiSched, magiSpike, magiSpikeYr, yrIdx, startYrIdx, colaPct, otherInc, exemptInc, ann) {
     const lookbackYr = yrIdx - 2;
@@ -1790,7 +1853,6 @@
     if (MFB_BEND_RECENT[yr]) return { bends: MFB_BEND_RECENT[yr], approximated: false, yearUsed: yr };
     return { bends: MFB_BEND_RECENT[2026], approximated: true, yearUsed: 2026 };
   }
-  function getIrmaaHaircutFactor(magi, status, colaYr, cmsYear) { return getIrmaaAnnualSurcharge(magi, status, colaYr, cmsYear); }
   function calcRetirementMFB(pia, yr) {
     const { bends: b } = getMfbBendPoints(yr);
     const p1 = Math.min(pia, b[0]) * 1.50;
@@ -2749,7 +2811,7 @@
     if (cfg.mode === "monthly" && (cfg.survSeq === "surv_first_own_70" || cfg.survSeq === "own_early_surv_fra" || cfg.survSeq === "auto")) {
       const seqA = simulateCoupleMonthly(Object.assign({}, cfg, { survSeq: "surv_first_own_70" }), minOffA, maxOffB);
       const seqB = simulateCoupleMonthly(Object.assign({}, cfg, { survSeq: "own_early_surv_fra" }), maxOffA, 0);
-      seqComparison = { seqA, seqB };
+      seqComparison = { seqA, seqB, mode: cfg.survSeq };
       if (cfg.survSeq === "surv_first_own_70" && seqA.pv >= results[0].pv) results.unshift(seqA);
       if (cfg.survSeq === "own_early_surv_fra" && seqB.pv >= results[0].pv) results.unshift(seqB);
     }
@@ -3167,7 +3229,7 @@
     const lastR = rows[rows.length - 1];
     if (lastR) {
       const prefix = scenario === "ssdi" ? `SSDI through Age ${lastR.age} (handoff ${fraYears}y)` : `Age ${lastR.age}`;
-      $("proj-readout-vals").innerHTML = `${prefix}: <strong>${claimSpecs[0].label}</strong> ${fmtMoney(lastR.c62)} · <strong>${claimSpecs[1].label}</strong> ${fmtMoney(lastR.cfra)} · <strong>${claimSpecs[2].label}</strong> ${fmtMoney(lastR.c70)}`;
+      $("proj-readout-vals").innerHTML = `${escapeHtml(prefix)}: <strong>${escapeHtml(claimSpecs[0].label)}</strong> ${fmtMoney(lastR.c62)} · <strong>${escapeHtml(claimSpecs[1].label)}</strong> ${fmtMoney(lastR.cfra)} · <strong>${escapeHtml(claimSpecs[2].label)}</strong> ${fmtMoney(lastR.c70)}`;
     }
 
     $("proj-tbody").innerHTML = rows.map(r => `
@@ -3225,7 +3287,7 @@
     }
     const isSsdiMode = ($("proj-scenario") && $("proj-scenario").value) === "ssdi";
     const hPrefix = isSsdiMode ? `SSDI Age ${r.age} (${r.yr})` : `Age ${r.age} (${r.yr})`;
-    $("proj-readout-vals").innerHTML = `${hPrefix}: <strong>${specs[0].label}</strong> ${fmtMoney(r.c62)} · <strong>${specs[1].label}</strong> ${fmtMoney(r.cfra)} · <strong>${specs[2].label}</strong> ${fmtMoney(r.c70)}`;
+    $("proj-readout-vals").innerHTML = `${escapeHtml(hPrefix)}: <strong>${escapeHtml(specs[0].label)}</strong> ${fmtMoney(r.c62)} · <strong>${escapeHtml(specs[1].label)}</strong> ${fmtMoney(r.cfra)} · <strong>${escapeHtml(specs[2].label)}</strong> ${fmtMoney(r.c70)}`;
   }
   $("proj-chart").addEventListener("mousemove", (e) => inspectChartAtClientX(e.clientX));
   $("proj-chart").addEventListener("touchmove", (e) => { if (e.touches[0]) inspectChartAtClientX(e.touches[0].clientX); }, { passive: true });
@@ -3250,10 +3312,32 @@
       `Crossover: ${$("proj-be-badge").textContent}`,
       lastR ? `Totals at Age ${lastR.age}: ${fmtMoney(lastR.c62)} / ${fmtMoney(lastR.cfra)} / ${fmtMoney(lastR.c70)}` : ""
     ].filter(Boolean).join("\n");
-    try {
-      await navigator.clipboard.writeText(text);
+    async function copyTextSafely(val) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(val);
+          return true;
+        } catch (_) {}
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = val;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, val.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    }
+    if (await copyTextSafely(text)) {
       setProjStatus("Summary copied to clipboard.");
-    } catch (_) {
+    } else {
       setProjStatus("Could not copy automatically — summary ready in console.");
     }
   });
@@ -3643,6 +3727,49 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
     };
     tabFull.addEventListener("click", () => setTimeout(syncAria, 0));
     tabQuick.addEventListener("click", () => setTimeout(syncAria, 0));
+  }
+})();
+</script>
+
+
+
+<script>
+(function enhanceAccessibility() {
+  // Keyboard arrow navigation for top navigation tabs
+  const navTabs = Array.from(document.querySelectorAll('nav.tabs .tab-btn'));
+  navTabs.forEach((btn, idx) => {
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const dir = e.key === 'ArrowRight' ? 1 : -1;
+        const next = navTabs[(idx + dir + navTabs.length) % navTabs.length];
+        next.focus();
+        next.click();
+      }
+    });
+  });
+
+  // Make projection chart keyboard focusable with arrow-key inspection
+  const chart = document.getElementById('proj-chart');
+  if (chart) {
+    chart.setAttribute('tabindex', '0');
+    chart.setAttribute('role', 'img');
+    let kbAgeIdx = null;
+    chart.addEventListener('keydown', (e) => {
+      const rows = window.__projLastRows;
+      const specs = window.__projLastSpecs;
+      if (!rows || !rows.length || !specs) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (kbAgeIdx === null) kbAgeIdx = rows.length - 1;
+        kbAgeIdx = Math.max(0, Math.min(rows.length - 1, kbAgeIdx + (e.key === 'ArrowRight' ? 1 : -1)));
+        const r = rows[kbAgeIdx];
+        const readout = document.getElementById('proj-readout-vals');
+        if (readout) {
+          readout.textContent = `Age ${r.age} (${r.yr}): ${specs[0].label} $${Math.round(r.c62).toLocaleString()} · ${specs[1].label} $${Math.round(r.cfra).toLocaleString()} · ${specs[2].label} $${Math.round(r.c70).toLocaleString()}`;
+        }
+      }
+    });
   }
 })();
 </script>
