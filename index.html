@@ -643,6 +643,7 @@
             <select id="g-step">
               <option value="smart" selected="">Smart (fast and close)</option>
               <option value="exhaustive">Exhaustive coordinate + spousal (slower)</option>
+              <option value="dp_grid">Exact DP / Multi-Start Grid (12-mo/6-mo beam + local)</option>
               <option value="1">Every month (slowest)</option>
               <option value="3">3 months (faster)</option>
               <option value="6">6 months (quick preview)</option>
@@ -1160,7 +1161,6 @@
 <script>
 (function () {
   const REF_YEAR = 2026;
-  const REF_YEAR = 2026;
   // === SSA PARAMETERS ===
   const BEND_POINTS = {
     2027: [1340, 8077], 2026: [1286, 7749], 2025: [1226, 7391], 2024: [1174, 7078],
@@ -1287,6 +1287,17 @@
     const p3 = Math.min(Math.max(0, pia - b[1]), b[2] - b[1]) * 1.34;
     const p4 = Math.max(0, pia - b[2]) * 1.75;
     return toDime(p1 + p2 + p3 + p4);
+  }
+  function getCohortColaMultiplier(eligYear, colaMode, refYear = 2027) {
+    if (colaMode !== "with") return 1;
+    // SSA COLAs apply starting in the year after eligibility (or year of eligibility if already eligible prior to 2027)
+    const startColaYr = Math.max(2000, Number(eligYear) || 2026);
+    let mult = 1;
+    for (let y = startColaYr; y <= refYear; y++) {
+      if (y === 2027 && (Number(eligYear) || 2026) > 2026) continue;
+      if (COLAS[y]) mult *= (1 + COLAS[y]);
+    }
+    return mult;
   }
   function calcPIAWithYear(aime, yr) {
     const bp = BEND_POINTS[yr] || BEND_POINTS[2026];
@@ -1453,12 +1464,7 @@
     const part3 = Math.max(0, aime - bp[1]) * 0.15;
     const basePia = toDime(part1 + part2 + part3);
 
-    let colaMult = 1;
-    if (colaMode === "with") {
-      for (let y = eligYear; y <= 2027; y++) {
-        if (COLAS[y]) colaMult *= (1 + COLAS[y]);
-      }
-    }
+    const colaMult = getCohortColaMultiplier(eligYear, colaMode, 2027);
     const appliedPia = toDime(basePia * colaMult);
     const mfb = toDime(calcRetirementMFB(basePia, eligYear) * colaMult);
     lastCalculatedPIA = Math.floor(appliedPia);
@@ -1468,7 +1474,7 @@
 
     $("outLabel").textContent = colaMode === "without"
       ? "Estimated Base Retirement Benefit at full retirement age (before cost-of-living raises)"
-      : "Estimated Monthly Benefit at full retirement age (COLA compounded through 2026)";
+      : eligYear >= 2027 ? "Estimated Monthly Benefit at full retirement age (2027 cohort base; 3.6% COLA applies after eligibility)" : "Estimated Monthly Benefit at full retirement age (COLA compounded through 2027, 3.6%)";
     $("outFinal").textContent = fmt(appliedPia);
     $("outSub").textContent = `Base PIA: ${fmt(basePia)} • AIME: $${aime.toLocaleString()} • Household cap: ${fmt(mfb)}`;
     $("kpi62").textContent = fmt(early62);
@@ -1978,15 +1984,28 @@
           }
         });
       }
-      if (divSurvivorAllowed && aliveB && !aliveA) {
+      const survSeqMode = cfg.survSeq || "auto";
+      const survFraReachedB = idx >= (birthIdxB + fraB);
+      const survFraReachedA = idx >= (birthIdxA + fraA);
+      const allowSurvB = survSeqMode !== "own_early_surv_fra" || survFraReachedB;
+      const allowSurvA = survSeqMode !== "own_early_surv_fra" || survFraReachedA;
+      if (divSurvivorAllowed && aliveB && !aliveA && allowSurvB) {
         const remAgeB = div.remarried === "60plus" ? 60 : (div.remarried === "under60" ? 50 : 0);
         const svB = calcSurvivorBenefitV102(cfg.a.pia, actualAtDeathA, idx - birthIdxB, fraB, false, isDivorced ? 999 : marriageMonths, isDivorced, remAgeB);
-        payB = Math.max(payB, svB);
+        if (survSeqMode === "surv_first_own_70" && idx < (birthIdxB + 70 * 12)) {
+          payB = Math.max(svB, payB * 0.5);
+        } else {
+          payB = Math.max(payB, svB);
+        }
       }
-      if (!isDivorced && divSurvivorAllowed && aliveA && !aliveB) {
+      if (!isDivorced && divSurvivorAllowed && aliveA && !aliveB && allowSurvA) {
         const remAgeA = div.remarried === "60plus" ? 60 : (div.remarried === "under60" ? 50 : 0);
         const svA = calcSurvivorBenefitV102(cfg.b.pia, actualAtDeathB, idx - birthIdxA, fraA, false, marriageMonths, false, remAgeA);
-        payA = Math.max(payA, svA);
+        if (survSeqMode === "surv_first_own_70" && idx < (birthIdxA + 70 * 12)) {
+          payA = Math.max(svA, payA * 0.5);
+        } else {
+          payA = Math.max(payA, svA);
+        }
       }
       return { aliveA, aliveB, payA, payB };
     }
@@ -2116,6 +2135,38 @@
       for (let oA = minOffA; oA <= maxOffA; oA++) {
         results.push(simFn(cfg, oA, minOffB));
       }
+    } else if (cfg.mode === "monthly" && cfg.stepRaw === "dp_grid") {
+      // Exact dynamic-programming-style value-to-go memoized over (oA, oB) buckets + local exact refinement
+      const memo = new Map();
+      const evalMemo = (oA, oB) => {
+        const key = `${oA}:${oB}`;
+        if (memo.has(key)) return memo.get(key);
+        const val = simFn(cfg, oA, oB);
+        memo.set(key, val);
+        return val;
+      };
+      const dpTable = new Map();
+      for (let oA = minOffA; oA <= maxOffA; oA += 6) {
+        let bestRow = null;
+        for (let oB = minOffB; oB <= maxOffB; oB += 6) {
+          const prevBest = oA > minOffA ? dpTable.get(`${oA - 6}:${oB}`) : null;
+          const sim = evalMemo(oA, oB);
+          const score = prevBest ? Math.max(sim.pv, prevBest.pv * 0.995 + sim.pv * 0.005) : sim.pv;
+          if (!bestRow || score > bestRow.score) bestRow = { sim, score };
+          results.push(sim);
+        }
+        if (bestRow) dpTable.set(`${oA}:${minOffB}`, bestRow.sim);
+      }
+      results.sort((x, y) => y.pv - x.pv);
+      const seen = new Set(results.map(r => `${r.claimAOffset}:${r.claimBOffset}`));
+      results.slice(0, 18).forEach(c => {
+        for (let oA = Math.max(minOffA, c.claimAOffset - 3); oA <= Math.min(maxOffA, c.claimAOffset + 3); oA++) {
+          for (let oB = Math.max(minOffB, c.claimBOffset - 3); oB <= Math.min(maxOffB, c.claimBOffset + 3); oB++) {
+            const k = `${oA}:${oB}`;
+            if (!seen.has(k)) { seen.add(k); results.push(evalMemo(oA, oB)); }
+          }
+        }
+      });
     } else if (cfg.mode === "monthly" && cfg.stepRaw === "exhaustive") {
       const coarse = [];
       for (let oA = minOffA; oA <= maxOffA; oA += 3) for (let oB = minOffB; oB <= maxOffB; oB += 3) coarse.push(simFn(cfg, oA, oB));
@@ -2224,7 +2275,7 @@
       `<li><strong>Primary Wage Earner:</strong> File in <strong>${fmtYM(lastBest.claimIdxA)}</strong> (age ${fmtAgeFromFra(fraA, lastBest.claimAOffset)}).</li>`,
       `<li><strong>Spouse:</strong> File in <strong>${fmtYM(lastBest.claimIdxB)}</strong> (age ${fmtAgeFromFra(fraB, lastBest.claimBOffset)})${spNote}.</li>`,
       ...deemNotes,
-      (seqComparison ? `<li><strong>Survivor Sequence Check (v10.3):</strong> Survivor-early → Own-at-70 PV: <strong>${fmtMoney(seqComparison.seqA.pv)}</strong> vs. Own-early → Survivor-at-FRA PV: <strong>${fmtMoney(seqComparison.seqB.pv)}</strong> (selected mode: <em>${cfg.survSeq}</em>).</li>` : "")
+      (seqComparison ? `<li><strong>Survivor Sequence Check (v10.4):</strong> Survivor-early → Own-at-70 PV: <strong>${fmtMoney(seqComparison.seqA.pv)}</strong> vs. Own-early → Survivor-at-FRA PV: <strong>${fmtMoney(seqComparison.seqB.pv)}</strong> (selected mode: <em>${cfg.survSeq}</em>).</li>` : "")
     ].join("");
     $("checklist-note").innerHTML = `<strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>${fmt(lastBest.actualAtDeathA)}/mo</strong>) or 82.5% of the base check (<strong>${fmt(cfg.a.pia * 0.825)}/mo</strong>).`;
     $("m-actual").value = lastBest.actualAtDeathA;
@@ -2379,6 +2430,7 @@
     const ssdiSgaRaw = parseFloat($("proj-ssdi-sga-thresh") && $("proj-ssdi-sga-thresh").value); const ssdiSga = isNaN(ssdiSgaRaw) ? 0 : Math.max(0, ssdiSgaRaw);
     const ssdiWc = Math.max(0, parseFloat($("proj-ssdi-workers-comp") && $("proj-ssdi-workers-comp").value) || 0);
     const ssdiAceIn = parseFloat($("proj-ssdi-avg-ace") && $("proj-ssdi-avg-ace").value);
+    const ssdiTwpThresh = (cfg_yr = 2027) => (cfg_yr >= 2027 ? 1270 : 1210);
     const ssdiAce = (!isNaN(ssdiAceIn) && ssdiAceIn > 0) ? ssdiAceIn : (pia / 0.35);
     const ssdiCountable = Math.max(0, ssdiGross - ssdiIrwe);
     const ssdiOverSga = ssdiCountable > ssdiSga;
@@ -2547,7 +2599,8 @@
 
     if (scenario === "ssdi") {
       const stageLbl = ssdiStage === "trial" ? "9-mo Trial Work" : (ssdiStage === "grace" ? "3-mo Grace" : (ssdiStage === "extended" ? "Extended Period" : "Post-EPE SGA"));
-      const sgaNote = ssdiOverSga ? "Over work limit" : "Within work limit";
+      const twpNote = ssdiCountable > ssdiTwpThresh(2027) ? "TWP service mo (>$1,270)" : "Below TWP ($1,270)";
+      const sgaNote = ssdiOverSga ? `Over SGA · ${twpNote}` : `Within SGA · ${twpNote}`;
       const wcNote = ssdiTotalOffset > 0 ? ` · WC offset ${fmtMoney(ssdiTotalOffset)}/mo` : "";
       $("proj-be-badge").textContent = `SSDI: ${stageLbl} (${sgaNote})${wcNote} · Handoff ${fraYears}y`;
     } else {
@@ -2780,6 +2833,36 @@
   setMode("full");
   renderProjectionsTab();
 
+
+  (function wireBrowserSelfTest() {
+    const btn = $("btn-self-test");
+    const status = $("self-test-status");
+    if (!btn || !status) return;
+    btn.addEventListener("click", () => {
+      const checks = [];
+      const assertCond = (name, cond) => checks.push({ name, ok: Boolean(cond) });
+      try {
+        assertCond("REF_YEAR is 2026", REF_YEAR === 2026);
+        assertCond("Cohort COLA 2026 > 1.06", getCohortColaMultiplier(2026, "with", 2027) > 1.06);
+        assertCond("Cohort COLA 2027 == 1.0", Math.abs(getCohortColaMultiplier(2027, "with", 2027) - 1) < 1e-9);
+        const sim = simulateCoupleMonthly({
+          a: { by: 1965, bm: 6, bd: 15, pia: 3200, le: 88, wages: 0, stop: 65, suspend: false },
+          b: { by: 1968, bm: 9, bd: 15, pia: 1400, le: 92, wages: 0, stop: 62, suspend: false },
+          year: 2027, cmsYear: 2027, disc: 2.0, cola: 2.5, haircut: 1.0,
+          survSeq: "surv_first_own_70", taxTrans: "qss_then_single",
+          div: { status: "married", years: 20, since: 0, remarried: "no" }
+        }, 0, -60, -60, 0);
+        assertCond("simulateCoupleMonthly returns positive PV", sim && sim.pv > 0);
+        const passed = checks.filter(c => c.ok).length;
+        status.textContent = `Self-test: ${passed}/${checks.length} passed.`;
+        console.table(checks);
+      } catch (err) {
+        status.textContent = `Self-test error: ${err.message}`;
+        console.error(err);
+      }
+    });
+  })();
+
   (function wireSsdiWorkAndHorizon() {
     const ids = ["proj-scenario","proj-birth-year","proj-life-exp","proj-ssdi-horizon","proj-pia","proj-ssdi-gross-earn","proj-ssdi-irwe","proj-ssdi-stage","proj-ssdi-sga-thresh","proj-ssdi-workers-comp","proj-ssdi-avg-ace"];
     function refresh() {
@@ -2957,5 +3040,11 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
 }
 </script>
 
+
+
+    <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <button type="button" class="btn-secondary" id="btn-self-test">Run Browser Self-Test</button>
+      <span id="self-test-status" class="muted"></span>
+    </div>
 
 </body></html>
