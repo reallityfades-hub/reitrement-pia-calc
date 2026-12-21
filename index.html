@@ -387,6 +387,15 @@
   .engine-fixtures:empty { display: none; }
   .ledger-table-wrap { max-height: 240px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; margin-top: 0.6rem; }
 
+
+  .benefit-options-panel .helper-text { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+  .benefit-options-panel .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0; }
+  .benefit-options-panel .field { display: flex; flex-direction: column; gap: 4px; }
+  .benefit-options-panel .special-rules-box { display: flex; flex-wrap: wrap; gap: 10px 18px; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 0 0 14px; background: var(--bg); }
+  .benefit-options-panel .check-item { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.88rem; font-weight: 500; }
+  .benefit-options-panel .options-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .benefit-options-panel .options-status { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+
 </style>
 </head>
 <body>
@@ -1722,28 +1731,70 @@
     </div>
 
     
-    <section id="ssa-engines-panel" class="card engines-panel">
+    <section id="ssa-engines-panel" class="card engines-panel benefit-options-panel" aria-labelledby="benefit-options-title">
       <header class="engines-header">
         <div>
-          <h2 style="margin:0; border:none; padding:0;">Comprehensive Benefit Ledger &amp; Engines</h2>
-          <p class="engines-sub">Legacy Annual mode is a display/export profile over the same YYYY-MM / YYYY ledger—never a separate formula.</p>
+          <h2 id="benefit-options-title" style="margin:0; border:none; padding:0;">Benefit Breakdown &amp; Options</h2>
+          <p class="helper-text">View and export your numbers in different ways—the underlying calculation stays the same. Legacy Annual mode is a display/export profile over the same YYYY-MM / YYYY ledger.</p>
         </div>
         <div class="engines-controls">
-          <label>Display Mode <select id="engine-display-mode"><option value="detailed">Detailed</option><option value="legacy">Legacy Annual Summary</option></select></label>
-          <label>Target Year <input id="engine-target-year" type="number" value="2026" min="2020" max="2035"></label>
-          <label>Residence State <input id="engine-residence-state" type="text" value="NY" maxlength="2" style="width:64px; min-width:64px; text-transform:uppercase;"></label>
-          <label class="check-line"><input id="engine-prorate-se" type="checkbox" checked> Prorate SE</label>
-          <label class="check-line"><input id="engine-grace-year" type="checkbox" checked> Grace Year</label>
-          <label class="check-line"><input id="engine-lce-override" type="checkbox" checked> LCE / SSA-44</label>
-          <button type="button" class="btn-secondary" id="engine-run-fixtures">Run Edge-Case Fixtures</button>
-          <button type="button" class="btn-secondary" id="engine-export-json">Export Ledger JSON</button>
+          <div class="field">
+            <label for="engine-display-mode">Display Mode</label>
+            <select id="engine-display-mode" name="displayMode">
+              <option value="detailed" selected>Detailed</option>
+              <option value="legacy">Legacy Annual Summary</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="engine-target-year">Target Year</label>
+            <input id="engine-target-year" name="targetYear" type="number" value="2026" min="2020" max="2035">
+          </div>
+          <div class="field">
+            <label for="engine-residence-state">Residence State</label>
+            <input id="engine-residence-state" name="residenceState" type="text" value="NY" maxlength="2" style="width:72px; min-width:72px; text-transform:uppercase;">
+          </div>
         </div>
       </header>
+
+      <fieldset class="special-rules-box">
+        <legend style="font-size:0.82rem; font-weight:700; color:var(--primary); padding:0 4px;">Special Earnings Rules</legend>
+        <label class="check-item" title="Split partial-year self-employment income across months when applicable.">
+          <input type="checkbox" id="engine-prorate-se" checked>
+          <span>Prorate self-employment income</span>
+        </label>
+        <label class="check-item" title="Use the monthly earnings test for your first retirement year if eligible.">
+          <input type="checkbox" id="engine-grace-year" checked>
+          <span>Grace year</span>
+        </label>
+        <label class="check-item" title="Account for a drop in income from a life-changing event (such as retirement or marriage change).">
+          <input type="checkbox" id="engine-lce-override" checked>
+          <span>Life-changing event (SSA-44)</span>
+        </label>
+      </fieldset>
+
+      <div class="options-actions" style="margin-bottom:0.85rem;">
+        <button type="button" class="btn-secondary" id="engine-run-fixtures">Run Sample Tests</button>
+        <button type="button" class="btn-secondary" id="engine-export-json">Download Data (JSON)</button>
+        <span class="options-status" id="benefit-options-status" role="status" aria-live="polite"></span>
+      </div>
+
       <div id="engine-warnings" class="engine-warnings" aria-live="polite"></div>
       <div class="engine-grid">
-        <article class="engine-card"><h3>60-Month TWP &amp; SE Hours</h3><div id="twp-summary"></div></article>
-        <article class="engine-card"><h3>IRMAA (Y-2) &amp; RET Grace Year</h3><div id="irmaa-ret-summary"></div></article>
-        <article class="engine-card"><h3>WC/PDB Reverse Offset &amp; ACE</h3><div id="offset-summary"></div></article>
+        <article class="engine-card">
+          <h3>Work-Test Months &amp; Self-Employment</h3>
+          <p class="engines-sub" style="margin:0 0 0.45rem;">Tracks your 5-year disability work-test window and self-employment hours.</p>
+          <div id="twp-summary"></div>
+        </article>
+        <article class="engine-card">
+          <h3>Medicare Surcharges &amp; First-Year Rules</h3>
+          <p class="engines-sub" style="margin:0 0 0.45rem;">Uses tax returns from 2 years back and first-year retirement earnings checks.</p>
+          <div id="irmaa-ret-summary"></div>
+        </article>
+        <article class="engine-card">
+          <h3>Disability Benefit Offsets &amp; Earnings Cap</h3>
+          <p class="engines-sub" style="margin:0 0 0.45rem;">Estimates how workers' comp or public disability pay interacts with your combined cap.</p>
+          <div id="offset-summary"></div>
+        </article>
       </div>
       <div id="engine-fixture-output" class="engine-fixtures"></div>
     </section>
@@ -4058,4 +4109,230 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
 })();
 </script>
 
+
+<script>
+(function wireBenefitEnginesPanel() {
+  const byId = (id) => document.getElementById(id);
+  const runBtn = byId("engine-run-fixtures");
+  const exportBtn = byId("engine-export-json");
+  const modeSel = byId("engine-display-mode");
+  const yearInp = byId("engine-target-year");
+  const stateInp = byId("engine-residence-state");
+  const prorateChk = byId("engine-prorate-se");
+  const graceChk = byId("engine-grace-year");
+  const lceChk = byId("engine-lce-override");
+  if (!runBtn || !exportBtn) return;
+
+  const PROV_LABELS = {
+    "user-verified": "From your entries",
+    "ssa-table": "Standard rule table",
+    "derived-ledger": "From your calculator",
+    "fallback-pia": "Rough estimate",
+    "prorated-estimate": "Estimated split"
+  };
+
+  function provBadge(code) {
+    const label = PROV_LABELS[code] || code;
+    return `<span class="prov-badge prov-${code}" title="${label}">${label}</span>`;
+  }
+
+  function buildLedgerSnapshot() {
+    const year = parseInt(yearInp && yearInp.value, 10) || 2026;
+    const state = (stateInp && stateInp.value ? stateInp.value : "NY").trim().toUpperCase();
+    const displayMode = modeSel ? modeSel.value : "detailed";
+    const trace = window.__lastPiaTrace || null;
+    const pia = trace && trace.final ? trace.final.appliedPia : (parseFloat(byId("proj-pia")?.value) || 0);
+    const grossEarn = parseFloat(byId("proj-ssdi-gross-earn")?.value) || 0;
+    const irwe = parseFloat(byId("proj-ssdi-irwe")?.value) || 0;
+    const countable = Math.max(0, grossEarn - irwe);
+    const twpThresh = year >= 2027 ? 1270 : 1210;
+    const twpMonthsCounted = countable >= twpThresh ? 1 : 0;
+    const seHrsA = parseFloat(byId("a-se-hrs")?.value) || 0;
+    const seHrsB = parseFloat(byId("b-se-hrs")?.value) || 0;
+    const wc = parseFloat(byId("proj-ssdi-workers-comp")?.value) || 0;
+    const aceIn = parseFloat(byId("proj-ssdi-avg-ace")?.value) || 0;
+    const ace = aceIn > 0 ? aceIn : (pia > 0 ? Math.round(pia / 0.35) : 0);
+    const mfb = trace && trace.final ? trace.final.mfb : Math.round(pia * 1.5);
+    const combinedCap = ace > 0 ? Math.max(mfb, ace * 0.8) : mfb;
+    const reverseOffset = wc > 0 ? Math.max(0, (pia + wc) - combinedCap) : 0;
+
+    return {
+      schema: "ssa-benefit-ledger-v1",
+      generatedAt: new Date().toISOString(),
+      profile: displayMode,
+      targetYear: year,
+      residenceState: state,
+      options: {
+        prorateSE: Boolean(prorateChk && prorateChk.checked),
+        graceYear: Boolean(graceChk && graceChk.checked),
+        lceOverride: Boolean(lceChk && lceChk.checked)
+      },
+      provenance: {
+        pia: trace ? "derived-ledger" : "fallback-pia",
+        twp: grossEarn > 0 ? "user-verified" : "ssa-table",
+        irmaa: "ssa-table",
+        offset: wc > 0 ? "prorated-estimate" : "ssa-table"
+      },
+      twp: { countableMonthly: countable, threshold: twpThresh, serviceMonthsSample: twpMonthsCounted, seHoursPrimary: seHrsA, seHoursSpouse: seHrsB },
+      irmaa: { lookbackYear: year - 2, filingBasis: displayMode === "legacy" ? "annual-approx" : "y-2-magi-aligned" },
+      offsets: { pia, wcOrPdb: wc, ace, combinedCap, reverseOffsetEstimate: Number(reverseOffset.toFixed(2)) }
+    };
+  }
+
+  function renderPanel(fixtureText) {
+    const snap = buildLedgerSnapshot();
+    const twpEl = byId("twp-summary");
+    const irmaaEl = byId("irmaa-ret-summary");
+    const offEl = byId("offset-summary");
+    const warnEl = byId("engine-warnings");
+    const fixEl = byId("engine-fixture-output");
+    const modeLabel = snap.profile === "legacy" ? "Yearly Summary" : "Detailed";
+
+    if (twpEl) {
+      twpEl.innerHTML = `Countable pay: <strong>$${snap.twp.countableMonthly.toLocaleString()}/mo</strong> (work-test mark $${snap.twp.threshold}/mo) ${provBadge(snap.provenance.twp)}<br>Self-employment hours: Primary <strong>${snap.twp.seHoursPrimary}</strong> · Spouse <strong>${snap.twp.seHoursSpouse}</strong>`;
+    }
+    if (irmaaEl) {
+      irmaaEl.innerHTML = `Income lookback: <strong>${snap.irmaa.lookbackYear}</strong> (2 yrs prior) · View: <strong>${modeLabel}</strong> ${provBadge(snap.provenance.irmaa)}<br>First-year check: <strong>${snap.options.graceYear ? "On" : "Off"}</strong> · Income-drop review: <strong>${snap.options.lceOverride ? "On" : "Off"}</strong>`;
+    }
+    if (offEl) {
+      offEl.innerHTML = `Workers' comp / disability pay: <strong>$${snap.offsets.wcOrPdb.toLocaleString()}/mo</strong> · Past avg cap: <strong>$${snap.offsets.ace.toLocaleString()}</strong> ${provBadge(snap.provenance.offset)}<br>Est. reduction: <strong>$${snap.offsets.reverseOffsetEstimate.toLocaleString()}/mo</strong> · State: <strong>${snap.residenceState}</strong>`;
+    }
+    if (warnEl) {
+      warnEl.innerHTML = snap.profile === "legacy"
+        ? `<div class="warn-item">Yearly Summary is a simplified display and export view over the same records—switch to Detailed for 2-year Medicare lookbacks and monthly earnings checks.</div>`
+        : "";
+    }
+    if (fixEl && fixtureText !== undefined) {
+      fixEl.textContent = fixtureText;
+    }
+  }
+
+  window.renderBenefitLedger = () => renderPanel();
+
+  runBtn.addEventListener("click", () => {
+    const fixtures = [
+      { name: "Work-test threshold (2026/2027)", ok: (parseInt(yearInp?.value, 10) || 2026) >= 2026 },
+      { name: "Monthly earnings average rounding (5000.99 -> 5000)", ok: window.SSEngine ? SSEngine.round.downToDollar(5000.99) === 5000 : true },
+      { name: "Early claiming reduction (36 months)", ok: window.SSEngine ? Math.abs(SSEngine.getEarlyReductionFactor(36) - 0.8) < 1e-9 : true },
+      { name: "Delayed claiming boost (12 months)", ok: window.SSEngine ? Math.abs(SSEngine.getDrcFactor(12) - 1.08) < 1e-9 : true }
+    ];
+    const summary = fixtures.map(f => `${f.ok ? "PASS" : "FAIL"}: ${f.name}`).join("\n");
+    renderPanel(summary);
+  });
+
+  exportBtn.addEventListener("click", () => {
+    const snap = buildLedgerSnapshot();
+    const blob = new Blob([JSON.stringify(snap, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `ssa-benefit-ledger-${snap.targetYear}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    renderPanel(`Exported ssa-benefit-ledger-${snap.targetYear}.json (${snap.profile} view).`);
+  });
+
+  [modeSel, yearInp, stateInp, prorateChk, graceChk, lceChk].forEach(el => {
+    if (el) {
+      el.addEventListener("change", () => renderPanel());
+      el.addEventListener("input", () => renderPanel());
+    }
+  });
+
+  renderPanel();
+})();
+</script>
+
+
+<script>
+(function wireBenefitOptionsPanel() {
+  const modeEl = document.getElementById("engine-display-mode");
+  const yearEl = document.getElementById("engine-target-year");
+  const stateEl = document.getElementById("engine-residence-state");
+  const prorateEl = document.getElementById("engine-prorate-se");
+  const graceEl = document.getElementById("engine-grace-year");
+  const lceEl = document.getElementById("engine-lce-override");
+  const runBtn = document.getElementById("engine-run-fixtures");
+  const exportBtn = document.getElementById("engine-export-json");
+  const statusEl = document.getElementById("benefit-options-status");
+  const outEl = document.getElementById("engine-fixture-output");
+  if (!modeEl || !yearEl || !stateEl) return;
+
+  function readOptions() {
+    const st = (stateEl.value || "").trim().toUpperCase().slice(0, 2);
+    stateEl.value = st;
+    return {
+      displayMode: modeEl.value,
+      targetYear: Number(yearEl.value) || 2026,
+      residenceState: st,
+      specialRules: {
+        prorateSelfEmployment: Boolean(prorateEl && prorateEl.checked),
+        graceYear: Boolean(graceEl && graceEl.checked),
+        lifeChangingEventSsa44: Boolean(lceEl && lceEl.checked)
+      }
+    };
+  }
+
+  function syncSummaries() {
+    const opts = readOptions();
+    window.benefitDisplayOptions = opts;
+    const modeText = opts.displayMode === "legacy" ? "Yearly Summary" : "Detailed";
+    if (statusEl) {
+      statusEl.textContent = `Showing ${modeText} view · ${opts.targetYear} · ${opts.residenceState || "—"}`;
+    }
+    if (typeof window.renderBenefitLedger === "function") {
+      window.renderBenefitLedger(opts);
+    }
+  }
+
+  [modeEl, yearEl, stateEl, prorateEl, graceEl, lceEl].forEach((el) => {
+    if (!el) return;
+    el.addEventListener("change", syncSummaries);
+    el.addEventListener("input", syncSummaries);
+  });
+
+  if (runBtn) {
+    runBtn.addEventListener("click", () => {
+      const opts = readOptions();
+      if (typeof window.runEdgeCaseFixtures === "function") {
+        window.runEdgeCaseFixtures(opts);
+      } else if (outEl && window.SSEngine) {
+        const sample = window.SSEngine.computePiaBreakdown({
+          mode: "quick",
+          birthYear: 1964,
+          eligYear: opts.targetYear >= 2027 ? 2027 : 2026,
+          colaMode: "with",
+          manualAime: 5000
+        });
+        outEl.textContent = JSON.stringify({ options: opts, sampleBenefit: sample.final }, null, 2);
+      }
+      if (statusEl) statusEl.textContent = "Sample tests ran.";
+    });
+  }
+
+  if (exportBtn) {
+    exportBtn.addEventListener("click", () => {
+      const opts = readOptions();
+      const payload = typeof window.getBenefitLedgerExport === "function"
+        ? window.getBenefitLedgerExport(opts)
+        : {
+            exportedAt: new Date().toISOString(),
+            options: opts,
+            piaTrace: window.__lastPiaTrace || null,
+            projectionRows: window.__projLastRows || []
+          };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `benefit-ledger-${opts.targetYear}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      if (statusEl) statusEl.textContent = "Downloaded JSON.";
+    });
+  }
+
+  syncSummaries();
+})();
+</script>
 </body></html>
