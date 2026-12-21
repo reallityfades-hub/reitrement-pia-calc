@@ -995,7 +995,10 @@
             </div>
           </div>
         </details>
-        <button class="btn" id="btn-run">Find Best Claiming Ages</button>
+        <div class="btn-row" style="margin-top:0.5rem;">
+          <button class="btn" id="btn-run">Recalculate Now</button>
+          <span class="muted" id="opt-run-status" role="status" aria-live="polite">Ready</span>
+        </div>
       </div>
 
       <div class="card">
@@ -3552,7 +3555,53 @@
     }
   }
   const origRunBtn = $("btn-run");
-  if (origRunBtn) origRunBtn.addEventListener("click", renderOptBreakEvenAndNotes);
+  let optRunTimer = null;
+  function runOptimizerWithFeedback(sourceLabel) {
+    const btn = $("btn-run");
+    const st = $("opt-run-status");
+    if (btn) { btn.disabled = true; btn.textContent = "Calculating…"; }
+    if (st) st.textContent = "Updating results…";
+    window.setTimeout(() => {
+      try {
+        if (origRunBtn) origRunBtn.click();
+        renderOptBreakEvenAndNotes();
+        const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        if (st) st.textContent = `Updated at ${now}${sourceLabel ? " (" + sourceLabel + ")" : ""}`;
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "Recalculate Now"; }
+      }
+    }, 0);
+  }
+  function scheduleOptimizerAutoRun(sourceLabel) {
+    const st = $("opt-run-status");
+    if (st) st.textContent = "Input changed — updating…";
+    window.clearTimeout(optRunTimer);
+    optRunTimer = window.setTimeout(() => runOptimizerWithFeedback(sourceLabel), 250);
+  }
+  if (origRunBtn) {
+    origRunBtn.addEventListener("click", (e) => {
+      if (e.isTrusted) {
+        e.preventDefault();
+        runOptimizerWithFeedback("manual");
+      }
+    });
+  }
+  const optPanel = $("tab-optimizer");
+  if (optPanel) {
+    optPanel.querySelectorAll("input, select, textarea").forEach(el => {
+      if (el.id === "btn-run") return;
+      const evt = (el.tagName === "SELECT" || el.type === "checkbox") ? "change" : "input";
+      el.addEventListener(evt, () => scheduleOptimizerAutoRun("auto"));
+    });
+  }
+  document.querySelectorAll('[data-tab="optimizer"]').forEach(tab => {
+    tab.addEventListener("click", () => {
+      if (!window.__optInitialSynced) {
+        window.__optInitialSynced = true;
+        runOptimizerWithFeedback("tab open");
+      }
+    });
+  });
 
 })();
 
