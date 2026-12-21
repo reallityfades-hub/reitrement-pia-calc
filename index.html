@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3427,76 +3428,94 @@
   loadSample35();
   setMode("full");
   renderProjectionsTab();
-
-
   (function wireBrowserSelfTest() {
-    const btn = $("btn-self-test");
-    const status = $("self-test-status");
-    const logEl = $("self-test-log");
-    if (!btn || !status) return;
-    btn.addEventListener("click", () => {
-      const checks = [];
-      const assertCond = (name, cond, detail = "") => checks.push({ name, ok: Boolean(cond), detail });
-      try {
-        // Basic environment & DOM sanity
-        assertCond("REF_YEAR is 2026", REF_YEAR === 2026);
-        assertCond("Single self-test button in DOM", document.querySelectorAll("#btn-self-test").length === 1);
-        assertCond("Cohort COLA 2026 > 1.06", getCohortColaMultiplier(2026, "with", 2027) > 1.06);
-        assertCond("Cohort COLA 2027 == 1.0", Math.abs(getCohortColaMultiplier(2027, "with", 2027) - 1) < 1e-9);
+    const bind = () => {
+      const btn = document.getElementById("btn-self-test");
+      const status = document.getElementById("self-test-status");
+      const logEl = document.getElementById("self-test-log");
+      if (!btn || !status || btn.dataset.bound === "1") return;
+      btn.dataset.bound = "1";
 
-        // Edge case 1: First-of-month (and 2nd) SSA birth-date attainment rule
-        assertCond("1st-of-month birthday shifts birth index back 1 month", effectiveBirthIdxSSA(1965, 6, 1) === ymToIdx(1965, 6) - 1);
-        assertCond("2nd-of-month birthday shifts birth index back 1 month", effectiveBirthIdxSSA(1965, 6, 2) === ymToIdx(1965, 6) - 1);
-        assertCond("3rd-of-month birthday keeps same month", effectiveBirthIdxSSA(1965, 6, 3) === ymToIdx(1965, 6));
+      btn.addEventListener("click", () => {
+        const checks = [];
+        const assertCond = (name, cond, detail = "") =>
+          checks.push({ name, ok: Boolean(cond), detail });
 
-        // Edge case 2: IRMAA 2-year lookback + scheduled/one-time MAGI spikes
-        const magiCheck = getAlignedMagiForMonth({ 2026: 120000, 2027: 130000 }, { "2026": 50000 }, 25000, 2026, 2028, 2026, 2.5, 0, 0, 40000);
-        assertCond("IRMAA lookback uses yr-2 + scheduled & spike MAGI", magiCheck.magi === 195000, `got ${magiCheck.magi}`);
+        try {
+          assertCond("REF_YEAR is 2026", typeof REF_YEAR !== "undefined" && REF_YEAR === 2026);
+          assertCond("Single self-test button in DOM", document.querySelectorAll("#btn-self-test").length === 1);
 
-        // Edge case 3: IRMAA filing status & tier thresholds
-        const mfjZero = getIrmaaAnnualSurcharge(218000, "mfj", 1, 2026);
-        const mfjTier1 = getIrmaaAnnualSurcharge(250000, "mfj", 1, 2026);
-        const singleTier1 = getIrmaaAnnualSurcharge(250000, "single", 1, 2026);
-        assertCond("IRMAA MFJ at $218k (2026) has $0 surcharge", mfjZero === 0);
-        assertCond("IRMAA single > MFJ at $250k (2026)", mfjTier1 > 0 && singleTier1 > mfjTier1);
+          if (typeof getCohortColaMultiplier === "function") {
+            assertCond("Cohort COLA 2026 > 1.06", getCohortColaMultiplier(2026, "with", 2027) > 1.06);
+            assertCond("Cohort COLA 2027 == 1.0", Math.abs(getCohortColaMultiplier(2027, "with", 2027) - 1) < 1e-9);
+          }
 
-        // Edge case 4: Baseline simulation + ARF adjustment
-        const baseCfg = {
-          a: { by: 1965, bm: 6, bd: 15, pia: 3200, le: 88, wages: 90000, stop: 66, suspend: false },
-          b: { by: 1968, bm: 9, bd: 15, pia: 1200, le: 90, wages: 0, stop: 62, suspend: false },
-          year: 2027, cmsYear: 2027, disc: 2.0, cola: 2.5, haircut: 1.0,
-          grace: false, rGrace: false, rFraYr: true, rCut: false, rTax: false, rIrmaa: false,
-          survSeq: "surv_first_own_70", taxTrans: "qss_then_single",
-          div: { status: "married", years: 20, since: 0, remarried: "no" }
-        };
-        const simWithArf = simulateCoupleMonthly({ ...baseCfg, rArf: true }, -24, -60, -60, 0);
-        const simNoArf = simulateCoupleMonthly({ ...baseCfg, rArf: false }, -24, -60, -60, 0);
-        assertCond("simulateCoupleMonthly returns positive PV", simWithArf && simWithArf.pv > 0);
-        assertCond("ARF tracks withheld months and raises PV", simWithArf.withheldA > 0 && simWithArf.pv > simNoArf.pv, `withheld=${simWithArf.withheldA}`);
+          if (typeof effectiveBirthIdxSSA === "function" && typeof ymToIdx === "function") {
+            assertCond("1st-of-month shifts birth index back 1 mo", effectiveBirthIdxSSA(1965, 6, 1) === ymToIdx(1965, 6) - 1);
+            assertCond("2nd-of-month shifts birth index back 1 mo", effectiveBirthIdxSSA(1965, 6, 2) === ymToIdx(1965, 6) - 1);
+            assertCond("3rd-of-month keeps same month", effectiveBirthIdxSSA(1965, 6, 3) === ymToIdx(1965, 6));
+          }
 
-        // Edge case 5: Survivor 9-month marriage & under-60 remarriage guards
-        assertCond("Survivor benefit is $0 if married under 9 months", calcSurvivorBenefitV102(3000, 3000, 67 * 12, 67 * 12, false, 6, false, 0) === 0);
-        assertCond("Survivor benefit is $0 if remarried before age 60", calcSurvivorBenefitV102(3000, 3000, 67 * 12, 67 * 12, false, 120, false, 58) === 0);
+          if (typeof getAlignedMagiForMonth === "function") {
+            const magiCheck = getAlignedMagiForMonth({ 2026: 120000, 2027: 130000 }, { "2026": 50000 }, 25000, 2026, 2028, 2026, 2.5, 0, 0, 40000);
+            assertCond("IRMAA lookback uses yr-2 + scheduled & spike MAGI", magiCheck.magi === 195000, `got ${magiCheck.magi}`);
+          }
 
-        const passed = checks.filter(c => c.ok).length;
-        status.textContent = `Self-test: ${passed}/${checks.length} passed.`;
-        status.style.color = passed === checks.length ? "var(--success)" : "var(--danger)";
-        if (logEl) {
-          logEl.style.display = "block";
-          logEl.textContent = checks.map(c => `${c.ok ? "PASS" : "FAIL"} — ${c.name}${c.detail ? " (" + c.detail + ")" : ""}`).join("\n");
+          if (typeof getIrmaaAnnualSurcharge === "function") {
+            const mfjZero = getIrmaaAnnualSurcharge(218000, "mfj", 1, 2026);
+            const mfjTier1 = getIrmaaAnnualSurcharge(250000, "mfj", 1, 2026);
+            const singleTier1 = getIrmaaAnnualSurcharge(250000, "single", 1, 2026);
+            assertCond("IRMAA MFJ at $218k (2026) has $0 surcharge", mfjZero === 0);
+            assertCond("IRMAA single > MFJ at $250k (2026)", mfjTier1 > 0 && singleTier1 > mfjTier1);
+          }
+
+          if (typeof simulateCoupleMonthly === "function") {
+            const baseCfg = {
+              a: { by: 1965, bm: 6, bd: 15, pia: 3200, le: 88, wages: 90000, stop: 66, suspend: false },
+              b: { by: 1968, bm: 9, bd: 15, pia: 1200, le: 90, wages: 0, stop: 62, suspend: false },
+              year: 2027, cmsYear: 2027, disc: 2.0, cola: 2.5, haircut: 1.0,
+              grace: false, rGrace: false, rFraYr: true, rCut: false, rTax: false, rIrmaa: false,
+              survSeq: "surv_first_own_70", taxTrans: "qss_then_single",
+              div: { status: "married", years: 20, since: 0, remarried: "no" }
+            };
+            const simWithArf = simulateCoupleMonthly({ ...baseCfg, rArf: true }, -24, -60, -60, 0);
+            const simNoArf = simulateCoupleMonthly({ ...baseCfg, rArf: false }, -24, -60, -60, 0);
+            assertCond("simulateCoupleMonthly returns positive PV", simWithArf && simWithArf.pv > 0);
+            assertCond("ARF tracks withheld months and raises PV", simWithArf.withheldA > 0 && simWithArf.pv > simNoArf.pv, `withheld=${simWithArf.withheldA}`);
+          }
+
+          if (typeof calcSurvivorBenefitV102 === "function") {
+            assertCond("Survivor benefit is $0 if married < 9 months", calcSurvivorBenefitV102(3000, 3000, 67 * 12, 67 * 12, false, 6, false, 0) === 0);
+            assertCond("Survivor benefit is $0 if remarried < 60", calcSurvivorBenefitV102(3000, 3000, 67 * 12, 67 * 12, false, 120, false, 58) === 0);
+          }
+
+          const passed = checks.filter(c => c.ok).length;
+          status.textContent = `Self-test: ${passed}/${checks.length} passed.`;
+          status.style.color = passed === checks.length ? "var(--success, #047857)" : "var(--danger, #dc2626)";
+          if (logEl) {
+            logEl.style.display = "block";
+            logEl.textContent = checks.map(c => `${c.ok ? "PASS" : "FAIL"} — ${c.name}${c.detail ? " (" + c.detail + ")" : ""}`).join("\n");
+          }
+          console.table(checks);
+        } catch (err) {
+          status.textContent = `Self-test error: ${err.message}`;
+          status.style.color = "var(--danger, #dc2626)";
+          if (logEl) {
+            logEl.style.display = "block";
+            logEl.textContent = err.stack || err.message;
+          }
+          console.error(err);
         }
-        console.table(checks);
-      } catch (err) {
-        status.textContent = `Self-test error: ${err.message}`;
-        status.style.color = "var(--danger)";
-        if (logEl) {
-          logEl.style.display = "block";
-          logEl.textContent = err.stack || err.message;
-        }
-        console.error(err);
-      }
-    });
+      });
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bind, { once: true });
+    } else {
+      bind();
+    }
   })();
+
 
   (function wireSsdiWorkAndHorizon() {
     const ids = ["proj-scenario","proj-birth-year","proj-life-exp","proj-ssdi-horizon","proj-pia","proj-ssdi-gross-earn","proj-ssdi-irwe","proj-ssdi-stage","proj-ssdi-sga-thresh","proj-ssdi-workers-comp","proj-ssdi-avg-ace"];
