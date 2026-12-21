@@ -431,7 +431,7 @@
       </div>
 
             <div class="callout" id="pia-caveats">
-        <strong>Planning Caveats:</strong> IRMAA brackets/surcharges are simplified COLA-scaled approximations (not live CMS Part B/D schedules); IRS Publication 915 thresholds are statutory constants; the optimizer uses multi-pass coordinate-ascent refinement rather than full backward-induction DP.
+        <strong>Planning Caveats:</strong> Embedded 2026/2027 CMS Part B/D IRMAA tiers (plus JSON override) are used with t&minus;2 MAGI lookback and widowhood single-filer switch (no SSA-44 appeal modeling); IRS Publication 915 thresholds are statutory constants; MET supports explicit monthly grace-year wages &amp; SE hours (fallback: wages/12); the optimizer uses multi-pass coordinate ascent.
       </div>
 
 <div class="card">
@@ -509,6 +509,10 @@
             <div><label>Pre-FRA Annual Wages ($)</label><input id="a-wages" type="number" value="40000"></div>
             <div><label>Stop Working (Age)</label><input id="a-stop" type="number" value="65"></div>
           </div>
+          <div class="row">
+            <div><label>Grace-Yr Monthly Wages ($/mo, opt.)</label><input id="a-mo-wages" type="number" placeholder="Auto: Annual/12"></div>
+            <div><label>Self-Employed Hours/Mo (opt.)</label><input id="a-se-hrs" type="number" min="0" placeholder="0"></div>
+          </div>
           <label class="check-line"><input id="a-suspend" type="checkbox"> Allow pausing checks at full retirement age to grow them</label>
         </div>
 
@@ -525,6 +529,10 @@
           <div class="row">
             <div><label>Pre-FRA Annual Wages ($)</label><input id="b-wages" type="number" value="0"></div>
             <div><label>Stop Working (Age)</label><input id="b-stop" type="number" value="62"></div>
+          </div>
+          <div class="row">
+            <div><label>Grace-Yr Monthly Wages ($/mo, opt.)</label><input id="b-mo-wages" type="number" placeholder="Auto: Annual/12"></div>
+            <div><label>Self-Employed Hours/Mo (opt.)</label><input id="b-se-hrs" type="number" min="0" placeholder="0"></div>
           </div>
           <label class="check-line"><input id="b-suspend" type="checkbox"> Allow pausing checks at full retirement age to grow them</label>
         </div>
@@ -700,7 +708,7 @@
       </div>
 
             <div class="callout" id="opt-caveats">
-        <strong>Planning Caveats:</strong> (1) IRMAA brackets and surcharge dollar amounts are simplified, COLA-scaled planning approximations rather than live CMS Part B/D schedules; (2) IRS Publication 915 combined-income thresholds remain statutory constants rather than inflation-indexed brackets; (3) the optimizer uses multi-pass coordinate-ascent refinement rather than full backward-induction dynamic programming over every survivor/spousal switch edge case.
+        <strong>Planning Caveats:</strong> (1) IRMAA uses embedded 2026/2027 CMS Part B/D tables (plus JSON override) with pre-seeded t&minus;2 MAGI lookback and widowhood single-filer switch (no SSA-44 appeal modeling); (2) IRS Publication 915 thresholds are statutory constants; (3) MET supports explicit monthly grace-year wages &amp; self-employment hours (no multi-year refund carryover), and optimization uses multi-pass coordinate ascent rather than full backward-induction DP.
       </div>
 
 <div class="card" id="opt-results" style="display:none;">
@@ -916,7 +924,7 @@
       </div>
 
             <div class="callout" id="proj-caveats">
-        <strong>Planning Caveats:</strong> IRMAA brackets/surcharges are simplified COLA-scaled approximations (not live CMS Part B/D schedules); IRS Publication 915 thresholds are statutory constants; the optimizer uses multi-pass coordinate-ascent refinement rather than full backward-induction DP.
+        <strong>Planning Caveats:</strong> Projections omit IRMAA/tax drag; embedded 2026/2027 CMS schedules (no t&minus;2 lookback), statutory Pub. 915 thresholds, MET grace-year proxy, and coordinate-ascent optimization apply elsewhere.
       </div>
 
 <div class="card">
@@ -951,7 +959,7 @@
     </div>
 
     <div class="disclaimer">
-      <strong>Disclaimer &amp; Caveats:</strong> This calculator is an informational tool only and may not match official Social Security Administration (SSA) computations, AnyPIA outputs, or final benefit determinations. Educational estimate based on SSA bend points (2000–2027), AWI (1951–2025), OASDI taxable maximums (1951–2027), 35-year retirement computation rules, and SSA COLA compounding. <strong>Key caveats:</strong> (1) IRMAA brackets and surcharge dollar amounts are simplified, COLA-scaled planning approximations rather than live CMS Part B/D tables; (2) IRS Publication 915 combined-income thresholds remain statutory constants rather than inflation-indexed brackets; (3) the optimizer uses multi-pass coordinate-ascent refinement rather than full backward-induction dynamic programming over every survivor/spousal switch edge case.
+      <strong>Disclaimer &amp; Caveats:</strong> Informational estimate only; may not match SSA or AnyPIA determinations. Based on SSA bend points (2000&ndash;2027), AWI (1951&ndash;2025), OASDI caps (1951&ndash;2027), 35-year indexing, and COLAs. <strong>Caveats:</strong> (1) CMS Part B/D IRMAA uses embedded 2026/2027 tables (plus JSON override) with t&minus;2 MAGI lookback and widowhood single-filer switch (no live CMS feeds or SSA-44 appeals); (2) IRS Pub. 915 thresholds are statutory constants; (3) MET supports monthly grace-year wages &amp; SE hours, and optimization uses multi-pass coordinate ascent rather than full backward-induction DP.
     </div>
   </div>
 
@@ -1470,13 +1478,14 @@
     const rMo = Math.pow(1 + cfg.disc / 100, 1 / 12) - 1;
     const colaMo = Math.pow(1 + (cfg.cola || 0) / 100, 1 / 12) - 1;
 
-    function calcWithheld(birthIdx, fra, claimOff, pia, wages, stopAge, useGrace) {
-      if (wages <= 0 || claimOff >= 0) return 0;
+    function calcWithheld(birthIdx, fra, claimOff, pia, wages, stopAge, useGrace, moWages, seHrs) {
+      if ((wages <= 0 && (!moWages || moWages <= 0)) || claimOff >= 0) return 0;
       const stopIdx = birthIdx + stopAge * 12, claimIdx = birthIdx + fra + claimOff, fraIdx = birthIdx + fra;
       const moBase = toDime(pia * getEarlyReductionFactor(-claimOff));
       if (moBase <= 0) return 0;
       let total = 0;
       let metTriggered = false;
+      const seServicesExempt = (seHrs || 0) > 0 && (seHrs || 0) <= 45;
       for (let idx = claimIdx; idx < Math.min(fraIdx, stopIdx); idx += 12) {
         const yrEnd = Math.min(fraIdx, stopIdx, idx + 12);
         const monthsActive = yrEnd - idx;
@@ -1486,10 +1495,10 @@
         const useMet = (cfg.metMode !== "aet_only") && useGrace && idx === claimIdx;
         if (useMet) {
           metTriggered = true;
-          const estMonthlyPay = wages / 12;
-          if (estMonthlyPay <= moExempt) continue;
+          const actualMoPay = (moWages && moWages > 0) ? moWages : (wages / 12);
+          if (actualMoPay <= moExempt || seServicesExempt) continue;
           const nonServiceMonths = Math.max(0, monthsActive - 1);
-          const excessMo = Math.max(0, estMonthlyPay - moExempt);
+          const excessMo = Math.max(0, actualMoPay - moExempt);
           total += Math.min(excessMo / (isFraYr ? 3 : 2), moBase * nonServiceMonths);
           continue;
         }
@@ -1498,13 +1507,12 @@
         total += Math.min(Math.max(0, proratedWages - proratedExempt) / (isFraYr ? 3 : 2), moBase * monthsActive);
       }
       if (metTriggered && cfg.metMode !== "aet_only") {
-        // MET grace-year applies to initial claiming year; remaining withholding is capped
         total = Math.min(total, moBase * Math.max(0, -claimOff - 1));
       }
       return Math.min(-claimOff, Math.ceil(total / moBase));
     }
-    const withheldA = cfg.rArf ? calcWithheld(birthIdxA, fraA, claimAOffset, cfg.a.pia, cfg.a.wages, cfg.a.stop, cfg.grace && cfg.rGrace) : 0;
-    const withheldB = cfg.rArf ? calcWithheld(birthIdxB, fraB, claimBOffset, cfg.b.pia, cfg.b.wages, cfg.b.stop, cfg.grace && cfg.rGrace) : 0;
+    const withheldA = cfg.rArf ? calcWithheld(birthIdxA, fraA, claimAOffset, cfg.a.pia, cfg.a.wages, cfg.a.stop, cfg.grace && cfg.rGrace, cfg.a.moWages, cfg.a.seHrs) : 0;
+    const withheldB = cfg.rArf ? calcWithheld(birthIdxB, fraB, claimBOffset, cfg.b.pia, cfg.b.wages, cfg.b.stop, cfg.grace && cfg.rGrace, cfg.b.moWages, cfg.b.seHrs) : 0;
     const suspendA = cfg.a.suspend && claimAOffset <= 0, suspendB = cfg.b.suspend && claimBOffset <= 0;
     const suspMonthsA = suspendA ? 36 : 0, suspMonthsB = suspendB ? 36 : 0;
     const div = cfg.div || { status: "married", years: 0, since: 0, remarried: "no" };
@@ -1520,6 +1528,16 @@
 
     const yearly = {};
     let pv = 0;
+    const spOffB = (spousalOffsetB !== undefined) ? spousalOffsetB : claimBOffset;
+    const startYrIdx = Math.floor(startIdx / 12);
+    const magiHist = {};
+    // Pre-seed t-1 and t-2 MAGI using pre-retirement / baseline income so early lookbacks stay grounded
+    for (let ySeed = startYrIdx - 2; ySeed < startYrIdx; ySeed++) {
+      const colaSeed = Math.pow(1 + (cfg.cola || 0) / 100, Math.max(0, ySeed - startYrIdx));
+      const wageSeed = ((cfg.a.wages || 0) + (cfg.b.wages || 0)) * 0.5;
+      magiHist[ySeed] = ((cfg.otherInc || 0) + (cfg.exemptInc || 0) + wageSeed) * colaSeed;
+    }
+    const yrGross = {};
     for (let idx = startIdx; idx <= endIdx; idx++) {
       const aliveA = idx <= deathIdxA, aliveB = idx <= deathIdxB;
       const offA = idx - (birthIdxA + fraA), offB = idx - (birthIdxB + fraB);
@@ -1529,7 +1547,39 @@
       const activeB = aliveB && idx >= claimIdxB && !isSuspB;
       if (activeA) payA = calcOwnRetirementMonthly(cfg.a.pia, claimAOffset, withheldA, offA, offA >= suspMonthsA ? suspMonthsA : 0);
       if (activeB) payB = calcOwnRetirementMonthly(cfg.b.pia, claimBOffset, withheldB, offB, offB >= suspMonthsB ? suspMonthsB : 0);
-      const spOffB = (spousalOffsetB !== undefined) ? spousalOffsetB : claimBOffset;
+      const spIdxB = birthIdxB + fraB + spOffB;
+      if (divSpousalAllowed && aliveB && idx >= spIdxB && (activeA || divIndependent)) {
+        const exB = Math.max(0, cfg.a.pia * 0.5 - cfg.b.pia);
+        if (exB > 0) payB += toDime(exB * getSpousalReductionFactor(Math.max(0, -spOffB)));
+      }
+      if (!isDivorced && divSpousalAllowed && aliveA && idx >= claimIdxA && activeB) {
+        const exA = Math.max(0, cfg.b.pia * 0.5 - cfg.a.pia);
+        if (exA > 0) payA += toDime(exA * getSpousalReductionFactor(Math.max(0, -claimAOffset)));
+      }
+      if (divSurvivorAllowed && aliveB && !aliveA) payB = Math.max(payB, calcSurvivorWithRibLim(cfg.a.pia, actualAtDeathA, idx - birthIdxB, fraB));
+      if (!isDivorced && divSurvivorAllowed && aliveA && !aliveB) payA = Math.max(payA, calcSurvivorWithRibLim(cfg.b.pia, actualAtDeathB, idx - birthIdxA, fraA));
+      const cf = Math.pow(1 + colaMo, idx - startIdx);
+      const nomA = payA * cf, nomB = payB * cf;
+      const yrIdx = Math.floor(idx / 12);
+      if (!yrGross[yrIdx]) yrGross[yrIdx] = { ss: 0, bothAlive: false, anyAlive: false };
+      yrGross[yrIdx].ss += (nomA + nomB);
+      if (aliveA && aliveB) yrGross[yrIdx].bothAlive = true;
+      if (aliveA || aliveB) yrGross[yrIdx].anyAlive = true;
+    }
+    Object.keys(yrGross).forEach(k => {
+      const y = Number(k);
+      const colaYr = Math.pow(1 + (cfg.cola || 0) / 100, Math.max(0, y - startYrIdx));
+      magiHist[y] = ((cfg.otherInc || 0) + (cfg.exemptInc || 0)) * colaYr + yrGross[y].ss * 0.85;
+    });
+    for (let idx = startIdx; idx <= endIdx; idx++) {
+      const aliveA = idx <= deathIdxA, aliveB = idx <= deathIdxB;
+      const offA = idx - (birthIdxA + fraA), offB = idx - (birthIdxB + fraB);
+      let payA = 0, payB = 0;
+      const isSuspA = suspendA && offA >= 0 && offA < suspMonthsA, isSuspB = suspendB && offB >= 0 && offB < suspMonthsB;
+      const activeA = aliveA && idx >= claimIdxA && !isSuspA;
+      const activeB = aliveB && idx >= claimIdxB && !isSuspB;
+      if (activeA) payA = calcOwnRetirementMonthly(cfg.a.pia, claimAOffset, withheldA, offA, offA >= suspMonthsA ? suspMonthsA : 0);
+      if (activeB) payB = calcOwnRetirementMonthly(cfg.b.pia, claimBOffset, withheldB, offB, offB >= suspMonthsB ? suspMonthsB : 0);
       const spIdxB = birthIdxB + fraB + spOffB;
       if (divSpousalAllowed && aliveB && idx >= spIdxB && (activeA || divIndependent)) {
         const exB = Math.max(0, cfg.a.pia * 0.5 - cfg.b.pia);
@@ -1546,16 +1596,22 @@
       let taxDrag = 1.0;
       let irmaaDrag = 1.0;
       const yrIdx = Math.floor(idx / 12);
-      const colaYr = Math.pow(1 + (cfg.cola || 0) / 100, Math.max(0, yrIdx - Math.floor(startIdx / 12)));
+      const colaYr = Math.pow(1 + (cfg.cola || 0) / 100, Math.max(0, yrIdx - startYrIdx));
       const ann = (nomA + nomB) * 12;
+      const isWidowed = !isDivorced && (!aliveA || !aliveB);
+      const effTaxStatus = isWidowed ? "single" : (cfg.taxStatus || "mfj");
       if (cfg.rTax && ann > 0) {
-        const t = calcIrsTaxableSS(ann, (cfg.otherInc || 0) * colaYr, (cfg.exemptInc || 0) * colaYr, cfg.taxStatus || "mfj");
+        const t = calcIrsTaxableSS(ann, (cfg.otherInc || 0) * colaYr, (cfg.exemptInc || 0) * colaYr, effTaxStatus);
         taxDrag = Math.max(0, 1 - (t.taxable * ((cfg.taxRate || 12) / 100)) / ann);
       }
       if (cfg.rIrmaa && ann > 0) {
-        const magiEst = (cfg.otherInc || 0) * colaYr + (cfg.exemptInc || 0) * colaYr + ann * 0.85;
-        const surMo = getIrmaaHaircutFactor(magiEst, cfg.taxStatus || "mfj", colaYr, cfg.cmsYear) / 12;
-        irmaaDrag = Math.max(0.75, 1 - surMo / Math.max(1, nomA + nomB));
+        const lookbackYr = yrIdx - 2;
+        const colaLookback = Math.pow(1 + (cfg.cola || 0) / 100, Math.max(0, lookbackYr - startYrIdx));
+        const magiLookback = magiHist[lookbackYr] !== undefined
+          ? magiHist[lookbackYr]
+          : (((cfg.otherInc || 0) + (cfg.exemptInc || 0)) * colaLookback + ann * 0.85);
+        const surMo = getIrmaaHaircutFactor(magiLookback, effTaxStatus, colaLookback, cfg.cmsYear) / 12;
+        irmaaDrag = Math.max(0, 1 - surMo / Math.max(1, nomA + nomB));
       }
       const nf = netFactorBase * taxDrag * irmaaDrag;
       const yr = Math.floor(idx / 12);
@@ -1602,8 +1658,8 @@
 
   $("btn-run").addEventListener("click", () => {
     const cfg = {
-      a: { by: +$("a-by").value, bm: +$("a-bm").value, pia: +$("a-pia").value, le: +$("a-le").value, wages: +$("a-wages").value, stop: +$("a-stop").value, suspend: $("a-suspend").checked },
-      b: { by: +$("b-by").value, bm: +$("b-bm").value, pia: +$("b-pia").value, le: +$("b-le").value, wages: +$("b-wages").value, stop: +$("b-stop").value, suspend: $("b-suspend").checked },
+      a: { by: +$("a-by").value, bm: +$("a-bm").value, pia: +$("a-pia").value, le: +$("a-le").value, wages: +$("a-wages").value, moWages: parseFloat($("a-mo-wages").value) || 0, seHrs: parseFloat($("a-se-hrs").value) || 0, stop: +$("a-stop").value, suspend: $("a-suspend").checked },
+      b: { by: +$("b-by").value, bm: +$("b-bm").value, pia: +$("b-pia").value, le: +$("b-le").value, wages: +$("b-wages").value, moWages: parseFloat($("b-mo-wages").value) || 0, seHrs: parseFloat($("b-se-hrs").value) || 0, stop: +$("b-stop").value, suspend: $("b-suspend").checked },
       mode: $("g-mode").value, disc: +$("g-disc").value, cola: +$("g-cola").value || 0, compare: $("g-compare").value,
       otherInc: +$("g-other-inc").value || 0, exemptInc: +$("t-exempt").value || 0, taxStatus: $("t-status").value, taxRate: +$("t-rate").value || 12,
       year: +$("g-year").value, cmsYear: +$("g-cms-year").value, metMode: $("g-met-mode").value, stepRaw: $("g-step").value, step: $("g-step").value === "smart" ? 1 : +$("g-step").value,
@@ -1848,3 +1904,264 @@
         const cappedKids = grossKids > mfbMo ? Math.floor(Math.max(0, Math.min(grossKids, mfbMo - widCheck))) : Math.floor(grossKids);
         const divAdd = divorced * Math.floor(pia * sFac);
         stats[s.key] = { worker: widCheck, aux: cappedKids + divAdd, kids: cappedKids, hh: widCheck + cappedKids + divAdd, ageYr: s.mo / 12 };
+      } else {
+        const fac = s.mo < fraMo ? getEarlyReductionFactor(fraMo - s.mo) : (s.mo > fraMo ? getDrcFactor(s.mo - fraMo) : 1);
+        const worker = Math.floor(pia * fac);
+        const rawSpouseAux = incSpouse ? Math.max(0, pia * 0.5 - spousePia) : 0;
+        const rawKidsAux = children * pia * 0.5;
+        const totalGrossAux = rawSpouseAux + rawKidsAux;
+        const capFactor = (totalGrossAux > poolMo && totalGrossAux > 0) ? (poolMo / totalGrossAux) : 1;
+        const spouseAux = Math.floor(rawSpouseAux * capFactor);
+        const kidsAux = Math.floor(rawKidsAux * capFactor);
+        const divAdd = divorced * Math.floor(pia * 0.5);
+        const spouseCheck = incSpouse ? Math.floor(spousePia) + spouseAux : 0;
+        stats[s.key] = { worker, aux: spouseCheck + kidsAux + divAdd, kids: kidsAux, hh: worker + spouseCheck + kidsAux + divAdd, ageYr: s.mo / 12 };
+      }
+    });
+
+    const wLbl = scenario === "survivor" ? "Survivor check" : "Worker check";
+    const fLbl = scenario === "survivor" ? "Children / ex-spouse" : "Spouse / aux check";
+    ["1", "2", "3"].forEach(n => {
+      $(`proj-card-${n}-wlbl`).textContent = wLbl;
+      $(`proj-card-${n}-flbl`).textContent = fLbl;
+    });
+    ["62", "fra", "70"].forEach(k => {
+      $(`proj-card-${k}-hh`).textContent = fmtMoney(stats[k].hh) + "/mo";
+      $(`proj-card-${k}-w`).textContent = fmtMoney(stats[k].worker) + "/mo";
+      $(`proj-card-${k}-f`).textContent = fmtMoney(stats[k].aux) + "/mo";
+    });
+
+    const cum = { "62": 0, fra: 0, "70": 0 };
+    let be12 = null, be23 = null;
+    const rows = [];
+    for (let age = startBaseAge; age <= lifeExp; age++) {
+      const t = age - startBaseAge;
+      const mult = Math.pow(1 + colaPct / 100, t) / Math.pow(1 + discPct / 100, t);
+      const kidsActive = t < childYears;
+      const ann = {};
+      claimSpecs.forEach(s => {
+        const st = stats[s.key];
+        const kidsAmt = kidsActive ? st.kids : 0;
+        let moPay = 0;
+        if (scenario === "survivor") {
+          const divSurvAmt = divorced * Math.floor(pia * calcSurvivorFactor(s.mo, fraMo, disabledWidow));
+          moPay = (age >= st.ageYr ? st.worker : 0) + kidsAmt + divSurvAmt;
+        } else {
+          if (incSpouse && survStep && age > deathAge) {
+            const survFloor = Math.floor(Math.max(st.worker, pia * 0.825, spousePia));
+            moPay = (age >= st.ageYr ? survFloor : spousePia) + kidsAmt;
+          } else if (age >= st.ageYr) {
+            moPay = st.hh - (kidsActive ? 0 : st.kids);
+          } else {
+            moPay = (incSpouse ? spousePia : 0) + (kidsActive ? st.kids : 0);
+          }
+        }
+        ann[s.key] = moPay * 12 * mult;
+        cum[s.key] += ann[s.key];
+      });
+      if (be12 === null && cum.fra > cum["62"] && age > startBaseAge) be12 = age;
+      if (be23 === null && cum["70"] > cum.fra && age > claimSpecs[1].mo / 12) be23 = age;
+      const topVal = Math.max(cum["62"], cum.fra, cum["70"]);
+      const lead = topVal === cum["70"] ? claimSpecs[2].label : topVal === cum.fra ? claimSpecs[1].label : claimSpecs[0].label;
+      rows.push({ age, yr: by + age, a62: ann["62"], afra: ann.fra, a70: ann["70"], c62: cum["62"], cfra: cum.fra, c70: cum["70"], lead });
+    }
+
+    $("proj-be-badge").textContent =
+      (be12 ? `${claimSpecs[1].label} passes ${claimSpecs[0].label} at ${be12}` : `${claimSpecs[1].label} behind ${claimSpecs[0].label}`) + " · " +
+      (be23 ? `${claimSpecs[2].label} passes ${claimSpecs[1].label} at ${be23}` : `${claimSpecs[2].label} behind ${claimSpecs[1].label}`);
+
+    const svg = $("proj-chart");
+    const W = 820, H = 270, pL = 64, pR = 16, pT = 16, pB = 30;
+    const maxV = Math.max(1000, ...rows.map(r => Math.max(r.c62, r.cfra, r.c70)));
+    const x = (a) => pL + ((a - startBaseAge) / Math.max(1, lifeExp - startBaseAge)) * (W - pL - pR);
+    const y = (v) => pT + (H - pT - pB) - (v / maxV) * (H - pT - pB);
+    let grid = "";
+    for (let i = 0; i <= 4; i++) {
+      const v = (maxV / 4) * i, yy = y(v).toFixed(1);
+      grid += `<line x1="${pL}" y1="${yy}" x2="${W - pR}" y2="${yy}" stroke="#e2e8f0" />`;
+      grid += `<text x="${pL - 6}" y="${+yy + 4}" text-anchor="end" font-size="11" fill="#475569">$${Math.round(v / 1000)}k</text>`;
+    }
+    for (let a = startBaseAge; a <= lifeExp; a += 5) {
+      grid += `<text x="${x(a).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#475569">${a}</text>`;
+    }
+    const line = (k, col) => `<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${rows.map(r => `${x(r.age).toFixed(1)},${y(r[k]).toFixed(1)}`).join(" ")}" />`;
+    let markers = "";
+    if (be12) {
+      const r = rows.find(item => item.age === be12);
+      if (r) markers += `<circle cx="${x(r.age).toFixed(1)}" cy="${y(r.cfra).toFixed(1)}" r="4.5" fill="#1e3a8a" stroke="#fff" stroke-width="1.5" />`;
+    }
+    if (be23) {
+      const r = rows.find(item => item.age === be23);
+      if (r) markers += `<circle cx="${x(r.age).toFixed(1)}" cy="${y(r.c70).toFixed(1)}" r="4.5" fill="#047857" stroke="#fff" stroke-width="1.5" />`;
+    }
+    svg.innerHTML = `<rect x="0" y="0" width="${W}" height="${H}" fill="#fff" />${grid}${line("c62", "#c05621")}${line("cfra", "#1e3a8a")}${line("c70", "#047857")}${markers}<line id="proj-hover-line" x1="${pL}" y1="${pT}" x2="${pL}" y2="${H - pB}" stroke="#64748b" stroke-dasharray="4 3" opacity="0" />`;
+    window.__projLastRows = rows;
+    window.__projLastSpecs = claimSpecs;
+    window.__projChartGeom = { W, H, pL, pR, pT, pB, startBaseAge, lifeExp };
+    const lastR = rows[rows.length - 1];
+    if (lastR) {
+      $("proj-readout-vals").innerHTML = `Age ${lastR.age}: <strong>${claimSpecs[0].label}</strong> ${fmtMoney(lastR.c62)} · <strong>${claimSpecs[1].label}</strong> ${fmtMoney(lastR.cfra)} · <strong>${claimSpecs[2].label}</strong> ${fmtMoney(lastR.c70)}`;
+    }
+
+    $("proj-tbody").innerHTML = rows.map(r => `
+      <tr>
+        <td>${r.age}</td><td class="proj-extra">${r.yr}</td>
+        <td class="num">${fmtMoney(r.a62)}</td><td class="num">${fmtMoney(r.afra)}</td><td class="num">${fmtMoney(r.a70)}</td>
+        <td class="num">${fmtMoney(r.c62)}</td><td class="num">${fmtMoney(r.cfra)}</td><td class="num">${fmtMoney(r.c70)}</td>
+        <td class="proj-extra"><strong>${r.lead}</strong></td>
+      </tr>
+    `).join("");
+  }
+
+  function applyProjPreset(key) {
+    const p = PROJ_PRESETS[key];
+    if (!p) return;
+    projMode = key; projLastPreset = key;
+    $("proj-cola").value = p.cola; $("proj-wage").value = p.wage; $("proj-disc").value = p.disc;
+    renderProjectionsTab();
+  }
+  document.querySelectorAll("[data-proj-preset]").forEach(b => b.addEventListener("click", () => applyProjPreset(b.dataset.projPreset)));
+  document.querySelectorAll("[data-death-preset]").forEach(b => b.addEventListener("click", () => {
+    $("proj-death-age").value = b.dataset.deathPreset;
+    renderProjectionsTab();
+  }));
+  $("proj-reset-preset").addEventListener("click", () => applyProjPreset(projLastPreset));
+  $("proj-pull-pia").addEventListener("click", () => { $("proj-pia").value = lastCalculatedPIA; renderProjectionsTab(); });
+  ["proj-cola", "proj-wage", "proj-disc"].forEach(id => $(id).addEventListener("input", () => { projMode = "custom"; renderProjectionsTab(); }));
+  ["proj-scenario", "proj-pia", "proj-birth-year", "proj-life-exp", "proj-spouse-pia", "proj-include-spouse", "proj-survivor", "proj-death-age", "proj-children", "proj-child-years", "proj-divorced", "proj-disabled-widow", "proj-actual-benefit"].forEach(id => {
+    $(id).addEventListener("input", renderProjectionsTab);
+    $(id).addEventListener("change", renderProjectionsTab);
+  });
+  $("proj-compact-btn").addEventListener("click", (e) => {
+    const t = $("proj-table");
+    t.classList.toggle("compact");
+    e.target.textContent = t.classList.contains("compact") ? "Show All Columns" : "Compact Columns";
+  });
+
+  function setProjStatus(msg) {
+    $("proj-status-msg").textContent = msg;
+  }
+  function inspectChartAtClientX(clientX) {
+    const rows = window.__projLastRows, specs = window.__projLastSpecs, g = window.__projChartGeom;
+    if (!rows || !rows.length || !g) return;
+    const rect = $("proj-chart").getBoundingClientRect();
+    const vx = ((clientX - rect.left) / Math.max(1, rect.width)) * g.W;
+    const ratio = Math.max(0, Math.min(1, (vx - g.pL) / Math.max(1, g.W - g.pL - g.pR)));
+    const targetAge = Math.round(g.startBaseAge + ratio * (g.lifeExp - g.startBaseAge));
+    const r = rows.find(item => item.age === targetAge) || rows[rows.length - 1];
+    const hl = $("proj-hover-line");
+    if (hl) {
+      const px = g.pL + ((r.age - g.startBaseAge) / Math.max(1, g.lifeExp - g.startBaseAge)) * (g.W - g.pL - g.pR);
+      hl.setAttribute("x1", px.toFixed(1));
+      hl.setAttribute("x2", px.toFixed(1));
+      hl.setAttribute("opacity", "1");
+    }
+    $("proj-readout-vals").innerHTML = `Age ${r.age} (${r.yr}): <strong>${specs[0].label}</strong> ${fmtMoney(r.c62)} · <strong>${specs[1].label}</strong> ${fmtMoney(r.cfra)} · <strong>${specs[2].label}</strong> ${fmtMoney(r.c70)}`;
+  }
+  $("proj-chart").addEventListener("mousemove", (e) => inspectChartAtClientX(e.clientX));
+  $("proj-chart").addEventListener("touchmove", (e) => { if (e.touches[0]) inspectChartAtClientX(e.touches[0].clientX); }, { passive: true });
+  $("proj-chart").addEventListener("click", (e) => inspectChartAtClientX(e.clientX));
+
+  $("proj-sync-disc").addEventListener("click", () => {
+    $("proj-cola").value = $("g-cola").value;
+    $("proj-disc").value = $("g-disc").value;
+    $("proj-birth-year").value = $("birthYear").value;
+    projMode = "custom";
+    renderProjectionsTab();
+    setProjStatus("Synced birth year, COLA, and discount rate from Calculator / Optimizer.");
+  });
+
+  $("proj-copy-summary").addEventListener("click", async () => {
+    const rows = window.__projLastRows || [];
+    const lastR = rows[rows.length - 1];
+    const text = [
+      `Social Security Projection Summary (${$("proj-scenario").value})`,
+      `PIA: ${fmtMoney($("proj-pia").value)}/mo | Birth Year: ${$("proj-birth-year").value} | Through Age: ${$("proj-life-exp").value}`,
+      `Outlook: ${$("proj-mode-badge").textContent} (COLA ${$("proj-cola").value}%, Today's Dollars ${$("proj-disc").value}%)`,
+      `Crossover: ${$("proj-be-badge").textContent}`,
+      lastR ? `Totals at Age ${lastR.age}: ${fmtMoney(lastR.c62)} / ${fmtMoney(lastR.cfra)} / ${fmtMoney(lastR.c70)}` : ""
+    ].filter(Boolean).join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setProjStatus("Summary copied to clipboard.");
+    } catch (_) {
+      setProjStatus("Could not copy automatically — summary ready in console.");
+    }
+  });
+
+  $("proj-export-csv").addEventListener("click", () => {
+    const rows = window.__projLastRows || [];
+    const specs = window.__projLastSpecs || [];
+    const header = ["Age", "Year", `${specs[0]?.label || "Opt1"} Yearly`, `${specs[1]?.label || "Opt2"} Yearly`, `${specs[2]?.label || "Opt3"} Yearly`, `${specs[0]?.label || "Opt1"} Total`, `${specs[1]?.label || "Opt2"} Total`, `${specs[2]?.label || "Opt3"} Total`, "Leader"];
+    const lines = [header.join(",")].concat(rows.map(r => [r.age, r.yr, Math.round(r.a62), Math.round(r.afra), Math.round(r.a70), Math.round(r.c62), Math.round(r.cfra), Math.round(r.c70), `"${r.lead}"`].join(",")));
+    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "ss-projections-scenarios.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+    setProjStatus("Exported ss-projections-scenarios.csv.");
+  });
+
+  const STORAGE_KEY = "ss_calc_saved_inputs_v1";
+  $("proj-save-local").addEventListener("click", () => {
+    try {
+      const ids = ["birthYear","eligYear","colaMode","indexingYear","manualAime","auxSpouses","auxChildren","divorcedSpouses","spouseOwnBenefit","spouseFactor","proj-scenario","proj-pia","proj-birth-year","proj-life-exp","proj-cola","proj-disc","proj-wage","proj-death-age","proj-spouse-pia","proj-children","proj-child-years","proj-divorced","proj-actual-benefit"];
+      const payload = { values: {}, checks: {} };
+      ids.forEach(id => { if ($(id)) payload.values[id] = $(id).value; });
+      ["proj-include-spouse","proj-survivor","proj-disabled-widow"].forEach(id => { if ($(id)) payload.checks[id] = $(id).checked; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      setProjStatus("Saved inputs locally in this browser (nothing leaves your device).");
+    } catch (_) {
+      setProjStatus("Local storage is unavailable in this browser mode.");
+    }
+  });
+
+  $("proj-reset-all").addEventListener("click", () => {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+    $("proj-scenario").value = "retirement";
+    $("proj-pia").value = "2800";
+    $("proj-birth-year").value = "1965";
+    $("proj-life-exp").value = "95";
+    $("proj-death-age").value = "84";
+    $("proj-spouse-pia").value = "1100";
+    $("proj-children").value = "0";
+    $("proj-child-years").value = "6";
+    $("proj-divorced").value = "0";
+    $("proj-actual-benefit").value = "";
+    $("proj-include-spouse").checked = true;
+    $("proj-survivor").checked = true;
+    $("proj-disabled-widow").checked = false;
+    applyProjPreset("medium");
+    setProjStatus("Reset projection inputs to defaults.");
+  });
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved && saved.values) {
+      Object.entries(saved.values).forEach(([id, val]) => { if ($(id) && val !== undefined) $(id).value = val; });
+      Object.entries(saved.checks || {}).forEach(([id, chk]) => { if ($(id)) $(id).checked = Boolean(chk); });
+    }
+  } catch (_) {}
+
+  $("btn-apply-cms-json").addEventListener("click", () => {
+    try {
+      const parsed = JSON.parse($("g-cms-json").value || "{}");
+      customCmsSchedules = parsed;
+      $("cms-status").textContent = "Applied custom CMS schedule override.";
+    } catch (_) {
+      $("cms-status").textContent = "Invalid JSON — keeping built-in CMS schedules.";
+    }
+  });
+  // Init
+  populateEligYears();
+  updateDivorceNote();
+  runTaxCalc();
+  loadSample35();
+  setMode("full");
+  renderProjectionsTab();
+})();
+</script>
+</body>
+</html>
