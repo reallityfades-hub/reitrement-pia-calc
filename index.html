@@ -298,15 +298,15 @@
   }
 
   /* Ensure optimizer tables scroll internally instead of widening the page */
-  .opt-table-wrap {
+  #opt-top5,
+  #opt-breakeven {
+    display: block;
     width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    border: 1px solid var(--border);
-    border-radius: 8px;
   }
-  .opt-table-wrap table {
-    margin-top: 0;
+  #opt-top5 table,
+  #opt-breakeven table {
     min-width: 520px;
   }
 
@@ -1293,21 +1293,19 @@
         <h2 id="opt-results-title">Optimal Strategy Summary</h2>
         <div class="kpi-grid" id="opt-kpis"></div>
         <h3>Top 5 Claiming Pairs (Value in Today's Dollars)</h3>
-        <div class="opt-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Rank</th>
-                <th>Primary Wage Earner Claim</th>
-                <th>Spouse Claim</th>
-                <th>Primary Wage Earner Earnings-Test Mo. Withheld</th>
-                <th>Spouse Earnings-Test Mo. Withheld</th>
-                <th class="num">Total Household Value (Today's $)</th>
-              </tr>
-            </thead>
-            <tbody id="opt-top5"></tbody>
-          </table>
-        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Primary Wage Earner Claim</th>
+              <th>Spouse Claim</th>
+              <th>Primary Wage Earner Earnings-Test Mo. Withheld</th>
+              <th>Spouse Earnings-Test Mo. Withheld</th>
+              <th class="num">Total Household Value (Today's $)</th>
+            </tr>
+          </thead>
+          <tbody id="opt-top5"></tbody>
+        </table>
         <h3 style="margin-top:18px;">Year-by-Year Household Benefit Schedule (Optimal Strategy)</h3>
         <div style="max-height:280px; overflow-y:auto; border:1px solid var(--border); border-radius:8px;">
           <table>
@@ -1318,19 +1316,17 @@
           </table>
         </div>
         <h3 style="margin-top:18px;">Break-Even &amp; Baseline Comparison</h3>
-        <div class="opt-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Baseline Strategy</th>
-                <th class="num">Baseline Value</th>
-                <th class="num">Optimal Gain</th>
-                <th>Break-Even Age (Primary / Spouse)</th>
-              </tr>
-            </thead>
-            <tbody id="opt-breakeven"></tbody>
-          </table>
-        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Baseline Strategy</th>
+              <th class="num">Baseline Value</th>
+              <th class="num">Optimal Gain</th>
+              <th>Break-Even Age (Primary / Spouse)</th>
+            </tr>
+          </thead>
+          <tbody id="opt-breakeven"></tbody>
+        </table>
         <h3 style="margin-top:18px;">Step-by-Step Filing Plan</h3>
         <ul class="timeline" id="filing-timeline"></ul>
         <div class="callout" id="checklist-note"></div>
@@ -2475,7 +2471,7 @@
     $("auxGross").textContent = fmt(grossAux);
     $("auxFactor").textContent = `${(capFactor * 100).toFixed(1)}%`;
     $("auxPayable").textContent = fmt(payableAux + divPayable);
-    $("auxTotalHh").textContent = fmt(Math.floor(appliedPia) + payableAux + divPayable);
+    $("auxTotalHh").textContent = fmt(appliedPia + payableAux + divPayable);
 
     // Spousal top-up notice for Spouse B (when at least 1 spouse is selected)
     const noticeEl = $("spouseTopUpNotice");
@@ -3041,6 +3037,7 @@
     const effA = toDime(cfg.a.pia * (claimAOffset < 0 ? getEarlyReductionFactor(-claimAOffset) : getDrcFactor(delayMonthsTo70(fraA, claimAOffset) + (cfg.a.suspend ? 36 : 0))));
     const effB = toDime(cfg.b.pia * (claimBOffset < 0 ? getEarlyReductionFactor(-claimBOffset) : getDrcFactor(delayMonthsTo70(fraB, claimBOffset) + (cfg.b.suspend ? 36 : 0))));
     let pv = 0;
+    let withheldA = 0, withheldB = 0;
     for (let yr = startYr; yr <= endYr; yr++) {
       const aliveA = yr <= deathYearA, aliveB = yr <= deathYearB;
       let annA = aliveA && yr >= claimYearA ? effA * 12 : 0;
@@ -3055,22 +3052,17 @@
       if (aliveA && !aliveB) annA = Math.max(annA, Math.max(effB, cfg.b.pia * 0.825) * 12);
       pv += ((annA + annB) * netFactor) / Math.pow(1 + rYr, yr - startYr);
     }
-    return { pv, claimAOffset, claimBOffset, spousalOffsetB: claimBOffset, spousalOffsetA: claimAOffset, claimIdxA: birthIdxA + fraA + claimAOffset, claimIdxB: birthIdxB + fraB + claimBOffset, fraA, fraB, birthIdxA, birthIdxB, withheldA: 0, withheldB: 0, actualAtDeathA: effA, actualAtDeathB: effB };
+    return { pv, claimAOffset, claimBOffset, claimIdxA: birthIdxA + fraA + claimAOffset, claimIdxB: birthIdxB + fraB + claimBOffset, fraA, fraB, birthIdxA, birthIdxB, withheldA: 0, withheldB: 0, actualAtDeathA: effA, actualAtDeathB: effB };
   }
 
   let lastBest = null, lastCfg = null;
-  const fmtAgeFromFra = (fraMo, off) => {
-    const total = Number(fraMo) + Number(off);
-    if (!Number.isFinite(total)) return "—";
-    return `${Math.floor(total / 12)}y ${((total % 12) + 12) % 12}m`;
-  };
-  const safeFmtYM = (idx) => (Number.isFinite(idx) ? fmtYM(idx) : "—");
+  const fmtAgeFromFra = (fraMo, off) => `${Math.floor((fraMo + off) / 12)}y ${(fraMo + off) % 12}m`;
 
   $("btn-run").addEventListener("click", () => {
     const __v103 = validateV103JsonInputs();
     const cfg = {
-      a: { by: +$("a-by").value || 1965, bm: +$("a-bm").value || 6, bd: +($("a-bd") && $("a-bd").value) || 15, pia: +$("a-pia").value || 0, le: +$("a-le").value || 88, wages: +$("a-wages").value || 0, moWages: parseFloat($("a-mo-wages").value) || 0, seHrs: parseFloat($("a-se-hrs").value) || 0, stop: +$("a-stop").value || 65, suspend: $("a-suspend").checked, suspendMo: +($("a-suspend-mo") && $("a-suspend-mo").value) || 36 },
-      b: { by: +$("b-by").value || 1968, bm: +$("b-bm").value || 9, bd: +($("b-bd") && $("b-bd").value) || 15, pia: +$("b-pia").value || 0, le: +$("b-le").value || 90, wages: +$("b-wages").value || 0, moWages: parseFloat($("b-mo-wages").value) || 0, seHrs: parseFloat($("b-se-hrs").value) || 0, stop: +$("b-stop").value || 65, suspend: $("b-suspend").checked, suspendMo: +($("b-suspend-mo") && $("b-suspend-mo").value) || 36 },
+      a: { by: +$("a-by").value, bm: +$("a-bm").value, bd: +($("a-bd") && $("a-bd").value) || 15, pia: +$("a-pia").value, le: +$("a-le").value, wages: +$("a-wages").value, moWages: parseFloat($("a-mo-wages").value) || 0, seHrs: parseFloat($("a-se-hrs").value) || 0, stop: +$("a-stop").value, suspend: $("a-suspend").checked, suspendMo: +($("a-suspend-mo") && $("a-suspend-mo").value) || 36 },
+      b: { by: +$("b-by").value, bm: +$("b-bm").value, bd: +($("b-bd") && $("b-bd").value) || 15, pia: +$("b-pia").value, le: +$("b-le").value, wages: +$("b-wages").value, moWages: parseFloat($("b-mo-wages").value) || 0, seHrs: parseFloat($("b-se-hrs").value) || 0, stop: +$("b-stop").value, suspend: $("b-suspend").checked, suspendMo: +($("b-suspend-mo") && $("b-suspend-mo").value) || 36 },
       soloMode: $("v102-solo-mode") ? $("v102-solo-mode").checked : false,
       marrStartYr: $("v102-marr-start") ? (+$("v102-marr-start").value || 0) : 0,
       marrEndYr: $("v102-marr-end") ? (+$("v102-marr-end").value || 0) : 0,
@@ -3235,12 +3227,9 @@
       <div class="kpi"><div class="lbl">Spouse Claim</div><div class="val">${fmtAgeFromFra(fraB, lastBest.claimBOffset)}</div><div class="muted">${fmtYM(lastBest.claimIdxB)}</div></div>
       <div class="kpi"><div class="lbl">Withheld Checks Restored</div><div class="val">${lastBest.withheldA} / ${lastBest.withheldB} mo</div><div class="muted">Primary Wage Earner / Spouse</div></div>
     `;
-    $("opt-top5").innerHTML = results.slice(0, 5).map((r, i) => {
-      const wA = cfg.mode === "annual" || !Number.isFinite(r.withheldA) ? "—" : `${r.withheldA} mo`;
-      const wB = cfg.mode === "annual" || !Number.isFinite(r.withheldB) ? "—" : `${r.withheldB} mo`;
-      const pv = Number.isFinite(r.pv) ? fmtMoney(r.pv) : "—";
-      return `<tr><td>#${i + 1}</td><td>${fmtAgeFromFra(fraA, r.claimAOffset)} (${safeFmtYM(r.claimIdxA)})</td><td>${fmtAgeFromFra(fraB, r.claimBOffset)} (${safeFmtYM(r.claimIdxB)})</td><td>${wA}</td><td>${wB}</td><td class="num"><strong>${pv}</strong></td></tr>`;
-    }).join("");
+    $("opt-top5").innerHTML = results.slice(0, 5).map((r, i) => `
+      <tr><td>#${i + 1}</td><td>${fmtAgeFromFra(fraA, r.claimAOffset)} (${fmtYM(r.claimIdxA)})</td><td>${fmtAgeFromFra(fraB, r.claimBOffset)} (${fmtYM(r.claimIdxB)})</td><td>${r.withheldA ?? 0} mo${cfg.mode === "annual" ? " (est.)" : ""}</td><td>${r.withheldB ?? 0} mo${cfg.mode === "annual" ? " (est.)" : ""}</td><td class="num"><strong>${fmtMoney(r.pv)}</strong></td></tr>
+    `).join("");
     const yrKeys = Object.keys(lastBest.yearly || {}).sort((x, y) => +x - +y);
     $("opt-yearly").innerHTML = yrKeys.length ? yrKeys.map(y => {
       const r = lastBest.yearly[y];
@@ -3529,7 +3518,6 @@
       $(`proj-card-${n}-flbl`).textContent = fLbl;
     });
     const yearsToFra = Math.max(0, fraYears - curAgeEst);
-    const handoffCola = Math.pow(1 + colaPct / 100, yearsToFra);
     ["62", "fra", "70"].forEach(k => {
       const cardCola = (scenario === "ssdi" && k === "70") ? Math.pow(1 + colaPct / 100, Math.max(0, fraYears - startBaseAge)) : 1;
       const wVal = Math.floor(stats[k].worker * cardCola);
@@ -3622,7 +3610,7 @@
       const r = rows.find(item => item.age === be23);
       if (r) markers += `<circle cx="${x(r.age).toFixed(1)}" cy="${y(r.c70).toFixed(1)}" r="4.5" fill="#047857" stroke="#fff" stroke-width="1.5" />`;
     }
-    svg.innerHTML = `<rect x="0" y="0" width="${W}" height="${H}" fill="#fff" />${grid}${line("c62", "#c05621")}${line("cfra", "#1e3a8a")}${line("c70", "#047857")}${markers}<line id="proj-hover-line" x1="${pL}" y1="${pT}" x2="${pL}" y2="${H - pB}" stroke="#64748b" stroke-dasharray="4 3" opacity="0" />`;
+    svg.innerHTML = `<rect x="0" y="0" width="${W}" height="${H}" fill="#fff" />${grid}${line("c62", "#c05621")}${line("cfra", "#1e3a8a")}${line("c70", "#047857")}${markers}<line id="proj-hover-line-2" x1="${pL}" y1="${pT}" x2="${pL}" y2="${H - pB}" stroke="#64748b" stroke-dasharray="4 3" opacity="0" />`;
     window.__projLastRows = rows;
     window.__projLastSpecs = claimSpecs;
     window.__projChartGeom = { W, H, pL, pR, pT, pB, startBaseAge, lifeExp };
@@ -4161,7 +4149,7 @@
     optPanel.querySelectorAll("input, select, textarea").forEach(el => {
       if (el.id === "btn-run") return;
       const evt = (el.tagName === "SELECT" || el.type === "checkbox") ? "change" : "input";
-      el.addEventListener(evt, () => scheduleOptimizerAutoRun("auto"));
+      el.addEventListener(evt, () => scheduleOptimizerAutoRun());
     });
   }
   document.querySelectorAll('[data-tab="optimizer"]').forEach(tab => {
@@ -4184,7 +4172,7 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
     <div id="self-test-bar" style="max-width:960px; margin:0 auto 2rem; padding:0 1rem;">
       <div class="card" style="padding:0.9rem 1.1rem; margin-bottom:0;">
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <button type="button" class="btn-secondary" id="btn-self-test" data-bound="1">Run Browser Self-Test</button>
+          <button type="button" class="btn-secondary" id="btn-self-test">Run Browser Self-Test</button>
           <span id="self-test-status" class="muted" style="font-weight:600;"></span>
         </div>
         <pre id="self-test-log" style="display:none; margin:0.65rem 0 0; padding:0.65rem 0.8rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; font-size:0.8rem; line-height:1.45; white-space:pre-wrap; overflow-x:auto;"></pre>
