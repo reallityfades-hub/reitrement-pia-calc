@@ -2275,14 +2275,14 @@
           <span id="proj-windex-badge" class="proj-badge">Off</span>
         </div>
         <p class="muted" style="margin:0.35rem 0 0.75rem;">
-          Models dual-entitlement / windfall-indexing adjustments (e.g., AWI ratio indexing against a reference year, custom factor, or floor/cap blend). Note: WEP and GPO were repealed by the Social Security Fairness Act for months after Dec 2023; this is a planning estimate for indexing/WINDEX comparisons.
+          For widows/widowers whose spouse died under age 60 (alternate indexing / WINDEX calculation). Models AWI ratio indexing against a reference year, custom factor, or floor/cap blend to compare against the standard PIA.
         </p>
         <div class="grid-3">
           <div>
             <label class="check-line" style="margin-top:0.35rem;">
               <input type="checkbox" id="proj-windex-enable"> Enable WINDEX modeling
             </label>
-            <span class="hint">Applies a windfall-indexing ratio to the reference PIA in projections.</span>
+            <span class="hint">Applies WINDEX / alternate indexing for widows/widowers whose spouse died under age 60.</span>
           </div>
           <div>
             <label for="proj-windex-ref-year">Reference Indexing Year</label>
@@ -4076,6 +4076,7 @@
     };
   }
 
+  window.renderProjectionsTab = renderProjectionsTab;
   function renderProjectionsTab() {
     const scenario = $("proj-scenario").value;
     const by = parseInt($("proj-birth-year").value, 10) || 1965;
@@ -4411,7 +4412,7 @@
   $("proj-reset-preset").addEventListener("click", () => applyProjPreset(projLastPreset));
   $("proj-pull-pia").addEventListener("click", () => { $("proj-pia").value = lastCalculatedPIA; renderProjectionsTab(); });
   ["proj-cola", "proj-wage", "proj-disc"].forEach(id => $(id).addEventListener("input", () => { projMode = "custom"; renderProjectionsTab(); }));
-  ["proj-scenario", "proj-pia", "proj-birth-year", "proj-life-exp", "proj-spouse-pia", "proj-include-spouse", "proj-survivor", "proj-death-age", "proj-children", "proj-dac", "proj-dac-parent-status", "proj-child-years", "proj-divorced", "proj-va-benefit", "proj-disabled-widow", "proj-actual-benefit", "proj-windex-enable", "proj-windex-ref-year", "proj-windex-mode", "proj-windex-custom-pct", "proj-windex-floor", "proj-windex-cap"].forEach(id => {
+  ["proj-scenario", "proj-pia", "proj-birth-year", "proj-life-exp", "proj-spouse-pia", "proj-include-spouse", "proj-survivor", "proj-death-age", "proj-children", "proj-dac", "proj-dac-parent-status", "proj-child-years", "proj-divorced", "proj-va-benefit", "proj-disabled-widow", "proj-actual-benefit"].forEach(id => {
     $(id).addEventListener("input", renderProjectionsTab);
     $(id).addEventListener("change", renderProjectionsTab);
   });
@@ -5378,5 +5379,43 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
 
 
 
+
+
+
+<script>
+(function() {
+  function switchTabSafe(tabKey) {
+    if (!tabKey) return;
+    const panel = document.getElementById("tab-" + tabKey);
+    if (!panel) return;
+    document.querySelectorAll("nav.tabs .tab-btn").forEach(function(btn) {
+      const active = btn.getAttribute("data-tab") === tabKey;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    document.querySelectorAll(".container > .panel").forEach(function(p) {
+      p.classList.toggle("active", p === panel);
+    });
+    try {
+      if ((tabKey === "projections" || tabKey === "windex") && typeof window.renderProjectionsTab === "function") {
+        window.renderProjectionsTab();
+      } else if (tabKey === "optimizer" && typeof window.renderOptBreakEvenAndNotes === "function") {
+        window.renderOptBreakEvenAndNotes();
+      }
+    } catch (_) {}
+  }
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target && e.target.closest ? e.target.closest("nav.tabs .tab-btn[data-tab]") : null;
+    if (!btn) return;
+    const tabKey = btn.getAttribute("data-tab");
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    switchTabSafe(tabKey);
+  }, true);
+
+  window.activateTopTab = switchTabSafe;
+})();
+</script>
 
 </body></html>
