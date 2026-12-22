@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2287,8 +2288,13 @@
       <div class="num-cell indexed-cell"><strong>$0</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">&times;</button>
     `;
-    row.querySelector(".field-year").addEventListener("input", calcRetirementPIA);
-    row.querySelector(".field-earnings").addEventListener("input", calcRetirementPIA);
+    let __piaInputTimer = null;
+    const debouncedCalcPIA = () => {
+      if (__piaInputTimer) clearTimeout(__piaInputTimer);
+      __piaInputTimer = setTimeout(calcRetirementPIA, 120);
+    };
+    row.querySelector(".field-year").addEventListener("input", debouncedCalcPIA);
+    row.querySelector(".field-earnings").addEventListener("input", debouncedCalcPIA);
     row.querySelector(".btn-remove").addEventListener("click", () => { row.remove(); calcRetirementPIA(); });
     container.appendChild(row);
   }
@@ -2341,6 +2347,7 @@
       wageGrowthPct: projWg
     });
     window.__lastPiaTrace = trace;
+    if (typeof window.scheduleClaimingDatesUpdate === 'function') window.scheduleClaimingDatesUpdate();
 
     const { fraMonths: fraMo, aimeStage, bendPoints, cola, mfb: mfbStage, claimingAges } = trace.stages;
     const { aime, basePia, appliedPia, mfb, early62, delayed70 } = trace.final;
@@ -3162,9 +3169,9 @@
     results.sort((x, y) => y.pv - x.pv);
     if (cfg.mode === "monthly" && (cfg.spousalMode === "opt_b" || cfg.spousalMode === "opt_both" || cfg.stepRaw === "exhaustive")) {
       const optBoth = cfg.spousalMode === "opt_both" || cfg.stepRaw === "exhaustive";
-      const topCandidates = results.slice(0, optBoth ? 12 : 8);
+      const topCandidates = results.slice(0, optBoth ? 6 : 5);
       const refined = [];
-      const spStep = (cfg.stepRaw === "1" || cfg.stepRaw === "exhaustive") ? 1 : 3;
+      const spStep = (cfg.stepRaw === "1") ? 2 : (cfg.stepRaw === "exhaustive" ? 3 : 6);
       topCandidates.forEach(cand => {
         for (let spOffB = minOffB; spOffB <= maxOffB; spOffB += spStep) {
           if (optBoth) {
@@ -3362,7 +3369,7 @@
       if ($("m-died-under62")) $("m-died-under62").checked = false;
       updateDivorceNote();
       $("preset-note").textContent = p.note;
-      $("btn-run").click();
+      runOptimizerWithFeedback("preset");
     });
   });
 
@@ -3657,6 +3664,7 @@
     window.__projLastRows = rows;
     window.__projLastSpecs = claimSpecs;
     window.__projChartGeom = { W, H, pL, pR, pT, pB, startBaseAge, lifeExp };
+    if (typeof window.scheduleClaimingDatesUpdate === 'function') window.scheduleClaimingDatesUpdate();
     const lastR = rows[rows.length - 1];
     if (lastR) {
       const prefix = scenario === "ssdi" ? `SSDI through Age ${lastR.age} (handoff ${fraYears}y)` : `Age ${lastR.age}`;
@@ -3828,6 +3836,9 @@
     if (saved && saved.values) {
       Object.entries(saved.values).forEach(([id, val]) => { if ($(id) && val !== undefined) $(id).value = val; });
       Object.entries(saved.checks || {}).forEach(([id, chk]) => { if ($(id)) $(id).checked = Boolean(chk); });
+      if ((saved.values["proj-pia"] === "0" || saved.values["proj-pia"] === "") && typeof setProjStatus === "function") {
+        setProjStatus("Restored saved inputs (PIA is $0 — click 'Use check from calculator' or 'Reset Defaults').");
+      }
     }
   } catch (_) {}
 
@@ -4348,8 +4359,11 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
         el.addEventListener("change", () => setTimeout(applyClaimingDatesToUI, 0));
       }
     });
-    const obs = new MutationObserver(() => applyClaimingDatesToUI());
-    obs.observe(document.body, { childList: true, subtree: true });
+    let __claimDatesTimer = null;
+    window.scheduleClaimingDatesUpdate = () => {
+      if (__claimDatesTimer) clearTimeout(__claimDatesTimer);
+      __claimDatesTimer = setTimeout(applyClaimingDatesToUI, 120);
+    };
   });
 })();
 </script>
