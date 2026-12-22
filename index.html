@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1772,7 +1771,7 @@
         </svg>
         </div>
         <h3 style="margin-top:18px;">Step-by-Step Filing Plan</h3>
-        <ul class="timeline" id="filing-timeline"><li><strong>Primary Wage Earner:</strong> File in <strong>Jan 2034</strong> (age 68y 9m).</li><li><strong>Spouse:</strong> File in <strong>Nov 2034</strong> (age 68y 0m).</li><li><strong>Deemed Filing Rule:</strong> Because both spouses were born on or after Jan 2, 1954, filing for your own retirement benefit automatically files you for spousal benefits too (restricted application is no longer available).</li><li><strong>Filing Order Check:</strong> Claim survivor early, switch to own at 70 (<strong>$967,538</strong> in today's dollars) vs. claim own early, switch to survivor at full retirement age (<strong>$1,006,032</strong> in today's dollars) — selected path: <em>auto</em>.</li></ul>
+        <ul class="timeline" id="filing-timeline"><li><strong>Primary Wage Earner:</strong> File in <strong>Jan 2034</strong> (age 68y 9m).</li><li><strong>Spouse:</strong> File in <strong>Nov 2034</strong> (age 68y 0m).</li><li><strong>Deemed Filing Rule:</strong> Because both spouses were born on or after Jan 2, 1954, filing for your own retirement benefit automatically files you for spousal benefits too (restricted application is no longer available).</li></ul>
         <div class="callout" id="checklist-note"><strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>$3,192.00/mo</strong>) or 82.5% of the base check (<strong>$2,310.00/mo</strong>).</div>
         <details style="margin-top:14px; border-top:1px solid var(--border); padding-top:10px;">
           <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Check If One Spouse Passes Away First</summary>
@@ -3849,7 +3848,7 @@
       `<li><strong>Primary Wage Earner:</strong> File in <strong>${fmtYM(lastBest.claimIdxA)}</strong> (age ${fmtAgeFromFra(fraA, lastBest.claimAOffset)}).</li>`,
       `<li><strong>Spouse:</strong> File in <strong>${fmtYM(lastBest.claimIdxB)}</strong> (age ${fmtAgeFromFra(fraB, lastBest.claimBOffset)})${spNote}.</li>`,
       ...deemNotes,
-      (seqComparison ? `<li><strong>Filing Order Check:</strong> Claim survivor early, switch to own at 70 (<strong>${fmtMoney(seqComparison.seqA.pv)}</strong> in today's dollars) vs. claim own early, switch to survivor at full retirement age (<strong>${fmtMoney(seqComparison.seqB.pv)}</strong> in today's dollars) — selected path: <em>${escapeHtml(seqComparison.mode)}</em>.</li>` : "")
+      (seqComparison ? `` : "")
     ].join("");
     $("checklist-note").innerHTML = `<strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>${fmt(lastBest.actualAtDeathA)}/mo</strong>) or 82.5% of the base check (<strong>${fmt(cfg.a.pia * 0.825)}/mo</strong>).`;
     const claimAgeMoB = fraB + lastBest.claimBOffset;
