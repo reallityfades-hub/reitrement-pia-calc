@@ -463,66 +463,6 @@
   .yr-tag.survivor { background: #fef3c7; color: #92400e; }
   .yr-tag.end { background: #f1f5f9; color: #475569; }
 
-  .yr-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    align-items: center;
-    margin: 0.45rem 0 0.65rem;
-  }
-  .yr-pill {
-    border: 1px solid #cbd5e1;
-    background: #fff;
-    color: var(--text);
-    padding: 0.28rem 0.68rem;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .yr-pill.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-  .yr-chart-card {
-    border: 1px solid var(--border);
-    background: #fff;
-    border-radius: 8px;
-    padding: 0.75rem 0.85rem 0.65rem;
-    margin-bottom: 0.65rem;
-  }
-  .yr-chart-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.9rem;
-    font-size: 0.78rem;
-    color: var(--muted);
-    margin-top: 0.4rem;
-  }
-  .yr-chart-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
-  .yr-swatch { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
-  .yr-readout {
-    font-size: 0.8rem;
-    color: var(--muted);
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 0.38rem 0.65rem;
-    margin-top: 0.45rem;
-  }
-  .yr-readout strong { color: var(--text); }
-  .yr-phase-note {
-    font-size: 0.82rem;
-    color: #334155;
-    background: var(--primary-soft);
-    border-left: 3px solid var(--primary);
-    padding: 0.45rem 0.7rem;
-    border-radius: 0 6px 6px 0;
-    margin-bottom: 0.55rem;
-  }
-
-
 </style>
 </head>
 <body>
@@ -1077,35 +1017,6 @@
         <div id="preset-note" class="muted" style="margin-top:8px;">Example: Spouse A claims early while still working.</div>
       </div>
 
-
-      <div class="card" id="saved-scenarios-card">
-        <h2>Saved Scenarios (Local Browser)</h2>
-        <p class="muted" style="margin-top:0;">Save named snapshots of your Optimizer inputs locally in this browser, load them back anytime, or export/import JSON.</p>
-        <div class="grid-3" style="align-items:end;">
-          <div>
-            <label for="scenario-name">Scenario Name</label>
-            <input type="text" id="scenario-name" placeholder="e.g. Married 1965/1968 - 2% real">
-          </div>
-          <div>
-            <label for="scenario-select">Saved Scenarios</label>
-            <select id="scenario-select">
-              <option value="">— Select a saved scenario —</option>
-            </select>
-          </div>
-          <div class="btn-row" style="margin-top:0;">
-            <button type="button" class="btn-secondary" id="btn-save-scenario">Save Scenario</button>
-            <button type="button" class="btn-secondary" id="btn-load-scenario">Load</button>
-            <button type="button" class="btn-secondary" id="btn-delete-scenario">Delete</button>
-          </div>
-        </div>
-        <div class="btn-row" style="margin-top:0.55rem;">
-          <button type="button" class="btn-secondary" id="btn-export-scenarios">Export JSON</button>
-          <button type="button" class="btn-secondary" id="btn-import-scenarios">Import JSON</button>
-          <input type="file" id="scenario-import-file" accept=".json,application/json" class="hidden">
-          <span class="muted" id="scenario-status" role="status" aria-live="polite">Ready.</span>
-        </div>
-      </div>
-
       <div class="grid">
         <div class="card">
           <h2>Primary Wage Earner</h2>
@@ -1438,39 +1349,22 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem; margin-top:18px;">
           <h3 style="margin:0;">Year-by-Year Household Benefit Schedule (Optimal Strategy)</h3>
-          <span class="muted" id="opt-yearly-caption">Annual totals in today’s dollars (hover/tap bars for monthly &amp; cumulative totals)</span>
+          <span class="muted" id="opt-yearly-caption">Annual totals shown in today&rsquo;s dollars &bull; Highlighted rows mark benefit start, survivor step-up, or end years</span>
         </div>
-        <div class="yr-phase-note" id="opt-yearly-summary">
-          <strong>How to read this:</strong> Stacked bars show Primary (navy) + Spouse (sky blue) checks each year, with a dashed line for cumulative household total.
-        </div>
-        <div class="yr-controls" role="group" aria-label="Schedule view options">
-          <button type="button" class="yr-pill active" id="yr-view-milestones">Key Years &amp; Milestones</button>
-          <button type="button" class="yr-pill" id="yr-view-all">All Years</button>
-          <button type="button" class="yr-pill" id="yr-toggle-table">Show Table</button>
-        </div>
-        <div class="yr-chart-card" id="opt-yearly-chart-wrap">
-          <svg id="opt-yearly-chart" viewBox="0 0 820 230" style="width:100%; height:auto; display:block;" role="img" aria-label="Year-by-year household benefit chart"></svg>
-          <div class="yr-readout" id="opt-yearly-readout">Hover or tap a year bar to inspect Primary, Spouse, Annual, and Cumulative totals.</div>
-          <div class="yr-chart-legend">
-            <span><i class="yr-swatch" style="background:#1e3a8a;"></i>Primary ($/yr)</span>
-            <span><i class="yr-swatch" style="background:#0284c7;"></i>Spouse / Survivor ($/yr)</span>
-            <span><i class="yr-swatch" style="background:#047857; border-radius:999px;"></i>Cumulative total</span>
-          </div>
-        </div>
-        <div class="opt-table-wrap hidden" id="opt-yearly-table-wrap" style="max-height:340px; overflow-y:auto; margin-top:6px;">
+        <div class="opt-table-wrap" style="max-height:340px; overflow-y:auto; margin-top:6px;">
           <table style="min-width:640px;">
             <thead>
               <tr>
                 <th>Year</th>
                 <th>Ages (Primary / Spouse)</th>
-                <th>What Changed</th>
+                <th>Status / Milestone</th>
                 <th class="num">Primary ($/yr)</th>
                 <th class="num">Spouse ($/yr)</th>
                 <th class="num">Annual Total</th>
                 <th class="num">Cumulative</th>
               </tr>
             </thead>
-            <tbody id="opt-yearly"></tbody>
+            <tbody id="opt-yearly"><tr class="yr-milestone"><td><strong>2032</strong></td><td>67 / 66</td><td><span class="yr-tag start">Benefit Start</span></td><td class="num">$0</td><td class="num"><strong>$1,502</strong><div class="muted" style="font-size:0.72rem;">~$125/mo</div></td><td class="num">$1,502</td></tr><tr class=""><td><strong>2033</strong></td><td>67 / 66</td><td><span class="yr-tag">Active</span></td><td class="num">$0</td><td class="num"><strong>$18,026</strong><div class="muted" style="font-size:0.72rem;">~$1,502/mo</div></td><td class="num">$19,528</td></tr><tr class=""><td><strong>2034</strong></td><td>68 / 67</td><td><span class="yr-tag">Active</span></td><td class="num">$0</td><td class="num"><strong>$18,026</strong><div class="muted" style="font-size:0.72rem;">~$1,502/mo</div></td><td class="num">$37,554</td></tr><tr class="yr-milestone"><td><strong>2035</strong></td><td>69 / 68</td><td><span class="yr-tag start">Benefit Start</span></td><td class="num">$31,248</td><td class="num"><strong>$49,274</strong><div class="muted" style="font-size:0.72rem;">~$4,106/mo</div></td><td class="num">$86,828</td></tr><tr class=""><td><strong>2036</strong></td><td>70 / 69</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$146,518</td></tr><tr class=""><td><strong>2037</strong></td><td>71 / 70</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$206,208</td></tr><tr class=""><td><strong>2038</strong></td><td>72 / 71</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$265,898</td></tr><tr class=""><td><strong>2039</strong></td><td>73 / 72</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$325,588</td></tr><tr class=""><td><strong>2040</strong></td><td>74 / 73</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$385,278</td></tr><tr class=""><td><strong>2041</strong></td><td>75 / 74</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$444,968</td></tr><tr class=""><td><strong>2042</strong></td><td>76 / 75</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$504,658</td></tr><tr class=""><td><strong>2043</strong></td><td>77 / 76</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$564,348</td></tr><tr class=""><td><strong>2044</strong></td><td>78 / 77</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$624,038</td></tr><tr class=""><td><strong>2045</strong></td><td>79 / 78</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$683,728</td></tr><tr class=""><td><strong>2046</strong></td><td>80 / 79</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$58,188</strong><div class="muted" style="font-size:0.72rem;">~$4,849/mo</div></td><td class="num">$741,916</td></tr><tr class="yr-milestone"><td><strong>2047</strong></td><td>81 / 80</td><td><span class="yr-tag survivor">Survivor / Step-Down</span></td><td class="num">$41,664</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$783,580</td></tr><tr class=""><td><strong>2048</strong></td><td>82 / 81</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$825,244</td></tr><tr class=""><td><strong>2049</strong></td><td>83 / 82</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$866,908</td></tr><tr class=""><td><strong>2050</strong></td><td>84 / 83</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$908,572</td></tr><tr class=""><td><strong>2051</strong></td><td>85 / 84</td><td><span class="yr-tag end">Horizon End</span></td><td class="num">$13,888</td><td class="num"><strong>$13,888</strong><div class="muted" style="font-size:0.72rem;">~$1,157/mo</div></td><td class="num">$922,460</td></tr><tr class="yr-total"><td colspan="3"><strong>Total (20 yrs)</strong></td><td class="num">$670,096</td><td class="num"><strong>$922,460</strong></td><td class="num"><strong>$922,460</strong></td></tr></tbody>
           </table>
         </div>
         <h3 style="margin-top:18px;">Break-Even &amp; Baseline Comparison</h3>
@@ -1480,11 +1374,10 @@
               <tr>
                 <th>Baseline Strategy</th>
                 <th class="num">Baseline Value</th>
-                <th class="num">Optimal Gain</th>
                 <th>Break-Even Age (Primary / Spouse)</th>
               </tr>
             </thead>
-            <tbody id="opt-breakeven"><tr><td>Both claim at 62</td><td class="num">$865,585</td><td class="num">+$56,881</td><td>Year 2039 (Ages 73 / 72)</td></tr><tr><td>Both claim at full retirement age</td><td class="num">$892,400</td><td class="num">+$30,066</td><td>Year 2047 (Ages 81 / 80)</td></tr><tr><td>Both claim at 70</td><td class="num">$910,160</td><td class="num">+$12,306</td><td>Year 2032 (Ages 67 / 66)</td></tr></tbody>
+            <tbody id="opt-breakeven"><tr><td>Both claim at 62</td><td class="num">$865,585</td><td>Year 2039 (Ages 73 / 72)</td></tr><tr><td>Both claim at full retirement age</td><td class="num">$892,400</td><td>Year 2047 (Ages 81 / 80)</td></tr><tr><td>Both claim at 70</td><td class="num">$910,160</td><td>Year 2032 (Ages 67 / 66)</td></tr></tbody>
           </table>
         </div>
         <h3 style="margin-top:18px;">Step-by-Step Filing Plan</h3>
@@ -1715,7 +1608,7 @@
           <span>Total Dollars Received Over Time</span>
           <span id="proj-be-badge" class="proj-badge">Full Age (67y) behind Age 62 · Age 70 behind Full Age (67y)</span>
         </h2>
-        <svg id="proj-chart" viewBox="0 0 820 270" style="width:100%; height:auto; display:block;" aria-label="Total dollars received over time" tabindex="0" role="img"><rect x="0" y="0" width="820" height="270" fill="#fff"></rect><line x1="64" y1="240.0" x2="804" y2="240.0" stroke="#e2e8f0"></line><text x="58" y="244" text-anchor="end" font-size="11" fill="#475569">$0k</text><line x1="64" y1="184.0" x2="804" y2="184.0" stroke="#e2e8f0"></line><text x="58" y="188" text-anchor="end" font-size="11" fill="#475569">$0k</text><line x1="64" y1="128.0" x2="804" y2="128.0" stroke="#e2e8f0"></line><text x="58" y="132" text-anchor="end" font-size="11" fill="#475569">$1k</text><line x1="64" y1="72.0" x2="804" y2="72.0" stroke="#e2e8f0"></line><text x="58" y="76" text-anchor="end" font-size="11" fill="#475569">$1k</text><line x1="64" y1="16.0" x2="804" y2="16.0" stroke="#e2e8f0"></line><text x="58" y="20" text-anchor="end" font-size="11" fill="#475569">$1k</text><text x="64.0" y="262" text-anchor="middle" font-size="11" fill="#475569">62</text><text x="176.1" y="262" text-anchor="middle" font-size="11" fill="#475569">67</text><text x="288.2" y="262" text-anchor="middle" font-size="11" fill="#475569">72</text><text x="400.4" y="262" text-anchor="middle" font-size="11" fill="#475569">77</text><text x="512.5" y="262" text-anchor="middle" font-size="11" fill="#475569">82</text><text x="624.6" y="262" text-anchor="middle" font-size="11" fill="#475569">87</text><text x="736.7" y="262" text-anchor="middle" font-size="11" fill="#475569">92</text><polyline fill="none" stroke="#c05621" stroke-width="2.5" points="64.0,240.0 86.4,240.0 108.8,240.0 131.3,240.0 153.7,240.0 176.1,240.0 198.5,240.0 221.0,240.0 243.4,240.0 265.8,240.0 288.2,240.0 310.7,240.0 333.1,240.0 355.5,240.0 377.9,240.0 400.4,240.0 422.8,240.0 445.2,240.0 467.6,240.0 490.1,240.0 512.5,240.0 534.9,240.0 557.3,240.0 579.8,240.0 602.2,240.0 624.6,240.0 647.0,240.0 669.5,240.0 691.9,240.0 714.3,240.0 736.7,240.0 759.2,240.0 781.6,240.0 804.0,240.0"></polyline><polyline fill="none" stroke="#1e3a8a" stroke-width="2.5" points="64.0,240.0 86.4,240.0 108.8,240.0 131.3,240.0 153.7,240.0 176.1,240.0 198.5,240.0 221.0,240.0 243.4,240.0 265.8,240.0 288.2,240.0 310.7,240.0 333.1,240.0 355.5,240.0 377.9,240.0 400.4,240.0 422.8,240.0 445.2,240.0 467.6,240.0 490.1,240.0 512.5,240.0 534.9,240.0 557.3,240.0 579.8,240.0 602.2,240.0 624.6,240.0 647.0,240.0 669.5,240.0 691.9,240.0 714.3,240.0 736.7,240.0 759.2,240.0 781.6,240.0 804.0,240.0"></polyline><polyline fill="none" stroke="#047857" stroke-width="2.5" points="64.0,240.0 86.4,240.0 108.8,240.0 131.3,240.0 153.7,240.0 176.1,240.0 198.5,240.0 221.0,240.0 243.4,240.0 265.8,240.0 288.2,240.0 310.7,240.0 333.1,240.0 355.5,240.0 377.9,240.0 400.4,240.0 422.8,240.0 445.2,240.0 467.6,240.0 490.1,240.0 512.5,240.0 534.9,240.0 557.3,240.0 579.8,240.0 602.2,240.0 624.6,240.0 647.0,240.0 669.5,240.0 691.9,240.0 714.3,240.0 736.7,240.0 759.2,240.0 781.6,240.0 804.0,240.0"></polyline><line id="proj-hover-line" x1="64" y1="16" x2="64" y2="240" stroke="#64748b" stroke-dasharray="4 3" opacity="0"></line></svg>
+        <svg id="proj-chart" viewBox="0 0 820 270" style="width:100%; height:auto; display:block;" width="820" height="270" style="width:100%; height:270px; max-width:100%; display:block;" aria-label="Total dollars received over time" tabindex="0" role="img"><rect x="0" y="0" width="820" height="270" fill="#fff"></rect><line x1="64" y1="240.0" x2="804" y2="240.0" stroke="#e2e8f0"></line><text x="58" y="244" text-anchor="end" font-size="11" fill="#475569">$0k</text><line x1="64" y1="184.0" x2="804" y2="184.0" stroke="#e2e8f0"></line><text x="58" y="188" text-anchor="end" font-size="11" fill="#475569">$0k</text><line x1="64" y1="128.0" x2="804" y2="128.0" stroke="#e2e8f0"></line><text x="58" y="132" text-anchor="end" font-size="11" fill="#475569">$1k</text><line x1="64" y1="72.0" x2="804" y2="72.0" stroke="#e2e8f0"></line><text x="58" y="76" text-anchor="end" font-size="11" fill="#475569">$1k</text><line x1="64" y1="16.0" x2="804" y2="16.0" stroke="#e2e8f0"></line><text x="58" y="20" text-anchor="end" font-size="11" fill="#475569">$1k</text><text x="64.0" y="262" text-anchor="middle" font-size="11" fill="#475569">62</text><text x="176.1" y="262" text-anchor="middle" font-size="11" fill="#475569">67</text><text x="288.2" y="262" text-anchor="middle" font-size="11" fill="#475569">72</text><text x="400.4" y="262" text-anchor="middle" font-size="11" fill="#475569">77</text><text x="512.5" y="262" text-anchor="middle" font-size="11" fill="#475569">82</text><text x="624.6" y="262" text-anchor="middle" font-size="11" fill="#475569">87</text><text x="736.7" y="262" text-anchor="middle" font-size="11" fill="#475569">92</text><polyline fill="none" stroke="#c05621" stroke-width="2.5" points="64.0,240.0 86.4,240.0 108.8,240.0 131.3,240.0 153.7,240.0 176.1,240.0 198.5,240.0 221.0,240.0 243.4,240.0 265.8,240.0 288.2,240.0 310.7,240.0 333.1,240.0 355.5,240.0 377.9,240.0 400.4,240.0 422.8,240.0 445.2,240.0 467.6,240.0 490.1,240.0 512.5,240.0 534.9,240.0 557.3,240.0 579.8,240.0 602.2,240.0 624.6,240.0 647.0,240.0 669.5,240.0 691.9,240.0 714.3,240.0 736.7,240.0 759.2,240.0 781.6,240.0 804.0,240.0"></polyline><polyline fill="none" stroke="#1e3a8a" stroke-width="2.5" points="64.0,240.0 86.4,240.0 108.8,240.0 131.3,240.0 153.7,240.0 176.1,240.0 198.5,240.0 221.0,240.0 243.4,240.0 265.8,240.0 288.2,240.0 310.7,240.0 333.1,240.0 355.5,240.0 377.9,240.0 400.4,240.0 422.8,240.0 445.2,240.0 467.6,240.0 490.1,240.0 512.5,240.0 534.9,240.0 557.3,240.0 579.8,240.0 602.2,240.0 624.6,240.0 647.0,240.0 669.5,240.0 691.9,240.0 714.3,240.0 736.7,240.0 759.2,240.0 781.6,240.0 804.0,240.0"></polyline><polyline fill="none" stroke="#047857" stroke-width="2.5" points="64.0,240.0 86.4,240.0 108.8,240.0 131.3,240.0 153.7,240.0 176.1,240.0 198.5,240.0 221.0,240.0 243.4,240.0 265.8,240.0 288.2,240.0 310.7,240.0 333.1,240.0 355.5,240.0 377.9,240.0 400.4,240.0 422.8,240.0 445.2,240.0 467.6,240.0 490.1,240.0 512.5,240.0 534.9,240.0 557.3,240.0 579.8,240.0 602.2,240.0 624.6,240.0 647.0,240.0 669.5,240.0 691.9,240.0 714.3,240.0 736.7,240.0 759.2,240.0 781.6,240.0 804.0,240.0"></polyline><line id="proj-hover-line" x1="64" y1="16" x2="64" y2="240" stroke="#64748b" stroke-dasharray="4 3" opacity="0"></line></svg>
         <div class="proj-chart-readout" id="proj-chart-readout">
           <span>Hover or tap the chart to inspect an age.</span>
           <span id="proj-readout-vals">Age 95: <strong>Age 62</strong> $0 · <strong>Full Age (67y)</strong> $0 · <strong>Age 70</strong> $0</span>
@@ -1762,239 +1655,239 @@
             <tbody id="proj-tbody">
       <tr>
         <td>62</td><td class="proj-extra">2027</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>63</td><td class="proj-extra">2028</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>64</td><td class="proj-extra">2029</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>65</td><td class="proj-extra">2030</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>66</td><td class="proj-extra">2031</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>67</td><td class="proj-extra">2032</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>68</td><td class="proj-extra">2033</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>69</td><td class="proj-extra">2034</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>70</td><td class="proj-extra">2035</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>71</td><td class="proj-extra">2036</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>72</td><td class="proj-extra">2037</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>73</td><td class="proj-extra">2038</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>74</td><td class="proj-extra">2039</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>75</td><td class="proj-extra">2040</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>76</td><td class="proj-extra">2041</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>77</td><td class="proj-extra">2042</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>78</td><td class="proj-extra">2043</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>79</td><td class="proj-extra">2044</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>80</td><td class="proj-extra">2045</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>81</td><td class="proj-extra">2046</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>82</td><td class="proj-extra">2047</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>83</td><td class="proj-extra">2048</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>84</td><td class="proj-extra">2049</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>85</td><td class="proj-extra">2050</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>86</td><td class="proj-extra">2051</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>87</td><td class="proj-extra">2052</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>88</td><td class="proj-extra">2053</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>89</td><td class="proj-extra">2054</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>90</td><td class="proj-extra">2055</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>91</td><td class="proj-extra">2056</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>92</td><td class="proj-extra">2057</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>93</td><td class="proj-extra">2058</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>94</td><td class="proj-extra">2059</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>95</td><td class="proj-extra">2060</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     </tbody>
@@ -2861,27 +2754,7 @@
     if (!m) return null;
     return { start: Number(m[1]), end: Number(m[2]) };
   }
-  const __simCache = new Map();
-  function __cfgCacheKey(cfg) {
-    return JSON.stringify([
-      cfg.a, cfg.b, cfg.soloMode, cfg.marrStartYr, cfg.marrEndYr, cfg.survSeq,
-      cfg.taxTrans, cfg.kidSpan, cfg.extraMarriages, cfg.magiSchedule,
-      cfg.mode, cfg.disc, cfg.cola, cfg.otherInc, cfg.exemptInc, cfg.taxStatus,
-      cfg.taxRate, cfg.stateTaxRate, cfg.magiSpike, cfg.magiSpikeYr, cfg.year,
-      cfg.cmsYear, cfg.metMode, cfg.haircut, cfg.grace, cfg.div, cfg.ccEnable,
-      cfg.ccEx1, cfg.ccKids, cfg.ccCic, cfg.ccMfbPool, cfg.rGrace, cfg.rFraYr,
-      cfg.rCut, cfg.rTax, cfg.rIrmaa, cfg.rArf
-    ]);
-  }
   function simulateCoupleMonthly(cfg, claimAOffset, claimBOffset, spousalOffsetB, spousalOffsetA) {
-    const cacheKey = __cfgCacheKey(cfg) + "|" + [claimAOffset, claimBOffset, spousalOffsetB, spousalOffsetA].join(",");
-    if (__simCache.has(cacheKey)) return __simCache.get(cacheKey);
-    const out = __simulateCoupleMonthlyUncached(cfg, claimAOffset, claimBOffset, spousalOffsetB, spousalOffsetA);
-    if (__simCache.size > 4000) __simCache.clear();
-    __simCache.set(cacheKey, out);
-    return out;
-  }
-  function __simulateCoupleMonthlyUncached(cfg, claimAOffset, claimBOffset, spousalOffsetB, spousalOffsetA) {
     const p = AET_PARAMS[cfg.year] || AET_PARAMS[2027];
     const birthIdxA = effectiveBirthIdxSSA(cfg.a.by, cfg.a.bm, cfg.a.bd || 15);
     const birthIdxB = effectiveBirthIdxSSA(cfg.b.by, cfg.b.bm, cfg.b.bd || 15);
@@ -3093,22 +2966,10 @@
       return { aliveA, aliveB, payA, payB };
     }
 
-    const spanLen = Math.max(1, endIdx - startIdx + 1);
-    const colaPowArr = new Float64Array(spanLen);
-    const discPowArr = new Float64Array(spanLen);
-    const colaBase = 1 + colaMo;
-    const discBase = 1 + rMo;
-    let cAcc = 1, dAcc = 1;
-    for (let k = 0; k < spanLen; k++) {
-      colaPowArr[k] = cAcc;
-      discPowArr[k] = dAcc;
-      cAcc *= colaBase;
-      dAcc *= discBase;
-    }
     const yrGross = {};
     for (let idx = startIdx; idx <= endIdx; idx++) {
       const m = monthPay(idx);
-      const cf = colaPowArr[idx - startIdx];
+      const cf = Math.pow(1 + colaMo, idx - startIdx);
       const yrIdx = Math.floor(idx / 12);
       if (!yrGross[yrIdx]) yrGross[yrIdx] = { ss: 0 };
       yrGross[yrIdx].ss += (m.payA + m.payB) * cf;
@@ -3123,7 +2984,7 @@
     let pv = 0;
     for (let idx = startIdx; idx <= endIdx; idx++) {
       const m = monthPay(idx);
-      const cf = colaPowArr[idx - startIdx];
+      const cf = Math.pow(1 + colaMo, idx - startIdx);
       const nomA = m.payA * cf, nomB = m.payB * cf;
       let taxDrag = 1.0, irmaaDrag = 1.0;
       const yrIdx = Math.floor(idx / 12);
@@ -3157,7 +3018,7 @@
       if (!yearly[yrIdx]) yearly[yrIdx] = { a: 0, b: 0, ageA: Math.floor((idx - birthIdxA) / 12), ageB: Math.floor((idx - birthIdxB) / 12) };
       yearly[yrIdx].a += netA;
       yearly[yrIdx].b += netB;
-      pv += (netA + netB) / discPowArr[idx - startIdx];
+      pv += (netA + netB) / Math.pow(1 + rMo, idx - startIdx);
     }
     return { pv, yearly, claimAOffset, claimBOffset, spousalOffsetB: spOffB, spousalOffsetA: spOffA, claimIdxA, claimIdxB, fraA, fraB, birthIdxA, birthIdxB, withheldA, withheldB, actualAtDeathA, actualAtDeathB };
   }
@@ -3201,7 +3062,6 @@
   const safeFmtYM = (idx) => (Number.isFinite(idx) ? fmtYM(idx) : "—");
 
   $("btn-run").addEventListener("click", () => {
-    __simCache.clear();
     const __v103 = validateV103JsonInputs();
     const cfg = {
       a: { by: +$("a-by").value || 1965, bm: +$("a-bm").value || 6, bd: +($("a-bd") && $("a-bd").value) || 15, pia: +$("a-pia").value || 0, le: +$("a-le").value || 88, wages: +$("a-wages").value || 0, moWages: parseFloat($("a-mo-wages").value) || 0, seHrs: parseFloat($("a-se-hrs").value) || 0, stop: +$("a-stop").value || 65, suspend: $("a-suspend").checked, suspendMo: +($("a-suspend-mo") && $("a-suspend-mo").value) || 36 },
@@ -3376,7 +3236,52 @@
       const pv = Number.isFinite(r.pv) ? fmtMoney(r.pv) : "—";
       return `<tr><td>#${i + 1}</td><td>${fmtAgeFromFra(fraA, r.claimAOffset)} (${safeFmtYM(r.claimIdxA)})</td><td>${fmtAgeFromFra(fraB, r.claimBOffset)} (${safeFmtYM(r.claimIdxB)})</td><td>${wA}</td><td>${wB}</td><td class="num"><strong>${pv}</strong></td></tr>`;
     }).join("");
-    renderOptYearlySchedule(lastBest.yearly);
+    const yrKeys = Object.keys(lastBest.yearly || {}).sort((x, y) => +x - +y);
+    if (yrKeys.length) {
+      let runningCum = 0;
+      let sumA = 0, sumB = 0;
+      let prevA = null, prevB = null;
+      const rowsHtml = yrKeys.map((y, idx) => {
+        const r = lastBest.yearly[y];
+        const total = r.a + r.b;
+        runningCum += total;
+        sumA += r.a;
+        sumB += r.b;
+        let badge = `<span class="yr-tag">Active</span>`;
+        let rowCls = "";
+        if (idx === 0 || (prevA === 0 && r.a > 0) || (prevB === 0 && r.b > 0)) {
+          badge = `<span class="yr-tag start">Benefit Start</span>`;
+          rowCls = "yr-milestone";
+        } else if ((prevA > 0 && r.a === 0) || (prevB > 0 && r.b === 0)) {
+          badge = `<span class="yr-tag survivor">Survivor / Step-Down</span>`;
+          rowCls = "yr-milestone";
+        } else if (idx === yrKeys.length - 1) {
+          badge = `<span class="yr-tag end">Horizon End</span>`;
+        }
+        prevA = r.a;
+        prevB = r.b;
+        const avgMo = Math.round(total / 12);
+        return `<tr class="${rowCls}">
+          <td><strong>${y}</strong></td>
+          <td>${r.ageA} / ${r.ageB}</td>
+          <td>${badge}</td>
+          <td class="num">${fmtMoney(r.a)}</td>
+          <td class="num">${fmtMoney(r.b)}</td>
+          <td class="num"><strong>${fmtMoney(total)}</strong><div class="muted" style="font-size:0.72rem;">~${fmtMoney(avgMo)}/mo</div></td>
+          <td class="num">${fmtMoney(runningCum)}</td>
+        </tr>`;
+      });
+      rowsHtml.push(`<tr class="yr-total">
+        <td colspan="3"><strong>Total (${yrKeys.length} yrs)</strong></td>
+        <td class="num">${fmtMoney(sumA)}</td>
+        <td class="num">${fmtMoney(sumB)}</td>
+        <td class="num"><strong>${fmtMoney(sumA + sumB)}</strong></td>
+        <td class="num"><strong>${fmtMoney(runningCum)}</strong></td>
+      </tr>`);
+      $("opt-yearly").innerHTML = rowsHtml.join("");
+    } else {
+      $("opt-yearly").innerHTML = `<tr><td colspan="7" class="muted">Switch to Monthly mode to see the year-by-year schedule.</td></tr>`;
+    }
     const spNotes = [];
     if (lastBest.spousalOffsetA !== undefined && lastBest.spousalOffsetA !== lastBest.claimAOffset) {
       spNotes.push(`Primary spousal timing at ${fmtAgeFromFra(fraA, lastBest.spousalOffsetA)}`);
@@ -3453,14 +3358,6 @@
       const p = PRESETS[btn.dataset.preset];
       if (!p) return;
       ["by","bm","pia","le","wages","stop"].forEach(k => { $("a-" + k).value = p.a[k]; $("b-" + k).value = p.b[k]; });
-      if ($("a-bd")) $("a-bd").value = p.a.bd || "15";
-      if ($("b-bd")) $("b-bd").value = p.b.bd || "15";
-      if ($("a-mo-wages")) $("a-mo-wages").value = "";
-      if ($("b-mo-wages")) $("b-mo-wages").value = "";
-      if ($("a-se-hrs")) $("a-se-hrs").value = "";
-      if ($("b-se-hrs")) $("b-se-hrs").value = "";
-      if ($("a-suspend-mo")) $("a-suspend-mo").value = p.a.suspendMo || "36";
-      if ($("b-suspend-mo")) $("b-suspend-mo").value = p.b.suspendMo || "36";
       $("a-suspend").checked = p.a.suspend; $("b-suspend").checked = p.b.suspend;
       $("d-status").value = p.div.status; $("d-years").value = p.div.years; $("d-since").value = p.div.since; $("d-remarried").value = p.div.remarried;
       if ($("cc-enable")) { $("cc-enable").checked = false; if ($("cc-panel")) $("cc-panel").classList.add("hidden"); }
@@ -3470,7 +3367,7 @@
       if ($("m-died-under62")) $("m-died-under62").checked = false;
       updateDivorceNote();
       $("preset-note").textContent = p.note;
-      runOptimizerWithFeedback("preset:" + btn.dataset.preset);
+      runOptimizerWithFeedback("preset");
     });
   });
 
@@ -3484,6 +3381,11 @@
       btn.classList.add("active");
       btn.setAttribute("aria-selected", "true");
       $("tab-" + btn.dataset.tab).classList.add("active");
+      if (btn.dataset.tab === "projections" && typeof renderProjectionsTab === "function") {
+        renderProjectionsTab();
+      } else if (btn.dataset.tab === "optimizer" && typeof renderOptYearlySchedule === "function" && lastBest && lastBest.yearly) {
+        renderOptYearlySchedule(lastBest.yearly);
+      }
     });
   });
 
@@ -3980,19 +3882,6 @@
 
 
     // Init
-
-  if (document.getElementById("opt-yearly-chart")) {
-    const initialYearly = {
-      2032:{a:0,b:1502,ageA:67,ageB:66},2033:{a:0,b:18026,ageA:67,ageB:66},2034:{a:0,b:18026,ageA:68,ageB:67},
-      2035:{a:31248,b:18026,ageA:69,ageB:68},2036:{a:41664,b:18026,ageA:70,ageB:69},2037:{a:41664,b:18026,ageA:71,ageB:70},
-      2038:{a:41664,b:18026,ageA:72,ageB:71},2039:{a:41664,b:18026,ageA:73,ageB:72},2040:{a:41664,b:18026,ageA:74,ageB:73},
-      2041:{a:41664,b:18026,ageA:75,ageB:74},2042:{a:41664,b:18026,ageA:76,ageB:75},2043:{a:41664,b:18026,ageA:77,ageB:76},
-      2044:{a:41664,b:18026,ageA:78,ageB:77},2045:{a:41664,b:18026,ageA:79,ageB:78},2046:{a:41664,b:16524,ageA:80,ageB:79},
-      2047:{a:41664,b:0,ageA:81,ageB:80},2048:{a:41664,b:0,ageA:82,ageB:81},2049:{a:41664,b:0,ageA:83,ageB:82},
-      2050:{a:41664,b:0,ageA:84,ageB:83},2051:{a:13888,b:0,ageA:85,ageB:84}
-    };
-    renderOptYearlySchedule(initialYearly);
-  }
   populateEligYears();
   updateDivorceNote();
   runTaxCalc();
@@ -4200,178 +4089,7 @@
       $("cc-panel").classList.toggle("hidden", !$("cc-enable").checked);
     });
   }
-
-  let optYearlyCache = [];
-  let optYearlyMode = "milestones";
-  let optYearlyTableOpen = false;
-
-  function renderOptYearlySchedule(yearlyObj) {
-    const yrKeys = Object.keys(yearlyObj || {}).sort((x, y) => +x - +y);
-    const svg = $("opt-yearly-chart");
-    const tbody = $("opt-yearly");
-    const summaryEl = $("opt-yearly-summary");
-    const readoutEl = $("opt-yearly-readout");
-    if (!yrKeys.length) {
-      optYearlyCache = [];
-      if (svg) svg.innerHTML = "";
-      if (tbody) tbody.innerHTML = `<tr><td colspan="7" class="muted">Switch to Monthly mode to see the year-by-year schedule.</td></tr>`;
-      return;
-    }
-
-    let runningCum = 0;
-    let sumA = 0, sumB = 0;
-    let prevA = null, prevB = null;
-    const items = yrKeys.map((y, idx) => {
-      const r = yearlyObj[y];
-      const a = Number(r.a || 0);
-      const b = Number(r.b || 0);
-      const total = a + b;
-      runningCum += total;
-      sumA += a;
-      sumB += b;
-      let kind = "active";
-      let label = "Steady checks";
-      if (idx === 0 || (prevA === 0 && a > 0) || (prevB === 0 && b > 0)) {
-        kind = "start";
-        if (prevA === 0 && a > 0 && prevB === 0 && b > 0) label = "Both start";
-        else if (prevA === 0 && a > 0) label = "Primary starts";
-        else label = "Spouse starts";
-      } else if ((prevA > 0 && a === 0) || (prevB > 0 && b === 0)) {
-        kind = "survivor";
-        label = (prevA > 0 && a === 0) ? "Primary ends / survivor" : "Spouse ends / survivor";
-      } else if (idx === yrKeys.length - 1) {
-        kind = "end";
-        label = "End of plan";
-      }
-      prevA = a;
-      prevB = b;
-      return { year: y, ageA: r.ageA, ageB: r.ageB, a, b, total, cum: runningCum, kind, label, idx };
-    });
-    optYearlyCache = items;
-
-    const startItem = items.find(it => it.kind === "start") || items[0];
-    const stepItem = items.find(it => it.kind === "survivor");
-    const endItem = items[items.length - 1];
-    const peakTotal = Math.max(...items.map(it => it.total));
-    const parts = [
-      `<strong>Starts ${startItem.year}</strong> (ages ${startItem.ageA}/${startItem.ageB})`,
-      `<strong>Peak:</strong> ${fmtMoney(peakTotal)}/yr (~${fmtMoney(peakTotal / 12)}/mo)`
-    ];
-    if (stepItem) parts.push(`<strong>Step-down in ${stepItem.year}</strong> (${stepItem.label.toLowerCase()})`);
-    parts.push(`<strong>Total through ${endItem.year}:</strong> ${fmtMoney(endItem.cum)}`);
-    if (summaryEl) summaryEl.innerHTML = parts.join(" · ");
-
-    if (svg) {
-      const W = 820, H = 230, pL = 58, pR = 64, pT = 16, pB = 30;
-      const plotW = W - pL - pR;
-      const plotH = H - pT - pB;
-      const maxAnn = Math.max(1000, ...items.map(it => it.total));
-      const maxCum = Math.max(1000, runningCum);
-      const n = items.length;
-      const slotW = plotW / Math.max(1, n);
-      const barW = Math.max(4, Math.min(28, slotW * 0.72));
-
-      let gSvg = `<rect x="0" y="0" width="${W}" height="${H}" fill="#fff" />`;
-      for (let i = 0; i <= 4; i++) {
-        const frac = i / 4;
-        const yy = (pT + plotH * (1 - frac)).toFixed(1);
-        gSvg += `<line x1="${pL}" y1="${yy}" x2="${W - pR}" y2="${yy}" stroke="#e2e8f0" />`;
-        gSvg += `<text x="${pL - 6}" y="${+yy + 4}" text-anchor="end" font-size="10.5" fill="#475569">$${Math.round((maxAnn * frac) / 1000)}k</text>`;
-        if (i % 2 === 0 || i === 4) {
-          gSvg += `<text x="${W - pR + 6}" y="${+yy + 4}" text-anchor="start" font-size="10" fill="#047857">$${Math.round((maxCum * frac) / 1000)}k</text>`;
-        }
-      }
-
-      const cumPts = [];
-      items.forEach((it, i) => {
-        const cx = pL + (i + 0.5) * slotW;
-        const bx = cx - barW / 2;
-        const hA = (it.a / maxAnn) * plotH;
-        const hB = (it.b / maxAnn) * plotH;
-        const yB = pT + plotH - hB;
-        const yA = yB - hA;
-        if (hB > 0) gSvg += `<rect x="${bx.toFixed(1)}" y="${yB.toFixed(1)}" width="${barW.toFixed(1)}" height="${hB.toFixed(1)}" fill="#0284c7" rx="1.5" />`;
-        if (hA > 0) gSvg += `<rect x="${bx.toFixed(1)}" y="${yA.toFixed(1)}" width="${barW.toFixed(1)}" height="${hA.toFixed(1)}" fill="#1e3a8a" rx="1.5" />`;
-        if (it.kind === "start" || it.kind === "survivor") {
-          gSvg += `<circle cx="${cx.toFixed(1)}" cy="${(pT + 6).toFixed(1)}" r="3.5" fill="${it.kind === "start" ? "#16a34a" : "#d97706"}" />`;
-        }
-        const showLbl = n <= 16 || i === 0 || i === n - 1 || it.kind === "start" || it.kind === "survivor" || i % Math.ceil(n / 8) === 0;
-        if (showLbl) {
-          gSvg += `<text x="${cx.toFixed(1)}" y="${H - 9}" text-anchor="middle" font-size="10" fill="#475569">${it.year}</text>`;
-        }
-        const cy = pT + plotH - (it.cum / maxCum) * plotH;
-        cumPts.push(`${cx.toFixed(1)},${cy.toFixed(1)}`);
-        gSvg += `<rect class="yr-hit" data-yr-idx="${i}" x="${(pL + i * slotW).toFixed(1)}" y="${pT}" width="${slotW.toFixed(1)}" height="${plotH}" fill="transparent" style="cursor:pointer;" />`;
-      });
-      gSvg += `<polyline fill="none" stroke="#047857" stroke-width="2.2" stroke-dasharray="5 3" points="${cumPts.join(" ")}" />`;
-      svg.innerHTML = gSvg;
-
-      const setReadout = (it) => {
-        if (!readoutEl || !it) return;
-        readoutEl.innerHTML = `<strong>${it.year}</strong> (Ages ${it.ageA}/${it.ageB} · ${escapeHtml(it.label)}): Primary <strong>${fmtMoney(it.a)}</strong> + Spouse <strong>${fmtMoney(it.b)}</strong> = <strong>${fmtMoney(it.total)}/yr</strong> (~${fmtMoney(it.total / 12)}/mo) · Cumulative: <strong>${fmtMoney(it.cum)}</strong>`;
-      };
-      const peakItem = items.reduce((best, cur) => (cur.total > best.total ? cur : best), items[0]);
-      setReadout(peakItem);
-      svg.querySelectorAll(".yr-hit").forEach(el => {
-        const idx = Number(el.dataset.yrIdx);
-        el.addEventListener("mouseenter", () => setReadout(items[idx]));
-        el.addEventListener("click", () => setReadout(items[idx]));
-      });
-    }
-
-    if (tbody) {
-      const visible = optYearlyMode === "all"
-        ? items
-        : items.filter((it, i) => i === 0 || i === items.length - 1 || it.kind === "start" || it.kind === "survivor" || i % 5 === 0);
-      const rowsHtml = visible.map(it => {
-        const cls = (it.kind === "start" || it.kind === "survivor") ? "yr-milestone" : "";
-        const tagCls = it.kind === "start" ? "start" : (it.kind === "survivor" ? "survivor" : (it.kind === "end" ? "end" : ""));
-        return `<tr class="${cls}">
-          <td><strong>${it.year}</strong></td>
-          <td>${it.ageA} / ${it.ageB}</td>
-          <td><span class="yr-tag ${tagCls}">${escapeHtml(it.label)}</span></td>
-          <td class="num">${fmtMoney(it.a)}</td>
-          <td class="num">${fmtMoney(it.b)}</td>
-          <td class="num"><strong>${fmtMoney(it.total)}</strong><div class="muted" style="font-size:0.72rem;">~${fmtMoney(it.total / 12)}/mo</div></td>
-          <td class="num">${fmtMoney(it.cum)}</td>
-        </tr>`;
-      });
-      rowsHtml.push(`<tr class="yr-total">
-        <td colspan="3"><strong>Total (${items.length} yrs)</strong></td>
-        <td class="num">${fmtMoney(sumA)}</td>
-        <td class="num">${fmtMoney(sumB)}</td>
-        <td class="num"><strong>${fmtMoney(sumA + sumB)}</strong></td>
-        <td class="num"><strong>${fmtMoney(runningCum)}</strong></td>
-      </tr>`);
-      tbody.innerHTML = rowsHtml.join("");
-    }
-  }
-
-  if ($("yr-view-milestones")) {
-    $("yr-view-milestones").addEventListener("click", () => {
-      optYearlyMode = "milestones";
-      $("yr-view-milestones").classList.add("active");
-      $("yr-view-all").classList.remove("active");
-      if (lastBest && lastBest.yearly) renderOptYearlySchedule(lastBest.yearly);
-    });
-  }
-  if ($("yr-view-all")) {
-    $("yr-view-all").addEventListener("click", () => {
-      optYearlyMode = "all";
-      $("yr-view-all").classList.add("active");
-      $("yr-view-milestones").classList.remove("active");
-      if (lastBest && lastBest.yearly) renderOptYearlySchedule(lastBest.yearly);
-    });
-  }
-  if ($("yr-toggle-table")) {
-    $("yr-toggle-table").addEventListener("click", () => {
-      optYearlyTableOpen = !optYearlyTableOpen;
-      $("opt-yearly-table-wrap").classList.toggle("hidden", !optYearlyTableOpen);
-      $("yr-toggle-table").textContent = optYearlyTableOpen ? "Hide Table" : "Show Table";
-    });
-  }
-
-    function renderOptBreakEvenAndNotes() {
+  function renderOptBreakEvenAndNotes() {
     if (!lastBest || !lastCfg) return;
     const fraA = getFraMonths(lastCfg.a.by), fraB = getFraMonths(lastCfg.b.by);
     const minOffA = 62 * 12 - fraA, maxOffA = 70 * 12 - fraA;
@@ -4402,7 +4120,7 @@
       { name: "Both claim at 70", base: b70 }
     ].map(item => {
       const r = calcBe(item.base);
-      return `<tr><td>${item.name}</td><td class="num">${fmtMoney(item.base.pv)}</td><td class="num">${r.diff >= 0 ? "+" : ""}${fmtMoney(r.diff)}</td><td>${r.label}</td></tr>`;
+      return `<tr><td>${item.name}</td><td class="num">${fmtMoney(item.base.pv)}</td><td>${r.label}</td></tr>`;
     }).join("");
     if ($("opt-breakeven")) $("opt-breakeven").innerHTML = rows;
     const be62 = calcBe(b62);
@@ -4436,12 +4154,9 @@
   let optRunTimer = null;
   let isRunningOptimizer = false;
   function runOptimizerWithFeedback(sourceLabel) {
+    if (isRunningOptimizer) return;
     const btn = $("btn-run");
     const st = $("opt-run-status");
-    if (isRunningOptimizer) {
-      if (st) st.textContent = "Calculation already in progress…";
-      return;
-    }
     isRunningOptimizer = true;
     if (btn) { btn.disabled = true; btn.textContent = "Calculating…"; }
     if (st) st.textContent = "Updating results…";
@@ -4454,15 +4169,12 @@
         renderOptBreakEvenAndNotes();
         const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         if (st) st.textContent = `Updated at ${now}${sourceLabel ? " (" + sourceLabel + ")" : ""}`;
-      } catch (err) {
-        if (st) st.textContent = "Could not run scenario: " + (err && err.message ? err.message : String(err));
-        console.error(err);
       } finally {
         if (origRunBtn) delete origRunBtn.dataset.bypassFeedback;
         isRunningOptimizer = false;
         if (btn) { btn.disabled = false; btn.textContent = "Run Scenario"; }
       }
-    }, 20);
+    }, 30);
   }
   function hasOptimizerInput() {
     return Boolean(
@@ -4502,154 +4214,6 @@
       window.__optInitialSynced = true;
     });
   });
-
-
-  // === NAMED SCENARIOS MANAGER (v1) ===
-  (function wireNamedScenarios() {
-    const SCEN_KEY = "ss_calc_scenarios_v1";
-    const OPT_IDS = [
-      "a-by","a-bm","a-pia","a-le","a-wages","a-stop","a-mo-wages","a-se-hrs","a-suspend-mo","a-bd",
-      "b-by","b-bm","b-pia","b-le","b-wages","b-stop","b-mo-wages","b-se-hrs","b-suspend-mo","b-bd",
-      "d-status","d-years","d-since","d-remarried",
-      "cc-ex1-yrs","cc-ex1-pia","cc-ex1-status","cc-kids","cc-cic","cc-mfb-pool",
-      "g-mode","g-step","g-spousal-mode","g-disc","g-cola","g-compare",
-      "g-other-inc","g-exempt-inc","g-tax-rate","g-state-tax","g-magi-spike","g-magi-spike-yr",
-      "g-year","g-cms-year","g-met-mode","g-haircut","g-grace","g-cms-json",
-      "t-status","t-ss","t-other","t-exempt","t-rate",
-      "v102-marr-start","v102-marr-end","v102-surv-seq","v102-tax-trans","v102-kid-span","v102-marriages-json","v102-magi-sched"
-    ];
-    const OPT_CHECKS = ["a-suspend","b-suspend","cc-enable","r-grace","r-frayr","r-cut","r-tax","r-irmaa","r-arf","v102-solo-mode"];
-
-    function readStore() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(SCEN_KEY) || "{}");
-        return (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {};
-      } catch (_) { return {}; }
-    }
-    function writeStore(store) {
-      try { localStorage.setItem(SCEN_KEY, JSON.stringify(store)); return true; } catch (_) { return false; }
-    }
-    function setScenStatus(msg) {
-      const el = $("scenario-status");
-      if (el) el.textContent = msg;
-    }
-    function captureScenario() {
-      const values = {}, checks = {};
-      OPT_IDS.forEach(id => { const el = $(id); if (el) values[id] = el.value; });
-      OPT_CHECKS.forEach(id => { const el = $(id); if (el) checks[id] = Boolean(el.checked); });
-      return { savedAt: new Date().toISOString(), values, checks };
-    }
-    function applyScenario(data) {
-      if (!data || typeof data !== "object") return false;
-      Object.entries(data.values || {}).forEach(([id, val]) => {
-        const el = $(id);
-        if (el && val !== undefined) el.value = String(val);
-      });
-      Object.entries(data.checks || {}).forEach(([id, chk]) => {
-        const el = $(id);
-        if (el) el.checked = Boolean(chk);
-      });
-      if ($("cc-panel") && $("cc-enable")) {
-        $("cc-panel").classList.toggle("hidden", !$("cc-enable").checked);
-      }
-      updateDivorceNote();
-      return true;
-    }
-    function refreshSelect(selectedName) {
-      const sel = $("scenario-select");
-      if (!sel) return;
-      const store = readStore();
-      const names = Object.keys(store).sort((a, b) => a.localeCompare(b));
-      sel.innerHTML = `<option value="">— Select a saved scenario (${names.length}) —</option>` +
-        names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
-      if (selectedName && store[selectedName]) sel.value = selectedName;
-    }
-
-    const btnSave = $("btn-save-scenario");
-    const btnLoad = $("btn-load-scenario");
-    const btnDel = $("btn-delete-scenario");
-    const btnExp = $("btn-export-scenarios");
-    const btnImp = $("btn-import-scenarios");
-    const fileImp = $("scenario-import-file");
-    const sel = $("scenario-select");
-
-    if (btnSave) {
-      btnSave.addEventListener("click", () => {
-        const nameInput = $("scenario-name");
-        const name = (nameInput && nameInput.value.trim()) || (sel && sel.value) || "";
-        if (!name) { setScenStatus("Enter a scenario name first."); return; }
-        const store = readStore();
-        store[name] = captureScenario();
-        if (!writeStore(store)) { setScenStatus("Could not save to localStorage in this browser mode."); return; }
-        refreshSelect(name);
-        setScenStatus(`Saved "${name}".`);
-      });
-    }
-    if (btnLoad) {
-      btnLoad.addEventListener("click", () => {
-        const name = sel && sel.value;
-        if (!name) { setScenStatus("Choose a saved scenario to load."); return; }
-        const store = readStore();
-        if (!store[name]) { setScenStatus(`Scenario "${name}" was not found.`); return; }
-        applyScenario(store[name]);
-        if ($("scenario-name")) $("scenario-name").value = name;
-        setScenStatus(`Loaded "${name}".`);
-        runOptimizerWithFeedback("scenario:" + name);
-      });
-    }
-    if (btnDel) {
-      btnDel.addEventListener("click", () => {
-        const name = sel && sel.value;
-        if (!name) { setScenStatus("Choose a saved scenario to delete."); return; }
-        const store = readStore();
-        delete store[name];
-        writeStore(store);
-        refreshSelect("");
-        setScenStatus(`Deleted "${name}".`);
-      });
-    }
-    if (btnExp) {
-      btnExp.addEventListener("click", () => {
-        const store = readStore();
-        const blob = new Blob([JSON.stringify({ version: 1, scenarios: store }, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "ss-optimizer-scenarios.json";
-        a.click();
-        URL.revokeObjectURL(url);
-        setScenStatus(`Exported ${Object.keys(store).length} scenario(s).`);
-      });
-    }
-    if (btnImp && fileImp) {
-      btnImp.addEventListener("click", () => fileImp.click());
-      fileImp.addEventListener("change", async () => {
-        const f = fileImp.files && fileImp.files[0];
-        if (!f) return;
-        try {
-          const parsed = JSON.parse(await f.text());
-          const incoming = (parsed && typeof parsed === "object" && parsed.scenarios && typeof parsed.scenarios === "object") ? parsed.scenarios : parsed;
-          if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) {
-            setScenStatus("Invalid scenario JSON file.");
-            return;
-          }
-          const store = readStore();
-          let count = 0;
-          Object.entries(incoming).forEach(([k, v]) => {
-            if (v && typeof v === "object" && v.values) { store[k] = v; count++; }
-          });
-          writeStore(store);
-          refreshSelect("");
-          setScenStatus(`Imported ${count} scenario(s).`);
-        } catch (err) {
-          setScenStatus("Failed to import JSON: " + err.message);
-        } finally {
-          fileImp.value = "";
-        }
-      });
-    }
-    refreshSelect("");
-  })();
 
 })();
 
