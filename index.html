@@ -3,7 +3,7 @@
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Social Security Benefit &amp; Claiming Estimator (v11 — Fixed)</title>
+<title>Social Security Benefit &amp; Claiming Estimator/Optimizer/Projection Tool</title>
 <style>
   :root {
     --primary: #1e3a8a;
@@ -1915,7 +1915,7 @@
             <input type="number" id="proj-dac" min="0" max="10" value="">
             <span class="hint">Stays included for the full timeline (disability started before age 22; still shares the family cap).</span>
           </div>
-          <div>
+          <div id="proj-dac-parent-field" class="hidden">
             <label for="proj-dac-parent-status">DAC Parent Record Status</label>
             <select id="proj-dac-parent-status">
               <option value="living" selected="">Living (50% PIA / family cap)</option>
@@ -2009,21 +2009,21 @@
         <div class="callout" id="proj-ssdi-work-summary" style="margin-top:0.75rem;"><strong>Work check estimate:</strong> Countable pay is <strong>$0/mo</strong> (after $0/mo disability costs). In your 9-month test window — your full check stays on even if earnings pass the limit. Estimated worker check: <strong>$3,583/mo</strong>.</div>
       </div>
 
-                        <div id="proj-ssdi-conversion-banner" class="ssdi-conversion-banner hidden" role="region" aria-label="SSDI to Retirement Conversion Summary">
+                        <div id="proj-ssdi-conversion-banner" class="ssdi-conversion-banner" role="region" aria-label="SSDI to Retirement Conversion Summary">
               <div class="banner-top">
                 <span class="banner-title">SSDI → Retirement (OASI) Conversion at Full Retirement Age</span>
-                <span class="proj-badge" id="proj-ssdi-banner-date">Conversion: —</span>
+                <span class="proj-badge" id="proj-ssdi-banner-date">Conversion: Aug 2032 (Age 67)</span>
               </div>
               <div class="banner-grid">
-                <div class="banner-item"><div class="k">Pre-FRA SSDI (Current)</div><div class="v" id="proj-ssdi-banner-pre">$0/mo</div><div class="s" id="proj-ssdi-banner-pre-sub">After WC/offset &amp; SGA rules</div></div>
-                <div class="banner-item"><div class="k">Post-FRA OASI (At Conversion)</div><div class="v" id="proj-ssdi-banner-post">$0/mo</div><div class="s" id="proj-ssdi-banner-post-sub">Same PIA + COLAs; no DRC bonus</div></div>
-                <div class="banner-item"><div class="k">WC / Offset Lift at FRA</div><div class="v" id="proj-ssdi-banner-lift">$0/mo</div><div class="s" id="proj-ssdi-banner-lift-sub">CDRs &amp; SGA earnings test end</div></div>
+                <div class="banner-item"><div class="k">Pre-FRA SSDI (Current)</div><div class="v" id="proj-ssdi-banner-pre">$2,508/mo</div><div class="s" id="proj-ssdi-banner-pre-sub">After WC/offset &amp; SGA rules</div></div>
+                <div class="banner-item"><div class="k">Post-FRA OASI (At Conversion)</div><div class="v" id="proj-ssdi-banner-post">$4,442/mo</div><div class="s" id="proj-ssdi-banner-post-sub">Same PIA + COLAs; no DRC bonus</div></div>
+                <div class="banner-item"><div class="k">WC / Offset Lift at FRA</div><div class="v" id="proj-ssdi-banner-lift">+$1,934/mo</div><div class="s" id="proj-ssdi-banner-lift-sub">CDRs &amp; SGA earnings test end</div></div>
               </div>
             </div>
 
-            <div class="proj-cards">
+            <div class="proj-cards ssdi-mode">
         <div class="proj-card c62">
-          <div class="lbl" id="proj-card-1-lbl">Start at Age 62</div>
+          <div class="lbl" id="proj-card-1-lbl">Current SSDI (Pre-FRA)</div>
           <div class="amt" id="proj-card-62-hh">$2,508/mo</div>
           <div class="muted" id="proj-card-1-sub">Household check (est. 1st year)</div>
           <div class="line"><span id="proj-card-1-wlbl">Worker check</span><strong id="proj-card-62-w">$2,508/mo</strong></div>
@@ -2037,7 +2037,7 @@
           <div class="line"><span id="proj-card-2-flbl">Spouse / aux check</span><strong id="proj-card-fra-f">$0/mo</strong></div>
         </div>
         <div class="proj-card c70">
-          <div class="lbl" id="proj-card-3-lbl">Start at Age 70</div>
+          <div class="lbl" id="proj-card-3-lbl">At FRA Conversion (67y OASI)</div>
           <div class="amt" id="proj-card-70-hh">$4,442/mo</div>
           <div class="muted" id="proj-card-3-sub">Household check (est. 1st year)</div>
           <div class="line"><span id="proj-card-3-wlbl">Worker check</span><strong id="proj-card-70-w">$4,442/mo</strong></div>
@@ -2057,7 +2057,7 @@
         </div>
         <div class="proj-legend">
           <span><span class="proj-dot" style="background:#c05621;"></span><span id="proj-leg-1">Start at Age 62</span></span>
-          <span id="proj-leg-2-wrap" class=""><span class="proj-dot" style="background:#1e3a8a;"></span><span id="proj-leg-2">Start at Full Age (67y)</span></span>
+          <span id="proj-leg-2-wrap" class="hidden"><span class="proj-dot" style="background:#1e3a8a;"></span><span id="proj-leg-2">Start at Full Age (67y)</span></span>
           <span><span class="proj-dot" style="background:#047857;"></span><span id="proj-leg-3">Start at Age 70</span></span>
         </div>
       </div>
@@ -2080,7 +2080,7 @@
           <button type="button" class="btn-secondary" id="proj-compact-btn">Compact Columns</button>
         </div>
         <div class="proj-table-wrap">
-          <table id="proj-table" class="proj-table">
+          <table id="proj-table" class="proj-table ssdi-mode">
             <thead>
               <tr>
                 <th>Age</th>
@@ -2130,8 +2130,8 @@
         <td class="proj-extra"><strong>Age 62</strong></td>
       </tr>
     
-      <tr>
-        <td>67</td><td class="proj-extra">2032</td>
+      <tr class="ssdi-oasi-row">
+        <td>67<span class="oasi-badge">OASI</span></td><td class="proj-extra">2032</td>
         <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$0</td>
         <td class="num">$180,576</td><td class="num">$42,996</td><td class="num">$0</td>
         <td class="proj-extra"><strong>Age 62</strong></td>
@@ -2351,6 +2351,43 @@
         </div>
         <div class="callout" id="proj-windex-summary" style="margin-top:0.75rem;">
           <strong>WINDEX status:</strong> Disabled (using unadjusted PIA).
+        </div>
+      </div>
+
+      <div class="card" id="windex-lab-card" style="margin-top:1rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <h2 style="margin:0; border:none; padding:0;">WINDEX Lab (Survivor Indexing &amp; Projections Handoff)</h2>
+          <span id="windex-lab-badge" class="proj-badge">Ready</span>
+        </div>
+        <div class="grid-3" style="margin-top:0.65rem;">
+          <div>
+            <label for="windex-lab-spouse-by">Deceased Spouse Birth Year</label>
+            <input type="number" id="windex-lab-spouse-by" min="1920" max="2010" value="1966">
+          </div>
+          <div>
+            <label for="windex-lab-death-year">Year of Death</label>
+            <input type="number" id="windex-lab-death-year" min="1979" max="2030" value="2020">
+          </div>
+          <div>
+            <label for="windex-lab-survivor-by">Survivor Birth Year</label>
+            <input type="number" id="windex-lab-survivor-by" min="1925" max="2015" value="1968">
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:0.65rem;">
+          <div>
+            <label for="windex-lab-base-pia">Base Spouse PIA ($/mo)</label>
+            <input type="number" id="windex-lab-base-pia" min="0" step="10" placeholder="Uses Projections PIA">
+          </div>
+          <div>
+            <label for="windex-lab-ref-year">Reference AWI Year</label>
+            <input type="number" id="windex-lab-ref-year" min="1979" max="2027" value="2025">
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button type="button" class="btn" id="btn-windex-lab-apply">Apply WINDEX PIA to Projections</button>
+          </div>
+        </div>
+        <div class="callout" id="windex-lab-summary" style="margin-top:0.75rem;">
+          Enter parameters above to preview WINDEX-adjusted survivor PIA.
         </div>
       </div>
     </div>
@@ -5533,5 +5570,78 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
     }
   });
 })();
+
+  function syncDacParentStatusVisibility() {
+    var field = document.getElementById("proj-dac-parent-field");
+    var scen = document.getElementById("proj-scenario");
+    if (!field || !scen) return;
+    field.classList.toggle("hidden", scen.value !== "dac");
+  }
+
+  function computeWindex() {
+    var spouseBy = parseInt(document.getElementById("windex-lab-spouse-by")?.value, 10) || 1966;
+    var deathYear = parseInt(document.getElementById("windex-lab-death-year")?.value, 10) || 2020;
+    var refYear = parseInt(document.getElementById("windex-lab-ref-year")?.value, 10) || 2025;
+    var rawPia = parseFloat(document.getElementById("windex-lab-base-pia")?.value);
+    var projPia = parseFloat(document.getElementById("proj-pia")?.value) || 0;
+    var basePia = (Number.isFinite(rawPia) && rawPia > 0) ? rawPia : projPia;
+    var awiMap = (typeof AWI !== "undefined" && AWI) ? AWI : {};
+    var awiRef = awiMap[refYear] || awiMap[2025] || 72800.33;
+    var awiDeath = awiMap[deathYear] || awiMap[2020] || 55628.60;
+    var factor = (awiRef && awiDeath) ? (awiRef / awiDeath) : 1;
+    var enabled = Boolean(document.getElementById("proj-windex-enable")?.checked);
+    var adjPia = enabled ? Math.floor(basePia * factor * 10) / 10 : basePia;
+    return { spouseBy: spouseBy, deathYear: deathYear, refYear: refYear, basePia: basePia, factor: factor, adjPia: adjPia, enabled: enabled };
+  }
+
+  function renderWindexLab() {
+    var res = computeWindex();
+    var summary = document.getElementById("windex-lab-summary");
+    var badge = document.getElementById("windex-lab-badge");
+    if (badge) badge.textContent = res.enabled ? ("Active " + res.factor.toFixed(4) + "x") : "Preview";
+    if (summary) {
+      summary.innerHTML = "<strong>WINDEX Lab:</strong> Base PIA $" + res.basePia.toFixed(2) +
+        " · Ratio (" + res.refYear + "/" + res.deathYear + ") = <strong>" + res.factor.toFixed(4) + "x</strong>" +
+        " · Adjusted PIA = <strong>$" + res.adjPia.toFixed(2) + "/mo</strong>";
+    }
+  }
+
+  window.syncDacParentStatusVisibility = syncDacParentStatusVisibility;
+  window.computeWindex = computeWindex;
+  window.renderWindexLab = renderWindexLab;
+
+  (function wireV8Labs() {
+    var scenEl = document.getElementById("proj-scenario");
+    if (scenEl) {
+      scenEl.addEventListener("change", syncDacParentStatusVisibility);
+      scenEl.addEventListener("input", syncDacParentStatusVisibility);
+    }
+    ["windex-lab-spouse-by", "windex-lab-death-year", "windex-lab-survivor-by", "windex-lab-base-pia", "windex-lab-ref-year", "proj-windex-enable"].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", renderWindexLab);
+        el.addEventListener("change", renderWindexLab);
+      }
+    });
+    var applyBtn = document.getElementById("btn-windex-lab-apply");
+    if (applyBtn) {
+      applyBtn.addEventListener("click", function() {
+        var enableBox = document.getElementById("proj-windex-enable");
+        if (enableBox) enableBox.checked = true;
+        var res = computeWindex();
+        var projPiaEl = document.getElementById("proj-pia");
+        if (projPiaEl && res.adjPia > 0) projPiaEl.value = String(Math.round(res.adjPia));
+        if (scenEl) scenEl.value = "survivor";
+        syncDacParentStatusVisibility();
+        renderWindexLab();
+        if (typeof renderProjectionsTab === "function") renderProjectionsTab();
+        var projTabBtn = document.querySelector('[data-tab="projections"]');
+        if (projTabBtn) projTabBtn.click();
+      });
+    }
+    syncDacParentStatusVisibility();
+    renderWindexLab();
+  })();
 </script>
+
 </body></html>
