@@ -1,5 +1,7 @@
-<DOCTYPE html>
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Security Benefit &amp; Claiming Estimator </title>
 <style>
@@ -1373,15 +1375,15 @@
     </div>
 
     <!-- TAB: PROJECTIONS & SCENARIOS (COMPREHENSIVE) -->
-    <div id="tab-projections" class="panel active ssdi-active">
+    <div id="tab-projections" class="panel active">
       <div class="card">
         <h2 style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <span>Economic Outlook &amp; Scenario Mode</span>
-          <span id="proj-mode-badge" class="proj-badge">Medium (middle path)</span>
+          <span id="proj-mode-badge" class="proj-badge">Low (faster growth)</span>
         </h2>
         <div class="proj-pills" style="margin-bottom:0.85rem;">
-          <button type="button" class="proj-pill" data-proj-preset="low" title="Trustees Report Low-Cost (Alt. I)" data-proj-preset-bound="1">Low — Faster growth</button>
-          <button type="button" class="proj-pill active" data-proj-preset="medium" title="Trustees Report Intermediate (Alt. II)" data-proj-preset-bound="1">Medium — Middle path</button>
+          <button type="button" class="proj-pill active" data-proj-preset="low" title="Trustees Report Low-Cost (Alt. I)" data-proj-preset-bound="1">Low — Faster growth</button>
+          <button type="button" class="proj-pill" data-proj-preset="medium" title="Trustees Report Intermediate (Alt. II)" data-proj-preset-bound="1">Medium — Middle path</button>
           <button type="button" class="proj-pill" data-proj-preset="high" title="Trustees Report High-Cost (Alt. III)" data-proj-preset-bound="1">High — Slower growth</button>
           <button type="button" class="btn-secondary" id="proj-reset-preset">Reset to Preset</button>
           <button type="button" class="btn-secondary" id="proj-pull-pia">Use check from calculator</button>
@@ -1516,7 +1518,7 @@
         </div>
         <div class="proj-run-footer" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem;">
           <button type="button" class="btn" id="proj-run-scenario">Run Scenario</button>
-          <div id="proj-status-msg" class="muted" style="font-weight:600;" aria-live="polite">Scenario updated at 04:34:29 PM (ssdi, through age 67, manual run).</div>
+          <div id="proj-status-msg" class="muted" style="font-weight:600;" aria-live="polite">Scenario updated at 04:42:10 PM (ssdi, through age 67, manual run).</div>
         </div>
         <div class="grid-2" style="margin-top:0.5rem;">
           <label class="check-line"><input type="checkbox" id="proj-include-spouse" data-v19-bound="1"> Include spouse or ex-spouse check in household total</label>
@@ -1524,7 +1526,7 @@
         </div>
         <div class="grid-2" style="margin-top:0.3rem;">
           <label class="check-line"><input type="checkbox" id="proj-disabled-widow" data-v19-bound="1"> Surviving spouse has a disability (can claim at ages 50–59)</label>
-          <span class="muted" id="proj-mfb-summary" style="align-self:center; font-weight:600;">Household cap: $6,270/mo (Room for family checks: $2,687/mo)</span>
+          <span class="muted" id="proj-mfb-summary" style="align-self:center; font-weight:600;">Household cap: $0/mo (Room for family checks: $0/mo)</span>
         <div class="muted" id="proj-spousal-diff-note" style="font-size:0.8rem; margin-top:0.25rem;">
           <strong>How spouse checks are differentiated:</strong> (1) <em>Own benefit</em> = spouse's own PIA; (2) <em>Spousal</em> = up to 50% of primary's PIA (before reductions); (3) <em>Spousal top-up</em> = max(0, spousal share − own benefit).
         </div>
@@ -1573,8 +1575,8 @@
       <div class="proj-cards ssdi-mode" id="proj-cards">
         <div class="proj-card c62" id="proj-card-1-wrap">
           <div class="lbl" id="proj-card-1-lbl">Current SSDI Check</div>
-          <div class="amt" id="proj-card-1-hh">$0/mo</div>
-          <div class="line"><span id="proj-card-1-wlbl">Worker check</span><strong id="proj-card-1-w">$0/mo</strong></div>
+          <div class="amt" id="proj-card-1-hh">$1,096/mo</div>
+          <div class="line"><span id="proj-card-1-wlbl">Worker check</span><strong id="proj-card-1-w">$1,096/mo</strong></div>
           <div class="line"><span id="proj-card-1-flbl">Spouse / aux check</span><strong id="proj-card-1-f">$0/mo</strong></div>
           <div class="muted" id="proj-card-1-sub" style="margin-top:0.35rem; font-size:0.78rem;">Est. start: Aug 2046 (62y 0m)</div>
         </div>
@@ -1587,14 +1589,14 @@
         </div>
         <div class="proj-card c70" id="proj-card-3-wrap">
           <div class="lbl" id="proj-card-3-lbl">Conversion to Retirement (67y)</div>
-          <div class="amt" id="proj-card-3-hh">$0/mo</div>
-          <div class="line"><span id="proj-card-3-wlbl">Worker check</span><strong id="proj-card-3-w">$0/mo</strong></div>
+          <div class="amt" id="proj-card-3-hh">$1,128/mo</div>
+          <div class="line"><span id="proj-card-3-wlbl">Worker check</span><strong id="proj-card-3-w">$1,128/mo</strong></div>
           <div class="line"><span id="proj-card-3-flbl">Spouse / aux check</span><strong id="proj-card-3-f">$0/mo</strong></div>
           <div class="muted" id="proj-card-3-sub" style="margin-top:0.35rem; font-size:0.78rem;">Est. start: Aug 2054 (70y 0m)</div>
         </div>
       </div>
 
-      <div class="card hidden" id="proj-schedule-card">
+      <div class="card" id="proj-schedule-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
           <h2 style="margin:0; border:none; padding:0;">Year-by-Year Projection Schedule</h2>
           <button type="button" class="btn-secondary" id="proj-compact-btn">Compact Columns</button>
@@ -3763,7 +3765,7 @@
     const cardIdMap = { "62": "1", "fra": "2", "70": "3" };
     ["62", "fra", "70"].forEach(k => {
       const cid = cardIdMap[k];
-      const cardCola = (scenario === "ssdi" && k === "70") ? Math.pow(1 + colaPct / 100, Math.max(0, fraYears - startBaseAge)) : 1;
+      const cardCola = (scenario === "ssdi" && k === "70") ? handoffCola : 1;
       const wVal = Math.floor(stats[k].worker * cardCola);
       const fVal = Math.floor(stats[k].aux * cardCola);
       $(`proj-card-${cid}-hh`).textContent = fmtMoney(wVal + fVal) + "/mo";
@@ -3794,16 +3796,14 @@
           const divSurvAmt = divorced * Math.floor(pia * calcSurvivorFactor(s.mo, fraMo, disabledWidow));
           moPay = (age >= st.ageYr ? st.worker : 0) + kidsAmt + divSurvAmt;
         } else if (scenario === "ssdi") {
-          const colaGrowth = Math.pow(1 + colaPct / 100, t);
+          // mult already applies colaPct^t / discPct^t; do not compound colaGrowth a second time
           const effPiaLoop = pia > 0 ? pia : (typeof lastCalculatedPIA === "number" && lastCalculatedPIA > 0 ? lastCalculatedPIA : 0);
-          const postFraWorker = Math.floor(effPiaLoop * colaGrowth);
           const isPostFra = age >= fraYears;
           const curSsdiMo = (ssdiStage === "extended" || ssdiStage === "sga") && ssdiOverSga ? 0 : Math.max(0, Math.floor(effPiaLoop - ssdiOffset));
-          const baseWorker = isPostFra ? postFraWorker : Math.floor(curSsdiMo * colaGrowth);
-          const divPostAmt = divorced * Math.floor(pia * colaGrowth * 0.5);
-          const auxGrowth = isPostFra ? colaGrowth : 1;
+          const baseWorker = isPostFra ? Math.floor(effPiaLoop) : curSsdiMo;
+          const divPostAmt = divorced * Math.floor(pia * 0.5);
           const loopAux = isPostFra
-            ? (incSpouse ? Math.floor(spousePia * auxGrowth) : 0) + Math.floor(kidsAmt * auxGrowth) + divPostAmt
+            ? (incSpouse ? Math.floor(spousePia) : 0) + Math.floor(kidsAmt) + divPostAmt
             : Math.max(0, st.aux - droppedKids);
           moPay = baseWorker + loopAux;
         } else {
@@ -4236,7 +4236,7 @@
         const actualWrap = actualBen.parentElement;
         if (actualWrap) actualWrap.classList.toggle("hidden", isSsdi);
       }
-      if ($("proj-pia-label")) $("proj-pia-label").textContent = isSsdi ? "Monthly disability check (SSDI, $)" : "Base monthly benefit at full age ($)";
+      if ($("proj-pia-label")) $("proj-pia-label").textContent = isSsdi ? "Current SSDI benefit amount ($)" : "Base monthly benefit at full age ($)";
       if ($("proj-life-exp-label")) $("proj-life-exp-label").textContent = isSsdi ? "Plan through age (default 67)" : "Plan through age";
       if ($("proj-life-exp-hint")) $("proj-life-exp-hint").textContent = isSsdi ? "SSDI converts to retirement at full retirement age; pick a review window above or set a custom age." : "How far ahead to run totals.";
       const by = parseInt($("proj-birth-year") && $("proj-birth-year").value, 10) || 1965;
@@ -4646,7 +4646,17 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
       }
       const projSub = document.getElementById(projSubId);
       if (projSub) {
-        if (hasBirthYear && ym) {
+        const scenEl = document.getElementById("proj-scenario");
+        const isSsdi = scenEl && scenEl.value === "ssdi";
+        if (isSsdi) {
+          const fraYm = hasBirthYear ? getClaimMonthYear(by, bm, fraMo) : "";
+          const fraLbl = formatAgeYM(fraMo);
+          if (projSubId === "proj-card-1-sub") {
+            projSub.textContent = "Active disability benefit (in pay)";
+          } else if (projSubId === "proj-card-3-sub") {
+            projSub.textContent = fraYm ? `Conversion: ${fraYm} (${fraLbl})` : `Conversion at FRA (${fraLbl})`;
+          }
+        } else if (hasBirthYear && ym) {
           projSub.textContent = `Est. start: ${ym} (${ageLbl})`;
         } else {
           projSub.textContent = "Projected monthly total";
@@ -5420,10 +5430,10 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   }
 })();
 </script>
-</body></html>
 
-</body></html>
-    if (e.target && e.target.closest && e.target.closest("#proj-run-scenario")) {
+
+
+    if (e.target &amp;&amp; e.target.closest &amp;&amp; e.target.closest("#proj-run-scenario")) {
       e.preventDefault();
       runProjectionScenario("manual run");
     }
@@ -5431,20 +5441,20 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
 
   const scenEl = $("proj-scenario");
   if (scenEl) {
-    scenEl.addEventListener("change", () => {
+    scenEl.addEventListener("change", () =&gt; {
       applySsdiAge67Default();
       runProjectionScenario("scenario change");
     });
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => { applySsdiAge67Default(); ensurePiaSeeded(); }, { once: true });
+    document.addEventListener("DOMContentLoaded", () =&gt; { applySsdiAge67Default(); ensurePiaSeeded(); }, { once: true });
   } else {
     applySsdiAge67Default();
     ensurePiaSeeded();
   }
 })();
-</script>
+
 
 <script>
 (function fixProjectionsAndNoPrefillV19() {
@@ -5501,5 +5511,35 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   syncSsdiScheduleVisibility();
 })();
 </script>
-</body>
-</html>
+
+
+
+<script>
+(function enforceDacOnlyFieldsInDacMode() {
+  const $ = (id) => document.getElementById(id);
+  function syncDacVisibility() {
+    const scen = $("proj-scenario") ? $("proj-scenario").value : "";
+    const isDac = scen === "dac";
+    const dacInput = $("proj-dac");
+    const dacStatus = $("proj-dac-parent-status");
+    if (dacInput) {
+      const wrap = dacInput.closest("div");
+      if (wrap) wrap.classList.toggle("hidden", !isDac);
+    }
+    if (dacStatus) {
+      const wrap = dacStatus.closest("div");
+      if (wrap) wrap.classList.toggle("hidden", !isDac);
+    }
+  }
+  document.addEventListener("change", (e) => {
+    if (e.target && e.target.id === "proj-scenario") syncDacVisibility();
+  });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(syncDacVisibility, 80), { once: true });
+  } else {
+    setTimeout(syncDacVisibility, 80);
+  }
+})();
+</script>
+
+</body></html>
