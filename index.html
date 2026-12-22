@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -62,7 +61,7 @@
   }
   .tab-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
   .tab-btn.active { background: var(--accent); color: #fff; box-shadow: inset 0 -2px 0 #e0f2fe; }
-  .tab-btn.active::before { content: "● "; font-size: 0.65rem; vertical-align: middle; }
+  .tab-btn.active::before { content: none; }
   .container { max-width: 960px; margin: 1.25rem auto; padding: 0 1rem 2.5rem; }
   .panel { display: none; }
   .panel.active { display: block; }
@@ -3686,7 +3685,17 @@
       if ($("m-died-under62")) $("m-died-under62").checked = false;
       updateDivorceNote();
       $("preset-note").textContent = p.note;
-      runOptimizerWithFeedback("preset");
+      if (origRunBtn) {
+        origRunBtn.dataset.bypassFeedback = "1";
+        origRunBtn.click();
+        delete origRunBtn.dataset.bypassFeedback;
+      }
+      renderOptBreakEvenAndNotes();
+      const st = $("opt-run-status");
+      if (st) {
+        const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        st.textContent = `Updated at ${now} (preset)`;
+      }
     });
   });
 
@@ -4213,6 +4222,12 @@
     $("proj-pia").value = String(lastCalculatedPIA);
   }
   renderProjectionsTab();
+  if (origRunBtn && hasOptimizerInput()) {
+    origRunBtn.dataset.bypassFeedback = "1";
+    origRunBtn.click();
+    delete origRunBtn.dataset.bypassFeedback;
+    renderOptBreakEvenAndNotes();
+  }
   (function wireBrowserSelfTest() {
     const bind = () => {
       const btn = document.getElementById("btn-self-test");
