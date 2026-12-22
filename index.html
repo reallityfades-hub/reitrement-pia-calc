@@ -653,7 +653,7 @@
     <!-- TAB 1: RETIREMENT PIA CALCULATOR (Full vs. Quick) -->
     <div id="tab-pia" class="panel">
       <div class="mode-toggle" role="group" aria-label="PIA calculation mode">
-        <button type="button" class="mode-btn" id="tab-full" aria-selected="false">
+        <button type="button" class="mode-btn" id="tab-full" aria-selected="false" data-fixed-full="1">
           Detailed Year-by-Year Estimate
         </button>
         <button type="button" class="mode-btn active" id="tab-quick" data-fixed-quick="1" aria-selected="true">
@@ -1639,7 +1639,7 @@
         </div>
       </div>
 
-    <button type="button" id="proj-btn-run" style="display: none;"></button><span id="proj-btn-run-status" style="display: none;"></span><canvas id="proj-chart-card" style="display: none;"></canvas><canvas id="proj-chart" style="display: none;"></canvas><span id="proj-be-badge" style="display: none;"></span><span id="proj-readout-vals" style="display: none;"></span><span id="proj-leg-1" style="display: none;"></span><span id="proj-leg-2" style="display: none;"></span><span id="proj-leg-2-wrap" class="hidden" style="display: none;"></span><span id="proj-leg-3" style="display: none;"></span><span id="proj-birth-month" style="display: none;"></span><span id="proj-windex-enable" style="display: none;"></span><span id="proj-windex-mode" style="display: none;"></span><span id="proj-windex-ref-year" style="display: none;"></span><span id="proj-windex-custom-pct" style="display: none;"></span><span id="proj-windex-floor" style="display: none;"></span><span id="proj-windex-cap" style="display: none;"></span><span id="proj-windex-badge" style="display: none;"></span><span id="proj-windex-summary" style="display: none;"></span></div>
+    <button type="button" id="proj-btn-run" style="display: none;" data-v19-bound="1"></button><span id="proj-btn-run-status" style="display: none;"></span><canvas id="proj-chart-card" style="display: none;"></canvas><canvas id="proj-chart" style="display: none;" tabindex="0" role="img"></canvas><span id="proj-be-badge" style="display: none;"></span><span id="proj-readout-vals" style="display: none;"></span><span id="proj-leg-1" style="display: none;"></span><span id="proj-leg-2" style="display: none;"></span><span id="proj-leg-2-wrap" class="hidden" style="display: none;"></span><span id="proj-leg-3" style="display: none;"></span><span id="proj-birth-month" style="display: none;"></span><span id="proj-windex-enable" style="display: none;"></span><span id="proj-windex-mode" style="display: none;"></span><span id="proj-windex-ref-year" style="display: none;"></span><span id="proj-windex-custom-pct" style="display: none;"></span><span id="proj-windex-floor" style="display: none;"></span><span id="proj-windex-cap" style="display: none;"></span><span id="proj-windex-badge" style="display: none;"></span><span id="proj-windex-summary" style="display: none;"></span></div>
 
     <!-- TAB: WINDEX -->
     <div id="tab-windex" class="panel">
@@ -4166,6 +4166,8 @@
 
     const origRunBtn = $("btn-run");
   window.calcRetirementPIA = calcRetirementPIA;
+  if (typeof executeOptimizer === 'function') window.executeOptimizer = executeOptimizer;
+  if (typeof renderOptBreakEvenAndNotes === 'function') window.renderOptBreakEvenAndNotes = renderOptBreakEvenAndNotes;
 
   // Init
   populateEligYears();
@@ -5717,7 +5719,6 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
 })();
 </script>
 <script>
-<script>
 (function repairOptimizerRunButton() {
   const btn = document.getElementById("btn-run");
   const status = document.getElementById("opt-run-status");
@@ -5769,4 +5770,5 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
   }, true);
 })();
 </script>
+
 </body></html>
