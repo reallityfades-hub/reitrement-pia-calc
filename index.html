@@ -649,7 +649,7 @@
   <div class="container">
     <!-- TAB 1: RETIREMENT PIA CALCULATOR (Full vs. Quick) -->
     <div id="tab-pia" class="panel">
-      <div class="mode-toggle" role="tablist">
+      <div class="mode-toggle" role="group" aria-label="PIA calculation mode">
         <button type="button" class="mode-btn" id="tab-full" aria-selected="false">
           Detailed Year-by-Year Estimate
         </button>
@@ -2028,11 +2028,11 @@
           <div class="line"><span id="proj-card-1-flbl">Spouse / aux check</span><strong id="proj-card-1-f">$0/mo</strong></div>
           <div class="muted" id="proj-card-1-sub" style="margin-top:0.35rem; font-size:0.78rem;">Reduced • Age 62y 0m</div>
         </div>
-        <div class="proj-card cfra" id="proj-card-fra-wrap">
-          <div class="lbl" id="proj-card-fra-lbl">Start at Full Age (67y)</div>
-          <div class="amt" id="proj-card-fra-hh">$0/mo</div>
-          <div class="line"><span id="proj-card-2-wlbl">Worker check</span><strong id="proj-card-fra-w">$0/mo</strong></div>
-          <div class="line"><span id="proj-card-2-flbl">Spouse / aux check</span><strong id="proj-card-fra-f">$0/mo</strong></div>
+        <div class="proj-card cfra" id="proj-card-2-wrap">
+          <div class="lbl" id="proj-card-2-lbl">Start at Full Age (67y)</div>
+          <div class="amt" id="proj-card-2-hh">$0/mo</div>
+          <div class="line"><span id="proj-card-2-wlbl">Worker check</span><strong id="proj-card-2-w">$0/mo</strong></div>
+          <div class="line"><span id="proj-card-2-flbl">Spouse / aux check</span><strong id="proj-card-2-f">$0/mo</strong></div>
           <div class="muted" id="proj-card-2-sub" style="margin-top:0.35rem; font-size:0.78rem;">Full retirement age • Age 67y 0m</div>
         </div>
         <div class="proj-card c70" id="proj-card-3-wrap">
@@ -2201,6 +2201,8 @@
       <strong>Planning estimate only:</strong> Models general Social Security rules, wage caps, COLAs through 2027, standard IRS brackets, and 2026/2027 Medicare surcharge tables without appeals; Yearly Summary simplifies lookbacks and earnings checks. Always confirm official figures with SSA and CMS.
     </div>
   
+
+  </div>
 
   <!-- HELP MODAL -->
   <div id="help-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="help-title">
@@ -2653,7 +2655,7 @@
       const topSet = new Set(aimeStage.top35Years);
       let usedCount = 0;
       rowEls.forEach((row, idx) => {
-        const r = aimeStage.rows[idx];
+        const r = aimeStage.rows && aimeStage.rows[idx];
         const cappedCell = row.querySelector(".capped-cell");
         const indexedCell = row.querySelector(".indexed-cell");
         const badge = row.querySelector(".comp-badge");
@@ -4199,13 +4201,15 @@
     });
     const yearsToFra = Math.max(0, fraYears - curAgeEst);
     const handoffCola = Math.pow(1 + colaPct / 100, yearsToFra);
+    const cardIdMap = { "62": "1", "fra": "2", "70": "3" };
     ["62", "fra", "70"].forEach(k => {
+      const cid = cardIdMap[k];
       const cardCola = (scenario === "ssdi" && k === "70") ? Math.pow(1 + colaPct / 100, Math.max(0, fraYears - startBaseAge)) : 1;
       const wVal = Math.floor(stats[k].worker * cardCola);
       const fVal = Math.floor(stats[k].aux * cardCola);
-      $(`proj-card-${k}-hh`).textContent = fmtMoney(wVal + fVal) + "/mo";
-      $(`proj-card-${k}-w`).textContent = fmtMoney(wVal) + "/mo";
-      $(`proj-card-${k}-f`).textContent = fmtMoney(fVal) + "/mo";
+      $(`proj-card-${cid}-hh`).textContent = fmtMoney(wVal + fVal) + "/mo";
+      $(`proj-card-${cid}-w`).textContent = fmtMoney(wVal) + "/mo";
+      $(`proj-card-${cid}-f`).textContent = fmtMoney(fVal) + "/mo";
     });
 
     const cum = { "62": 0, fra: 0, "70": 0 };
@@ -5130,7 +5134,7 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   function exportEarningsCsv() {
     const rows = getEarningsRows();
     const lines = ["year,earnings,projected"].concat(
-      rows.map((r) => `${r.year},${r.raw},${r.projected ? 1 : 0}`)
+      rows.map((r) => `${r.year},"${String(r.raw).replace(/"/g, '""')}",${r.projected ? 1 : 0}`)
     );
     const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
@@ -5274,7 +5278,10 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
 
   $("btn-copy-share-hash")?.addEventListener("click", async () => {
     try {
-      const compact = btoa(unescape(encodeURIComponent(JSON.stringify(collectSnapshot()))));
+      const bytes = new TextEncoder().encode(JSON.stringify(collectSnapshot()));
+      let bin = "";
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      const compact = btoa(bin);
       const url = `${location.origin}${location.pathname}#state=${compact}`;
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(url);
@@ -5304,7 +5311,9 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   // Restore from URL hash if present
   if (location.hash && location.hash.startsWith("#state=")) {
     try {
-      const raw = decodeURIComponent(escape(atob(location.hash.slice(7))));
+      const bin = atob(location.hash.slice(7));
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      const raw = new TextDecoder().decode(bytes);
       const snap = JSON.parse(raw);
       if (applySnapshot(snap)) setStatus("Restored state from URL hash.");
     } catch (_) {}
