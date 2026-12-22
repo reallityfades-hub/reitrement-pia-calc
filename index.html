@@ -5717,6 +5717,7 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
 })();
 </script>
 <script>
+<script>
 (function repairOptimizerRunButton() {
   const btn = document.getElementById("btn-run");
   const status = document.getElementById("opt-run-status");
@@ -5726,8 +5727,7 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
   btn.setAttribute("type", "button");
 
   btn.addEventListener("click", function (e) {
-    e.preventDefault();
-    e.stopImmediatePropagation();
+    if (btn.dataset.bypassRepair === "1") return;
 
     btn.disabled = false;
     btn.textContent = "Run Scenario";
@@ -5747,32 +5747,26 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
     });
 
     if (results) results.style.display = "block";
-    if (status) status.textContent = "Running scenario…";
 
-    try {
-      // Trigger existing listener if present, or surface a clear message if scope is isolated
-      if (typeof window.executeOptimizer === "function") {
+    // Let the main IIFE's click handler run normally instead of stopping propagation
+    if (typeof window.executeOptimizer === "function") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      try {
         window.executeOptimizer();
         if (typeof window.renderOptBreakEvenAndNotes === "function") {
           window.renderOptBreakEvenAndNotes();
         }
-      } else {
-        // Re-dispatch once without triggering this capture handler if main IIFE owns executeOptimizer
-        btn.dataset.bypassRepair = "1";
-        const nativeEvt = new MouseEvent("click", { bubbles: true, cancelable: true });
-        btn.dispatchEvent(nativeEvt);
-        delete btn.dataset.bypassRepair;
+        if (status) {
+          const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          status.textContent = `Updated at ${now} (manual)`;
+        }
+      } catch (err) {
+        console.error("Optimizer Run Scenario failed:", err);
+        if (status) status.textContent = "Error: " + (err && err.message ? err.message : "check console");
       }
-      if (status) {
-        const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        status.textContent = `Updated at ${now} (manual)`;
-      }
-    } catch (err) {
-      console.error("Optimizer Run Scenario failed:", err);
-      if (status) status.textContent = "Error: " + (err && err.message ? err.message : "check console");
     }
   }, true);
 })();
 </script>
-
 </body></html>
