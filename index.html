@@ -3149,9 +3149,9 @@
       for (let oA = minOffA; oA <= maxOffA; oA += 6) for (let oB = minOffB; oB <= maxOffB; oB += 6) coarse.push(simFn(cfg, oA, oB));
       coarse.sort((x, y) => y.pv - x.pv);
       const seen = new Set();
-      coarse.slice(0, 6).forEach(c => {
-        for (let oA = Math.max(minOffA, c.claimAOffset - 6); oA <= Math.min(maxOffA, c.claimAOffset + 6); oA++) {
-          for (let oB = Math.max(minOffB, c.claimBOffset - 6); oB <= Math.min(maxOffB, c.claimBOffset + 6); oB++) {
+      coarse.slice(0, 4).forEach(c => {
+        for (let oA = Math.max(minOffA, c.claimAOffset - 4); oA <= Math.min(maxOffA, c.claimAOffset + 4); oA++) {
+          for (let oB = Math.max(minOffB, c.claimBOffset - 4); oB <= Math.min(maxOffB, c.claimBOffset + 4); oB++) {
             const k = `${oA}:${oB}`; if (!seen.has(k)) { seen.add(k); results.push(simFn(cfg, oA, oB)); }
           }
         }
@@ -3828,7 +3828,9 @@
   populateEligYears();
   updateDivorceNote();
   runTaxCalc();
-  loadSample35();
+  if (!$("earnings-rows").children.length) {
+    loadSample35();
+  }
   setMode("full");
   renderProjectionsTab();
   (function wireBrowserSelfTest() {
@@ -4115,7 +4117,7 @@
         isRunningOptimizer = false;
         if (btn) { btn.disabled = false; btn.textContent = "Run Scenario"; }
       }
-    }, 0);
+    }, 30);
   }
   function hasOptimizerInput() {
     return Boolean(
@@ -4125,15 +4127,13 @@
       ($("b-by")?.value || "").trim()
     );
   }
-  function scheduleOptimizerAutoRun(sourceLabel) {
+  function scheduleOptimizerAutoRun() {
     const st = $("opt-run-status");
     if (!hasOptimizerInput()) {
       if (st) st.textContent = "Waiting for input";
       return;
     }
-    if (st) st.textContent = "Input changed — updating…";
-    window.clearTimeout(optRunTimer);
-    optRunTimer = window.setTimeout(() => runOptimizerWithFeedback(sourceLabel), 250);
+    if (st) st.textContent = "Inputs changed — click Run Scenario to update";
   }
   if (origRunBtn) {
     origRunBtn.addEventListener("click", (e) => {
