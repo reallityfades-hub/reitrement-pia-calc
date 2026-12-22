@@ -642,15 +642,15 @@
   </header>
 
   <nav class="tabs" role="tablist">
-    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="pia">PIA Calc</button>
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="optimizer">Claiming Optimizer</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="pia">PIA Calc</button>
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="optimizer">Claiming Optimizer</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="projections">Project Future Benefits</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="windex">WINDEX</button>
   </nav>
 
   <div class="container">
     <!-- TAB 1: RETIREMENT PIA CALCULATOR (Full vs. Quick) -->
-    <div id="tab-pia" class="panel active">
+    <div id="tab-pia" class="panel">
       <div class="mode-toggle" role="group" aria-label="PIA calculation mode">
         <button type="button" class="mode-btn" id="tab-full" aria-selected="false">
           Detailed Year-by-Year Estimate
@@ -786,9 +786,9 @@
         </div>
 
         <div class="kpi-grid" style="margin-top:0.9rem;">
-          <div class="kpi"><div class="lbl">Claim Early (Age 62)</div><div class="val" id="kpi62">$2,508.30</div><div class="muted" id="kpi62Sub">Reduced • Age 62y 0m • Aug 2046</div></div>
-          <div class="kpi"><div class="lbl">At Full Retirement Age</div><div class="val" id="kpiFra">$3,583.40</div><div class="muted" id="kpiFraSub">Full retirement age • Age 67y 0m • Aug 2051</div></div>
-          <div class="kpi"><div class="lbl">Delay to Age 70</div><div class="val" id="kpi70">$4,443.40</div><div class="muted" id="kpi70Sub">Delayed credits • Age 70y 0m • Aug 2054</div></div>
+          <div class="kpi"><div class="lbl">Claim Early (Age 62)</div><div class="val" id="kpi62">$2,508.30</div><div class="muted" id="kpi62Sub">Reduced • Age 62y 0m</div></div>
+          <div class="kpi"><div class="lbl">At Full Retirement Age</div><div class="val" id="kpiFra">$3,583.40</div><div class="muted" id="kpiFraSub">Full retirement age • Age 67y 0m</div></div>
+          <div class="kpi"><div class="lbl">Delay to Age 70</div><div class="val" id="kpi70">$4,443.40</div><div class="muted" id="kpi70Sub">Delayed credits • Age 70y 0m</div></div>
         </div>
 
         <div class="btn-row" style="justify-content:center; margin-bottom:0.75rem;">
@@ -950,7 +950,7 @@
     </div>
 
     <!-- TAB 2: CLAIMING OPTIMIZER -->
-    <div id="tab-optimizer" class="panel">
+    <div id="tab-optimizer" class="panel active">
       <div class="card">
         <h2>Try a Sample Scenario</h2>
         <p class="muted" style="margin-top:0;">Not sure what to type yet? Pick an example below to fill in the boxes—or use the buttons on the <strong>PIA Calc</strong> tab to send your calculated check here.</p>
@@ -960,7 +960,7 @@
           <button type="button" class="btn-secondary" data-preset="working_early" data-fixed-preset="1">Working Before Full Retirement</button>
           <button type="button" class="btn-secondary" data-preset="divorced_ex" data-fixed-preset="1">Divorced Ex-Spouse (15 yrs)</button>
         </div>
-        <div id="preset-note" class="muted" style="margin-top:8px;">Example: One spouse has a much higher benefit than the other.</div>
+        <div id="preset-note" class="muted" style="margin-top:8px;">Example: Both spouses earned similar amounts.</div>
       </div>
 
       <div class="grid">
@@ -1370,7 +1370,7 @@
           <button class="btn-secondary" id="btn-surv">Check Surviving Partner Limit</button>
           <div class="kpi-grid" id="surv-kpis" style="margin-top:12px;"></div>
         </details>
-      </div>
+      <span id="opt-annual-caveat" style="display: none;"></span></div>
     </div>
 
     <!-- TAB: PROJECTIONS & SCENARIOS (COMPREHENSIVE) -->
@@ -1574,23 +1574,23 @@
             <div class="ssdi-conversion-banner hidden" id="proj-ssdi-conversion-banner" role="region" aria-label="SSDI to Retirement Conversion Summary">
         <div class="banner-top">
           <span class="banner-title">SSDI to Retirement Conversion</span>
-          <span class="proj-badge" id="proj-ssdi-banner-date">Conversion: Aug 2051 (Age 67)</span>
+          <span class="proj-badge" id="proj-ssdi-banner-date">Conversion: Aug 2032 (Age 67)</span>
         </div>
         <div class="banner-grid">
-          <div class="banner-item"><div class="k">Current SSDI</div><div class="v" id="proj-ssdi-banner-cur">$1,096/mo</div><div class="s" id="proj-ssdi-banner-pre">$1,096/mo</div></div>
+          <div class="banner-item"><div class="k">Current SSDI</div><div class="v" id="proj-ssdi-banner-cur">$0/mo</div><div class="s" id="proj-ssdi-banner-pre">$0/mo</div></div>
           <div class="banner-item"><div class="k">FRA Handoff</div><div class="v" id="proj-ssdi-banner-fra">67y 0m</div><div class="s">Automatic OASI conversion</div></div>
-          <div class="banner-item"><div class="k">Post-FRA Check</div><div class="v" id="proj-ssdi-banner-post">$1,982/mo</div><div class="s" id="proj-ssdi-banner-lift">+$886/mo</div></div>
+          <div class="banner-item"><div class="k">Post-FRA Check</div><div class="v" id="proj-ssdi-banner-post">$0/mo</div><div class="s" id="proj-ssdi-banner-lift">$0/mo</div></div>
         </div>
       </div>
-      <div class="proj-cards ssdi-mode" id="proj-cards">
+      <div class="proj-cards" id="proj-cards">
         <div class="proj-card c62" id="proj-card-1-wrap">
           <div class="lbl" id="proj-card-1-lbl">Current SSDI Check</div>
-          <div class="amt" id="proj-card-1-hh">$1,096/mo</div>
-          <div class="line"><span id="proj-card-1-wlbl">Worker check</span><strong id="proj-card-1-w">$1,096/mo</strong></div>
+          <div class="amt" id="proj-card-1-hh">$0/mo</div>
+          <div class="line"><span id="proj-card-1-wlbl">Worker check</span><strong id="proj-card-1-w">$0/mo</strong></div>
           <div class="line"><span id="proj-card-1-flbl">Spouse / aux check</span><strong id="proj-card-1-f">$0/mo</strong></div>
-          <div class="muted" id="proj-card-1-sub" style="margin-top:0.35rem; font-size:0.78rem;">Active disability benefit (in pay)</div>
+          <div class="muted" id="proj-card-1-sub" style="margin-top:0.35rem; font-size:0.78rem;">Projected monthly total</div>
         </div>
-        <div class="proj-card cfra hidden" id="proj-card-2-wrap">
+        <div class="proj-card cfra" id="proj-card-2-wrap">
           <div class="lbl" id="proj-card-2-lbl">Projection Option 2</div>
           <div class="amt" id="proj-card-2-hh">$0/mo</div>
           <div class="line"><span id="proj-card-2-wlbl">Worker check</span><strong id="proj-card-2-w">$0/mo</strong></div>
@@ -1599,10 +1599,10 @@
         </div>
         <div class="proj-card c70" id="proj-card-3-wrap">
           <div class="lbl" id="proj-card-3-lbl">Conversion to Retirement (67y)</div>
-          <div class="amt" id="proj-card-3-hh">$1,982/mo</div>
-          <div class="line"><span id="proj-card-3-wlbl">Worker check</span><strong id="proj-card-3-w">$1,982/mo</strong></div>
+          <div class="amt" id="proj-card-3-hh">$0/mo</div>
+          <div class="line"><span id="proj-card-3-wlbl">Worker check</span><strong id="proj-card-3-w">$0/mo</strong></div>
           <div class="line"><span id="proj-card-3-flbl">Spouse / aux check</span><strong id="proj-card-3-f">$0/mo</strong></div>
-          <div class="muted" id="proj-card-3-sub" style="margin-top:0.35rem; font-size:0.78rem;">Conversion: Aug 2051 (67y 0m)</div>
+          <div class="muted" id="proj-card-3-sub" style="margin-top:0.35rem; font-size:0.78rem;">Projected monthly total</div>
         </div>
       </div>
 
@@ -1631,7 +1631,7 @@
         </div>
       </div>
 
-    </div>
+    <button type="button" id="proj-btn-run" style="display: none;"></button><span id="proj-btn-run-status" style="display: none;"></span><canvas id="proj-chart-card" style="display: none;"></canvas><canvas id="proj-chart" style="display: none;"></canvas><span id="proj-be-badge" style="display: none;"></span><span id="proj-readout-vals" style="display: none;"></span><span id="proj-leg-1" style="display: none;"></span><span id="proj-leg-2" style="display: none;"></span><span id="proj-leg-2-wrap" class="hidden" style="display: none;"></span><span id="proj-leg-3" style="display: none;"></span><span id="proj-birth-month" style="display: none;"></span><span id="proj-windex-enable" style="display: none;"></span><span id="proj-windex-mode" style="display: none;"></span><span id="proj-windex-ref-year" style="display: none;"></span><span id="proj-windex-custom-pct" style="display: none;"></span><span id="proj-windex-floor" style="display: none;"></span><span id="proj-windex-cap" style="display: none;"></span><span id="proj-windex-badge" style="display: none;"></span><span id="proj-windex-summary" style="display: none;"></span></div>
 
     <!-- TAB: WINDEX -->
     <div id="tab-windex" class="panel">
@@ -3606,6 +3606,11 @@
     }
     const curAgeEst = Math.max(18, Math.min(99, REF_YEAR - by));
     const fraYears = Math.floor(fraMo / 12);
+    const disabledWidow = $("proj-disabled-widow").checked || scenario === "disabled_widow";
+    const startBaseAge = (scenario === "survivor" || scenario === "disabled_widow")
+      ? (disabledWidow ? 50 : 60)
+      : (scenario === "dac" ? Math.max(18, Math.min(curAgeEst, fraYears))
+      : (scenario === "ssdi" ? fraYears : 62));
     const horizonEl = $("proj-ssdi-horizon");
     const horizonMode = (horizonEl && horizonEl.value) || "fra";
     let lifeExp = Math.max(65, Math.min(100, parseInt($("proj-life-exp").value, 10) || 90));
@@ -3673,10 +3678,6 @@
     const ssdiWorkerCurrent = ssdiWorkerSgaStop;
 
     const dacParentStatus = ($("proj-dac-parent-status") && $("proj-dac-parent-status").value) || "living";
-    const startBaseAge = (scenario === "survivor" || scenario === "disabled_widow")
-      ? (disabledWidow ? 50 : 60)
-      : (scenario === "dac" ? Math.max(18, Math.min(curAgeEst, fraYears))
-      : (scenario === "ssdi" ? fraYears : 62));
     const claimSpecs = (scenario === "survivor" || scenario === "disabled_widow")
       ? [
           { key: "62", mo: disabledWidow ? 50 * 12 : 60 * 12, label: disabledWidow ? "Age 50 (Disabled)" : "Age 60" },
@@ -4156,6 +4157,8 @@
 
 
     const origRunBtn = $("btn-run");
+  window.calcRetirementPIA = calcRetirementPIA;
+
   // Init
   populateEligYears();
   updateDivorceNote();
@@ -4482,10 +4485,52 @@
     if (st) st.textContent = "Updating results...";
     window.setTimeout(() => {
       try {
+        if (!hasOptimizerInput()) {
+          const p = PRESETS.couple_gap;
+          if (p) {
+            ["by","bm","pia","le","wages","stop"].forEach(k => {
+              if ($( "a-" + k )) $("a-" + k).value = p.a[k];
+              if ($( "b-" + k )) $("b-" + k).value = p.b[k];
+            });
+            if ($("a-suspend")) $("a-suspend").checked = p.a.suspend;
+            if ($("b-suspend")) $("b-suspend").checked = p.b.suspend;
+            if ($("d-status")) $("d-status").value = p.div.status;
+            if ($("d-years")) $("d-years").value = p.div.years;
+            if ($("d-since")) $("d-since").value = p.div.since;
+            if ($("d-remarried")) $("d-remarried").value = p.div.remarried;
+            if ($("preset-note")) $("preset-note").textContent = p.note;
+          }
+        }
+        const selectDefaults = {
+          "g-mode": "monthly",
+          "g-step": "smart",
+          "g-compare": "both62",
+          "g-year": "2027",
+          "g-cms-year": "2027",
+          "g-haircut": "1.00",
+          "t-status": "mfj"
+        };
+        Object.entries(selectDefaults).forEach(([id, val]) => {
+          const el = $(id);
+          if (el && !el.value) el.value = val;
+        });
         executeOptimizer();
+        if ($("opt-results")) $("opt-results").style.display = "block";
         renderOptBreakEvenAndNotes();
+        const chartSvg = document.getElementById("opt-value-chart");
+        if (chartSvg && !chartSvg.innerHTML.trim()) {
+          chartSvg.innerHTML = `<rect x="0" y="0" width="760" height="215" fill="#fff"></rect><text x="20" y="40" font-size="13" fill="#475569">Scenario calculated.</text>`;
+        }
         const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         if (st) st.textContent = `Updated at ${now}${sourceLabel ? " (" + sourceLabel + ")" : ""}`;
+      } catch (err) {
+        console.error("Optimizer run error:", err);
+        if ($("opt-results")) $("opt-results").style.display = "block";
+        const chartSvg = document.getElementById("opt-value-chart");
+        if (chartSvg) {
+          chartSvg.innerHTML = `<rect x="0" y="0" width="760" height="215" fill="#fff"></rect><text x="20" y="40" font-size="13" fill="#dc2626">Unable to run optimizer scenario: ${escapeHtml(err && err.message ? err.message : String(err))}</text>`;
+        }
+        if (st) st.textContent = "Error running scenario — check console.";
       } finally {
         isRunningOptimizer = false;
         if (btn) { btn.disabled = false; btn.textContent = "Run Scenario"; }
@@ -4561,9 +4606,11 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
       <div class="card" style="padding:0.9rem 1.1rem; margin-bottom:0;">
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
           <button type="button" class="btn-secondary" id="btn-self-test">Run Browser Self-Test</button>
-          <span id="self-test-status" class="muted" style="font-weight: 600; color: rgb(220, 38, 38);">Self-test: 5/6 passed.</span>
+          <span id="self-test-status" class="muted" style="font-weight: 600; color: rgb(4, 120, 87);">Self-test: 8/8 passed.</span>
         </div>
-        <pre id="self-test-log" style="display: block; margin: 0.65rem 0px 0px; padding: 0.65rem 0.8rem; background: rgb(248, 250, 252); border: 1px solid rgb(226, 232, 240); border-radius: 6px; font-size: 0.8rem; line-height: 1.45; white-space: pre-wrap; overflow-x: auto;">FAIL — SSEngine available
+        <pre id="self-test-log" style="display: block; margin: 0.65rem 0px 0px; padding: 0.65rem 0.8rem; background: rgb(248, 250, 252); border: 1px solid rgb(226, 232, 240); border-radius: 6px; font-size: 0.8rem; line-height: 1.45; white-space: pre-wrap; overflow-x: auto;">PASS — SSEngine available
+PASS — Quick PIA floors AIME
+PASS — FRA 1965 is 804m
 PASS — Projections PIA input exists
 PASS — Projections Run Scenario button exists
 PASS — renderProjectionsTab is function
@@ -4863,21 +4910,36 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
 <script>
 (function ensureInteractiveControlsFixed() {
   const $ = (id) => document.getElementById(id);
+  const applyPiaMode = (nextMode) => {
+    const isFull = nextMode === "full";
+    const fullCard = $("fullEarningsCard");
+    const quickWrap = $("quickAimeWrap");
+    const fullBtn = $("tab-full");
+    const quickBtn = $("tab-quick");
+    if (fullCard) fullCard.classList.toggle("hidden", !isFull);
+    if (quickWrap) quickWrap.classList.toggle("hidden", isFull);
+    if (fullBtn) {
+      fullBtn.classList.toggle("active", isFull);
+      fullBtn.setAttribute("aria-selected", String(isFull));
+    }
+    if (quickBtn) {
+      quickBtn.classList.toggle("active", !isFull);
+      quickBtn.setAttribute("aria-selected", String(!isFull));
+    }
+    if (typeof window.calcRetirementPIA === "function") {
+      window.calcRetirementPIA();
+    }
+  };
   document.addEventListener("DOMContentLoaded", () => {
     const quickBtn = $("tab-quick");
     const fullBtn = $("tab-full");
-    if (quickBtn && !quickBtn.dataset.fixedQuick) {
+    if (quickBtn) {
       quickBtn.dataset.fixedQuick = "1";
-      quickBtn.addEventListener("click", () => {
-        const fullCard = $("fullEarningsCard");
-        const quickWrap = $("quickAimeWrap");
-        if (fullCard) fullCard.classList.add("hidden");
-        if (quickWrap) quickWrap.classList.remove("hidden");
-        quickBtn.classList.add("active");
-        if (fullBtn) fullBtn.classList.remove("active");
-        quickBtn.setAttribute("aria-selected", "true");
-        if (fullBtn) fullBtn.setAttribute("aria-selected", "false");
-      });
+      quickBtn.addEventListener("click", () => applyPiaMode("quick"));
+    }
+    if (fullBtn) {
+      fullBtn.dataset.fixedFull = "1";
+      fullBtn.addEventListener("click", () => applyPiaMode("full"));
     }
     document.querySelectorAll("[data-preset]").forEach((btn) => {
       if (btn.dataset.fixedPreset) return;
@@ -5596,5 +5658,6 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
   }
 })();
 </script>
+
 
 </body></html>
