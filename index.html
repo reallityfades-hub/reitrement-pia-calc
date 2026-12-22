@@ -1387,7 +1387,6 @@
           <button type="button" class="proj-pill" data-proj-preset="high" title="Trustees Report High-Cost (Alt. III)">High — Slower growth</button>
           <button type="button" class="btn-secondary" id="proj-reset-preset">Reset to Preset</button>
           <button type="button" class="btn-secondary" id="proj-pull-pia">Use check from calculator</button>
-          <button type="button" class="btn" id="proj-run-scenario">Run Scenario</button>
         </div>
 
         <div class="grid-3">
@@ -1517,7 +1516,10 @@
             </div>
           </div>
         </div>
-        <div id="proj-status-msg" class="muted" style="margin-top:0.55rem; font-weight:600;" aria-live="polite"></div>
+        <div class="proj-run-footer" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem;">
+          <button type="button" class="btn" id="proj-run-scenario">Run Scenario</button>
+          <div id="proj-status-msg" class="muted" style="font-weight:600;" aria-live="polite"></div>
+        </div>
         <div class="grid-2" style="margin-top:0.5rem;">
           <label class="check-line"><input type="checkbox" id="proj-include-spouse"> Include spouse or ex-spouse check in household total</label>
           <label class="check-line"><input type="checkbox" id="proj-survivor" checked=""> Step up surviving spouse's check after death (82.5% floor)</label>
