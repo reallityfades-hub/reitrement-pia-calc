@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1355,6 +1356,13 @@
             <span class="muted" id="opt-chart-diff-badge">Optimal is <strong>+$54,950</strong> vs. both at 62</span>
           </div>
           <svg id="opt-value-chart" viewBox="0 0 760 215" style="width:100%; height:auto; display:block;" role="img" aria-label="Lifetime value comparison bar chart"></svg>
+        </div>
+        <div id="opt-cum-chart-wrap" style="margin-top:12px; padding:0.95rem 1rem; background:var(--bg, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
+            <h4 style="margin:0; font-size:0.95rem; color:var(--primary, #1e3a8a);">Cumulative Lifetime Crossover (Optimal vs. Baseline Claiming Ages)</h4>
+            <span class="muted" id="opt-cum-chart-badge">Runs automatically with scenario</span>
+          </div>
+          <svg id="opt-cum-chart" viewBox="0 0 760 220" style="width:100%; height:auto; display:block;" role="img" aria-label="Cumulative lifetime benefit crossover chart"></svg>
         </div>
         <h3 style="margin-top:18px;">Step-by-Step Filing Plan</h3>
         <ul class="timeline" id="filing-timeline"></ul>
@@ -4386,6 +4394,54 @@
         return `<tr><td>${item.name}</td><td class="num">${fmtMoney(item.pv)}</td><td>${r.label}</td></tr>`;
       }).join("");
       if ($("opt-breakeven")) $("opt-breakeven").innerHTML = rows;
+      const cumSvg = document.getElementById("opt-cum-chart");
+      const cumBadge = document.getElementById("opt-cum-chart-badge");
+      if (cumSvg && lastBest && lastBest.yearly && b62 && b62.yearly) {
+        const yrs = Object.keys(lastBest.yearly).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+        if (yrs.length > 1) {
+          let cOpt = 0, c62 = 0, cFra = 0;
+          const ptsOpt = [], pts62 = [], ptsFra = [];
+          let maxVal = 1;
+          yrs.forEach((y, idx) => {
+            const o = lastBest.yearly[y] || { a: 0, b: 0 };
+            const s62 = (b62.yearly && b62.yearly[y]) || { a: 0, b: 0 };
+            const sFra = (bFra && bFra.yearly && bFra.yearly[y]) || { a: 0, b: 0 };
+            cOpt += (Number(o.a) || 0) + (Number(o.b) || 0);
+            c62 += (Number(s62.a) || 0) + (Number(s62.b) || 0);
+            cFra += (Number(sFra.a) || 0) + (Number(sFra.b) || 0);
+            ptsOpt.push([idx, cOpt]);
+            pts62.push([idx, c62]);
+            ptsFra.push([idx, cFra]);
+            maxVal = Math.max(maxVal, cOpt, c62, cFra);
+          });
+          const padL = 68, padR = 20, padT = 18, padB = 34, W = 760, H = 220;
+          const plotW = W - padL - padR, plotH = H - padT - padB;
+          const xPos = (i) => padL + (i / Math.max(1, yrs.length - 1)) * plotW;
+          const yPos = (v) => padT + plotH - (v / maxVal) * plotH;
+          const toPath = (pts) => pts.map(([i, v], k) => `${k === 0 ? "M" : "L"}${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(" ");
+          let grid = `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"></rect>`;
+          for (let g = 0; g <= 4; g++) {
+            const v = (maxVal * g) / 4;
+            const y = yPos(v);
+            grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1"></line>`;
+            grid += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">$${Math.round(v / 1000)}k</text>`;
+          }
+          const stepX = Math.max(1, Math.floor(yrs.length / 6));
+          yrs.forEach((y, i) => {
+            if (i % stepX === 0 || i === yrs.length - 1) {
+              grid += `<text x="${xPos(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#64748b">Yr ${y}</text>`;
+            }
+          });
+          grid += `<path d="${toPath(pts62)}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"></path>`;
+          grid += `<path d="${toPath(ptsFra)}" fill="none" stroke="#2563eb" stroke-width="2"></path>`;
+          grid += `<path d="${toPath(ptsOpt)}" fill="none" stroke="#16a34a" stroke-width="2.75"></path>`;
+          grid += `<rect x="${padL + 8}" y="6" width="12" height="3" fill="#16a34a"></rect><text x="${padL + 25}" y="11" font-size="10.5" fill="#0f172a">Optimal</text>`;
+          grid += `<rect x="${padL + 82}" y="6" width="12" height="3" fill="#2563eb"></rect><text x="${padL + 99}" y="11" font-size="10.5" fill="#0f172a">Both FRA</text>`;
+          grid += `<rect x="${padL + 162}" y="6" width="12" height="3" fill="#94a3b8"></rect><text x="${padL + 179}" y="11" font-size="10.5" fill="#0f172a">Both 62</text>`;
+          cumSvg.innerHTML = grid;
+          if (cumBadge) cumBadge.textContent = `Break-even vs. 62: ${calcBe(b62, pv62).label}`;
+        }
+      }
       const be62 = calcBe(b62, pv62);
       if (be62 && $("opt-results")) {
         let beBanner = $("opt-be-headline-kpi");
@@ -4558,6 +4614,8 @@
     if ($("surv-kpis")) $("surv-kpis").innerHTML = "";
     const chartSvg = document.getElementById("opt-value-chart");
     if (chartSvg) chartSvg.innerHTML = "";
+    const cumSvg = document.getElementById("opt-cum-chart");
+    if (cumSvg) cumSvg.innerHTML = "";
     const srSummary = document.getElementById("opt-value-chart-sr");
     if (srSummary) srSummary.textContent = message || "No optimizer scenario run yet.";
   }
