@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3559,6 +3558,8 @@
   }
 
   function wireWindexCalculator() {
+  if (window.__windexWired) return;
+  window.__windexWired = true;
     ["windex-spouse-by", "windex-death-year", "windex-survivor-by", "windex-base-pia", "windex-claim-age", "windex-disabled"].forEach((id) => {
       const el = $(id);
       if (el) {
@@ -5542,6 +5543,57 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
     round, getFraMonths, getEarlyReductionFactor, getDrcFactor, getSpousalReductionFactor,
     computeIndexedEarnings, computePiaBreakdown
   };
+})();
+</script>
+
+
+<script id="patch-missing-dom-and-aliases">
+(function() {
+  function ensureEl(id, tag, parent, attrs) {
+    if (!id || document.getElementById(id)) return document.getElementById(id);
+    var el = document.createElement(tag || 'span');
+    el.id = id;
+    el.style.display = 'none';
+    if (attrs) {
+      Object.keys(attrs).forEach(function(k) { el.setAttribute(k, attrs[k]); });
+    }
+    (parent || document.body).appendChild(el);
+    return el;
+  }
+
+  // Alias proj-run-scenario <-> proj-btn-run and proj-status-msg <-> proj-btn-run-status if needed
+  var projTab = document.getElementById('tab-projections') || document.body;
+  var runBtn = document.getElementById('proj-run-scenario');
+  if (runBtn && !document.getElementById('proj-btn-run')) {
+    var aliasBtn = document.createElement('button');
+    aliasBtn.type = 'button';
+    aliasBtn.id = 'proj-btn-run';
+    aliasBtn.style.display = 'none';
+    aliasBtn.addEventListener('click', function() { runBtn.click(); });
+    projTab.appendChild(aliasBtn);
+  }
+  var statusMsg = document.getElementById('proj-status-msg');
+  if (statusMsg && !document.getElementById('proj-btn-run-status')) {
+    var aliasStatus = document.createElement('span');
+    aliasStatus.id = 'proj-btn-run-status';
+    aliasStatus.style.display = 'none';
+    projTab.appendChild(aliasStatus);
+  }
+
+  // Ensure missing projection chart, legend, badge, birth-month, and WINDEX helper nodes exist safely
+  ['proj-chart-card', 'proj-chart', 'proj-be-badge', 'proj-readout-vals',
+   'proj-leg-1', 'proj-leg-2', 'proj-leg-2-wrap', 'proj-leg-3',
+   'proj-birth-month', 'proj-windex-enable', 'proj-windex-mode',
+   'proj-windex-ref-year', 'proj-windex-custom-pct', 'proj-windex-floor',
+   'proj-windex-cap', 'proj-windex-badge', 'proj-windex-summary'].forEach(function(id) {
+    ensureEl(id, id.indexOf('chart') !== -1 ? 'canvas' : 'span', projTab);
+  });
+
+  // Ensure opt-annual-caveat exists without breaking checklist-note
+  var checklistNote = document.getElementById('checklist-note');
+  if (checklistNote && !document.getElementById('opt-annual-caveat')) {
+    ensureEl('opt-annual-caveat', 'span', checklistNote.parentNode || document.body);
+  }
 })();
 </script>
 
