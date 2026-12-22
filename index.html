@@ -619,6 +619,7 @@
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="pia">PIA Calc</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="optimizer">Claiming Optimizer</button>
     <button class="tab-btn active" role="tab" aria-selected="true" data-tab="projections">Project Future Benefits</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="windex">WINDEX</button>
   </nav>
 
   <div class="container">
@@ -1984,56 +1985,7 @@
         <div class="callout" id="proj-ssdi-work-summary" style="margin-top:0.75rem;"><strong>Work check estimate:</strong> Countable pay is <strong>$0/mo</strong> (after $0/mo disability costs). In your 9-month test window — your full check stays on even if earnings pass the limit. Estimated worker check: <strong>$3,583/mo</strong>.</div>
       </div>
 
-            <div class="card" id="proj-windex-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-          <h2 style="margin:0; border:none; padding:0;">WINDEX (Windfall Indexing) Check</h2>
-          <span id="proj-windex-badge" class="proj-badge">Off</span>
-        </div>
-        <p class="muted" style="margin:0.35rem 0 0.75rem;">
-          Models dual-entitlement / windfall-indexing adjustments (e.g., AWI ratio indexing against a reference year, custom factor, or floor/cap blend). Note: WEP and GPO were repealed by the Social Security Fairness Act for months after Dec 2023; this is a planning estimate for indexing/WINDEX comparisons.
-        </p>
-        <div class="grid-3">
-          <div>
-            <label class="check-line" style="margin-top:0.35rem;">
-              <input type="checkbox" id="proj-windex-enable"> Enable WINDEX modeling
-            </label>
-            <span class="hint">Applies a windfall-indexing ratio to the reference PIA in projections.</span>
-          </div>
-          <div>
-            <label for="proj-windex-ref-year">Reference Indexing Year</label>
-            <input type="number" id="proj-windex-ref-year" min="1979" max="2027" value="2025">
-            <span class="hint">Compares AWI indexing ratio vs. eligibility/base year.</span>
-          </div>
-          <div>
-            <label for="proj-windex-mode">WINDEX Adjustment Method</label>
-            <select id="proj-windex-mode">
-              <option value="awi_ratio" selected="">AWI Ratio (Ref Year / Elig Year)</option>
-              <option value="custom_factor">Custom Multiplier (%)</option>
-              <option value="floor_cap">Floor / Cap Blend</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid-3" style="margin-top:0.65rem;">
-          <div>
-            <label for="proj-windex-custom-pct">Custom WINDEX Factor (%)</label>
-            <input type="number" id="proj-windex-custom-pct" min="0" max="200" step="0.5" value="100">
-            <span class="hint">Used when Custom Multiplier (%) is selected.</span>
-          </div>
-          <div>
-            <label for="proj-windex-floor">Floor PIA ($/mo, optional)</label>
-            <input type="number" id="proj-windex-floor" min="0" step="10" placeholder="Auto (base PIA)">
-          </div>
-          <div>
-            <label for="proj-windex-cap">Cap PIA ($/mo, optional)</label>
-            <input type="number" id="proj-windex-cap" min="0" step="10" placeholder="No cap">
-          </div>
-        </div>
-        <div class="callout" id="proj-windex-summary" style="margin-top:0.75rem;">
-          <strong>WINDEX status:</strong> Disabled (using unadjusted PIA).
-        </div>
-      </div>
-
-      <div class="proj-cards">
+            <div class="proj-cards">
         <div class="proj-card c62">
           <div class="lbl" id="proj-card-1-lbl">Start at Age 62</div>
           <div class="amt" id="proj-card-62-hh">$2,508/mo</div>
@@ -2311,6 +2263,58 @@
       </tr>
     </tbody>
           </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: WINDEX -->
+    <div id="tab-windex" class="panel">
+      <div class="card" id="proj-windex-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <h2 style="margin:0; border:none; padding:0;">WINDEX (Windfall Indexing) Check</h2>
+          <span id="proj-windex-badge" class="proj-badge">Off</span>
+        </div>
+        <p class="muted" style="margin:0.35rem 0 0.75rem;">
+          Models dual-entitlement / windfall-indexing adjustments (e.g., AWI ratio indexing against a reference year, custom factor, or floor/cap blend). Note: WEP and GPO were repealed by the Social Security Fairness Act for months after Dec 2023; this is a planning estimate for indexing/WINDEX comparisons.
+        </p>
+        <div class="grid-3">
+          <div>
+            <label class="check-line" style="margin-top:0.35rem;">
+              <input type="checkbox" id="proj-windex-enable"> Enable WINDEX modeling
+            </label>
+            <span class="hint">Applies a windfall-indexing ratio to the reference PIA in projections.</span>
+          </div>
+          <div>
+            <label for="proj-windex-ref-year">Reference Indexing Year</label>
+            <input type="number" id="proj-windex-ref-year" min="1979" max="2027" value="2025">
+            <span class="hint">Compares AWI indexing ratio vs. eligibility/base year.</span>
+          </div>
+          <div>
+            <label for="proj-windex-mode">WINDEX Adjustment Method</label>
+            <select id="proj-windex-mode">
+              <option value="awi_ratio" selected="">AWI Ratio (Ref Year / Elig Year)</option>
+              <option value="custom_factor">Custom Multiplier (%)</option>
+              <option value="floor_cap">Floor / Cap Blend</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:0.65rem;">
+          <div>
+            <label for="proj-windex-custom-pct">Custom WINDEX Factor (%)</label>
+            <input type="number" id="proj-windex-custom-pct" min="0" max="200" step="0.5" value="100">
+            <span class="hint">Used when Custom Multiplier (%) is selected.</span>
+          </div>
+          <div>
+            <label for="proj-windex-floor">Floor PIA ($/mo, optional)</label>
+            <input type="number" id="proj-windex-floor" min="0" step="10" placeholder="Auto (base PIA)">
+          </div>
+          <div>
+            <label for="proj-windex-cap">Cap PIA ($/mo, optional)</label>
+            <input type="number" id="proj-windex-cap" min="0" step="10" placeholder="No cap">
+          </div>
+        </div>
+        <div class="callout" id="proj-windex-summary" style="margin-top:0.75rem;">
+          <strong>WINDEX status:</strong> Disabled (using unadjusted PIA).
         </div>
       </div>
     </div>
@@ -3999,22 +4003,26 @@
     });
   });
 
-  document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(b => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-      $("tab-" + btn.dataset.tab).classList.add("active");
-      if (btn.dataset.tab === "projections" && typeof renderProjectionsTab === "function") {
-        renderProjectionsTab();
-      } else if (btn.dataset.tab === "optimizer" && lastBest) {
-        renderOptBreakEvenAndNotes();
-      }
+  function activateTopTab(tabKey) {
+    const targetPanel = $("tab-" + tabKey);
+    if (!targetPanel) return;
+    document.querySelectorAll("nav.tabs .tab-btn").forEach(b => {
+      const isMatch = b.dataset.tab === tabKey;
+      b.classList.toggle("active", isMatch);
+      b.setAttribute("aria-selected", String(isMatch));
     });
+    document.querySelectorAll(".container > .panel").forEach(p => {
+      p.classList.toggle("active", p === targetPanel);
+    });
+    if ((tabKey === "projections" || tabKey === "windex") && typeof renderProjectionsTab === "function") {
+      renderProjectionsTab();
+    } else if (tabKey === "optimizer" && lastBest) {
+      renderOptBreakEvenAndNotes();
+    }
+  }
+  window.activateTopTab = activateTopTab;
+  document.querySelectorAll("nav.tabs .tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => activateTopTab(btn.dataset.tab));
   });
 
   // === PROJECTIONS & SCENARIOS TAB ===
@@ -4086,7 +4094,8 @@
     }
     const curAgeEst = Math.max(18, Math.min(99, REF_YEAR - by));
     const fraYears = Math.floor(fraMo / 12);
-    const horizonMode = ($("proj-ssdi-horizon") && $("proj-ssdi-horizon").value) || "fra";
+    const horizonEl = $("proj-ssdi-horizon");
+    const horizonMode = (horizonEl && horizonEl.value) || "fra";
     let lifeExp = Math.max(65, Math.min(100, parseInt($("proj-life-exp").value, 10) || 90));
     if (scenario === "ssdi") {
       if (horizonMode === "fra") lifeExp = Math.max(curAgeEst + 1, fraYears);
@@ -4542,6 +4551,7 @@
     if (saved && saved.values) {
       Object.entries(saved.values).forEach(([id, val]) => { if ($(id) && val !== undefined) $(id).value = val; });
       Object.entries(saved.checks || {}).forEach(([id, chk]) => { if ($(id)) $(id).checked = Boolean(chk); });
+      if ($("proj-ssdi-horizon") && !$("proj-ssdi-horizon").value) $("proj-ssdi-horizon").value = "fra";
       if ((saved.values["proj-pia"] === "0" || saved.values["proj-pia"] === "") && typeof setProjStatus === "function") {
         setProjStatus("Restored saved inputs (PIA is $0 — click 'Use check from calculator' or 'Reset Defaults').");
       }
@@ -4702,6 +4712,7 @@
       const isSsdi = scenario === "ssdi";
       if (isSsdi && !window.__ssdiPrefillCleared) {
         window.__ssdiPrefillCleared = true;
+        if ($("proj-ssdi-horizon")) $("proj-ssdi-horizon").value = "fra";
         ["proj-ssdi-gross-earn","proj-ssdi-irwe","proj-ssdi-workers-comp","proj-ssdi-avg-ace"].forEach(id => {
           const el = $(id);
           if (el) el.value = "";
@@ -5363,6 +5374,7 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   }
 })();
 </script>
+
 
 
 
