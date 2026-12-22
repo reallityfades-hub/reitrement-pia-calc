@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
+<DOCTYPE html>
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -626,38 +625,12 @@
   .ssdi-conversion-banner .banner-item .v { font-size: 1.05rem; font-weight: 800; color: var(--text); margin-top: 0.1rem; }
   .ssdi-conversion-banner .banner-item .s { font-size: 0.76rem; color: var(--muted); }
   .ssdi-active #proj-chart-card { display: none !important; }
-  .ssdi-active.ssdi-hide-schedule #proj-schedule-card { display: none !important; }
+  .ssdi-active #proj-schedule-card { display: none !important; }
 
   tr.ssdi-oasi-row td { background: #ecfdf5 !important; border-top: 2px solid #047857; border-bottom: 2px solid #047857; }
   .oasi-badge {
     display: inline-block; margin-left: 0.35rem; padding: 0.1rem 0.45rem; border-radius: 999px;
     font-size: 0.7rem; font-weight: 700; background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7;
-  }
-
-
-  /* v22 Mobile & UI Layout Refinements */
-  .proj-ssdi-banner-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: 0.6rem;
-  }
-  @media (max-width: 720px) {
-    .container { padding: 0.85rem 0.75rem 2.25rem; }
-    .card { padding: 1rem; border-radius: 9px; }
-    .proj-pills { gap: 0.35rem; }
-    .proj-pill { flex: 1 1 auto; text-align: center; font-size: 0.82rem; }
-    .proj-cards, .proj-cards.ssdi-mode { grid-template-columns: 1fr; gap: 0.7rem; }
-    .proj-run-footer { flex-direction: column; align-items: stretch; }
-    .proj-run-footer .btn { width: 100%; }
-    .ssdi-conversion-banner { padding: 0.75rem 0.85rem; }
-    .ssdi-conversion-banner .banner-grid { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-    .opt-table-wrap table, .proj-table-wrap table { font-size: 0.82rem; }
-    .proj-table th, .proj-table td { padding: 0.45rem 0.35rem; }
-    .result-box .amount { font-size: 1.75rem; }
-  }
-  @media (max-width: 420px) {
-    .ssdi-conversion-banner .banner-grid { grid-template-columns: 1fr; }
-    .kpi-grid { grid-template-columns: 1fr; }
   }
 
 </style>
@@ -814,7 +787,7 @@
 
         <div class="kpi-grid" style="margin-top:0.9rem;">
           <div class="kpi"><div class="lbl">Claim Early (Age 62)</div><div class="val" id="kpi62">$2,508.30</div><div class="muted" id="kpi62Sub">Reduced • Age 62y 0m</div></div>
-          <div class="kpi"><div class="lbl">At Full Retirement Age</div><div class="val" id="kpiFra">$3,583.40</div><div class="muted" id="kpiFraSub">Full retirement age • Age 65y 0m</div></div>
+          <div class="kpi"><div class="lbl">At Full Retirement Age</div><div class="val" id="kpiFra">$3,583.40</div><div class="muted" id="kpiFraSub">Full retirement age • Age 67y 0m</div></div>
           <div class="kpi"><div class="lbl">Delay to Age 70</div><div class="val" id="kpi70">$4,443.40</div><div class="muted" id="kpi70Sub">Delayed credits • Age 70y 0m</div></div>
         </div>
 
@@ -1408,9 +1381,9 @@
           <span id="proj-mode-badge" class="proj-badge">Medium (middle path)</span>
         </h2>
         <div class="proj-pills" style="margin-bottom:0.85rem;">
-          <button type="button" class="proj-pill" data-proj-preset="low" title="Trustees Report Low-Cost (Alt. I)">Low — Faster growth</button>
-          <button type="button" class="proj-pill active" data-proj-preset="medium" title="Trustees Report Intermediate (Alt. II)">Medium — Middle path</button>
-          <button type="button" class="proj-pill" data-proj-preset="high" title="Trustees Report High-Cost (Alt. III)">High — Slower growth</button>
+          <button type="button" class="proj-pill" data-proj-preset="low" title="Trustees Report Low-Cost (Alt. I)" data-proj-preset-bound="1">Low — Faster growth</button>
+          <button type="button" class="proj-pill active" data-proj-preset="medium" title="Trustees Report Intermediate (Alt. II)" data-proj-preset-bound="1">Medium — Middle path</button>
+          <button type="button" class="proj-pill" data-proj-preset="high" title="Trustees Report High-Cost (Alt. III)" data-proj-preset-bound="1">High — Slower growth</button>
           <button type="button" class="btn-secondary" id="proj-reset-preset">Reset to Preset</button>
           <button type="button" class="btn-secondary" id="proj-pull-pia">Use check from calculator</button>
         </div>
@@ -1418,9 +1391,9 @@
         <div class="grid-3">
           <div>
             <label for="proj-scenario">Scenario to Model</label>
-            <select id="proj-scenario" data-ssdi-fra-bound="1">
-              <option value="retirement" selected="">Retirement (Worker &amp; Family)</option>
-              <option value="ssdi">Disability (SSDI)</option>
+            <select id="proj-scenario" data-ssdi-fra-bound="1" data-v19-bound="1">
+              <option value="retirement">Retirement (Worker &amp; Family)</option>
+              <option value="ssdi" selected="">Disability (SSDI)</option>
               <option value="survivor">Survivor / Widow(er) Benefit (Age 60+)</option>
               <option value="disabled_widow">Disabled Widow(er) Benefit (Ages 50–59)</option>
               <option value="dac">Disabled Adult Child (DAC)</option>
@@ -1429,12 +1402,12 @@
           </div>
           <div>
             <label for="proj-pia" id="proj-pia-label" title="Full monthly check at full retirement age">Base monthly benefit at full age ($)</label>
-            <input type="number" id="proj-pia" min="0" step="10" value="">
+            <input type="number" id="proj-pia" min="0" step="10" value="" data-v19-bound="1">
             <span class="hint">Your full monthly check before early or late changes.</span>
           </div>
           <div>
             <label for="proj-birth-year">Worker birth year</label>
-            <input type="number" id="proj-birth-year" min="1940" max="1995" value="">
+            <input type="number" id="proj-birth-year" min="1940" max="1995" value="" data-v19-bound="1">
             <span class="hint" id="proj-fra-hint">Full retirement age: 67y 0m</span>
           </div>
         </div>
@@ -1442,11 +1415,11 @@
         <div class="grid-3" style="margin-top:0.75rem;">
           <div>
             <label for="proj-life-exp" id="proj-life-exp-label">Plan through age</label>
-            <input type="number" id="proj-life-exp" min="65" max="100" value="">
+            <input type="number" id="proj-life-exp" min="65" max="100" value="" data-v19-bound="1">
             <span class="hint" id="proj-life-exp-hint">How far ahead to run totals.</span>
             <div id="proj-ssdi-horizon-wrap" class="hidden" style="margin-top:0.35rem;">
               <label for="proj-ssdi-horizon" style="font-size:0.76rem;">SSDI Review Window</label>
-              <select id="proj-ssdi-horizon" style="padding:0.35rem 0.5rem; font-size:0.84rem;">
+              <select id="proj-ssdi-horizon" style="padding:0.35rem 0.5rem; font-size:0.84rem;" data-v19-bound="1">
                 <option value="fra" selected="">Until Full Retirement Age (handoff)</option>
                 <option value="1">Next 12 months (snapshot)</option>
                 <option value="3">3-year checkup window (CDR)</option>
@@ -1456,22 +1429,22 @@
           </div>
           <div>
             <label for="proj-cola" title="Yearly cost-of-living raise">Yearly inflation raise (%/yr)</label>
-            <input type="number" id="proj-cola" min="0" max="10" step="0.1" value="">
+            <input type="number" id="proj-cola" min="0" max="10" step="0.1" value="" data-v19-bound="1">
           </div>
           <div>
             <label for="proj-disc" title="Adjusts future dollars to today's buying power">Compare to today's prices (%/yr)</label>
-            <input type="number" id="proj-disc" min="0" max="10" step="0.1" value="">
+            <input type="number" id="proj-disc" min="0" max="10" step="0.1" value="" data-v19-bound="1">
             <span class="hint">Leave at 0% to see future dollar amounts, or use 2%–3% to see what those checks would buy at today's prices.</span>
           </div>
         </div>
         <div class="grid-3" style="margin-top:0.75rem;">
           <div>
             <label for="proj-wage" title="Average national wage growth">Yearly wage growth (%/yr)</label>
-            <input type="number" id="proj-wage" min="0" max="10" step="0.1" value="">
+            <input type="number" id="proj-wage" min="0" max="10" step="0.1" value="" data-v19-bound="1">
           </div>
           <div>
             <label for="proj-death-age">Assumed age if worker passes away</label>
-            <input type="number" id="proj-death-age" min="62" max="100" value="">
+            <input type="number" id="proj-death-age" min="62" max="100" value="" data-v19-bound="1">
             <div style="display:flex; gap:0.3rem; margin-top:0.3rem;">
               <button type="button" class="btn-secondary" style="padding:0.2rem 0.5rem; font-size:0.75rem;" data-death-preset="74">Early (74)</button>
               <button type="button" class="btn-secondary" style="padding:0.2rem 0.5rem; font-size:0.75rem;" data-death-preset="83">Avg (83)</button>
@@ -1480,7 +1453,7 @@
           </div>
           <div>
             <label for="proj-spouse-pia" title="Spouse or ex-spouse full monthly check">Spouse or ex-spouse own monthly check ($)</label>
-            <input type="number" id="proj-spouse-pia" min="0" step="10" value="">
+            <input type="number" id="proj-spouse-pia" min="0" step="10" value="" data-v19-bound="1">
           </div>
         </div>
 
@@ -1488,22 +1461,22 @@
         <div class="grid-3">
           <div>
             <label for="proj-children">Eligible Children (Under 18 / Student)</label>
-            <input type="number" id="proj-children" min="0" max="10" value="">
+            <input type="number" id="proj-children" min="0" max="10" value="" data-v19-bound="1">
             <span class="hint">Each adds up to 50% (living) or 75% (survivor) before the family cap.</span>
           </div>
           <div>
             <label for="proj-child-years">Years Younger Children Stay Eligible</label>
-            <input type="number" id="proj-child-years" min="0" max="25" value="">
+            <input type="number" id="proj-child-years" min="0" max="25" value="" data-v19-bound="1">
             <span class="hint">Drops off after this many years (does not affect adult children with disabilities).</span>
           </div>
           <div>
             <label for="proj-dac">Adult children with disabilities (before age 22)</label>
-            <input type="number" id="proj-dac" min="0" max="10" value="">
+            <input type="number" id="proj-dac" min="0" max="10" value="" data-v19-bound="1">
             <span class="hint">Stays included for the full timeline (disability started before age 22; still shares the family cap).</span>
           </div>
           <div>
             <label for="proj-dac-parent-status">DAC Parent Record Status</label>
-            <select id="proj-dac-parent-status">
+            <select id="proj-dac-parent-status" data-v19-bound="1">
               <option value="living" selected="">Living (50% PIA / family cap)</option>
               <option value="deceased">Deceased (75% PIA survivor)</option>
             </select>
@@ -1511,19 +1484,19 @@
           </div>
           <div>
             <label for="proj-divorced">Divorced Ex-Spouses (Counted Separately)</label>
-            <input type="number" id="proj-divorced" min="0" max="5" value="">
+            <input type="number" id="proj-divorced" min="0" max="5" value="" data-v19-bound="1">
             <span class="hint">Does not shrink the current household's cap.</span>
           </div>
           <div>
             <label for="proj-va-benefit">VA Disability Pay ($/mo)</label>
-            <input type="number" id="proj-va-benefit" min="0" step="10" value="">
+            <input type="number" id="proj-va-benefit" min="0" step="10" value="" data-v19-bound="1">
             <span class="hint">Shown separately for household context. It does not reduce Social Security or count toward the family cap.</span>
           </div>
         </div>
         <div class="grid-3" style="margin-top:0.65rem;">
           <div class="">
             <label for="proj-actual-benefit">Late Spouse's Actual Check ($/mo)</label>
-            <input type="number" id="proj-actual-benefit" min="0" step="10" placeholder="Auto (uses PIA floor)">
+            <input type="number" id="proj-actual-benefit" min="0" step="10" placeholder="Auto (uses PIA floor)" data-v19-bound="1">
             <span class="hint">Caps survivor checks if the late spouse took a reduced benefit.</span>
           </div>
           <div>
@@ -1547,11 +1520,11 @@
           <div id="proj-status-msg" class="muted" style="font-weight:600;" aria-live="polite"></div>
         </div>
         <div class="grid-2" style="margin-top:0.5rem;">
-          <label class="check-line"><input type="checkbox" id="proj-include-spouse"> Include spouse or ex-spouse check in household total</label>
-          <label class="check-line"><input type="checkbox" id="proj-survivor" checked=""> Step up surviving spouse's check after death (82.5% floor)</label>
+          <label class="check-line"><input type="checkbox" id="proj-include-spouse" data-v19-bound="1"> Include spouse or ex-spouse check in household total</label>
+          <label class="check-line"><input type="checkbox" id="proj-survivor" checked="" data-v19-bound="1"> Step up surviving spouse's check after death (82.5% floor)</label>
         </div>
         <div class="grid-2" style="margin-top:0.3rem;">
-          <label class="check-line"><input type="checkbox" id="proj-disabled-widow"> Surviving spouse has a disability (can claim at ages 50–59)</label>
+          <label class="check-line"><input type="checkbox" id="proj-disabled-widow" data-v19-bound="1"> Surviving spouse has a disability (can claim at ages 50–59)</label>
           <span class="muted" id="proj-mfb-summary" style="align-self:center; font-weight:600;">Household cap: $6,270/mo (Room for family checks: $2,687/mo)</span>
         <div class="muted" id="proj-spousal-diff-note" style="font-size:0.8rem; margin-top:0.25rem;">
           <strong>How spouse checks are differentiated:</strong> (1) <em>Own benefit</em> = spouse's own PIA; (2) <em>Spousal</em> = up to 50% of primary's PIA (before reductions); (3) <em>Spousal top-up</em> = max(0, spousal share − own benefit).
@@ -1564,15 +1537,15 @@
         <div class="grid-3">
           <div>
             <label for="proj-ssdi-gross-earn">Gross Monthly Earnings ($)</label>
-            <input type="number" id="proj-ssdi-gross-earn" min="0" step="25">
+            <input type="number" id="proj-ssdi-gross-earn" min="0" step="25" data-v19-bound="1">
           </div>
           <div>
             <label for="proj-ssdi-irwe">Disability-related work costs ($/mo)</label>
-            <input type="number" id="proj-ssdi-irwe" min="0" step="10">
+            <input type="number" id="proj-ssdi-irwe" min="0" step="10" data-v19-bound="1">
           </div>
           <div>
             <label for="proj-ssdi-stage">Work-Incentive Stage</label>
-            <select id="proj-ssdi-stage">
+            <select id="proj-ssdi-stage" data-v19-bound="1">
               <option value="trial" selected="">Trial Work Period (9-mo test)</option>
               <option value="grace">Grace Period (3-mo full pay)</option>
               <option value="extended">Extended coverage (pause/restart if pay changes)</option>
@@ -1583,33 +1556,19 @@
         <div class="grid-3" style="margin-top:0.65rem;">
           <div>
             <label for="proj-ssdi-sga-thresh">Monthly work-earnings limit ($)</label>
-            <input type="number" id="proj-ssdi-sga-thresh" min="0" step="10">
+            <input type="number" id="proj-ssdi-sga-thresh" min="0" step="10" data-v19-bound="1">
             <span class="hint">2027 non-blind work limit default ($1,770/mo; 2026 was $1,690/mo).</span>
           </div>
           <div>
             <label for="proj-ssdi-workers-comp">Workers' Comp / Public Disability ($/mo)</label>
-            <input type="number" id="proj-ssdi-workers-comp" min="0" step="25">
+            <input type="number" id="proj-ssdi-workers-comp" min="0" step="25" data-v19-bound="1">
           </div>
           <div>
             <label for="proj-ssdi-avg-ace">Average past monthly earnings ($)</label>
-            <input type="number" id="proj-ssdi-avg-ace" min="0" step="50" placeholder="Auto-estimated from your check">
+            <input type="number" id="proj-ssdi-avg-ace" min="0" step="50" placeholder="Auto-estimated from your check" data-v19-bound="1">
           </div>
         </div>
         <div class="callout" id="proj-ssdi-work-summary" style="margin-top:0.75rem;"><strong>Work check estimate:</strong> Countable pay is <strong>$0/mo</strong> (after $0/mo disability costs). In your 9-month test window — your full check stays on even if earnings pass the limit. Estimated worker check: <strong>$3,583/mo</strong>.</div>
-      </div>
-
-      
-      <div class="ssdi-conversion-banner hidden" id="proj-ssdi-conversion-banner" aria-live="polite">
-        <div class="banner-top">
-          <span class="banner-title">SSDI Timeline &amp; Retirement Handoff</span>
-          <span class="proj-badge" id="proj-ssdi-banner-date">Conversion: FRA</span>
-        </div>
-        <div class="banner-grid">
-          <div class="banner-item"><div class="k">Current SSDI Check</div><div class="v" id="proj-ssdi-banner-cur">$0/mo</div><div class="s">Before offsets / work rules</div></div>
-          <div class="banner-item"><div class="k">Projected SSDI at FRA</div><div class="v" id="proj-ssdi-banner-pre">$0/mo</div><div class="s">COLA-compounded to FRA</div></div>
-          <div class="banner-item"><div class="k">OASI Handoff at FRA</div><div class="v" id="proj-ssdi-banner-post">$0/mo</div><div class="s">Retirement conversion</div></div>
-          <div class="banner-item"><div class="k">Est. Handoff Lift</div><div class="v" id="proj-ssdi-banner-lift">$0/mo</div><div class="s">vs. pre-FRA SSDI check</div></div>
-        </div>
       </div>
 
       <div class="proj-cards" id="proj-cards">
@@ -1720,17 +1679,17 @@
           </div>
           <div class="kpi">
             <div class="lbl">WINDEX PIA</div>
-            <div class="val" id="windex-out-pia">$2,800.00</div>
+            <div class="val" id="windex-out-pia">$0.00</div>
             <div class="muted" id="windex-out-diff">+$0.00 vs. Base PIA</div>
           </div>
           <div class="kpi">
             <div class="lbl">Est. Survivor Check</div>
-            <div class="val" id="windex-out-surv">$2,002.00</div>
+            <div class="val" id="windex-out-surv">$0.00</div>
             <div class="muted" id="windex-out-factor">Factor: 71.5% (FRA 67.0y)</div>
           </div>
         </div>
 
-        <div class="callout" id="windex-out-explain" style="margin-top:0.75rem;">Deceased spouse died around age 54 (before 60). Indexing to 2018 yields a 1.0000x ratio and a WINDEX PIA of $2800.00/mo.</div>
+        <div class="callout" id="windex-out-explain" style="margin-top:0.75rem;">Deceased spouse died around age 54 (before 60). Indexing to 2018 yields a 1.0000x ratio and a WINDEX PIA of $0.00/mo.</div>
       </div>
     </div>
 
@@ -3682,7 +3641,7 @@
     const startBaseAge = (scenario === "survivor" || scenario === "disabled_widow")
       ? (disabledWidow ? 50 : 60)
       : (scenario === "dac" ? Math.max(18, Math.min(curAgeEst, fraYears))
-      : (scenario === "ssdi" ? Math.max(18, Math.min(curAgeEst, fraYears)) : 62));
+      : (scenario === "ssdi" ? fraYears : 62));
     const claimSpecs = (scenario === "survivor" || scenario === "disabled_widow")
       ? [
           { key: "62", mo: disabledWidow ? 50 * 12 : 60 * 12, label: disabledWidow ? "Age 50 (Disabled)" : "Age 60" },
@@ -3762,17 +3721,22 @@
       } else if (scenario === "ssdi") {
         const effectivePia = pia > 0 ? pia : (typeof lastCalculatedPIA === "number" && lastCalculatedPIA > 0 ? lastCalculatedPIA : 0);
         const ssdiBaseWorker = Math.max(0, Math.floor(effectivePia - ssdiOffset));
-        const worker = s.key === "62" ? (ssdiStage === "trial" || ssdiStage === "grace" ? ssdiBaseWorker : ssdiWorkerCurrent) : (s.key === "fra" ? ssdiBaseWorker : Math.floor(effectivePia));
-        const workerForCap = s.key === "70" ? Math.floor(pia) : worker;
+        const worker = s.key === "62"
+          ? ((ssdiStage === "trial" || ssdiStage === "grace") ? ssdiBaseWorker : (ssdiOverSga ? 0 : ssdiBaseWorker))
+          : (s.key === "fra" ? ssdiBaseWorker : Math.floor(effectivePia));
+        const workerForCap = s.key === "70" ? Math.floor(effectivePia) : worker;
         const wcAuxTrim = s.key === "70" ? 0 : ssdiAuxOffset;
+        const rawSpAux = incSpouse ? Math.max(0, effectivePia * 0.5 - spousePia) : 0;
+        const rawKidsAux = totalKids * effectivePia * 0.5;
+        const grossAux = rawSpAux + rawKidsAux;
         const capPool = Math.max(0, ssdiFamilyMax - workerForCap);
-        const capFactor = (ssdiTotalGrossAux > capPool && ssdiTotalGrossAux > 0) ? (capPool / ssdiTotalGrossAux) : 1;
-        const spouseAux = Math.max(0, Math.floor(ssdiRawSpouseAux * capFactor - (ssdiRawKidsAux > 0 ? 0 : wcAuxTrim)));
-        const kidsAux = Math.max(0, Math.floor(Math.max(0, ssdiRawKidsAux * capFactor) - (ssdiRawKidsAux > 0 ? wcAuxTrim : 0)));
-        const divAdd = divorced * Math.floor(pia * 0.5);
+        const capFactor = (grossAux > capPool && grossAux > 0) ? (capPool / grossAux) : 1;
+        const spouseAux = Math.max(0, Math.floor(rawSpAux * capFactor - (rawKidsAux > 0 ? 0 : wcAuxTrim)));
+        const kidsAux = Math.max(0, Math.floor(Math.max(0, rawKidsAux * capFactor) - (rawKidsAux > 0 ? wcAuxTrim : 0)));
+        const divAdd = divorced * Math.floor(effectivePia * 0.5);
         const spouseCheck = incSpouse ? Math.floor(spousePia) + spouseAux : 0;
         const tempKids = totalKids > 0 ? Math.floor(kidsAux * (children / totalKids)) : 0;
-        stats[s.key] = { worker, aux: spouseCheck + kidsAux + divAdd, kids: kidsAux, tempKids, hh: worker + spouseCheck + kidsAux + divAdd, ageYr: s.key === "70" ? fraYears : startBaseAge };
+        stats[s.key] = { worker, aux: spouseCheck + kidsAux + divAdd, kids: kidsAux, tempKids, hh: worker + spouseCheck + kidsAux + divAdd, ageYr: fraYears };
       } else {
         const fac = s.mo < fraMo ? getEarlyReductionFactor(fraMo - s.mo) : (s.mo > fraMo ? getDrcFactor(s.mo - fraMo) : 1);
         const worker = Math.floor(pia * fac);
@@ -3811,10 +3775,6 @@
     const cum = { "62": 0, fra: 0, "70": 0 };
     let be12 = null, be23 = null;
     const rows = [];
-    let twpServiceMonths = 0;
-    let epeActive = false;
-    const twpMonthlyThresh = ssdiTwpThresh(2027);
-    const isTwpMonth = ssdiCountable > twpMonthlyThresh;
     for (let age = startBaseAge; age <= lifeExp; age++) {
       const t = age - startBaseAge;
       const mult = Math.pow(1 + colaPct / 100, t) / Math.pow(1 + discPct / 100, t);
@@ -3839,12 +3799,7 @@
           const effPiaLoop = pia > 0 ? pia : (typeof lastCalculatedPIA === "number" && lastCalculatedPIA > 0 ? lastCalculatedPIA : 0);
           const postFraWorker = Math.floor(effPiaLoop * colaGrowth);
           const isPostFra = age >= fraYears;
-          if (!isPostFra && isTwpMonth) {
-            twpServiceMonths = Math.min(9, twpServiceMonths + 1);
-            if (twpServiceMonths >= 9) epeActive = true;
-          }
-          const stageEffective = (epeActive && ssdiStage === "trial") ? "extended" : ssdiStage;
-          const curSsdiMo = (stageEffective === "extended" || stageEffective === "sga") && ssdiOverSga ? 0 : Math.max(0, Math.floor(effPiaLoop - ssdiOffset));
+          const curSsdiMo = (ssdiStage === "extended" || ssdiStage === "sga") && ssdiOverSga ? 0 : Math.max(0, Math.floor(effPiaLoop - ssdiOffset));
           const baseWorker = isPostFra ? postFraWorker : Math.floor(curSsdiMo * colaGrowth);
           const divPostAmt = divorced * Math.floor(pia * colaGrowth * 0.5);
           const auxGrowth = isPostFra ? colaGrowth : 1;
@@ -3886,14 +3841,8 @@
 
 
     const chartCard = $("proj-chart-card");
-    const schedCard = $("proj-schedule-card");
     const tabProjEl = $("tab-projections");
-    const showSsdiSchedule = scenario === "ssdi" && (horizonMode === "fra" || horizonMode === "3" || horizonMode === "custom");
-    if (tabProjEl) {
-      tabProjEl.classList.toggle("ssdi-active", scenario === "ssdi");
-      tabProjEl.classList.toggle("ssdi-hide-schedule", scenario === "ssdi" && !showSsdiSchedule);
-    }
-    if (schedCard) schedCard.classList.toggle("hidden", scenario === "ssdi" && !showSsdiSchedule);
+    if (tabProjEl) tabProjEl.classList.toggle("ssdi-active", scenario === "ssdi");
     const showProjChart = scenario === "retirement";
     if (chartCard) chartCard.classList.toggle("hidden", !showProjChart);
     const bannerEl = $("proj-ssdi-conversion-banner");
@@ -4106,7 +4055,7 @@
 
   $("proj-reset-all").addEventListener("click", () => {
     try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
-    $("proj-scenario").value = "retirement";
+    $("proj-scenario").value = "ssdi";
     $("proj-pia").value = "0";
     $("proj-birth-year").value = "1965";
     $("proj-life-exp").value = "90";
@@ -4182,7 +4131,13 @@
   setMode("full");
   // Do not prefill proj-pia on load
   renderProjectionsTab();
-  if (hasOptimizerInput()) {
+  const hasOptInput = () => Boolean(
+    ($("a-pia")?.value || "").trim() ||
+    ($("b-pia")?.value || "").trim() ||
+    ($("a-by")?.value || "").trim() ||
+    ($("b-by")?.value || "").trim()
+  );
+  if (hasOptInput()) {
     executeOptimizer();
     renderOptBreakEvenAndNotes();
   }
@@ -4203,8 +4158,9 @@
           assertCond("SSEngine floors AIME & exposes stages", tQuick.final.aime === 5000 && tQuick.stages.bendPoints.basePia > 0 && tQuick.meta.tablesUsed.bendPointYear === 2026);
           assertCond("FRA for 1965 is 67y (804m)", SSEngine.getFraMonths(1965) === 804);
         }
-        assertCond("Self-test button present in DOM", document.querySelectorAll("#btn-self-test").length >= 1);
-        assertCond("Projections Run Scenario button present", Boolean(document.getElementById("proj-run-scenario") || document.getElementById("proj-btn-run")));
+        assertCond("Single self-test button in DOM", document.querySelectorAll("#btn-self-test").length === 1);
+        assertCond("Projections PIA input present", Boolean(document.getElementById("proj-pia")));
+        assertCond("Projections Run Scenario button present", Boolean(document.getElementById("proj-run-scenario")));
         assertCond("renderProjectionsTab available", typeof window.renderProjectionsTab === "function");
         assertCond("Projection preset pills present", document.querySelectorAll("[data-proj-preset]").length >= 3);
 
@@ -4261,7 +4217,7 @@
           if (el) el.value = "";
         });
         const sgaEl = $("proj-ssdi-sga-thresh");
-        // Do not prefill SGA threshold input
+        if (sgaEl && !sgaEl.value) sgaEl.value = "1770";
       }
       if ($("proj-ssdi-work-card")) $("proj-ssdi-work-card").classList.toggle("hidden", !isSsdi); if ($("proj-card-2-wrap")) $("proj-card-2-wrap").classList.toggle("hidden", isSsdi); if ($("proj-leg-2-wrap")) $("proj-leg-2-wrap").classList.toggle("hidden", isSsdi); const projCardsEl = document.querySelector(".proj-cards"); if (projCardsEl) projCardsEl.classList.toggle("ssdi-mode", isSsdi);
       if ($("proj-ssdi-horizon-wrap")) $("proj-ssdi-horizon-wrap").classList.toggle("hidden", !isSsdi);
@@ -5236,133 +5192,57 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
 <script>
 (function fixProjectionsAndNoPrefillV19() {
   const $ = (id) => document.getElementById(id);
+
+  // Sync SSDI visibility (remove Year-by-Year Projection Schedule when SSDI is selected)
   function syncSsdiScheduleVisibility() {
     const scenEl = $("proj-scenario");
-    const horizonEl = $("proj-ssdi-horizon");
     const isSsdi = Boolean(scenEl && scenEl.value === "ssdi");
-    const horizon = (horizonEl && horizonEl.value) || "fra";
-    const showSched = !isSsdi || horizon === "fra" || horizon === "3" || horizon === "custom";
     const schedCard = $("proj-schedule-card");
     const tabProj = $("tab-projections");
-    if (tabProj) {
-      tabProj.classList.toggle("ssdi-active", isSsdi);
-      tabProj.classList.toggle("ssdi-hide-schedule", isSsdi && !showSched);
-    }
-    if (schedCard) schedCard.classList.toggle("hidden", !showSched);
+    if (tabProj) tabProj.classList.toggle("ssdi-active", isSsdi);
+    if (schedCard) schedCard.classList.toggle("hidden", isSsdi);
   }
-  const runBtn = $("proj-run-scenario");
+
+  // Ensure clicking "Run Scenario" on Projections tab always runs renderProjectionsTab
+  const runBtn = $("proj-btn-run");
   if (runBtn && !runBtn.dataset.v19Bound) {
     runBtn.dataset.v19Bound = "1";
-    runBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      if (typeof window.renderProjectionsTab === "function") window.renderProjectionsTab();
+    runBtn.addEventListener("click", () => {
+      if (typeof window.renderProjectionsTab === "function") {
+        window.renderProjectionsTab();
+      }
       syncSsdiScheduleVisibility();
-      const st = $("proj-status-msg");
-      if (st) st.textContent = "Scenario updated at " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const st = $("proj-btn-run-status");
+      if (st) {
+        st.textContent = "Updated at " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      }
     });
   }
-  document.addEventListener("DOMContentLoaded", syncSsdiScheduleVisibility);
+
+  // Bind live input/change on all projection inputs so typing always updates the math immediately
+  const projIds = [
+    "proj-scenario", "proj-pia", "proj-birth-year", "proj-life-exp", "proj-ssdi-horizon",
+    "proj-cola", "proj-disc", "proj-wage", "proj-death-age", "proj-spouse-pia",
+    "proj-children", "proj-dac", "proj-dac-parent-status", "proj-child-years",
+    "proj-divorced", "proj-va-benefit", "proj-actual-benefit",
+    "proj-ssdi-gross-earn", "proj-ssdi-irwe", "proj-ssdi-stage",
+    "proj-ssdi-sga-thresh", "proj-ssdi-workers-comp", "proj-ssdi-avg-ace"
+  ];
+  projIds.forEach((id) => {
+    const el = $(id);
+    if (!el || el.dataset.v19Bound === "1") return;
+    el.dataset.v19Bound = "1";
+    const handler = () => {
+      if (typeof window.renderProjectionsTab === "function") {
+        window.renderProjectionsTab();
+      }
+      syncSsdiScheduleVisibility();
+    };
+    el.addEventListener("input", handler);
+    el.addEventListener("change", handler);
+  });
   syncSsdiScheduleVisibility();
 })();
-
-(function fixEstimatorPrefillAndMath() {
-  const STORAGE_KEY = "ss_calc_saved_inputs";
-  const $ = (id) => document.getElementById(id);
-
-  function hasSavedState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return false;
-      const parsed = JSON.parse(raw);
-      return Boolean(parsed && parsed.values && Object.keys(parsed.values).length);
-    } catch (_) {
-      return false;
-    }
-  }
-
-  function clearDefaultPrefillsOnce() {
-    if (window.__ssaPrefillsCleared) return;
-    window.__ssaPrefillsCleared = true;
-    if (hasSavedState()) return;
-
-    const clearIds = [
-      "birthYear", "manualAime", "indexingYear",
-      "futPay", "futStart", "futEnd",
-      "auxSpouses", "auxChildren", "divorcedSpouses", "spouseOwnBenefit",
-      "a-by", "a-bm", "a-pia", "a-le", "a-wages", "a-stop", "a-mo-wages", "a-se-hrs", "a-suspend-mo", "a-bd",
-      "b-by", "b-bm", "b-pia", "b-le", "b-wages", "b-stop", "b-mo-wages", "b-se-hrs", "b-suspend-mo", "b-bd",
-      "d-years", "d-since", "cc-ex1-yrs", "cc-ex1-pia", "cc-kids",
-      "g-disc", "g-cola", "g-other-inc", "g-exempt-inc", "g-tax-rate", "g-state-tax", "g-magi-spike", "g-magi-spike-yr",
-      "t-ss", "t-other", "t-exempt", "t-rate",
-      "v102-marr-start", "v102-marr-end", "v102-kid-span",
-      "proj-pia", "proj-birth-year", "proj-life-exp", "proj-cola", "proj-disc", "proj-wage",
-      "proj-death-age", "proj-spouse-pia", "proj-children", "proj-child-years", "proj-dac",
-      "proj-divorced", "proj-va-benefit", "proj-actual-benefit",
-      "proj-ssdi-gross-earn", "proj-ssdi-irwe", "proj-ssdi-sga-thresh", "proj-ssdi-workers-comp", "proj-ssdi-avg-ace",
-      "windex-spouse-by", "windex-death-year", "windex-survivor-by", "windex-base-pia", "windex-claim-age"
-    ];
-    clearIds.forEach((id) => {
-      const el = $(id);
-      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA")) {
-        el.value = "";
-      }
-    });
-    const rows = $("earnings-rows");
-    if (rows) rows.innerHTML = "";
-  }
-
-  function ensureLiveMath() {
-    // If user entered manualAime or earnings rows, recompute PIA
-    const manualAime = parseFloat($("manualAime")?.value || "0") || 0;
-    const hasRows = document.querySelectorAll("#earnings-rows .field-earnings").length > 0;
-    if ((manualAime > 0 || hasRows) && typeof calcRetirementPIA === "function") {
-      try { calcRetirementPIA(); } catch (_) {}
-    }
-
-    // If user entered proj-pia, ensure projections math renders non-zero
-    const projPia = parseFloat($("proj-pia")?.value || "0") || 0;
-    if (projPia > 0 && typeof window.renderProjectionsTab === "function") {
-      try { window.renderProjectionsTab(); } catch (_) {}
-    }
-  }
-
-  // Expose a safe self-test runner if not already bound
-  if (typeof window.runBrowserSelfTest !== "function") {
-    window.runBrowserSelfTest = function () {
-      const status = $("self-test-status");
-      const logEl = $("self-test-log");
-      const checks = [
-        { name: "SSEngine loaded", ok: Boolean(window.SSEngine && typeof window.SSEngine.computePiaBreakdown === "function") },
-        { name: "Projections renderer present", ok: typeof window.renderProjectionsTab === "function" },
-        { name: "Tabs present", ok: document.querySelectorAll("nav.tabs .tab-btn").length >= 4 }
-      ];
-      const passed = checks.filter((c) => c.ok).length;
-      if (status) {
-        status.textContent = `Self-test: ${passed}/${checks.length} passed.`;
-        status.style.color = passed === checks.length ? "var(--success, #047857)" : "var(--danger, #dc2626)";
-      }
-      if (logEl) {
-        logEl.style.display = "block";
-        logEl.textContent = checks.map((c) => `${c.ok ? "PASS" : "FAIL"} — ${c.name}`).join("\n");
-      }
-    };
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    // Consolidated: preserve user-entered/saved values
-    const btnSelf = $("btn-self-test");
-    if (btnSelf && !btnSelf.dataset.fixedBound) {
-      btnSelf.dataset.fixedBound = "1";
-      btnSelf.addEventListener("click", (e) => {
-        e.preventDefault();
-        if (typeof window.runBrowserSelfTest === "function") window.runBrowserSelfTest();
-      });
-    }
-  });
-
-  document.addEventListener("input", () => requestAnimationFrame(ensureLiveMath));
-  document.addEventListener("change", () => requestAnimationFrame(ensureLiveMath));
-})();
 </script>
-
-</body></html>
+</body>
+</html>
