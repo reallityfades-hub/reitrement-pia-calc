@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1016,6 +1015,35 @@
           <button type="button" class="btn-secondary" data-preset="divorced_ex">Divorced Ex-Spouse (15 yrs)</button>
         </div>
         <div id="preset-note" class="muted" style="margin-top:8px;">Example: Spouse A claims early while still working.</div>
+      </div>
+
+
+      <div class="card" id="saved-scenarios-card">
+        <h2>Saved Scenarios (Local Browser)</h2>
+        <p class="muted" style="margin-top:0;">Save named snapshots of your Optimizer inputs locally in this browser, load them back anytime, or export/import JSON.</p>
+        <div class="grid-3" style="align-items:end;">
+          <div>
+            <label for="scenario-name">Scenario Name</label>
+            <input type="text" id="scenario-name" placeholder="e.g. Married 1965/1968 - 2% real">
+          </div>
+          <div>
+            <label for="scenario-select">Saved Scenarios</label>
+            <select id="scenario-select">
+              <option value="">— Select a saved scenario —</option>
+            </select>
+          </div>
+          <div class="btn-row" style="margin-top:0;">
+            <button type="button" class="btn-secondary" id="btn-save-scenario">Save Scenario</button>
+            <button type="button" class="btn-secondary" id="btn-load-scenario">Load</button>
+            <button type="button" class="btn-secondary" id="btn-delete-scenario">Delete</button>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:0.55rem;">
+          <button type="button" class="btn-secondary" id="btn-export-scenarios">Export JSON</button>
+          <button type="button" class="btn-secondary" id="btn-import-scenarios">Import JSON</button>
+          <input type="file" id="scenario-import-file" accept=".json,application/json" class="hidden">
+          <span class="muted" id="scenario-status" role="status" aria-live="polite">Ready.</span>
+        </div>
       </div>
 
       <div class="grid">
@@ -2756,7 +2784,27 @@
     if (!m) return null;
     return { start: Number(m[1]), end: Number(m[2]) };
   }
+  const __simCache = new Map();
+  function __cfgCacheKey(cfg) {
+    return JSON.stringify([
+      cfg.a, cfg.b, cfg.soloMode, cfg.marrStartYr, cfg.marrEndYr, cfg.survSeq,
+      cfg.taxTrans, cfg.kidSpan, cfg.extraMarriages, cfg.magiSchedule,
+      cfg.mode, cfg.disc, cfg.cola, cfg.otherInc, cfg.exemptInc, cfg.taxStatus,
+      cfg.taxRate, cfg.stateTaxRate, cfg.magiSpike, cfg.magiSpikeYr, cfg.year,
+      cfg.cmsYear, cfg.metMode, cfg.haircut, cfg.grace, cfg.div, cfg.ccEnable,
+      cfg.ccEx1, cfg.ccKids, cfg.ccCic, cfg.ccMfbPool, cfg.rGrace, cfg.rFraYr,
+      cfg.rCut, cfg.rTax, cfg.rIrmaa, cfg.rArf
+    ]);
+  }
   function simulateCoupleMonthly(cfg, claimAOffset, claimBOffset, spousalOffsetB, spousalOffsetA) {
+    const cacheKey = __cfgCacheKey(cfg) + "|" + [claimAOffset, claimBOffset, spousalOffsetB, spousalOffsetA].join(",");
+    if (__simCache.has(cacheKey)) return __simCache.get(cacheKey);
+    const out = __simulateCoupleMonthlyUncached(cfg, claimAOffset, claimBOffset, spousalOffsetB, spousalOffsetA);
+    if (__simCache.size > 4000) __simCache.clear();
+    __simCache.set(cacheKey, out);
+    return out;
+  }
+  function __simulateCoupleMonthlyUncached(cfg, claimAOffset, claimBOffset, spousalOffsetB, spousalOffsetA) {
     const p = AET_PARAMS[cfg.year] || AET_PARAMS[2027];
     const birthIdxA = effectiveBirthIdxSSA(cfg.a.by, cfg.a.bm, cfg.a.bd || 15);
     const birthIdxB = effectiveBirthIdxSSA(cfg.b.by, cfg.b.bm, cfg.b.bd || 15);
@@ -2968,10 +3016,22 @@
       return { aliveA, aliveB, payA, payB };
     }
 
+    const spanLen = Math.max(1, endIdx - startIdx + 1);
+    const colaPowArr = new Float64Array(spanLen);
+    const discPowArr = new Float64Array(spanLen);
+    const colaBase = 1 + colaMo;
+    const discBase = 1 + rMo;
+    let cAcc = 1, dAcc = 1;
+    for (let k = 0; k < spanLen; k++) {
+      colaPowArr[k] = cAcc;
+      discPowArr[k] = dAcc;
+      cAcc *= colaBase;
+      dAcc *= discBase;
+    }
     const yrGross = {};
     for (let idx = startIdx; idx <= endIdx; idx++) {
       const m = monthPay(idx);
-      const cf = Math.pow(1 + colaMo, idx - startIdx);
+      const cf = colaPowArr[idx - startIdx];
       const yrIdx = Math.floor(idx / 12);
       if (!yrGross[yrIdx]) yrGross[yrIdx] = { ss: 0 };
       yrGross[yrIdx].ss += (m.payA + m.payB) * cf;
@@ -2986,7 +3046,7 @@
     let pv = 0;
     for (let idx = startIdx; idx <= endIdx; idx++) {
       const m = monthPay(idx);
-      const cf = Math.pow(1 + colaMo, idx - startIdx);
+      const cf = colaPowArr[idx - startIdx];
       const nomA = m.payA * cf, nomB = m.payB * cf;
       let taxDrag = 1.0, irmaaDrag = 1.0;
       const yrIdx = Math.floor(idx / 12);
@@ -3020,7 +3080,7 @@
       if (!yearly[yrIdx]) yearly[yrIdx] = { a: 0, b: 0, ageA: Math.floor((idx - birthIdxA) / 12), ageB: Math.floor((idx - birthIdxB) / 12) };
       yearly[yrIdx].a += netA;
       yearly[yrIdx].b += netB;
-      pv += (netA + netB) / Math.pow(1 + rMo, idx - startIdx);
+      pv += (netA + netB) / discPowArr[idx - startIdx];
     }
     return { pv, yearly, claimAOffset, claimBOffset, spousalOffsetB: spOffB, spousalOffsetA: spOffA, claimIdxA, claimIdxB, fraA, fraB, birthIdxA, birthIdxB, withheldA, withheldB, actualAtDeathA, actualAtDeathB };
   }
@@ -3064,6 +3124,7 @@
   const safeFmtYM = (idx) => (Number.isFinite(idx) ? fmtYM(idx) : "—");
 
   $("btn-run").addEventListener("click", () => {
+    __simCache.clear();
     const __v103 = validateV103JsonInputs();
     const cfg = {
       a: { by: +$("a-by").value || 1965, bm: +$("a-bm").value || 6, bd: +($("a-bd") && $("a-bd").value) || 15, pia: +$("a-pia").value || 0, le: +$("a-le").value || 88, wages: +$("a-wages").value || 0, moWages: parseFloat($("a-mo-wages").value) || 0, seHrs: parseFloat($("a-se-hrs").value) || 0, stop: +$("a-stop").value || 65, suspend: $("a-suspend").checked, suspendMo: +($("a-suspend-mo") && $("a-suspend-mo").value) || 36 },
@@ -3360,6 +3421,14 @@
       const p = PRESETS[btn.dataset.preset];
       if (!p) return;
       ["by","bm","pia","le","wages","stop"].forEach(k => { $("a-" + k).value = p.a[k]; $("b-" + k).value = p.b[k]; });
+      if ($("a-bd")) $("a-bd").value = p.a.bd || "15";
+      if ($("b-bd")) $("b-bd").value = p.b.bd || "15";
+      if ($("a-mo-wages")) $("a-mo-wages").value = "";
+      if ($("b-mo-wages")) $("b-mo-wages").value = "";
+      if ($("a-se-hrs")) $("a-se-hrs").value = "";
+      if ($("b-se-hrs")) $("b-se-hrs").value = "";
+      if ($("a-suspend-mo")) $("a-suspend-mo").value = p.a.suspendMo || "36";
+      if ($("b-suspend-mo")) $("b-suspend-mo").value = p.b.suspendMo || "36";
       $("a-suspend").checked = p.a.suspend; $("b-suspend").checked = p.b.suspend;
       $("d-status").value = p.div.status; $("d-years").value = p.div.years; $("d-since").value = p.div.since; $("d-remarried").value = p.div.remarried;
       if ($("cc-enable")) { $("cc-enable").checked = false; if ($("cc-panel")) $("cc-panel").classList.add("hidden"); }
@@ -3369,7 +3438,7 @@
       if ($("m-died-under62")) $("m-died-under62").checked = false;
       updateDivorceNote();
       $("preset-note").textContent = p.note;
-      runOptimizerWithFeedback("preset");
+      runOptimizerWithFeedback("preset:" + btn.dataset.preset);
     });
   });
 
@@ -4151,9 +4220,12 @@
   let optRunTimer = null;
   let isRunningOptimizer = false;
   function runOptimizerWithFeedback(sourceLabel) {
-    if (isRunningOptimizer) return;
     const btn = $("btn-run");
     const st = $("opt-run-status");
+    if (isRunningOptimizer) {
+      if (st) st.textContent = "Calculation already in progress…";
+      return;
+    }
     isRunningOptimizer = true;
     if (btn) { btn.disabled = true; btn.textContent = "Calculating…"; }
     if (st) st.textContent = "Updating results…";
@@ -4166,12 +4238,15 @@
         renderOptBreakEvenAndNotes();
         const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         if (st) st.textContent = `Updated at ${now}${sourceLabel ? " (" + sourceLabel + ")" : ""}`;
+      } catch (err) {
+        if (st) st.textContent = "Could not run scenario: " + (err && err.message ? err.message : String(err));
+        console.error(err);
       } finally {
         if (origRunBtn) delete origRunBtn.dataset.bypassFeedback;
         isRunningOptimizer = false;
         if (btn) { btn.disabled = false; btn.textContent = "Run Scenario"; }
       }
-    }, 30);
+    }, 20);
   }
   function hasOptimizerInput() {
     return Boolean(
@@ -4211,6 +4286,154 @@
       window.__optInitialSynced = true;
     });
   });
+
+
+  // === NAMED SCENARIOS MANAGER (v1) ===
+  (function wireNamedScenarios() {
+    const SCEN_KEY = "ss_calc_scenarios_v1";
+    const OPT_IDS = [
+      "a-by","a-bm","a-pia","a-le","a-wages","a-stop","a-mo-wages","a-se-hrs","a-suspend-mo","a-bd",
+      "b-by","b-bm","b-pia","b-le","b-wages","b-stop","b-mo-wages","b-se-hrs","b-suspend-mo","b-bd",
+      "d-status","d-years","d-since","d-remarried",
+      "cc-ex1-yrs","cc-ex1-pia","cc-ex1-status","cc-kids","cc-cic","cc-mfb-pool",
+      "g-mode","g-step","g-spousal-mode","g-disc","g-cola","g-compare",
+      "g-other-inc","g-exempt-inc","g-tax-rate","g-state-tax","g-magi-spike","g-magi-spike-yr",
+      "g-year","g-cms-year","g-met-mode","g-haircut","g-grace","g-cms-json",
+      "t-status","t-ss","t-other","t-exempt","t-rate",
+      "v102-marr-start","v102-marr-end","v102-surv-seq","v102-tax-trans","v102-kid-span","v102-marriages-json","v102-magi-sched"
+    ];
+    const OPT_CHECKS = ["a-suspend","b-suspend","cc-enable","r-grace","r-frayr","r-cut","r-tax","r-irmaa","r-arf","v102-solo-mode"];
+
+    function readStore() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(SCEN_KEY) || "{}");
+        return (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {};
+      } catch (_) { return {}; }
+    }
+    function writeStore(store) {
+      try { localStorage.setItem(SCEN_KEY, JSON.stringify(store)); return true; } catch (_) { return false; }
+    }
+    function setScenStatus(msg) {
+      const el = $("scenario-status");
+      if (el) el.textContent = msg;
+    }
+    function captureScenario() {
+      const values = {}, checks = {};
+      OPT_IDS.forEach(id => { const el = $(id); if (el) values[id] = el.value; });
+      OPT_CHECKS.forEach(id => { const el = $(id); if (el) checks[id] = Boolean(el.checked); });
+      return { savedAt: new Date().toISOString(), values, checks };
+    }
+    function applyScenario(data) {
+      if (!data || typeof data !== "object") return false;
+      Object.entries(data.values || {}).forEach(([id, val]) => {
+        const el = $(id);
+        if (el && val !== undefined) el.value = String(val);
+      });
+      Object.entries(data.checks || {}).forEach(([id, chk]) => {
+        const el = $(id);
+        if (el) el.checked = Boolean(chk);
+      });
+      if ($("cc-panel") && $("cc-enable")) {
+        $("cc-panel").classList.toggle("hidden", !$("cc-enable").checked);
+      }
+      updateDivorceNote();
+      return true;
+    }
+    function refreshSelect(selectedName) {
+      const sel = $("scenario-select");
+      if (!sel) return;
+      const store = readStore();
+      const names = Object.keys(store).sort((a, b) => a.localeCompare(b));
+      sel.innerHTML = `<option value="">— Select a saved scenario (${names.length}) —</option>` +
+        names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+      if (selectedName && store[selectedName]) sel.value = selectedName;
+    }
+
+    const btnSave = $("btn-save-scenario");
+    const btnLoad = $("btn-load-scenario");
+    const btnDel = $("btn-delete-scenario");
+    const btnExp = $("btn-export-scenarios");
+    const btnImp = $("btn-import-scenarios");
+    const fileImp = $("scenario-import-file");
+    const sel = $("scenario-select");
+
+    if (btnSave) {
+      btnSave.addEventListener("click", () => {
+        const nameInput = $("scenario-name");
+        const name = (nameInput && nameInput.value.trim()) || (sel && sel.value) || "";
+        if (!name) { setScenStatus("Enter a scenario name first."); return; }
+        const store = readStore();
+        store[name] = captureScenario();
+        if (!writeStore(store)) { setScenStatus("Could not save to localStorage in this browser mode."); return; }
+        refreshSelect(name);
+        setScenStatus(`Saved "${name}".`);
+      });
+    }
+    if (btnLoad) {
+      btnLoad.addEventListener("click", () => {
+        const name = sel && sel.value;
+        if (!name) { setScenStatus("Choose a saved scenario to load."); return; }
+        const store = readStore();
+        if (!store[name]) { setScenStatus(`Scenario "${name}" was not found.`); return; }
+        applyScenario(store[name]);
+        if ($("scenario-name")) $("scenario-name").value = name;
+        setScenStatus(`Loaded "${name}".`);
+        runOptimizerWithFeedback("scenario:" + name);
+      });
+    }
+    if (btnDel) {
+      btnDel.addEventListener("click", () => {
+        const name = sel && sel.value;
+        if (!name) { setScenStatus("Choose a saved scenario to delete."); return; }
+        const store = readStore();
+        delete store[name];
+        writeStore(store);
+        refreshSelect("");
+        setScenStatus(`Deleted "${name}".`);
+      });
+    }
+    if (btnExp) {
+      btnExp.addEventListener("click", () => {
+        const store = readStore();
+        const blob = new Blob([JSON.stringify({ version: 1, scenarios: store }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ss-optimizer-scenarios.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        setScenStatus(`Exported ${Object.keys(store).length} scenario(s).`);
+      });
+    }
+    if (btnImp && fileImp) {
+      btnImp.addEventListener("click", () => fileImp.click());
+      fileImp.addEventListener("change", async () => {
+        const f = fileImp.files && fileImp.files[0];
+        if (!f) return;
+        try {
+          const parsed = JSON.parse(await f.text());
+          const incoming = (parsed && typeof parsed === "object" && parsed.scenarios && typeof parsed.scenarios === "object") ? parsed.scenarios : parsed;
+          if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) {
+            setScenStatus("Invalid scenario JSON file.");
+            return;
+          }
+          const store = readStore();
+          let count = 0;
+          Object.entries(incoming).forEach(([k, v]) => {
+            if (v && typeof v === "object" && v.values) { store[k] = v; count++; }
+          });
+          writeStore(store);
+          refreshSelect("");
+          setScenStatus(`Imported ${count} scenario(s).`);
+        } catch (err) {
+          setScenStatus("Failed to import JSON: " + err.message);
+        } finally {
+          fileImp.value = "";
+        }
+      });
+    }
+    refreshSelect("");
+  })();
 
 })();
 
