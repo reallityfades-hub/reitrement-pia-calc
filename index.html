@@ -502,19 +502,47 @@
   .sp-pill.own { background: var(--own-bg); color: var(--own-text); border: 1px solid var(--own-border); }
   .sp-pill.full-spousal { background: var(--spousal-bg); color: var(--spousal-text); border: 1px solid var(--spousal-border); }
   .sp-pill.topup { background: var(--topup-bg); color: var(--topup-text); border: 1px solid var(--topup-border); border-left-width: 3px; }
+  .opt-legends-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin: 0.4rem 0 0.55rem;
+  }
   .opt-legend {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.45rem 0.85rem;
+    gap: 0.45rem 1.05rem;
     font-size: 0.79rem;
     color: var(--muted);
-    margin: 0.35rem 0 0.5rem;
-    padding: 0.45rem 0.7rem;
+    margin: 0;
+    padding: 0.5rem 0.75rem;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 8px;
   }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.36rem;
+    line-height: 1.3;
+  }
+  .legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .legend-dot.start { background: #16a34a; }
+  .legend-dot.both { background: #0284c7; }
+  .legend-dot.survivor { background: #d97706; }
+  .legend-dot.end { background: #475569; }
+  .legend-dot.own { background: #64748b; }
+  .legend-dot.topup { background: #f59e0b; }
+  .legend-dot.spousal { background: #1e3a8a; }
+  .legend-dot.mixed { background: #7c3aed; }
+  .legend-label { font-weight: 700; color: var(--text); }
+  .legend-desc { color: var(--muted); }
   .sp-breakdown-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -540,14 +568,19 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.4rem 0.75rem;
-    font-size: 0.78rem;
+    gap: 0.45rem 1.05rem;
+    font-size: 0.79rem;
     color: var(--muted);
-    margin: 0.25rem 0 0.45rem;
-    padding: 0.4rem 0.65rem;
+    margin: 0;
+    padding: 0.5rem 0.75rem;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 8px;
+  }
+  .opt-legend-heading {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text);
   }
 
 </style>
@@ -1091,17 +1124,17 @@
         </table>
         <div id="spouseBreakdownCards" class="sp-breakdown-grid" aria-label="Spousal benefit differentiation">
           <div class="sp-breakdown-card">
-            <div class="k"><span class="sp-pill own">= OWN</span> Spouse's Own Check</div>
+            <div class="k"><span class="sp-pill own">Own</span> Spouse's Own Check</div>
             <div class="v" id="spOwnVal">$0.00/mo</div>
             <div class="s">Own benefit only — $0 top-up</div>
           </div>
           <div class="sp-breakdown-card">
-            <div class="k"><span class="sp-pill full-spousal">= SPOUSAL</span> Spousal Entitlement</div>
+            <div class="k"><span class="sp-pill full-spousal">Spousal</span> Spousal Entitlement</div>
             <div class="v" id="spEntitlementVal">$1,791.70/mo</div>
             <div class="s" id="spEntitlementSub">50% FRA is $1,791.70/mo at selected rate</div>
           </div>
           <div class="sp-breakdown-card">
-            <div class="k"><span class="sp-pill topup">+ TOP-UP</span> Spousal Top-Up</div>
+            <div class="k"><span class="sp-pill topup">Top-up</span> Spousal Top-Up</div>
             <div class="v" id="spTopUpVal">$1,791.70/mo</div>
             <div class="s" id="spTopUpSub">Total spouse check: $1,791.70/mo (own + top-up)</div>
           </div>
@@ -1459,22 +1492,25 @@
           <div>
             <h3 style="margin:0;">Year-by-Year Household Benefit Schedule (Optimal Strategy)</h3>
             <p class="muted" style="margin:0.25rem 0 0.45rem; font-size:0.84rem;">Shows what your household collects each year under the recommended claiming dates. <strong>Annual Total</strong> is the combined yearly payout (with the approximate monthly average underneath); <strong>Cumulative</strong> is your running lifetime total.</p>
-            <div class="opt-legend" role="note" aria-label="Status tag legend">
-              <span class="yr-tag start">Primary starts</span> First year primary check begins &nbsp;·&nbsp;
-              <span class="yr-tag">Both receiving</span> Both spouses collecting &nbsp;·&nbsp;
-              <span class="yr-tag survivor">Survivor check</span> Surviving spouse continues &nbsp;·&nbsp;
-              <span class="yr-tag end">Plan ends</span> Last modeled year
+            <div class="opt-legends-stack">
+              <div class="opt-legend" role="note" aria-label="Milestone row highlight legend">
+                <span class="opt-legend-heading">Row highlights:</span>
+                <span class="legend-item"><span class="legend-dot start"></span><span class="legend-label">Primary starts</span><span class="legend-desc">— First year primary benefits pay out</span></span>
+                <span class="legend-item"><span class="legend-dot both"></span><span class="legend-label">Both collecting</span><span class="legend-desc">— Both spouses receive checks</span></span>
+                <span class="legend-item"><span class="legend-dot survivor"></span><span class="legend-label">Survivor benefit</span><span class="legend-desc">— Surviving spouse continues alone</span></span>
+                <span class="legend-item"><span class="legend-dot end"></span><span class="legend-label">End of plan</span><span class="legend-desc">— Final modeled year</span></span>
+              </div>
+              <div class="opt-sp-legend" role="note" aria-label="Spouse benefit type legend">
+                <span class="opt-legend-heading">Spouse breakdown:</span>
+                <span class="legend-item"><span class="legend-dot own"></span><span class="legend-label">Own only</span><span class="legend-desc">— Spouse’s own record only</span></span>
+                <span class="legend-item"><span class="legend-dot topup"></span><span class="legend-label">Own + top-up</span><span class="legend-desc">— Own check plus spousal adjustment</span></span>
+                <span class="legend-item"><span class="legend-dot spousal"></span><span class="legend-label">Spousal (up to 50%)</span><span class="legend-desc">— Mostly from primary’s record</span></span>
+                <span class="legend-item"><span class="legend-dot survivor"></span><span class="legend-label">Survivor</span><span class="legend-desc">— Widow(er) benefit</span></span>
+                <span class="legend-item"><span class="legend-dot mixed"></span><span class="legend-label">Mixed</span><span class="legend-desc">— Split across two types in a transition year</span></span>
+              </div>
             </div>
           </div>
-          <span class="muted" id="opt-yearly-caption">Annual totals shown in today’s dollars • Highlighted rows mark benefit start, survivor step-up, or end years</span>
-        <div class="opt-sp-legend" role="note" aria-label="Spouse benefit type legend">
-          <strong>Spouse breakdown:</strong>
-          <span class="sp-pill own">= OWN</span> Own check only
-          <span class="sp-pill topup">+ TOP-UP</span> Own + spousal top-up
-          <span class="sp-pill full-spousal">50% CAP / SPOUSAL</span> Primarily spousal
-          <span class="sp-pill survivor">SURVIVOR</span> Widow(er) / survivor check
-          <span class="sp-pill mixed">MIXED</span> Transition year (hover for split)
-        </div>
+          <span class="muted" id="opt-yearly-caption">Totals in today’s dollars · Highlighted rows mark starts, survivor transitions, or the final year</span>
         </div>
         <div class="opt-table-wrap" style="max-height:340px; overflow-y:auto; margin-top:6px;">
           <table style="min-width:640px;">
@@ -2807,11 +2843,11 @@
         const capNote = cappedTopUp < rawTopUp
           ? ` After the family cap, about <strong>${fmt(cappedTopUp)}/mo</strong> top-up is payable.`
           : "";
-        noticeEl.innerHTML = `<span class="sp-pill topup">+ TOP-UP</span> <strong>Spousal Top-Up (Dually Entitled):</strong> Spouse collects their <strong>own benefit (${fmt(spouseOwn)}/mo)</strong> first, plus a <strong>+ Top-up of ${fmt(rawTopUp)}/mo</strong> from the wage earner's record (up to <strong>${fmt(reducedSpousalRate)}/mo</strong> total spousal entitlement; 50% FRA is <strong>${fmt(fullSpousalRate)}/mo</strong>).${capNote}`;
+        noticeEl.innerHTML = `<span class="sp-pill topup">Top-up</span> <strong>Spousal Top-Up (Dually Entitled):</strong> Spouse collects their <strong>own benefit (${fmt(spouseOwn)}/mo)</strong> first, plus a <strong>+ Top-up of ${fmt(rawTopUp)}/mo</strong> from the wage earner's record (up to <strong>${fmt(reducedSpousalRate)}/mo</strong> total spousal entitlement; 50% FRA is <strong>${fmt(fullSpousalRate)}/mo</strong>).${capNote}`;
       } else {
         noticeEl.classList.remove("eligible");
         noticeEl.classList.add("spousal");
-        noticeEl.innerHTML = `<span class="sp-pill own">= OWN</span> <strong>Own benefit only — $0 top-up:</strong> Spouse collects their <strong>own benefit (${fmt(spouseOwn)}/mo)</strong> because their own record already covers it relative to the spousal entitlement on the wage earner's record (<strong>${fmt(reducedSpousalRate)}/mo</strong>; combined/higher-of total: <strong>${fmt(effectiveSpouseTotal)}/mo</strong>).`;
+        noticeEl.innerHTML = `<span class="sp-pill own">Own</span> <strong>Own benefit only — $0 top-up:</strong> Spouse collects their <strong>own benefit (${fmt(spouseOwn)}/mo)</strong> because their own record already covers it relative to the spousal entitlement on the wage earner's record (<strong>${fmt(reducedSpousalRate)}/mo</strong>; combined/higher-of total: <strong>${fmt(effectiveSpouseTotal)}/mo</strong>).`;
       }
     } else {
       noticeEl.classList.add("hidden");
@@ -3668,10 +3704,10 @@
         const survB = Number(r.survB) || 0;
         const activeTypes = [ownB > 1, topUpB > 1, survB > 1].filter(Boolean).length;
         const splitTip = `Own ${fmtMoney(ownB)} + Top-up ${fmtMoney(topUpB)} + Survivor ${fmtMoney(survB)}`;
-        let pillCls = "own", pillTxt = "= OWN", subTxt = "Own check only";
+        let pillCls = "own", pillTxt = "Own only", subTxt = "Own check only";
         if (activeTypes > 1) {
           pillCls = "mixed";
-          pillTxt = "MIXED";
+          pillTxt = "Mixed";
           const parts = [];
           if (ownB > 1) parts.push(`Own $${(ownB / 1000).toFixed(1)}k`);
           if (topUpB > 1) parts.push(`Top-up $${(topUpB / 1000).toFixed(1)}k`);
@@ -3679,15 +3715,15 @@
           subTxt = parts.join(" + ");
         } else if (survB >= ownB && survB >= topUpB && survB > 1) {
           pillCls = "survivor";
-          pillTxt = "SURVIVOR";
+          pillTxt = "Survivor";
           subTxt = "Widow(er) benefit";
         } else if (topUpB > 1 && ownB <= Math.max(1200, topUpB * 0.2)) {
           pillCls = "full-spousal";
-          pillTxt = "50% CAP / SPOUSAL";
+          pillTxt = "Spousal";
           subTxt = "Primarily spousal";
         } else if (topUpB > 1) {
           pillCls = "topup";
-          pillTxt = "+ TOP-UP";
+          pillTxt = "Own + top-up";
           subTxt = `+${fmtMoney(topUpB)} top-up`;
         }
         return `<div class="sp-cell-wrap" title="${escapeHtml(splitTip)}">
@@ -3760,7 +3796,7 @@
       try {
         $("opt-yearly").innerHTML = rowsHtml.join("");
       if ($("opt-yearly-caption")) {
-        $("opt-yearly-caption").textContent = `Spouse lifetime split: Own ${fmtMoney(sumOwnB)} · Top-up ${fmtMoney(sumTopUpB)} · Survivor ${fmtMoney(sumSurvB)}`;
+        $("opt-yearly-caption").textContent = `Totals in today’s dollars · Highlighted rows mark starts, survivor transitions, or the final year · Spouse split: Own ${fmtMoney(sumOwnB)}, Top-up ${fmtMoney(sumTopUpB)}, Survivor ${fmtMoney(sumSurvB)}`;
       }
       } catch (err) {
         console.error("Failed to render #opt-yearly:", err);
