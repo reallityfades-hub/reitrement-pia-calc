@@ -1380,6 +1380,13 @@
             <tbody id="opt-breakeven"><tr><td>Both claim at 62</td><td class="num">$865,585</td><td>Year 2039 (Ages 73 / 72)</td></tr><tr><td>Both claim at full retirement age</td><td class="num">$892,400</td><td>Year 2047 (Ages 81 / 80)</td></tr><tr><td>Both claim at 70</td><td class="num">$910,160</td><td>Year 2032 (Ages 67 / 66)</td></tr></tbody>
           </table>
         </div>
+        <div id="opt-value-chart-wrap" style="margin-top:14px; padding:0.95rem 1rem; background:var(--bg, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
+            <h4 style="margin:0; font-size:0.95rem; color:var(--primary, #1e3a8a);">Lifetime Value Comparison (Today's $)</h4>
+            <span class="muted" id="opt-chart-diff-badge">Visual difference vs. claiming baselines</span>
+          </div>
+          <svg id="opt-value-chart" viewBox="0 0 760 215" style="width:100%; height:auto; display:block;" role="img" aria-label="Lifetime value comparison bar chart"></svg>
+        </div>
         <h3 style="margin-top:18px;">Step-by-Step Filing Plan</h3>
         <ul class="timeline" id="filing-timeline"><li><strong>Primary Wage Earner:</strong> File in <strong>Apr 2035</strong> (age 70y 0m).</li><li><strong>Spouse:</strong> File in <strong>Dec 2032</strong> (age 66y 1m).</li><li><strong>Deemed Filing Rule:</strong> Because both spouses were born on or after Jan 2, 1954, filing for your own retirement benefit automatically files you for spousal benefits too (restricted application is no longer available).</li><li><strong>Filing Order Check:</strong> Claim survivor early, switch to own at 70 (<strong>$862,609</strong> in today's dollars) vs. claim own early, switch to survivor at full retirement age (<strong>$921,296</strong> in today's dollars) — selected path: <em>auto</em>.</li></ul>
         <div class="callout" id="checklist-note"><strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>$3,472.00/mo</strong>) or 82.5% of the base check (<strong>$2,310.00/mo</strong>).</div>
@@ -4148,6 +4155,50 @@
         extra.push(`<li><strong>Household Family Cap:</strong> ${kids} child(ren) checked against the household cap; 2026/2027 work-earnings limits ($${aetLim.under.toLocaleString()} / $${aetLim.fraYear.toLocaleString()}) exposed.</li>`);
       }
       if (extra.length) $("filing-timeline").innerHTML += extra.join("");
+    }
+
+    const chartSvg = document.getElementById("opt-value-chart");
+    if (chartSvg) {
+      const isSolo = Boolean(lastCfg.soloMode);
+      const chartData = [
+        { label: "Optimal Strategy", val: lastBest.pv, color: "#047857" },
+        { label: isSolo ? "Claim at 70" : "Both claim at 70", val: b70.pv, color: "#1e3a8a" },
+        { label: isSolo ? "Claim at FRA" : "Both claim at FRA", val: bFra.pv, color: "#0284c7" },
+        { label: isSolo ? "Claim at 62" : "Both claim at 62", val: b62.pv, color: "#c05621" }
+      ];
+      const maxVal = Math.max(1, ...chartData.map(d => d.val));
+      const barStart = 180;
+      const barMaxW = 395;
+      const rowH = 44;
+      const startY = 18;
+
+      const diffBestVs62 = lastBest.pv - b62.pv;
+      const badgeEl = document.getElementById("opt-chart-diff-badge");
+      if (badgeEl) {
+        badgeEl.innerHTML = `Optimal is <strong>${diffBestVs62 >= 0 ? "+" : ""}${fmtMoney(diffBestVs62)}</strong> vs. ${isSolo ? "62" : "both at 62"}`;
+      }
+
+      const barsHtml = chartData.map((d, i) => {
+        const y = startY + i * rowH;
+        const w = Math.max(8, (d.val / maxVal) * barMaxW);
+        const diff = d.val - b62.pv;
+        const diffText = i === chartData.length - 1
+          ? "(baseline)"
+          : `(${diff >= 0 ? "+" : ""}${fmtMoney(diff)})`;
+        const isBest = i === 0;
+        return `
+          <text x="${barStart - 12}" y="${y + 20}" text-anchor="end" font-size="13" font-weight="${isBest ? "700" : "600"}" fill="#0f172a">${d.label}</text>
+          <rect x="${barStart}" y="${y + 4}" width="${barMaxW}" height="24" rx="5" fill="#e2e8f0" opacity="0.55"></rect>
+          <rect x="${barStart}" y="${y + 4}" width="${w.toFixed(1)}" height="24" rx="5" fill="${d.color}"></rect>
+          <text x="${barStart + w + 10}" y="${y + 20}" font-size="12.5" font-weight="700" fill="#0f172a">${fmtMoney(d.val)}</text>
+          <text x="${barStart + w + 92}" y="${y + 20}" font-size="11.5" fill="${isBest ? "#047857" : "#475569"}">${diffText}</text>
+        `;
+      }).join("");
+
+      chartSvg.innerHTML = `
+        <rect x="0" y="0" width="760" height="215" fill="transparent"></rect>
+        ${barsHtml}
+      `;
     }
   }
   const origRunBtn = $("btn-run");
