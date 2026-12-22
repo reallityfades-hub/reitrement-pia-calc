@@ -446,10 +446,6 @@
   .bb-quick-metric .k { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
   .bb-quick-metric .v { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
 
-  .explain-note { font-size: 0.78rem; color: var(--muted); font-weight: 400; display: block; margin-top: 2px; }
-  .compare-summary { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem 0.9rem; font-size: 0.86rem; color: var(--text); margin-bottom: 0.65rem; }
-
-
 </style>
 </head>
 <body>
@@ -839,14 +835,14 @@
 
         <table>
           <tbody>
-            <tr><td>Computation Period<span class="explain-note">Your highest 35 inflation-adjusted earning years averaged over 420 months.</span></td><td class="num" id="tblYears">Top 35 of 35 entered years (divided by 420 mo)</td></tr>
-            <tr><td>Average Monthly Earnings (Rounded Down)<span class="explain-note">Your AIME — the starting monthly average fed into the benefit tiers below.</span></td><td class="num" id="tblAime">$8,677</td></tr>
-            <tr><td id="tblBp1Label">90% of first formula tier ($1,286)<span class="explain-note">Biggest share of return for lower earnings.</span></td><td class="num" id="tblBp1">$1,157.40</td></tr>
-            <tr><td id="tblBp2Label">32% between $1,286 and $7,749<span class="explain-note">Middle earnings tier.</span></td><td class="num" id="tblBp2">$2,068.16</td></tr>
-            <tr><td id="tblBp3Label">15% over $7,749<span class="explain-note">Earnings above the upper bracket.</span></td><td class="num" id="tblBp3">$139.20</td></tr>
-            <tr><td>Base monthly check (rounded down to the next dime)<span class="explain-note">Sum of the three tiers before cost-of-living raises (PIA).</span></td><td class="num" id="tblBasePia">$3,364.70</td></tr>
-            <tr><td>Cost-of-living adjustment applied<span class="explain-note">Past inflation raises compounded for your eligibility cohort.</span></td><td class="num" id="tblCola">1.0650x (+6.5%)</td></tr>
-            <tr><td><strong>Final Estimated Monthly Benefit at FRA</strong><span class="explain-note">Your estimated monthly check if you claim right at full retirement age.</span></td><td class="num" id="tblFinal">$3,583.40</td></tr>
+            <tr><td>Computation Period</td><td class="num" id="tblYears">Top 35 of 35 entered years (divided by 420 mo)</td></tr>
+            <tr><td>Average Monthly Earnings (Rounded Down)</td><td class="num" id="tblAime">$8,677</td></tr>
+            <tr><td id="tblBp1Label">90% of first formula tier ($1,286)</td><td class="num" id="tblBp1">$1,157.40</td></tr>
+            <tr><td id="tblBp2Label">32% between $1,286 and $7,749</td><td class="num" id="tblBp2">$2,068.16</td></tr>
+            <tr><td id="tblBp3Label">15% over $7,749</td><td class="num" id="tblBp3">$139.20</td></tr>
+            <tr><td>Base monthly check (rounded down to the next dime)</td><td class="num" id="tblBasePia">$3,364.70</td></tr>
+            <tr><td>Cost-of-living adjustment applied</td><td class="num" id="tblCola">1.0650x (+6.5%)</td></tr>
+            <tr><td><strong>Final Estimated Monthly Benefit at FRA</strong></td><td class="num" id="tblFinal">$3,583.40</td></tr>
           </tbody>
         </table>
         <details id="pia-stage-audit" style="margin-top:0.9rem; border-top:1px solid var(--border); padding-top:0.65rem;">
@@ -984,7 +980,7 @@
           <button type="button" class="btn-secondary" data-preset="working_early">Working Before Full Retirement</button>
           <button type="button" class="btn-secondary" data-preset="divorced_ex">Divorced Ex-Spouse (15 yrs)</button>
         </div>
-        <div id="preset-note" class="muted" style="margin-top:8px;">Example: Both spouses earned similar amounts.</div>
+        <div id="preset-note" class="muted" style="margin-top:8px;">Example: Spouse A claims early while still working.</div>
       </div>
 
       <div class="grid">
@@ -1223,7 +1219,7 @@
         </details>
         <div class="btn-row" style="margin-top:0.5rem;">
           <button class="btn" id="btn-run">Run Scenario</button>
-          <span class="muted" id="opt-run-status" role="status" aria-live="polite">Updated at 07:13:06 AM (manual)</span>
+          <span class="muted" id="opt-run-status" role="status" aria-live="polite">Updated at 07:38:10 AM (manual)</span>
         </div>
       </div>
 
@@ -1296,11 +1292,11 @@
       <div class="card" id="opt-results" style="display: block;">
         <h2 id="opt-results-title">Optimal Strategy Summary (Monthly Engine — Recommended)</h2>
         <div class="kpi-grid" id="opt-kpis">
-      <div class="kpi"><div class="lbl">Best Household Value</div><div class="val">$1,408,020</div><div class="muted">+$249,910 vs. both at 62</div></div>
-      <div class="kpi"><div class="lbl">Primary Wage Earner Claim</div><div class="val">70y 0m</div><div class="muted">Mar 2034</div></div>
-      <div class="kpi"><div class="lbl">Spouse Claim</div><div class="val">70y 0m</div><div class="muted">Jul 2035</div></div>
+      <div class="kpi"><div class="lbl">Best Household Value</div><div class="val">$922,466</div><div class="muted">+$56,881 vs. both at 62</div></div>
+      <div class="kpi"><div class="lbl">Primary Wage Earner Claim</div><div class="val">70y 0m</div><div class="muted">Apr 2035</div></div>
+      <div class="kpi"><div class="lbl">Spouse Claim</div><div class="val">66y 1m</div><div class="muted">Dec 2032</div></div>
       <div class="kpi"><div class="lbl">Withheld Checks Restored</div><div class="val">0 / 0 mo</div><div class="muted">Primary Wage Earner / Spouse</div></div>
-    </div>
+    <div class="kpi" id="opt-be-headline-kpi"><div class="lbl">Break-Even vs. Both at 62</div><div class="val" style="font-size:1.05rem;">Year 2039 (Ages 73 / 72)</div><div class="muted">+$56,881 lifetime diff</div></div></div>
         <h3>Top 5 Claiming Pairs (Value in Today's Dollars)</h3>
         <div class="opt-table-wrap">
           <table>
@@ -1314,7 +1310,7 @@
                 <th class="num">Total Household Value (Today's $)</th>
               </tr>
             </thead>
-            <tbody id="opt-top5"><tr><td>#1</td><td>70y 0m (Mar 2034)</td><td>70y 0m (Jul 2035)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,408,020</strong></td></tr><tr><td>#2</td><td>69y 11m (Feb 2034)</td><td>70y 0m (Jul 2035)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,407,660</strong></td></tr><tr><td>#3</td><td>69y 10m (Jan 2034)</td><td>70y 0m (Jul 2035)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,407,285</strong></td></tr><tr><td>#4</td><td>70y 0m (Mar 2034)</td><td>69y 11m (Jun 2035)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,407,079</strong></td></tr><tr><td>#5</td><td>69y 9m (Dec 2033)</td><td>70y 0m (Jul 2035)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,406,876</strong></td></tr></tbody>
+            <tbody id="opt-top5"><tr><td>#1</td><td>70y 0m (Apr 2035)</td><td>66y 1m (Dec 2032)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$922,466</strong></td></tr><tr><td>#2</td><td>70y 0m (Apr 2035)</td><td>66y 0m (Nov 2032)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$922,464</strong></td></tr><tr><td>#3</td><td>70y 0m (Apr 2035)</td><td>66y 2m (Jan 2033)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$922,450</strong></td></tr><tr><td>#4</td><td>70y 0m (Apr 2035)</td><td>65y 11m (Oct 2032)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$922,444</strong></td></tr><tr><td>#5</td><td>70y 0m (Apr 2035)</td><td>66y 3m (Feb 2033)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$922,416</strong></td></tr></tbody>
           </table>
         </div>
         <h3 style="margin-top:18px;">Year-by-Year Household Benefit Schedule (Optimal Strategy)</h3>
@@ -1323,29 +1319,26 @@
             <thead>
               <tr><th>Year</th><th>Ages (Primary Earner / Spouse)</th><th class="num">Primary Wage Earner ($)</th><th class="num">Spouse ($)</th><th class="num">Total ($)</th></tr>
             </thead>
-            <tbody id="opt-yearly"><tr><td>2034</td><td>70 / 68</td><td class="num">$32,240</td><td class="num">$0</td><td class="num"><strong>$32,240</strong></td></tr><tr><td>2035</td><td>70 / 69</td><td class="num">$38,688</td><td class="num">$18,600</td><td class="num"><strong>$57,288</strong></td></tr><tr><td>2036</td><td>71 / 70</td><td class="num">$38,688</td><td class="num">$37,200</td><td class="num"><strong>$75,888</strong></td></tr><tr><td>2037</td><td>72 / 71</td><td class="num">$38,688</td><td class="num">$37,200</td><td class="num"><strong>$75,888</strong></td></tr><tr><td>2038</td><td>73 / 72</td><td class="num">$38,688</td><td class="num">$37,200</td><td class="num"><strong>$75,888</strong></td></tr><tr><td>2039</td><td>74 / 73</td><td class="num">$38,688</td><td class="num">$37,200</td><td class="num"><strong>$75,888</strong></td></tr><tr><td>2040</td><td>75 / 74</td><td class="num">$38,688</td><td class="num">$37,200</td><td class="num"><strong>$75,888</strong></td></tr><tr><td>2041</td><td>76 / 75</td><td class="num">$38,688</td><td class="num">$37,200</td><td class="num"><strong>$75,888</strong></td></tr><tr><td>2042</td><td>77 / 76</td><td class="num">$38,688</td><td class="num">$37,200</td><td class="num"><strong>$75,888</strong></td></tr><tr><td>2043</td><td>78 / 77</td><td class="num">$38,688</td><td class="num">$37,200</td><td class="num"><strong>$75,888</strong></td></tr><tr><td>2044</td><td>79 / 78</td><td class="num">$38,688</td><td class="num">$37,200</td><td class="num"><strong>$75,888</strong></td></tr><tr><td>2045</td><td>80 / 79</td><td class="num">$38,688</td><td class="num">$37,200</td><td class="num"><strong>$75,888</strong></td></tr><tr><td>2046</td><td>81 / 80</td><td class="num">$38,688</td><td class="num">$37,200</td><td class="num"><strong>$75,888</strong></td></tr><tr><td>2047</td><td>82 / 81</td><td class="num">$38,688</td><td class="num">$37,200</td><td class="num"><strong>$75,888</strong></td></tr><tr><td>2048</td><td>83 / 82</td><td class="num">$38,688</td><td class="num">$37,200</td><td class="num"><strong>$75,888</strong></td></tr><tr><td>2049</td><td>84 / 83</td><td class="num">$38,688</td><td class="num">$37,200</td><td class="num"><strong>$75,888</strong></td></tr><tr><td>2050</td><td>85 / 84</td><td class="num">$38,688</td><td class="num">$37,200</td><td class="num"><strong>$75,888</strong></td></tr><tr><td>2051</td><td>86 / 85</td><td class="num">$9,672</td><td class="num">$37,200</td><td class="num"><strong>$46,872</strong></td></tr><tr><td>2052</td><td>87 / 86</td><td class="num">$0</td><td class="num">$37,200</td><td class="num"><strong>$37,200</strong></td></tr><tr><td>2053</td><td>88 / 87</td><td class="num">$0</td><td class="num">$37,200</td><td class="num"><strong>$37,200</strong></td></tr><tr><td>2054</td><td>89 / 88</td><td class="num">$0</td><td class="num">$37,200</td><td class="num"><strong>$37,200</strong></td></tr><tr><td>2055</td><td>90 / 89</td><td class="num">$0</td><td class="num">$21,700</td><td class="num"><strong>$21,700</strong></td></tr></tbody>
+            <tbody id="opt-yearly"><tr><td>2032</td><td>67 / 66</td><td class="num">$0</td><td class="num">$1,502</td><td class="num"><strong>$1,502</strong></td></tr><tr><td>2033</td><td>67 / 66</td><td class="num">$0</td><td class="num">$18,026</td><td class="num"><strong>$18,026</strong></td></tr><tr><td>2034</td><td>68 / 67</td><td class="num">$0</td><td class="num">$18,026</td><td class="num"><strong>$18,026</strong></td></tr><tr><td>2035</td><td>69 / 68</td><td class="num">$31,248</td><td class="num">$18,026</td><td class="num"><strong>$49,274</strong></td></tr><tr><td>2036</td><td>70 / 69</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2037</td><td>71 / 70</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2038</td><td>72 / 71</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2039</td><td>73 / 72</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2040</td><td>74 / 73</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2041</td><td>75 / 74</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2042</td><td>76 / 75</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2043</td><td>77 / 76</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2044</td><td>78 / 77</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2045</td><td>79 / 78</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2046</td><td>80 / 79</td><td class="num">$41,664</td><td class="num">$16,524</td><td class="num"><strong>$58,188</strong></td></tr><tr><td>2047</td><td>81 / 80</td><td class="num">$41,664</td><td class="num">$0</td><td class="num"><strong>$41,664</strong></td></tr><tr><td>2048</td><td>82 / 81</td><td class="num">$41,664</td><td class="num">$0</td><td class="num"><strong>$41,664</strong></td></tr><tr><td>2049</td><td>83 / 82</td><td class="num">$41,664</td><td class="num">$0</td><td class="num"><strong>$41,664</strong></td></tr><tr><td>2050</td><td>84 / 83</td><td class="num">$41,664</td><td class="num">$0</td><td class="num"><strong>$41,664</strong></td></tr><tr><td>2051</td><td>85 / 84</td><td class="num">$13,888</td><td class="num">$0</td><td class="num"><strong>$13,888</strong></td></tr></tbody>
           </table>
         </div>
         <h3 style="margin-top:18px;">Break-Even &amp; Baseline Comparison</h3>
-        <div class="compare-summary" id="opt-compare-summary">
-          <strong>How to read this:</strong> <em>Lifetime Value</em> is the household total over your planned lifespans (in today's dollars if a discount rate is set). <em>Difference vs. Optimal</em> shows how much more (or less) the recommended plan brings in, and <em>Catch-Up Point</em> is when the recommended plan overtakes that baseline.
-        </div>
         <div class="opt-table-wrap">
           <table>
             <thead>
               <tr>
-                <th>If You Both Claim…</th>
-                <th class="num">Estimated Lifetime Total</th>
-                <th class="num">Difference vs. Optimal</th>
-                <th>When Optimal Catches Up</th>
+                <th>Baseline Strategy</th>
+                <th class="num">Baseline Value</th>
+                <th class="num">Optimal Gain</th>
+                <th>Break-Even Age (Primary / Spouse)</th>
               </tr>
             </thead>
-            <tbody id="opt-breakeven"><tr><td>Both claim at 62<span class="explain-note">Smallest checks, paid earliest.</span></td><td class="num">$1,258,545</td><td class="num">+$227,539</td><td>Year 2037 (Ages 71 / 68)</td></tr><tr><td>Both claim at full retirement age<span class="explain-note">Standard unreduced checks.</span></td><td class="num">$1,430,400</td><td class="num">+$55,684</td><td>Year 2040 (Ages 74 / 71)</td></tr><tr><td>Both claim at 70<span class="explain-note">Largest checks, delayed longest.</span></td><td class="num">$1,484,064</td><td class="num">+$2,020</td><td>Year 2035 (Ages 70 / 66)</td></tr></tbody>
+            <tbody id="opt-breakeven"><tr><td>Both claim at 62</td><td class="num">$865,585</td><td class="num">+$56,881</td><td>Year 2039 (Ages 73 / 72)</td></tr><tr><td>Both claim at full retirement age</td><td class="num">$892,400</td><td class="num">+$30,066</td><td>Year 2047 (Ages 81 / 80)</td></tr><tr><td>Both claim at 70</td><td class="num">$910,160</td><td class="num">+$12,306</td><td>Year 2032 (Ages 67 / 66)</td></tr></tbody>
           </table>
         </div>
         <h3 style="margin-top:18px;">Step-by-Step Filing Plan</h3>
-        <ul class="timeline" id="filing-timeline"><li><strong>Primary Wage Earner:</strong> File in <strong>Mar 2034</strong> (age 70y 0m).</li><li><strong>Spouse:</strong> File in <strong>Jul 2035</strong> (age 70y 0m).</li><li><strong>Deemed Filing Rule:</strong> Because both spouses were born on or after Jan 2, 1954, filing for your own retirement benefit automatically files you for spousal benefits too (restricted application is no longer available).</li><li><strong>Filing Order Check:</strong> Claim survivor early, switch to own at 70 (<strong>$1,294,920</strong> in today's dollars) vs. claim own early, switch to survivor at full retirement age (<strong>$1,358,620</strong> in today's dollars) — selected path: <em>auto</em>.</li></ul>
-        <div class="callout" id="checklist-note"><strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>$3,224.00/mo</strong>) or 82.5% of the base check (<strong>$2,145.00/mo</strong>).</div>
+        <ul class="timeline" id="filing-timeline"><li><strong>Primary Wage Earner:</strong> File in <strong>Apr 2035</strong> (age 70y 0m).</li><li><strong>Spouse:</strong> File in <strong>Dec 2032</strong> (age 66y 1m).</li><li><strong>Deemed Filing Rule:</strong> Because both spouses were born on or after Jan 2, 1954, filing for your own retirement benefit automatically files you for spousal benefits too (restricted application is no longer available).</li><li><strong>Filing Order Check:</strong> Claim survivor early, switch to own at 70 (<strong>$862,609</strong> in today's dollars) vs. claim own early, switch to survivor at full retirement age (<strong>$921,296</strong> in today's dollars) — selected path: <em>auto</em>.</li></ul>
+        <div class="callout" id="checklist-note"><strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>$3,472.00/mo</strong>) or 82.5% of the base check (<strong>$2,310.00/mo</strong>).</div>
         <details style="margin-top:14px; border-top:1px solid var(--border); padding-top:10px;">
           <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Check If One Spouse Passes Away First</summary>
           <div class="row-3" style="margin-top:8px;">
@@ -1400,7 +1393,7 @@
         <div class="grid-3" style="margin-top:0.75rem;">
           <div>
             <label for="proj-life-exp" id="proj-life-exp-label">Plan through age</label>
-            <input type="number" id="proj-life-exp" min="65" max="105" value="">
+            <input type="number" id="proj-life-exp" min="65" max="100" value="90">
             <span class="hint" id="proj-life-exp-hint">How far ahead to run totals.</span>
             <div id="proj-ssdi-horizon-wrap" class="hidden" style="margin-top:0.35rem;">
               <label for="proj-ssdi-horizon" style="font-size:0.76rem;">SSDI Review Window</label>
@@ -1429,11 +1422,11 @@
           </div>
           <div>
             <label for="proj-death-age">Assumed age if worker passes away</label>
-            <input type="number" id="proj-death-age" min="62" max="105" value="">
+            <input type="number" id="proj-death-age" min="62" max="100" value="83">
             <div style="display:flex; gap:0.3rem; margin-top:0.3rem;">
-              <button type="button" class="btn-secondary" style="padding:0.2rem 0.5rem; font-size:0.75rem;" data-death-preset="75">Early (75)</button>
-              <button type="button" class="btn-secondary" style="padding:0.2rem 0.5rem; font-size:0.75rem;" data-death-preset="84">Avg (84)</button>
-              <button type="button" class="btn-secondary" style="padding:0.2rem 0.5rem; font-size:0.75rem;" data-death-preset="92">Late (92)</button>
+              <button type="button" class="btn-secondary" style="padding:0.2rem 0.5rem; font-size:0.75rem;" data-death-preset="74">Early (74)</button>
+              <button type="button" class="btn-secondary" style="padding:0.2rem 0.5rem; font-size:0.75rem;" data-death-preset="83">Avg (83)</button>
+              <button type="button" class="btn-secondary" style="padding:0.2rem 0.5rem; font-size:0.75rem;" data-death-preset="89">Longer (89)</button>
             </div>
           </div>
           <div>
@@ -2342,7 +2335,7 @@
 
     $("outLabel").textContent = colaMode === "without"
       ? "Estimated Base Retirement Benefit at full retirement age (before cost-of-living raises)"
-      : (colaMode === "actual" && eligYear >= 2027) ? "Estimated Monthly Benefit at full retirement age (2027 cohort base; post-eligibility COLAs apply after 2027)" : "Estimated Monthly Benefit at full retirement age (COLA compounded through 2027, including 3.6%)";
+      : eligYear >= 2027 ? "Estimated Monthly Benefit at full retirement age (2027 cohort base; post-eligibility COLAs apply after 2027)" : "Estimated Monthly Benefit at full retirement age (COLA compounded through 2027, including 3.6%)";
     $("outFinal").textContent = fmt(appliedPia);
     $("outSub").textContent = `Base PIA: ${fmt(basePia)} • AIME: $${aime.toLocaleString()} • Household cap: ${fmt(mfb)}`;
     $("kpi62").textContent = fmt(early62);
@@ -2410,7 +2403,7 @@
     $("auxGross").textContent = fmt(grossAux);
     $("auxFactor").textContent = `${(capFactor * 100).toFixed(1)}%`;
     $("auxPayable").textContent = fmt(payableAux + divPayable);
-    $("auxTotalHh").textContent = fmt(Math.floor(appliedPia * 10) / 10 + payableAux + divPayable);
+    $("auxTotalHh").textContent = fmt(Math.floor(appliedPia) + payableAux + divPayable);
 
     // Spousal top-up notice for Spouse B (when at least 1 spouse is selected)
     const noticeEl = $("spouseTopUpNotice");
@@ -2802,7 +2795,7 @@
     }
 
     function monthPay(idx) {
-      const aliveA = idx <= deathIdxA, aliveB = idx <= deathIdxB;
+      const aliveA = idx < deathIdxA, aliveB = idx < deathIdxB;
       const offA = idx - (birthIdxA + fraA), offB = idx - (birthIdxB + fraB);
       let payA = 0, payB = 0;
       const isSuspA = suspendA && offA >= 0 && offA < suspMonthsA;
@@ -2989,7 +2982,7 @@
     const deathYearA = cfg.a.by + cfg.a.le, deathYearB = cfg.b.by + cfg.b.le;
     const startYr = Math.min(claimYearA, claimYearB), endYr = Math.max(deathYearA, deathYearB);
     const rYr = cfg.disc / 100;
-    const netFactor = (cfg.rCut ? Math.min(cfg.haircut, 0.83) : cfg.haircut) * (cfg.rIrmaa ? 0.96 : 1.0);
+    const netFactor = (cfg.rCut ? Math.min(cfg.haircut, 0.83) : cfg.haircut) * (cfg.rIrmaa ? 0.95 : 1.0);
     const effA = toDime(cfg.a.pia * (claimAOffset < 0 ? getEarlyReductionFactor(-claimAOffset) : getDrcFactor(delayMonthsTo70(fraA, claimAOffset) + (cfg.a.suspend ? 36 : 0))));
     const effB = toDime(cfg.b.pia * (claimBOffset < 0 ? getEarlyReductionFactor(-claimBOffset) : getDrcFactor(delayMonthsTo70(fraB, claimBOffset) + (cfg.b.suspend ? 36 : 0))));
     let pv = 0;
@@ -3264,10 +3257,10 @@
   $("btn-calc-tax").addEventListener("click", runTaxCalc);
 
   const PRESETS = {
-    couple_gap: { note: "Example: One spouse has a much higher benefit than the other.", a: { by: 1965, bm: 6, pia: 3200, le: 88, wages: 40000, stop: 65, suspend: false }, b: { by: 1968, bm: 9, pia: 1400, le: 92, wages: 0, stop: 62, suspend: false }, div: { status: "married", years: 20, since: 0, remarried: "no" } },
-    dual_equal: { note: "Example: Both spouses earned similar amounts.", a: { by: 1964, bm: 3, pia: 2600, le: 87, wages: 0, stop: 62, suspend: false }, b: { by: 1965, bm: 7, pia: 2500, le: 90, wages: 0, stop: 62, suspend: false }, div: { status: "married", years: 25, since: 0, remarried: "no" } },
-    working_early: { note: "Example: Spouse A claims early while still working.", a: { by: 1965, bm: 4, pia: 2800, le: 86, wages: 52000, stop: 66, suspend: false }, b: { by: 1966, bm: 11, pia: 1600, le: 91, wages: 18000, stop: 64, suspend: false }, div: { status: "married", years: 18, since: 0, remarried: "no" } },
-    divorced_ex: { note: "Example: Divorced after 15 years of marriage.", a: { by: 1963, bm: 2, pia: 3400, le: 85, wages: 0, stop: 62, suspend: false }, b: { by: 1966, bm: 8, pia: 1100, le: 92, wages: 0, stop: 62, suspend: false }, div: { status: "divorced", years: 15, since: 4, remarried: "no" } }
+    couple_gap: { note: "Example: One spouse has a much higher benefit than the other.", a: { by: 1965, bm: 6, pia: 3200, le: 84, wages: 40000, stop: 65, suspend: false }, b: { by: 1968, bm: 9, pia: 1400, le: 88, wages: 0, stop: 62, suspend: false }, div: { status: "married", years: 20, since: 0, remarried: "no" } },
+    dual_equal: { note: "Example: Both spouses earned similar amounts.", a: { by: 1964, bm: 3, pia: 2600, le: 84, wages: 0, stop: 62, suspend: false }, b: { by: 1965, bm: 7, pia: 2500, le: 86, wages: 0, stop: 62, suspend: false }, div: { status: "married", years: 25, since: 0, remarried: "no" } },
+    working_early: { note: "Example: Spouse A claims early while still working.", a: { by: 1965, bm: 4, pia: 2800, le: 83, wages: 52000, stop: 66, suspend: false }, b: { by: 1966, bm: 11, pia: 1600, le: 87, wages: 18000, stop: 64, suspend: false }, div: { status: "married", years: 18, since: 0, remarried: "no" } },
+    divorced_ex: { note: "Example: Divorced after 15 years of marriage.", a: { by: 1963, bm: 2, pia: 3400, le: 82, wages: 0, stop: 62, suspend: false }, b: { by: 1966, bm: 8, pia: 1100, le: 87, wages: 0, stop: 62, suspend: false }, div: { status: "divorced", years: 15, since: 4, remarried: "no" } }
   };
   document.querySelectorAll("[data-preset]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -3325,7 +3318,7 @@
     const curAgeEst = Math.max(18, Math.min(99, REF_YEAR - by));
     const fraYears = Math.floor(fraMo / 12);
     const horizonMode = ($("proj-ssdi-horizon") && $("proj-ssdi-horizon").value) || "fra";
-    let lifeExp = Math.max(65, Math.min(105, parseInt($("proj-life-exp").value, 10) || 95));
+    let lifeExp = Math.max(65, Math.min(100, parseInt($("proj-life-exp").value, 10) || 90));
     if (scenario === "ssdi") {
       if (horizonMode === "fra") lifeExp = Math.max(curAgeEst + 1, fraYears);
       else if (horizonMode === "1") lifeExp = Math.min(105, curAgeEst + 1);
@@ -3339,7 +3332,7 @@
     const spousePia = Math.max(0, parseFloat($("proj-spouse-pia").value) || 0);
     const incSpouse = $("proj-include-spouse").checked;
     const survStep = $("proj-survivor").checked;
-    const deathAge = parseInt($("proj-death-age").value, 10) || 84;
+    const deathAge = parseInt($("proj-death-age").value, 10) || 83;
     const children = Math.max(0, parseInt($("proj-children").value, 10) || 0);
     const dacChildren = Math.max(0, parseInt($("proj-dac") && $("proj-dac").value, 10) || 0);
     const totalKids = children + dacChildren;
@@ -3371,6 +3364,7 @@
     const ssdiSgaRaw = parseFloat($("proj-ssdi-sga-thresh") && $("proj-ssdi-sga-thresh").value); const ssdiSga = isNaN(ssdiSgaRaw) ? 0 : Math.max(0, ssdiSgaRaw);
     const ssdiWc = Math.max(0, parseFloat($("proj-ssdi-workers-comp") && $("proj-ssdi-workers-comp").value) || 0);
     const ssdiAceIn = parseFloat($("proj-ssdi-avg-ace") && $("proj-ssdi-avg-ace").value);
+    const ssdiTwpThresh = (cfg_yr = 2027) => (cfg_yr >= 2027 ? 1270 : 1210);
     const ssdiAce = (!isNaN(ssdiAceIn) && ssdiAceIn > 0) ? ssdiAceIn : (pia / 0.35);
     const ssdiCountable = Math.max(0, ssdiGross - ssdiIrwe);
     const ssdiOverSga = ssdiCountable > ssdiSga;
@@ -3480,7 +3474,7 @@
       $(`proj-card-${n}-flbl`).textContent = fLbl;
     });
     const yearsToFra = Math.max(0, fraYears - curAgeEst);
-    const handoffCola = inflationFactor(colaPct, yearsToFra, "year");
+    const handoffCola = Math.pow(1 + colaPct / 100, yearsToFra);
     ["62", "fra", "70"].forEach(k => {
       const cardCola = (scenario === "ssdi" && k === "70") ? Math.pow(1 + colaPct / 100, Math.max(0, fraYears - startBaseAge)) : 1;
       const wVal = Math.floor(stats[k].worker * cardCola);
@@ -3518,10 +3512,10 @@
             : Math.max(0, st.aux - droppedKids);
           moPay = baseWorker + loopAux;
         } else {
-          if (incSpouse && survStep && age > deathAge) {
+          if (incSpouse && survStep && age >= deathAge) {
             const survFloor = Math.floor(Math.max(st.worker, pia * 0.825, spousePia));
             moPay = (age >= st.ageYr ? survFloor : spousePia) + kidsAmt;
-          } else if (age >= st.ageYr) {
+          } else if (age >= st.ageYr && age < deathAge) {
             moPay = st.hh - droppedKids;
           } else {
             moPay = (incSpouse ? spousePia : 0) + kidsAmt;
@@ -3727,8 +3721,8 @@
     $("proj-scenario").value = "retirement";
     $("proj-pia").value = "0";
     $("proj-birth-year").value = "1965";
-    $("proj-life-exp").value = "95";
-    $("proj-death-age").value = "84";
+    $("proj-life-exp").value = "90";
+    $("proj-death-age").value = "83";
     $("proj-spouse-pia").value = "0";
     $("proj-children").value = "0";
     if ($("proj-dac")) $("proj-dac").value = "0";
@@ -3795,8 +3789,7 @@
     loadSample35();
   }
   setMode("full");
-  ["proj-ssdi-gross","proj-ssdi-irwe","proj-ssdi-sga-thresh","proj-ssdi-workers-comp","proj-ssdi-avg-ace"].forEach(id => { const el = $(id); if (el) el.value = ""; });
-    renderProjectionsTab();
+  renderProjectionsTab();
   (function wireBrowserSelfTest() {
     const bind = () => {
       const btn = document.getElementById("btn-self-test");
@@ -4022,21 +4015,13 @@
       return { diff, label: diff > 0 ? "At end of horizon" : "Baseline higher" };
     };
     const rows = [
-      { name: "Both claim at 62", note: "Smallest checks, paid earliest.", base: b62 },
-      { name: "Both claim at full retirement age", note: "Standard unreduced checks.", base: bFra },
-      { name: "Both claim at 70", note: "Largest checks, delayed longest.", base: b70 }
+      { name: "Both claim at 62", base: b62 },
+      { name: "Both claim at full retirement age", base: bFra },
+      { name: "Both claim at 70", base: b70 }
     ].map(item => {
       const r = calcBe(item.base);
-      const diffLabel = r.diff >= 0 ? `+${fmtMoney(r.diff)} more with optimal` : `${fmtMoney(Math.abs(r.diff))} less with optimal`;
-      return `<tr><td>${item.name}<span class="explain-note">${item.note}</span></td><td class="num">${fmtMoney(item.base.pv)}</td><td class="num">${diffLabel}</td><td>${r.label}</td></tr>`;
+      return `<tr><td>${item.name}</td><td class="num">${fmtMoney(item.base.pv)}</td><td class="num">${r.diff >= 0 ? "+" : ""}${fmtMoney(r.diff)}</td><td>${r.label}</td></tr>`;
     }).join("");
-    if ($("opt-compare-summary")) {
-      const diff62 = lastBest.pv - b62.pv;
-      const verdict = diff62 >= 0
-        ? `The recommended plan is projected to add about <strong>${fmtMoney(diff62)}</strong> over claiming at 62.`
-        : `Claiming at 62 is projected to come out ahead by about <strong>${fmtMoney(Math.abs(diff62))}</strong> under these life expectancies.`;
-      $("opt-compare-summary").innerHTML = `<strong>Plain-language takeaway:</strong> ${verdict} Compare the rows below to see trade-offs against fixed claiming ages.`;
-    }
     if ($("opt-breakeven")) $("opt-breakeven").innerHTML = rows;
     const be62 = calcBe(b62);
     if ($("opt-kpis") && be62) {
@@ -4066,6 +4051,7 @@
     }
   }
   const origRunBtn = $("btn-run");
+  let optRunTimer = null;
   let isRunningOptimizer = false;
   function runOptimizerWithFeedback(sourceLabel) {
     if (isRunningOptimizer) return;
@@ -4120,7 +4106,7 @@
     optPanel.querySelectorAll("input, select, textarea").forEach(el => {
       if (el.id === "btn-run") return;
       const evt = (el.tagName === "SELECT" || el.type === "checkbox") ? "change" : "input";
-      el.addEventListener(evt, () => scheduleOptimizerAutoRun());
+      el.addEventListener(evt, () => scheduleOptimizerAutoRun("auto"));
     });
   }
   document.querySelectorAll('[data-tab="optimizer"]').forEach(tab => {
@@ -4208,5 +4194,6 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   }
 })();
 </script>
+
 
 </body></html>
