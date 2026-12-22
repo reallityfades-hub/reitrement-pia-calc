@@ -446,6 +446,23 @@
   .bb-quick-metric .k { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
   .bb-quick-metric .v { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
 
+
+  #opt-yearly tr.yr-milestone td { background: #eff6ff; font-weight: 600; }
+  #opt-yearly tr.yr-total td { background: #f8fafc; border-top: 2px solid var(--primary); font-weight: 700; }
+  .yr-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+    white-space: nowrap;
+  }
+  .yr-tag.start { background: #dcfce7; color: #166534; }
+  .yr-tag.survivor { background: #fef3c7; color: #92400e; }
+  .yr-tag.end { background: #f1f5f9; color: #475569; }
+
 </style>
 </head>
 <body>
@@ -1330,13 +1347,24 @@
             <tbody id="opt-top5"><tr><td>#1</td><td>70y 0m (Apr 2035)</td><td>66y 1m (Dec 2032)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$922,466</strong></td></tr><tr><td>#2</td><td>70y 0m (Apr 2035)</td><td>66y 0m (Nov 2032)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$922,464</strong></td></tr><tr><td>#3</td><td>70y 0m (Apr 2035)</td><td>66y 2m (Jan 2033)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$922,450</strong></td></tr><tr><td>#4</td><td>70y 0m (Apr 2035)</td><td>65y 11m (Oct 2032)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$922,444</strong></td></tr><tr><td>#5</td><td>70y 0m (Apr 2035)</td><td>66y 3m (Feb 2033)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$922,416</strong></td></tr></tbody>
           </table>
         </div>
-        <h3 style="margin-top:18px;">Year-by-Year Household Benefit Schedule (Optimal Strategy)</h3>
-        <div style="max-height:280px; overflow-y:auto; border:1px solid var(--border); border-radius:8px;">
-          <table>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem; margin-top:18px;">
+          <h3 style="margin:0;">Year-by-Year Household Benefit Schedule (Optimal Strategy)</h3>
+          <span class="muted" id="opt-yearly-caption">Annual totals shown in today&rsquo;s dollars &bull; Highlighted rows mark benefit start, survivor step-up, or end years</span>
+        </div>
+        <div class="opt-table-wrap" style="max-height:340px; overflow-y:auto; margin-top:6px;">
+          <table style="min-width:640px;">
             <thead>
-              <tr><th>Year</th><th>Ages (Primary Earner / Spouse)</th><th class="num">Primary Wage Earner ($)</th><th class="num">Spouse ($)</th><th class="num">Total ($)</th></tr>
+              <tr>
+                <th>Year</th>
+                <th>Ages (Primary / Spouse)</th>
+                <th>Status / Milestone</th>
+                <th class="num">Primary ($/yr)</th>
+                <th class="num">Spouse ($/yr)</th>
+                <th class="num">Annual Total</th>
+                <th class="num">Cumulative</th>
+              </tr>
             </thead>
-            <tbody id="opt-yearly"><tr><td>2032</td><td>67 / 66</td><td class="num">$0</td><td class="num">$1,502</td><td class="num"><strong>$1,502</strong></td></tr><tr><td>2033</td><td>67 / 66</td><td class="num">$0</td><td class="num">$18,026</td><td class="num"><strong>$18,026</strong></td></tr><tr><td>2034</td><td>68 / 67</td><td class="num">$0</td><td class="num">$18,026</td><td class="num"><strong>$18,026</strong></td></tr><tr><td>2035</td><td>69 / 68</td><td class="num">$31,248</td><td class="num">$18,026</td><td class="num"><strong>$49,274</strong></td></tr><tr><td>2036</td><td>70 / 69</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2037</td><td>71 / 70</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2038</td><td>72 / 71</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2039</td><td>73 / 72</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2040</td><td>74 / 73</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2041</td><td>75 / 74</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2042</td><td>76 / 75</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2043</td><td>77 / 76</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2044</td><td>78 / 77</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2045</td><td>79 / 78</td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong></td></tr><tr><td>2046</td><td>80 / 79</td><td class="num">$41,664</td><td class="num">$16,524</td><td class="num"><strong>$58,188</strong></td></tr><tr><td>2047</td><td>81 / 80</td><td class="num">$41,664</td><td class="num">$0</td><td class="num"><strong>$41,664</strong></td></tr><tr><td>2048</td><td>82 / 81</td><td class="num">$41,664</td><td class="num">$0</td><td class="num"><strong>$41,664</strong></td></tr><tr><td>2049</td><td>83 / 82</td><td class="num">$41,664</td><td class="num">$0</td><td class="num"><strong>$41,664</strong></td></tr><tr><td>2050</td><td>84 / 83</td><td class="num">$41,664</td><td class="num">$0</td><td class="num"><strong>$41,664</strong></td></tr><tr><td>2051</td><td>85 / 84</td><td class="num">$13,888</td><td class="num">$0</td><td class="num"><strong>$13,888</strong></td></tr></tbody>
+            <tbody id="opt-yearly"><tr class="yr-milestone"><td><strong>2032</strong></td><td>67 / 66</td><td><span class="yr-tag start">Benefit Start</span></td><td class="num">$0</td><td class="num">$1,502</td><td class="num"><strong>$1,502</strong><div class="muted" style="font-size:0.72rem;">~$125/mo</div></td><td class="num">$1,502</td></tr><tr class=""><td><strong>2033</strong></td><td>67 / 66</td><td><span class="yr-tag">Active</span></td><td class="num">$0</td><td class="num">$18,026</td><td class="num"><strong>$18,026</strong><div class="muted" style="font-size:0.72rem;">~$1,502/mo</div></td><td class="num">$19,528</td></tr><tr class=""><td><strong>2034</strong></td><td>68 / 67</td><td><span class="yr-tag">Active</span></td><td class="num">$0</td><td class="num">$18,026</td><td class="num"><strong>$18,026</strong><div class="muted" style="font-size:0.72rem;">~$1,502/mo</div></td><td class="num">$37,554</td></tr><tr class="yr-milestone"><td><strong>2035</strong></td><td>69 / 68</td><td><span class="yr-tag start">Benefit Start</span></td><td class="num">$31,248</td><td class="num">$18,026</td><td class="num"><strong>$49,274</strong><div class="muted" style="font-size:0.72rem;">~$4,106/mo</div></td><td class="num">$86,828</td></tr><tr class=""><td><strong>2036</strong></td><td>70 / 69</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$146,518</td></tr><tr class=""><td><strong>2037</strong></td><td>71 / 70</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$206,208</td></tr><tr class=""><td><strong>2038</strong></td><td>72 / 71</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$265,898</td></tr><tr class=""><td><strong>2039</strong></td><td>73 / 72</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$325,588</td></tr><tr class=""><td><strong>2040</strong></td><td>74 / 73</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$385,278</td></tr><tr class=""><td><strong>2041</strong></td><td>75 / 74</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$444,968</td></tr><tr class=""><td><strong>2042</strong></td><td>76 / 75</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$504,658</td></tr><tr class=""><td><strong>2043</strong></td><td>77 / 76</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$564,348</td></tr><tr class=""><td><strong>2044</strong></td><td>78 / 77</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$624,038</td></tr><tr class=""><td><strong>2045</strong></td><td>79 / 78</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num">$18,026</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$683,728</td></tr><tr class=""><td><strong>2046</strong></td><td>80 / 79</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num">$16,524</td><td class="num"><strong>$58,188</strong><div class="muted" style="font-size:0.72rem;">~$4,849/mo</div></td><td class="num">$741,916</td></tr><tr class="yr-milestone"><td><strong>2047</strong></td><td>81 / 80</td><td><span class="yr-tag survivor">Survivor / Step-Down</span></td><td class="num">$41,664</td><td class="num">$0</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$783,580</td></tr><tr class=""><td><strong>2048</strong></td><td>82 / 81</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num">$0</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$825,244</td></tr><tr class=""><td><strong>2049</strong></td><td>83 / 82</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num">$0</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$866,908</td></tr><tr class=""><td><strong>2050</strong></td><td>84 / 83</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num">$0</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$908,572</td></tr><tr class=""><td><strong>2051</strong></td><td>85 / 84</td><td><span class="yr-tag end">Horizon End</span></td><td class="num">$13,888</td><td class="num">$0</td><td class="num"><strong>$13,888</strong><div class="muted" style="font-size:0.72rem;">~$1,157/mo</div></td><td class="num">$922,460</td></tr><tr class="yr-total"><td colspan="3"><strong>Total (20 yrs)</strong></td><td class="num">$670,096</td><td class="num">$252,364</td><td class="num"><strong>$922,460</strong></td><td class="num"><strong>$922,460</strong></td></tr></tbody>
           </table>
         </div>
         <h3 style="margin-top:18px;">Break-Even &amp; Baseline Comparison</h3>
@@ -3204,10 +3232,51 @@
       return `<tr><td>#${i + 1}</td><td>${fmtAgeFromFra(fraA, r.claimAOffset)} (${safeFmtYM(r.claimIdxA)})</td><td>${fmtAgeFromFra(fraB, r.claimBOffset)} (${safeFmtYM(r.claimIdxB)})</td><td>${wA}</td><td>${wB}</td><td class="num"><strong>${pv}</strong></td></tr>`;
     }).join("");
     const yrKeys = Object.keys(lastBest.yearly || {}).sort((x, y) => +x - +y);
-    $("opt-yearly").innerHTML = yrKeys.length ? yrKeys.map(y => {
-      const r = lastBest.yearly[y];
-      return `<tr><td>${y}</td><td>${r.ageA} / ${r.ageB}</td><td class="num">${fmtMoney(r.a)}</td><td class="num">${fmtMoney(r.b)}</td><td class="num"><strong>${fmtMoney(r.a + r.b)}</strong></td></tr>`;
-    }).join("") : `<tr><td colspan="5" class="muted">Switch to Monthly mode to see the year-by-year schedule.</td></tr>`;
+    if (yrKeys.length) {
+      let runningCum = 0;
+      let sumA = 0, sumB = 0;
+      let prevA = null, prevB = null;
+      const rowsHtml = yrKeys.map((y, idx) => {
+        const r = lastBest.yearly[y];
+        const total = r.a + r.b;
+        runningCum += total;
+        sumA += r.a;
+        sumB += r.b;
+        let badge = `<span class="yr-tag">Active</span>`;
+        let rowCls = "";
+        if (idx === 0 || (prevA === 0 && r.a > 0) || (prevB === 0 && r.b > 0)) {
+          badge = `<span class="yr-tag start">Benefit Start</span>`;
+          rowCls = "yr-milestone";
+        } else if ((prevA > 0 && r.a === 0) || (prevB > 0 && r.b === 0)) {
+          badge = `<span class="yr-tag survivor">Survivor / Step-Down</span>`;
+          rowCls = "yr-milestone";
+        } else if (idx === yrKeys.length - 1) {
+          badge = `<span class="yr-tag end">Horizon End</span>`;
+        }
+        prevA = r.a;
+        prevB = r.b;
+        const avgMo = Math.round(total / 12);
+        return `<tr class="${rowCls}">
+          <td><strong>${y}</strong></td>
+          <td>${r.ageA} / ${r.ageB}</td>
+          <td>${badge}</td>
+          <td class="num">${fmtMoney(r.a)}</td>
+          <td class="num">${fmtMoney(r.b)}</td>
+          <td class="num"><strong>${fmtMoney(total)}</strong><div class="muted" style="font-size:0.72rem;">~${fmtMoney(avgMo)}/mo</div></td>
+          <td class="num">${fmtMoney(runningCum)}</td>
+        </tr>`;
+      });
+      rowsHtml.push(`<tr class="yr-total">
+        <td colspan="3"><strong>Total (${yrKeys.length} yrs)</strong></td>
+        <td class="num">${fmtMoney(sumA)}</td>
+        <td class="num">${fmtMoney(sumB)}</td>
+        <td class="num"><strong>${fmtMoney(sumA + sumB)}</strong></td>
+        <td class="num"><strong>${fmtMoney(runningCum)}</strong></td>
+      </tr>`);
+      $("opt-yearly").innerHTML = rowsHtml.join("");
+    } else {
+      $("opt-yearly").innerHTML = `<tr><td colspan="7" class="muted">Switch to Monthly mode to see the year-by-year schedule.</td></tr>`;
+    }
     const spNotes = [];
     if (lastBest.spousalOffsetA !== undefined && lastBest.spousalOffsetA !== lastBest.claimAOffset) {
       spNotes.push(`Primary spousal timing at ${fmtAgeFromFra(fraA, lastBest.spousalOffsetA)}`);
