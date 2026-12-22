@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Social Security Benefit &amp; Claiming Estimator/Optimizer/Projection Tool</title>
+<title>Social Security Benefit &amp; Claiming Estimator </title>
 <style>
   :root {
     --primary: #1e3a8a;
@@ -1915,7 +1914,7 @@
             <input type="number" id="proj-dac" min="0" max="10" value="">
             <span class="hint">Stays included for the full timeline (disability started before age 22; still shares the family cap).</span>
           </div>
-          <div id="proj-dac-parent-field" class="hidden">
+          <div>
             <label for="proj-dac-parent-status">DAC Parent Record Status</label>
             <select id="proj-dac-parent-status">
               <option value="living" selected="">Living (50% PIA / family cap)</option>
@@ -2009,21 +2008,12 @@
         <div class="callout" id="proj-ssdi-work-summary" style="margin-top:0.75rem;"><strong>Work check estimate:</strong> Countable pay is <strong>$0/mo</strong> (after $0/mo disability costs). In your 9-month test window — your full check stays on even if earnings pass the limit. Estimated worker check: <strong>$3,583/mo</strong>.</div>
       </div>
 
-                        <div id="proj-ssdi-conversion-banner" class="ssdi-conversion-banner" role="region" aria-label="SSDI to Retirement Conversion Summary">
-              <div class="banner-top">
-                <span class="banner-title">SSDI → Retirement (OASI) Conversion at Full Retirement Age</span>
-                <span class="proj-badge" id="proj-ssdi-banner-date">Conversion: Aug 2032 (Age 67)</span>
-              </div>
-              <div class="banner-grid">
-                <div class="banner-item"><div class="k">Pre-FRA SSDI (Current)</div><div class="v" id="proj-ssdi-banner-pre">$2,508/mo</div><div class="s" id="proj-ssdi-banner-pre-sub">After WC/offset &amp; SGA rules</div></div>
-                <div class="banner-item"><div class="k">Post-FRA OASI (At Conversion)</div><div class="v" id="proj-ssdi-banner-post">$4,442/mo</div><div class="s" id="proj-ssdi-banner-post-sub">Same PIA + COLAs; no DRC bonus</div></div>
-                <div class="banner-item"><div class="k">WC / Offset Lift at FRA</div><div class="v" id="proj-ssdi-banner-lift">+$1,934/mo</div><div class="s" id="proj-ssdi-banner-lift-sub">CDRs &amp; SGA earnings test end</div></div>
-              </div>
+                        
             </div>
 
-            <div class="proj-cards ssdi-mode">
+            <div class="proj-cards">
         <div class="proj-card c62">
-          <div class="lbl" id="proj-card-1-lbl">Current SSDI (Pre-FRA)</div>
+          <div class="lbl" id="proj-card-1-lbl">Start at Age 62</div>
           <div class="amt" id="proj-card-62-hh">$2,508/mo</div>
           <div class="muted" id="proj-card-1-sub">Household check (est. 1st year)</div>
           <div class="line"><span id="proj-card-1-wlbl">Worker check</span><strong id="proj-card-62-w">$2,508/mo</strong></div>
@@ -2037,7 +2027,7 @@
           <div class="line"><span id="proj-card-2-flbl">Spouse / aux check</span><strong id="proj-card-fra-f">$0/mo</strong></div>
         </div>
         <div class="proj-card c70">
-          <div class="lbl" id="proj-card-3-lbl">At FRA Conversion (67y OASI)</div>
+          <div class="lbl" id="proj-card-3-lbl">Start at Age 70</div>
           <div class="amt" id="proj-card-70-hh">$4,442/mo</div>
           <div class="muted" id="proj-card-3-sub">Household check (est. 1st year)</div>
           <div class="line"><span id="proj-card-3-wlbl">Worker check</span><strong id="proj-card-70-w">$4,442/mo</strong></div>
@@ -2057,7 +2047,7 @@
         </div>
         <div class="proj-legend">
           <span><span class="proj-dot" style="background:#c05621;"></span><span id="proj-leg-1">Start at Age 62</span></span>
-          <span id="proj-leg-2-wrap" class="hidden"><span class="proj-dot" style="background:#1e3a8a;"></span><span id="proj-leg-2">Start at Full Age (67y)</span></span>
+          <span id="proj-leg-2-wrap" class=""><span class="proj-dot" style="background:#1e3a8a;"></span><span id="proj-leg-2">Start at Full Age (67y)</span></span>
           <span><span class="proj-dot" style="background:#047857;"></span><span id="proj-leg-3">Start at Age 70</span></span>
         </div>
       </div>
@@ -2074,320 +2064,78 @@
         <strong>Helpful hint:</strong> These projections do not subtract income taxes or Medicare surcharges. The other tabs use fixed IRS tax rules, two-year income lookbacks for Medicare surcharges, and a fast search for claiming ages.
       </div>
 
-<div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
-          <h2 style="margin:0; border:none; padding:0;">Year-by-Year Totals</h2>
-          <button type="button" class="btn-secondary" id="proj-compact-btn">Compact Columns</button>
-        </div>
-        <div class="proj-table-wrap">
-          <table id="proj-table" class="proj-table ssdi-mode">
-            <thead>
-              <tr>
-                <th>Age</th>
-                <th class="proj-extra">Year</th>
-                <th class="num" id="proj-th-a1">Age 62 Yr</th>
-                <th class="num proj-ssdi-mid" id="proj-th-a2">Full Age (67y) Yr</th>
-                <th class="num" id="proj-th-a3">Age 70 Yr</th>
-                <th class="num" id="proj-th-c1">Age 62 Total</th>
-                <th class="num proj-ssdi-mid" id="proj-th-c2">Full Age (67y) Total</th>
-                <th class="num" id="proj-th-c3">Age 70 Total</th>
-                <th class="proj-extra">Highest So Far</th>
-              </tr>
-            </thead>
-            <tbody id="proj-tbody">
-      <tr>
-        <td>62</td><td class="proj-extra">2027</td>
-        <td class="num">$30,096</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$30,096</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 62</strong></td>
-      </tr>
-    
-      <tr>
-        <td>63</td><td class="proj-extra">2028</td>
-        <td class="num">$30,096</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$60,192</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 62</strong></td>
-      </tr>
-    
-      <tr>
-        <td>64</td><td class="proj-extra">2029</td>
-        <td class="num">$30,096</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$90,288</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 62</strong></td>
-      </tr>
-    
-      <tr>
-        <td>65</td><td class="proj-extra">2030</td>
-        <td class="num">$30,096</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$120,384</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 62</strong></td>
-      </tr>
-    
-      <tr>
-        <td>66</td><td class="proj-extra">2031</td>
-        <td class="num">$30,096</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$150,480</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 62</strong></td>
-      </tr>
-    
-      <tr class="ssdi-oasi-row">
-        <td>67<span class="oasi-badge">OASI</span></td><td class="proj-extra">2032</td>
-        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$0</td>
-        <td class="num">$180,576</td><td class="num">$42,996</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 62</strong></td>
-      </tr>
-    
-      <tr>
-        <td>68</td><td class="proj-extra">2033</td>
-        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$0</td>
-        <td class="num">$210,672</td><td class="num">$85,992</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 62</strong></td>
-      </tr>
-    
-      <tr>
-        <td>69</td><td class="proj-extra">2034</td>
-        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$0</td>
-        <td class="num">$240,768</td><td class="num">$128,988</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 62</strong></td>
-      </tr>
-    
-      <tr>
-        <td>70</td><td class="proj-extra">2035</td>
-        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
-        <td class="num">$270,864</td><td class="num">$171,984</td><td class="num">$53,304</td>
-        <td class="proj-extra"><strong>Age 62</strong></td>
-      </tr>
-    
-      <tr>
-        <td>71</td><td class="proj-extra">2036</td>
-        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
-        <td class="num">$300,960</td><td class="num">$214,980</td><td class="num">$106,608</td>
-        <td class="proj-extra"><strong>Age 62</strong></td>
-      </tr>
-    
-      <tr>
-        <td>72</td><td class="proj-extra">2037</td>
-        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
-        <td class="num">$331,056</td><td class="num">$257,976</td><td class="num">$159,912</td>
-        <td class="proj-extra"><strong>Age 62</strong></td>
-      </tr>
-    
-      <tr>
-        <td>73</td><td class="proj-extra">2038</td>
-        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
-        <td class="num">$361,152</td><td class="num">$300,972</td><td class="num">$213,216</td>
-        <td class="proj-extra"><strong>Age 62</strong></td>
-      </tr>
-    
-      <tr>
-        <td>74</td><td class="proj-extra">2039</td>
-        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
-        <td class="num">$391,248</td><td class="num">$343,968</td><td class="num">$266,520</td>
-        <td class="proj-extra"><strong>Age 62</strong></td>
-      </tr>
-    
-      <tr>
-        <td>75</td><td class="proj-extra">2040</td>
-        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
-        <td class="num">$421,344</td><td class="num">$386,964</td><td class="num">$319,824</td>
-        <td class="proj-extra"><strong>Age 62</strong></td>
-      </tr>
-    
-      <tr>
-        <td>76</td><td class="proj-extra">2041</td>
-        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
-        <td class="num">$451,440</td><td class="num">$429,960</td><td class="num">$373,128</td>
-        <td class="proj-extra"><strong>Age 62</strong></td>
-      </tr>
-    
-      <tr>
-        <td>77</td><td class="proj-extra">2042</td>
-        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
-        <td class="num">$481,536</td><td class="num">$472,956</td><td class="num">$426,432</td>
-        <td class="proj-extra"><strong>Age 62</strong></td>
-      </tr>
-    
-      <tr>
-        <td>78</td><td class="proj-extra">2043</td>
-        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
-        <td class="num">$511,632</td><td class="num">$515,952</td><td class="num">$479,736</td>
-        <td class="proj-extra"><strong>Full Age (67y)</strong></td>
-      </tr>
-    
-      <tr>
-        <td>79</td><td class="proj-extra">2044</td>
-        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
-        <td class="num">$541,728</td><td class="num">$558,948</td><td class="num">$533,040</td>
-        <td class="proj-extra"><strong>Full Age (67y)</strong></td>
-      </tr>
-    
-      <tr>
-        <td>80</td><td class="proj-extra">2045</td>
-        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
-        <td class="num">$571,824</td><td class="num">$601,944</td><td class="num">$586,344</td>
-        <td class="proj-extra"><strong>Full Age (67y)</strong></td>
-      </tr>
-    
-      <tr>
-        <td>81</td><td class="proj-extra">2046</td>
-        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
-        <td class="num">$601,920</td><td class="num">$644,940</td><td class="num">$639,648</td>
-        <td class="proj-extra"><strong>Full Age (67y)</strong></td>
-      </tr>
-    
-      <tr>
-        <td>82</td><td class="proj-extra">2047</td>
-        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
-        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
-      </tr>
-    
-      <tr>
-        <td>83</td><td class="proj-extra">2048</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
-      </tr>
-    
-      <tr>
-        <td>84</td><td class="proj-extra">2049</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
-      </tr>
-    
-      <tr>
-        <td>85</td><td class="proj-extra">2050</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
-      </tr>
-    
-      <tr>
-        <td>86</td><td class="proj-extra">2051</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
-      </tr>
-    
-      <tr>
-        <td>87</td><td class="proj-extra">2052</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
-      </tr>
-    
-      <tr>
-        <td>88</td><td class="proj-extra">2053</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
-      </tr>
-    
-      <tr>
-        <td>89</td><td class="proj-extra">2054</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
-      </tr>
-    
-      <tr>
-        <td>90</td><td class="proj-extra">2055</td>
-        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
-      </tr>
-    </tbody>
-          </table>
-        </div>
-      </div>
+
     </div>
 
-    <!-- TAB: WINDEX -->
+        <!-- TAB: WINDEX -->
     <div id="tab-windex" class="panel">
-      <div class="card" id="proj-windex-card">
+      <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-          <h2 style="margin:0; border:none; padding:0;">WINDEX (Windfall Indexing) Check</h2>
-          <span id="proj-windex-badge" class="proj-badge">Off</span>
+          <h2 style="margin:0; border:none; padding:0;">WINDEX Calculator (Spouse Died Before Age 60)</h2>
+          <span id="windex-calc-badge" class="proj-badge">Widow(er) Indexing</span>
         </div>
-        <p class="muted" style="margin:0.35rem 0 0.75rem;">
-          For widows/widowers whose spouse died under age 60 (alternate indexing / WINDEX calculation). Models AWI ratio indexing against a reference year, custom factor, or floor/cap blend to compare against the standard PIA.
+        <p class="muted" style="margin:0.35rem 0 0.85rem;">
+          Calculates the alternate wage-indexed Primary Insurance Amount (WINDEX) for a surviving spouse whose deceased spouse passed away before age 60, compares it against the standard unindexed PIA, and estimates the early/FRA survivor check.
         </p>
+
         <div class="grid-3">
           <div>
-            <label class="check-line" style="margin-top:0.35rem;">
-              <input type="checkbox" id="proj-windex-enable"> Enable WINDEX modeling
-            </label>
-            <span class="hint">Applies WINDEX / alternate indexing for widows/widowers whose spouse died under age 60.</span>
+            <label for="windex-spouse-by">Deceased Spouse Birth Year</label>
+            <input type="number" id="windex-spouse-by" min="1920" max="2010" value="1966">
           </div>
           <div>
-            <label for="proj-windex-ref-year">Reference Indexing Year</label>
-            <input type="number" id="proj-windex-ref-year" min="1979" max="2027" value="2025">
-            <span class="hint">Compares AWI indexing ratio vs. eligibility/base year.</span>
+            <label for="windex-death-year">Year of Spouse's Death</label>
+            <input type="number" id="windex-death-year" min="1979" max="2030" value="2020">
+            <span class="hint" id="windex-death-age-hint">Age at death: ~54 (under 60)</span>
           </div>
           <div>
-            <label for="proj-windex-mode">WINDEX Adjustment Method</label>
-            <select id="proj-windex-mode">
-              <option value="awi_ratio" selected="">AWI Ratio (Ref Year / Elig Year)</option>
-              <option value="custom_factor">Custom Multiplier (%)</option>
-              <option value="floor_cap">Floor / Cap Blend</option>
-            </select>
+            <label for="windex-survivor-by">Surviving Spouse Birth Year</label>
+            <input type="number" id="windex-survivor-by" min="1925" max="2015" value="1968">
           </div>
         </div>
-        <div class="grid-3" style="margin-top:0.65rem;">
-          <div>
-            <label for="proj-windex-custom-pct">Custom WINDEX Factor (%)</label>
-            <input type="number" id="proj-windex-custom-pct" min="0" max="200" step="0.5" value="100">
-            <span class="hint">Used when Custom Multiplier (%) is selected.</span>
-          </div>
-          <div>
-            <label for="proj-windex-floor">Floor PIA ($/mo, optional)</label>
-            <input type="number" id="proj-windex-floor" min="0" step="10" placeholder="Auto (base PIA)">
-          </div>
-          <div>
-            <label for="proj-windex-cap">Cap PIA ($/mo, optional)</label>
-            <input type="number" id="proj-windex-cap" min="0" step="10" placeholder="No cap">
-          </div>
-        </div>
-        <div class="callout" id="proj-windex-summary" style="margin-top:0.75rem;">
-          <strong>WINDEX status:</strong> Disabled (using unadjusted PIA).
-        </div>
-      </div>
 
-      <div class="card" id="windex-lab-card" style="margin-top:1rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-          <h2 style="margin:0; border:none; padding:0;">WINDEX Lab (Survivor Indexing &amp; Projections Handoff)</h2>
-          <span id="windex-lab-badge" class="proj-badge">Ready</span>
-        </div>
-        <div class="grid-3" style="margin-top:0.65rem;">
+        <div class="grid-3" style="margin-top:0.75rem;">
           <div>
-            <label for="windex-lab-spouse-by">Deceased Spouse Birth Year</label>
-            <input type="number" id="windex-lab-spouse-by" min="1920" max="2010" value="1966">
+            <label for="windex-base-pia">Deceased Spouse Base PIA ($/mo)</label>
+            <input type="number" id="windex-base-pia" min="0" step="10" value="2800">
+            <span class="hint">Or click "Pull from PIA Calc / Projections".</span>
           </div>
           <div>
-            <label for="windex-lab-death-year">Year of Death</label>
-            <input type="number" id="windex-lab-death-year" min="1979" max="2030" value="2020">
+            <label for="windex-claim-age">Survivor Claiming Age (Years)</label>
+            <input type="number" id="windex-claim-age" min="50" max="70" step="0.5" value="60">
+            <span class="hint">60+ for standard widow(er); 50+ if disabled.</span>
           </div>
           <div>
-            <label for="windex-lab-survivor-by">Survivor Birth Year</label>
-            <input type="number" id="windex-lab-survivor-by" min="1925" max="2015" value="1968">
-          </div>
-        </div>
-        <div class="grid-3" style="margin-top:0.65rem;">
-          <div>
-            <label for="windex-lab-base-pia">Base Spouse PIA ($/mo)</label>
-            <input type="number" id="windex-lab-base-pia" min="0" step="10" placeholder="Uses Projections PIA">
-          </div>
-          <div>
-            <label for="windex-lab-ref-year">Reference AWI Year</label>
-            <input type="number" id="windex-lab-ref-year" min="1979" max="2027" value="2025">
-          </div>
-          <div style="display:flex; align-items:flex-end;">
-            <button type="button" class="btn" id="btn-windex-lab-apply">Apply WINDEX PIA to Projections</button>
+            <label for="windex-disabled">
+              <input type="checkbox" id="windex-disabled"> Disabled Widow(er) (Ages 50–59)
+            </label>
+            <div class="btn-row" style="margin-top:0.35rem;">
+              <button type="button" class="btn-secondary" id="btn-windex-pull">Pull PIA</button>
+              <button type="button" class="btn" id="btn-windex-apply">Apply to Projections</button>
+            </div>
           </div>
         </div>
-        <div class="callout" id="windex-lab-summary" style="margin-top:0.75rem;">
-          Enter parameters above to preview WINDEX-adjusted survivor PIA.
+
+        <div class="kpi-grid" style="margin-top:1rem;">
+          <div class="kpi">
+            <div class="lbl">WINDEX Indexing Year</div>
+            <div class="val" id="windex-out-year">2024</div>
+            <div class="muted" id="windex-out-ratio">AWI Ratio: 1.0000x</div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">WINDEX PIA</div>
+            <div class="val" id="windex-out-pia">$0.00</div>
+            <div class="muted" id="windex-out-diff">vs. Base PIA</div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Est. Survivor Check</div>
+            <div class="val" id="windex-out-surv">$0.00</div>
+            <div class="muted" id="windex-out-factor">Reduction factor</div>
+          </div>
+        </div>
+
+        <div class="callout" id="windex-out-explain" style="margin-top:0.75rem;">
+          Enter birth and death years above to calculate WINDEX indexing.
         </div>
       </div>
     </div>
@@ -4172,10 +3920,10 @@
     const horizonMode = (horizonEl && horizonEl.value) || "fra";
     let lifeExp = Math.max(65, Math.min(100, parseInt($("proj-life-exp").value, 10) || 90));
     if (scenario === "ssdi") {
-      if (horizonMode === "fra") lifeExp = Math.max(curAgeEst + 1, fraYears);
+      if (horizonMode === "fra") lifeExp = fraYears;
       else if (horizonMode === "1") lifeExp = Math.min(105, curAgeEst + 1);
       else if (horizonMode === "3") lifeExp = Math.min(105, curAgeEst + 3);
-      if ($("proj-life-exp") && horizonMode !== "custom") {
+      if ($("proj-life-exp") && (horizonMode !== "custom" || !$("proj-life-exp").value)) {
         $("proj-life-exp").value = String(lifeExp);
       }
     }
@@ -4460,7 +4208,7 @@
       $("proj-readout-vals").innerHTML = `${escapeHtml(prefix)}: <strong>${escapeHtml(claimSpecs[0].label)}</strong> ${fmtMoney(lastR.c62)} · <strong>${escapeHtml(claimSpecs[1].label)}</strong> ${fmtMoney(lastR.cfra)} · <strong>${escapeHtml(claimSpecs[2].label)}</strong> ${fmtMoney(lastR.c70)}`;
     }
 
-    $("proj-tbody").innerHTML = rows.map(r => `
+    if ($("proj-tbody")) $("proj-tbody").innerHTML = rows.map(r => `
       <tr>
         <td>${r.age}</td><td class="proj-extra">${r.yr}</td>
         <td class="num">${fmtMoney(r.a62)}</td><td class="num">${fmtMoney(r.afra)}</td><td class="num">${fmtMoney(r.a70)}</td>
@@ -4489,7 +4237,7 @@
     $(id).addEventListener("input", renderProjectionsTab);
     $(id).addEventListener("change", renderProjectionsTab);
   });
-  $("proj-compact-btn").addEventListener("click", (e) => {
+  if ($("proj-compact-btn")) $("proj-compact-btn").addEventListener("click", (e) => {
     const t = $("proj-table");
     t.classList.toggle("compact");
     e.target.textContent = t.classList.contains("compact") ? "Show All Columns" : "Compact Columns";
@@ -4813,7 +4561,7 @@
         if (actualWrap) actualWrap.classList.toggle("hidden", isSsdi);
       }
       if ($("proj-pia-label")) $("proj-pia-label").textContent = isSsdi ? "Monthly disability check (SSDI, $)" : "Base monthly benefit at full age ($)";
-      if ($("proj-life-exp-label")) $("proj-life-exp-label").textContent = isSsdi ? "Show totals through age (or handoff)" : "Plan through age";
+      if ($("proj-life-exp-label")) $("proj-life-exp-label").textContent = isSsdi ? "Plan through age (default 67)" : "Plan through age";
       if ($("proj-life-exp-hint")) $("proj-life-exp-hint").textContent = isSsdi ? "SSDI converts to retirement at full retirement age; pick a review window above or set a custom age." : "How far ahead to run totals.";
       const by = parseInt($("proj-birth-year") && $("proj-birth-year").value, 10) || 1965;
       const fra = getFraMonths ? Math.floor(getFraMonths(by) / 12) : 67;
@@ -5570,78 +5318,5 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
     }
   });
 })();
-
-  function syncDacParentStatusVisibility() {
-    var field = document.getElementById("proj-dac-parent-field");
-    var scen = document.getElementById("proj-scenario");
-    if (!field || !scen) return;
-    field.classList.toggle("hidden", scen.value !== "dac");
-  }
-
-  function computeWindex() {
-    var spouseBy = parseInt(document.getElementById("windex-lab-spouse-by")?.value, 10) || 1966;
-    var deathYear = parseInt(document.getElementById("windex-lab-death-year")?.value, 10) || 2020;
-    var refYear = parseInt(document.getElementById("windex-lab-ref-year")?.value, 10) || 2025;
-    var rawPia = parseFloat(document.getElementById("windex-lab-base-pia")?.value);
-    var projPia = parseFloat(document.getElementById("proj-pia")?.value) || 0;
-    var basePia = (Number.isFinite(rawPia) && rawPia > 0) ? rawPia : projPia;
-    var awiMap = (typeof AWI !== "undefined" && AWI) ? AWI : {};
-    var awiRef = awiMap[refYear] || awiMap[2025] || 72800.33;
-    var awiDeath = awiMap[deathYear] || awiMap[2020] || 55628.60;
-    var factor = (awiRef && awiDeath) ? (awiRef / awiDeath) : 1;
-    var enabled = Boolean(document.getElementById("proj-windex-enable")?.checked);
-    var adjPia = enabled ? Math.floor(basePia * factor * 10) / 10 : basePia;
-    return { spouseBy: spouseBy, deathYear: deathYear, refYear: refYear, basePia: basePia, factor: factor, adjPia: adjPia, enabled: enabled };
-  }
-
-  function renderWindexLab() {
-    var res = computeWindex();
-    var summary = document.getElementById("windex-lab-summary");
-    var badge = document.getElementById("windex-lab-badge");
-    if (badge) badge.textContent = res.enabled ? ("Active " + res.factor.toFixed(4) + "x") : "Preview";
-    if (summary) {
-      summary.innerHTML = "<strong>WINDEX Lab:</strong> Base PIA $" + res.basePia.toFixed(2) +
-        " · Ratio (" + res.refYear + "/" + res.deathYear + ") = <strong>" + res.factor.toFixed(4) + "x</strong>" +
-        " · Adjusted PIA = <strong>$" + res.adjPia.toFixed(2) + "/mo</strong>";
-    }
-  }
-
-  window.syncDacParentStatusVisibility = syncDacParentStatusVisibility;
-  window.computeWindex = computeWindex;
-  window.renderWindexLab = renderWindexLab;
-
-  (function wireV8Labs() {
-    var scenEl = document.getElementById("proj-scenario");
-    if (scenEl) {
-      scenEl.addEventListener("change", syncDacParentStatusVisibility);
-      scenEl.addEventListener("input", syncDacParentStatusVisibility);
-    }
-    ["windex-lab-spouse-by", "windex-lab-death-year", "windex-lab-survivor-by", "windex-lab-base-pia", "windex-lab-ref-year", "proj-windex-enable"].forEach(function(id) {
-      var el = document.getElementById(id);
-      if (el) {
-        el.addEventListener("input", renderWindexLab);
-        el.addEventListener("change", renderWindexLab);
-      }
-    });
-    var applyBtn = document.getElementById("btn-windex-lab-apply");
-    if (applyBtn) {
-      applyBtn.addEventListener("click", function() {
-        var enableBox = document.getElementById("proj-windex-enable");
-        if (enableBox) enableBox.checked = true;
-        var res = computeWindex();
-        var projPiaEl = document.getElementById("proj-pia");
-        if (projPiaEl && res.adjPia > 0) projPiaEl.value = String(Math.round(res.adjPia));
-        if (scenEl) scenEl.value = "survivor";
-        syncDacParentStatusVisibility();
-        renderWindexLab();
-        if (typeof renderProjectionsTab === "function") renderProjectionsTab();
-        var projTabBtn = document.querySelector('[data-tab="projections"]');
-        if (projTabBtn) projTabBtn.click();
-      });
-    }
-    syncDacParentStatusVisibility();
-    renderWindexLab();
-  })();
 </script>
-
 </body></html>
