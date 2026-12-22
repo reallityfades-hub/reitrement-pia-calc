@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2065,7 +2066,7 @@
       </div>
 
 
-    </div>
+    
 
         <!-- TAB: WINDEX -->
     <div id="tab-windex" class="panel">
@@ -3985,7 +3986,7 @@
     const startBaseAge = (scenario === "survivor" || scenario === "disabled_widow")
       ? (disabledWidow ? 50 : 60)
       : (scenario === "dac" ? Math.max(18, Math.min(curAgeEst, fraYears))
-      : (scenario === "ssdi" ? Math.min(curAgeEst, fraYears) : 62));
+      : (scenario === "ssdi" ? fraYears : 62));
     const claimSpecs = (scenario === "survivor" || scenario === "disabled_widow")
       ? [
           { key: "62", mo: disabledWidow ? 50 * 12 : 60 * 12, label: disabledWidow ? "Age 50 (Disabled)" : "Age 60" },
@@ -5318,5 +5319,26 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
     }
   });
 })();
+
+(function wireSsdiFraPrefillFix() {
+  const scenEl = document.getElementById("proj-scenario");
+  if (!scenEl || scenEl.dataset.ssdiFraBound === "1") return;
+  scenEl.dataset.ssdiFraBound = "1";
+  scenEl.addEventListener("change", () => {
+    if (scenEl.value === "ssdi") {
+      const byEl = document.getElementById("proj-birth-year");
+      const by = parseInt(byEl && byEl.value, 10) || 1965;
+      const fraYears = (typeof getFraMonths === "function") ? Math.floor(getFraMonths(by) / 12) : 67;
+      const lifeEl = document.getElementById("proj-life-exp");
+      const horizonEl = document.getElementById("proj-ssdi-horizon");
+      if (horizonEl) horizonEl.value = "fra";
+      if (lifeEl) lifeEl.value = String(fraYears);
+      if (typeof window.renderProjectionsTab === "function") {
+        window.renderProjectionsTab();
+      }
+    }
+  });
+})();
 </script>
+
 </body></html>
