@@ -1895,6 +1895,7 @@
             <label for="proj-dac-parent-status">DAC Parent Record Status</label>
             <select id="proj-dac-parent-status">
               <option value="living" selected="">Living (50% PIA / family cap)</option>
+              <option value="disabled">Disabled parent (SSDI / living auxiliary)</option>
               <option value="deceased">Deceased (75% PIA survivor)</option>
             </select>
             <span class="hint">Used when DAC is selected as the projection scenario.</span>
@@ -2275,14 +2276,14 @@
           <span id="proj-windex-badge" class="proj-badge">Off</span>
         </div>
         <p class="muted" style="margin:0.35rem 0 0.75rem;">
-          For widows/widowers whose spouse died under age 60 (alternate indexing / WINDEX calculation). Models AWI ratio indexing against a reference year, custom factor, or floor/cap blend to compare against the standard PIA.
+          Models dual-entitlement / windfall-indexing adjustments (e.g., AWI ratio indexing against a reference year, custom factor, or floor/cap blend). Note: WEP and GPO were repealed by the Social Security Fairness Act for months after Dec 2023; this is a planning estimate for indexing/WINDEX comparisons.
         </p>
         <div class="grid-3">
           <div>
             <label class="check-line" style="margin-top:0.35rem;">
               <input type="checkbox" id="proj-windex-enable"> Enable WINDEX modeling
             </label>
-            <span class="hint">Applies WINDEX / alternate indexing for widows/widowers whose spouse died under age 60.</span>
+            <span class="hint">Applies a windfall-indexing ratio to the reference PIA in projections.</span>
           </div>
           <div>
             <label for="proj-windex-ref-year">Reference Indexing Year</label>
@@ -4076,7 +4077,6 @@
     };
   }
 
-  window.renderProjectionsTab = renderProjectionsTab;
   function renderProjectionsTab() {
     const scenario = $("proj-scenario").value;
     const by = parseInt($("proj-birth-year").value, 10) || 1965;
@@ -4181,7 +4181,7 @@
         ? [
             { key: "62", mo: startBaseAge * 12, label: "Current Check" },
             { key: "fra", mo: startBaseAge * 12, label: "Protected / Trial Work" },
-            { key: "70", mo: fraMo, label: `Conversion to retirement at ${fraYears}` }
+            { key: "70", mo: fraMo, label: `FRA Conversion (${fraYears}y)` }
           ]
         : [
             { key: "62", mo: 62 * 12, label: "Age 62" },
@@ -4218,8 +4218,9 @@
     claimSpecs.forEach(s => {
       if (scenario === "dac") {
         const dacRate = s.key === "70" ? 0.75 : (dacParentStatus === "deceased" ? 0.75 : 0.50);
+        const dacCapLimit = dacParentStatus === "disabled" ? Math.min(mfbMo, toDime(pia * 1.5)) : mfbMo;
         const dacAmt = toDime(pia * dacRate);
-        const cappedDac = Math.min(dacAmt, mfbMo);
+        const cappedDac = Math.min(dacAmt, dacCapLimit);
         const spAmt = incSpouse ? toDime(Math.max(spousePia, pia * 0.5)) : 0;
         const divAdd = divorced * toDime(pia * 0.5);
         stats[s.key] = { worker: cappedDac, aux: spAmt + divAdd, kids: 0, tempKids: 0, hh: cappedDac + spAmt + divAdd, ageYr: startBaseAge };
@@ -4278,7 +4279,7 @@
     const yearsToFra = Math.max(0, fraYears - curAgeEst);
     const handoffCola = Math.pow(1 + colaPct / 100, yearsToFra);
     ["62", "fra", "70"].forEach(k => {
-      const cardCola = (scenario === "ssdi" && k === "70") ? Math.pow(1 + colaPct / 100, Math.max(0, fraYears - startBaseAge)) : 1;
+      const cardCola = (scenario === "ssdi" && k === "70") ? Math.pow(1 + colaPct / 100, Math.max(0, fraYears - curAgeEst)) : 1;
       const wVal = Math.floor(stats[k].worker * cardCola);
       const fVal = Math.floor(stats[k].aux * cardCola);
       $(`proj-card-${k}-hh`).textContent = fmtMoney(wVal + fVal) + "/mo";
@@ -4302,7 +4303,8 @@
         if (scenario === "dac") {
           const isPostDeath = age >= deathAge;
           const dacMult = isPostDeath ? 0.75 : (dacParentStatus === "deceased" ? 0.75 : 0.50);
-          const dacMo = Math.min(mfbMo, Math.floor(pia * dacMult));
+          const dacLoopCap = (!isPostDeath && dacParentStatus === "disabled") ? Math.min(mfbMo, Math.floor(pia * 1.5)) : mfbMo;
+          const dacMo = Math.min(dacLoopCap, Math.floor(pia * dacMult));
           const divAdd = divorced * Math.floor(pia * 0.5);
           moPay = dacMo + (incSpouse ? spousePia : 0) + kidsAmt + divAdd;
         } else if (scenario === "survivor" || scenario === "disabled_widow") {
@@ -4412,7 +4414,7 @@
   $("proj-reset-preset").addEventListener("click", () => applyProjPreset(projLastPreset));
   $("proj-pull-pia").addEventListener("click", () => { $("proj-pia").value = lastCalculatedPIA; renderProjectionsTab(); });
   ["proj-cola", "proj-wage", "proj-disc"].forEach(id => $(id).addEventListener("input", () => { projMode = "custom"; renderProjectionsTab(); }));
-  ["proj-scenario", "proj-pia", "proj-birth-year", "proj-life-exp", "proj-spouse-pia", "proj-include-spouse", "proj-survivor", "proj-death-age", "proj-children", "proj-dac", "proj-dac-parent-status", "proj-child-years", "proj-divorced", "proj-va-benefit", "proj-disabled-widow", "proj-actual-benefit"].forEach(id => {
+  ["proj-scenario", "proj-pia", "proj-birth-year", "proj-life-exp", "proj-spouse-pia", "proj-include-spouse", "proj-survivor", "proj-death-age", "proj-children", "proj-dac", "proj-dac-parent-status", "proj-child-years", "proj-divorced", "proj-va-benefit", "proj-disabled-widow", "proj-actual-benefit", "proj-windex-enable", "proj-windex-ref-year", "proj-windex-mode", "proj-windex-custom-pct", "proj-windex-floor", "proj-windex-cap"].forEach(id => {
     $(id).addEventListener("input", renderProjectionsTab);
     $(id).addEventListener("change", renderProjectionsTab);
   });
@@ -4721,7 +4723,13 @@
         const sgaEl = $("proj-ssdi-sga-thresh");
         if (sgaEl && !sgaEl.value) sgaEl.value = "1770";
       }
-      if ($("proj-ssdi-work-card")) $("proj-ssdi-work-card").classList.toggle("hidden", !isSsdi); if ($("proj-card-fra-wrap")) $("proj-card-fra-wrap").classList.toggle("hidden", isSsdi); if ($("proj-leg-2-wrap")) $("proj-leg-2-wrap").classList.toggle("hidden", isSsdi); const projCardsEl = document.querySelector(".proj-cards"); if (projCardsEl) projCardsEl.classList.toggle("ssdi-mode", isSsdi);
+      if ($("proj-ssdi-work-card")) $("proj-ssdi-work-card").classList.toggle("hidden", !isSsdi);
+      if ($("proj-card-fra-wrap")) $("proj-card-fra-wrap").classList.toggle("hidden", false);
+      if ($("proj-leg-2-wrap")) $("proj-leg-2-wrap").classList.toggle("hidden", false);
+      const projCardsEl = document.querySelector(".proj-cards");
+      if (projCardsEl) projCardsEl.classList.toggle("ssdi-mode", false);
+      const projTableEl = document.getElementById("proj-table");
+      if (projTableEl) projTableEl.classList.toggle("ssdi-mode", false);
       if ($("proj-ssdi-horizon-wrap")) $("proj-ssdi-horizon-wrap").classList.toggle("hidden", !isSsdi);
       const widowChk = $("proj-disabled-widow");
       if (widowChk) {
@@ -4775,7 +4783,9 @@
       if ($("proj-ssdi-work-summary")) {
         const wcNote = offset > 0 ? ` Workers' comp/public offset trims ~${fmtMoney(offset)}/mo.` : "";
         const aceNote = (wc > 0 && aceIsEstimated) ? " (ACE estimated from PIA/0.35; enter actual ACE for tighter WC offset checks)" : "";
-        $("proj-ssdi-work-summary").innerHTML = `<strong>Work check estimate:</strong> Countable pay is <strong>${fmtMoney(countable)}/mo</strong> (after ${fmtMoney(irwe)}/mo disability costs). ${status}${wcNote}${aceNote} Estimated worker check: <strong>${fmtMoney(worker)}/mo</strong>.`;
+        const convCola = Math.pow(1 + (parseFloat($("proj-cola") && $("proj-cola").value) || 0) / 100, Math.max(0, fra - curAge));
+        const convAmt = Math.floor(pia * convCola);
+        $("proj-ssdi-work-summary").innerHTML = `<strong>Work check estimate:</strong> Countable pay is <strong>${fmtMoney(countable)}/mo</strong> (after ${fmtMoney(irwe)}/mo disability costs). ${status}${wcNote}${aceNote} Estimated worker check: <strong>${fmtMoney(worker)}/mo</strong> · <strong>FRA conversion (Age ${fra}, ${by + fra}):</strong> est. <strong>${fmtMoney(convAmt)}/mo</strong> retirement PIA (same base PIA; no DRC boost).`;
       }
     }
     ids.forEach(id => {
@@ -5380,42 +5390,5 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
 
 
 
-
-
-<script>
-(function() {
-  function switchTabSafe(tabKey) {
-    if (!tabKey) return;
-    const panel = document.getElementById("tab-" + tabKey);
-    if (!panel) return;
-    document.querySelectorAll("nav.tabs .tab-btn").forEach(function(btn) {
-      const active = btn.getAttribute("data-tab") === tabKey;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-selected", active ? "true" : "false");
-    });
-    document.querySelectorAll(".container > .panel").forEach(function(p) {
-      p.classList.toggle("active", p === panel);
-    });
-    try {
-      if ((tabKey === "projections" || tabKey === "windex") && typeof window.renderProjectionsTab === "function") {
-        window.renderProjectionsTab();
-      } else if (tabKey === "optimizer" && typeof window.renderOptBreakEvenAndNotes === "function") {
-        window.renderOptBreakEvenAndNotes();
-      }
-    } catch (_) {}
-  }
-
-  document.addEventListener("click", function(e) {
-    const btn = e.target && e.target.closest ? e.target.closest("nav.tabs .tab-btn[data-tab]") : null;
-    if (!btn) return;
-    const tabKey = btn.getAttribute("data-tab");
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    switchTabSafe(tabKey);
-  }, true);
-
-  window.activateTopTab = switchTabSafe;
-})();
-</script>
 
 </body></html>
