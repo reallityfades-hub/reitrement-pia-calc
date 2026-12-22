@@ -641,15 +641,15 @@
   </header>
 
   <nav class="tabs" role="tablist">
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="pia">PIA Calc</button>
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="pia">PIA Calc</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="optimizer">Claiming Optimizer</button>
-    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="projections">Project Future Benefits</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="projections">Project Future Benefits</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="windex">WINDEX</button>
   </nav>
 
   <div class="container">
     <!-- TAB 1: RETIREMENT PIA CALCULATOR (Full vs. Quick) -->
-    <div id="tab-pia" class="panel">
+    <div id="tab-pia" class="panel active">
       <div class="mode-toggle" role="group" aria-label="PIA calculation mode">
         <button type="button" class="mode-btn" id="tab-full" aria-selected="false">
           Detailed Year-by-Year Estimate
@@ -1515,8 +1515,8 @@
       </div>
       <div class="card" id="opt-results" style="display: none;">
         <h2 id="opt-results-title">Optimal Strategy Summary (Monthly Engine — Recommended)</h2>
-        <div class="kpi-grid" id="opt-kpis"></div><div class="callout" id="opt-be-headline-kpi" style="margin-top: 0.25rem;"><strong>Break-Even vs. Both at 62:</strong> Year 2034 (Ages 68 / 67) (+$54,950 lifetime diff)</div>
-        </div>
+        <div class="kpi-grid" id="opt-kpis"></div>
+        <div class="callout" id="opt-be-headline-kpi" style="margin-top: 0.25rem;"><strong>Break-Even vs. Both at 62:</strong> Year 2034 (Ages 68 / 67) (+$54,950 lifetime diff)</div>
         <h3>Top 5 Claiming Pairs (Value in Today's Dollars)</h3>
         <div class="opt-table-wrap">
           <table>
@@ -1618,7 +1618,7 @@
     </div>
 
     <!-- TAB: PROJECTIONS & SCENARIOS (COMPREHENSIVE) -->
-    <div id="tab-projections" class="panel active">
+    <div id="tab-projections" class="panel">
       <div class="card">
         <h2 style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <span>Economic Outlook &amp; Scenario Mode</span>
@@ -5175,51 +5175,124 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
 
 
 
+
+
+
+
 <script>
-(function enhanceSsdiFraConversionV11() {
-  const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  function updateBanner() {
-    const scenario = document.getElementById("proj-scenario")?.value;
-    const banner = document.getElementById("proj-ssdi-conversion-banner");
-    if (!banner) return;
-    if (scenario !== "ssdi") {
-      banner.classList.add("hidden");
-      return;
+(function auditAndRepairAll() {
+  const $ = (id) => document.getElementById(id);
+
+  // 1. Normalize tab panels so exactly one is active
+  function normalizePanels(activeTab) {
+    const tab = activeTab || (document.querySelector('nav.tabs .tab-btn.active')?.dataset.tab) || 'pia';
+    document.querySelectorAll('nav.tabs .tab-btn').forEach((btn) => {
+      const match = btn.dataset.tab === tab;
+      btn.classList.toggle('active', match);
+      btn.setAttribute('aria-selected', match ? 'true' : 'false');
+    });
+    document.querySelectorAll('.container > .panel').forEach((panel) => {
+      panel.classList.toggle('active', panel.id === 'tab-' + tab);
+    });
+    if (tab === 'projections' && typeof window.renderProjectionsTab === 'function') {
+      window.renderProjectionsTab();
+    } else if (tab === 'windex' && typeof window.computeWindexStandalone === 'function') {
+      window.computeWindexStandalone();
     }
-    banner.classList.remove("hidden");
-
-    const by = parseInt(document.getElementById("proj-birth-year")?.value, 10) || 1965;
-    const bm = Math.min(12, Math.max(1, parseInt(document.getElementById("birthMonth")?.value, 10) || 8));
-    const fraMo = window.SSEngine ? window.SSEngine.getFraMonths(by) : 67 * 12;
-    const fraY = Math.floor(fraMo / 12);
-    const fraM = fraMo % 12;
-
-    const curText = document.getElementById("proj-card-1-hh")?.textContent || "$0/mo";
-    const postText = document.getElementById("proj-card-3-hh")?.textContent || "$0/mo";
-
-    const curEl = document.getElementById("proj-ssdi-banner-cur");
-    const fraEl = document.getElementById("proj-ssdi-banner-fra");
-    const postEl = document.getElementById("proj-ssdi-banner-post");
-    const fraSubEl = document.getElementById("proj-ssdi-banner-fra-sub");
-
-    if (curEl) curEl.textContent = curText;
-    if (fraEl) fraEl.textContent = `${fraY}y ${fraM}m`;
-    if (fraSubEl) {
-      const convYm = `${MONTH_NAMES[(bm - 1 + fraMo) % 12]} ${by + Math.floor((bm - 1 + fraMo) / 12)}`;
-      fraSubEl.textContent = `Automatic OASI handoff (${convYm})`;
-    }
-    if (postEl) postEl.textContent = postText;
   }
 
-  ["proj-scenario", "proj-birth-year", "birthMonth", "proj-pia", "proj-cola"].forEach((id) => {
-    const el = document.getElementById(id);
+  // 2. Ensure Projections PIA is seeded from calculator if 0/empty
+  function seedProjectionsPiaIfEmpty() {
+    const projPia = $('proj-pia');
+    if (!projPia) return;
+    const cur = parseFloat(projPia.value);
+    if (!Number.isFinite(cur) || cur <= 0) {
+      const outTxt = ($('outFinal')?.textContent || '').replace(/[^0-9.]/g, '');
+      const calcVal = parseFloat(outTxt);
+      if (Number.isFinite(calcVal) && calcVal > 0) {
+        projPia.value = String(Math.round(calcVal));
+      } else {
+        projPia.value = '2800';
+      }
+    }
+    if ($('proj-birth-year') && !$('proj-birth-year').value) {
+      $('proj-birth-year').value = $('birthYear')?.value || '1965';
+    }
+  }
+
+  // 3. Re-bind preset buttons cleanly (capture phase to avoid stale/duplicate handlers)
+  const PRESET_DATA = {
+    couple_gap: { note: 'Example: One spouse has a much higher benefit than the other.', a: { by: 1965, bm: 6, pia: 3200, le: 84, wages: 40000, stop: 65, suspend: false }, b: { by: 1968, bm: 9, pia: 1400, le: 88, wages: 0, stop: 62, suspend: false }, div: { status: 'married', years: 20, since: 0, remarried: 'no' } },
+    dual_equal: { note: 'Example: Both spouses earned similar amounts.', a: { by: 1964, bm: 3, pia: 2600, le: 84, wages: 0, stop: 62, suspend: false }, b: { by: 1965, bm: 7, pia: 2500, le: 86, wages: 0, stop: 62, suspend: false }, div: { status: 'married', years: 25, since: 0, remarried: 'no' } },
+    working_early: { note: 'Example: Spouse A claims early while still working.', a: { by: 1965, bm: 4, pia: 2800, le: 83, wages: 52000, stop: 66, suspend: false }, b: { by: 1966, bm: 11, pia: 1600, le: 87, wages: 18000, stop: 64, suspend: false }, div: { status: 'married', years: 18, since: 0, remarried: 'no' } },
+    divorced_ex: { note: 'Example: Divorced after 15 years of marriage.', a: { by: 1963, bm: 2, pia: 3400, le: 82, wages: 0, stop: 62, suspend: false }, b: { by: 1966, bm: 8, pia: 1100, le: 87, wages: 0, stop: 62, suspend: false }, div: { status: 'divorced', years: 15, since: 4, remarried: 'no' } }
+  };
+
+  document.querySelectorAll('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const key = btn.getAttribute('data-preset');
+      const p = PRESET_DATA[key];
+      if (!p) return;
+      ['by', 'bm', 'pia', 'le', 'wages', 'stop'].forEach((k) => {
+        if ($('a-' + k)) $('a-' + k).value = p.a[k];
+        if ($('b-' + k)) $('b-' + k).value = p.b[k];
+      });
+      if ($('a-suspend')) $('a-suspend').checked = p.a.suspend;
+      if ($('b-suspend')) $('b-suspend').checked = p.b.suspend;
+      if ($('d-status')) $('d-status').value = p.div.status;
+      if ($('d-years')) $('d-years').value = p.div.years;
+      if ($('d-since')) $('d-since').value = p.div.since;
+      if ($('d-remarried')) $('d-remarried').value = p.div.remarried;
+      if ($('preset-note')) $('preset-note').textContent = p.note;
+      const runBtn = $('btn-run');
+      if (runBtn && !runBtn.disabled) {
+        setTimeout(() => runBtn.click(), 40);
+      }
+    }, true);
+  });
+
+  // 4. Sync SSDI projection cards & hide retirement-only Start at Age 62/67/70 labels when in SSDI mode
+  function syncSsdiProjectionView() {
+    const scen = $('proj-scenario')?.value;
+    const isSsdi = scen === 'ssdi';
+    const cardsWrap = $('proj-cards');
+    if (cardsWrap) cardsWrap.classList.toggle('ssdi-mode', isSsdi);
+    if ($('proj-card-2-wrap')) $('proj-card-2-wrap').classList.toggle('hidden', isSsdi);
+    if ($('proj-leg-2-wrap')) $('proj-leg-2-wrap').classList.toggle('hidden', isSsdi);
+    if (isSsdi) {
+      const by = parseInt($('proj-birth-year')?.value, 10) || 1965;
+      const fraY = window.SSEngine ? Math.floor(window.SSEngine.getFraMonths(by) / 12) : 67;
+      if ($('proj-card-1-lbl')) $('proj-card-1-lbl').textContent = 'Current SSDI Check';
+      if ($('proj-card-3-lbl')) $('proj-card-3-lbl').textContent = `Conversion to Retirement (${fraY}y)`;
+    }
+  }
+
+  function runInitialAuditSync() {
+    seedProjectionsPiaIfEmpty();
+    if (typeof window.renderProjectionsTab === 'function') {
+      window.renderProjectionsTab();
+    }
+    syncSsdiProjectionView();
+    if (typeof window.computeWindexStandalone === 'function') {
+      window.computeWindexStandalone();
+    }
+    const activeBtn = document.querySelector('nav.tabs .tab-btn.active');
+    normalizePanels(activeBtn ? activeBtn.dataset.tab : 'pia');
+  }
+
+  ['proj-scenario', 'proj-birth-year', 'proj-pia', 'proj-cola'].forEach((id) => {
+    const el = $(id);
     if (el) {
-      el.addEventListener("change", () => setTimeout(updateBanner, 0));
-      el.addEventListener("input", () => setTimeout(updateBanner, 0));
+      el.addEventListener('change', () => setTimeout(syncSsdiProjectionView, 20));
+      el.addEventListener('input', () => setTimeout(syncSsdiProjectionView, 20));
     }
   });
-  document.addEventListener("DOMContentLoaded", () => setTimeout(updateBanner, 0));
-  setTimeout(updateBanner, 0);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(runInitialAuditSync, 30));
+  } else {
+    setTimeout(runInitialAuditSync, 30);
+  }
 })();
 </script>
 
