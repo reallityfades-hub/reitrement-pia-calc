@@ -1513,14 +1513,9 @@
           </div>
         </details>
       </div>
-      <div class="card" id="opt-results" style="display: block;">
+      <div class="card" id="opt-results" style="display: none;">
         <h2 id="opt-results-title">Optimal Strategy Summary (Monthly Engine — Recommended)</h2>
-        <div class="kpi-grid" id="opt-kpis">
-      <div class="kpi"><div class="lbl">Best Household Value</div><div class="val">$1,011,640</div><div class="muted">+$54,950 vs. both at 62</div></div>
-      <div class="kpi"><div class="lbl">Primary Wage Earner Claim</div><div class="val">68y 9m</div><div class="muted">Jan 2034</div></div>
-      <div class="kpi"><div class="lbl">Spouse Claim</div><div class="val">68y 0m</div><div class="muted">Nov 2034</div></div>
-      <div class="kpi"><div class="lbl">Withheld Checks Restored</div><div class="val">0 / 0 mo</div><div class="muted">Primary Wage Earner / Spouse</div></div>
-    </div><div class="callout" id="opt-be-headline-kpi" style="margin-top: 0.25rem;"><strong>Break-Even vs. Both at 62:</strong> Year 2034 (Ages 68 / 67) (+$54,950 lifetime diff)</div>
+        <div class="kpi-grid" id="opt-kpis"></div><div class="callout" id="opt-be-headline-kpi" style="margin-top: 0.25rem;"><strong>Break-Even vs. Both at 62:</strong> Year 2034 (Ages 68 / 67) (+$54,950 lifetime diff)</div>
         </div>
         <h3>Top 5 Claiming Pairs (Value in Today's Dollars)</h3>
         <div class="opt-table-wrap">
@@ -1535,7 +1530,7 @@
                 <th class="num">Total Household Value (Today's $)</th>
               </tr>
             </thead>
-            <tbody id="opt-top5"><tr><td>#1</td><td>68y 9m (Jan 2034)</td><td>68y 0m (Nov 2034)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,011,640</strong></td></tr><tr><td>#2</td><td>68y 9m (Jan 2034)</td><td>67y 11m (Oct 2034)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,011,635</strong></td></tr><tr><td>#3</td><td>68y 8m (Dec 2033)</td><td>68y 0m (Nov 2034)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,011,616</strong></td></tr><tr><td>#4</td><td>68y 8m (Dec 2033)</td><td>67y 11m (Oct 2034)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,011,610</strong></td></tr><tr><td>#5</td><td>68y 10m (Feb 2034)</td><td>68y 0m (Nov 2034)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,011,610</strong></td></tr></tbody>
+            <tbody id="opt-top5"></tbody>
           </table>
         </div>
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem; margin-top:18px;">
@@ -1581,173 +1576,7 @@
                 <th class="num">Cumulative</th>
               </tr>
             </thead>
-            <tbody id="opt-yearly"><tr class="yr-milestone">
-          <td><strong>2034</strong></td>
-          <td>68 / 67</td>
-          <td><span class="yr-tag start" title="Checks begin this year">▸ PRIMARY · Starts</span><span class="yr-sub">First payout year</span></td>
-          <td class="num">$38,304</td>
-          <td class="num">$3,456</td>
-          <td class="num"><strong>$41,760</strong><div class="muted" style="font-size:0.72rem;">~$3,480/mo</div></td>
-          <td class="num">$41,760</td>
-        </tr><tr class="">
-          <td><strong>2035</strong></td>
-          <td>69 / 68</td>
-          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
-          <td class="num">$38,304</td>
-          <td class="num">$20,736</td>
-          <td class="num"><strong>$59,040</strong><div class="muted" style="font-size:0.72rem;">~$4,920/mo</div></td>
-          <td class="num">$100,800</td>
-        </tr><tr class="">
-          <td><strong>2036</strong></td>
-          <td>70 / 69</td>
-          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
-          <td class="num">$38,304</td>
-          <td class="num">$20,736</td>
-          <td class="num"><strong>$59,040</strong><div class="muted" style="font-size:0.72rem;">~$4,920/mo</div></td>
-          <td class="num">$159,840</td>
-        </tr><tr class="">
-          <td><strong>2037</strong></td>
-          <td>71 / 70</td>
-          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
-          <td class="num">$38,304</td>
-          <td class="num">$20,736</td>
-          <td class="num"><strong>$59,040</strong><div class="muted" style="font-size:0.72rem;">~$4,920/mo</div></td>
-          <td class="num">$218,880</td>
-        </tr><tr class="">
-          <td><strong>2038</strong></td>
-          <td>72 / 71</td>
-          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
-          <td class="num">$38,304</td>
-          <td class="num">$20,736</td>
-          <td class="num"><strong>$59,040</strong><div class="muted" style="font-size:0.72rem;">~$4,920/mo</div></td>
-          <td class="num">$277,920</td>
-        </tr><tr class="">
-          <td><strong>2039</strong></td>
-          <td>73 / 72</td>
-          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
-          <td class="num">$38,304</td>
-          <td class="num">$20,736</td>
-          <td class="num"><strong>$59,040</strong><div class="muted" style="font-size:0.72rem;">~$4,920/mo</div></td>
-          <td class="num">$336,960</td>
-        </tr><tr class="">
-          <td><strong>2040</strong></td>
-          <td>74 / 73</td>
-          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
-          <td class="num">$38,304</td>
-          <td class="num">$20,736</td>
-          <td class="num"><strong>$59,040</strong><div class="muted" style="font-size:0.72rem;">~$4,920/mo</div></td>
-          <td class="num">$396,000</td>
-        </tr><tr class="">
-          <td><strong>2041</strong></td>
-          <td>75 / 74</td>
-          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
-          <td class="num">$38,304</td>
-          <td class="num">$20,736</td>
-          <td class="num"><strong>$59,040</strong><div class="muted" style="font-size:0.72rem;">~$4,920/mo</div></td>
-          <td class="num">$455,040</td>
-        </tr><tr class="">
-          <td><strong>2042</strong></td>
-          <td>76 / 75</td>
-          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
-          <td class="num">$38,304</td>
-          <td class="num">$20,736</td>
-          <td class="num"><strong>$59,040</strong><div class="muted" style="font-size:0.72rem;">~$4,920/mo</div></td>
-          <td class="num">$514,080</td>
-        </tr><tr class="">
-          <td><strong>2043</strong></td>
-          <td>77 / 76</td>
-          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
-          <td class="num">$38,304</td>
-          <td class="num">$20,736</td>
-          <td class="num"><strong>$59,040</strong><div class="muted" style="font-size:0.72rem;">~$4,920/mo</div></td>
-          <td class="num">$573,120</td>
-        </tr><tr class="">
-          <td><strong>2044</strong></td>
-          <td>78 / 77</td>
-          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
-          <td class="num">$38,304</td>
-          <td class="num">$20,736</td>
-          <td class="num"><strong>$59,040</strong><div class="muted" style="font-size:0.72rem;">~$4,920/mo</div></td>
-          <td class="num">$632,160</td>
-        </tr><tr class="">
-          <td><strong>2045</strong></td>
-          <td>79 / 78</td>
-          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
-          <td class="num">$38,304</td>
-          <td class="num">$20,736</td>
-          <td class="num"><strong>$59,040</strong><div class="muted" style="font-size:0.72rem;">~$4,920/mo</div></td>
-          <td class="num">$691,200</td>
-        </tr><tr class="">
-          <td><strong>2046</strong></td>
-          <td>80 / 79</td>
-          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
-          <td class="num">$38,304</td>
-          <td class="num">$20,736</td>
-          <td class="num"><strong>$59,040</strong><div class="muted" style="font-size:0.72rem;">~$4,920/mo</div></td>
-          <td class="num">$750,240</td>
-        </tr><tr class="">
-          <td><strong>2047</strong></td>
-          <td>81 / 80</td>
-          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
-          <td class="num">$38,304</td>
-          <td class="num">$20,736</td>
-          <td class="num"><strong>$59,040</strong><div class="muted" style="font-size:0.72rem;">~$4,920/mo</div></td>
-          <td class="num">$809,280</td>
-        </tr><tr class="">
-          <td><strong>2048</strong></td>
-          <td>82 / 81</td>
-          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
-          <td class="num">$9,576</td>
-          <td class="num">$30,384</td>
-          <td class="num"><strong>$39,960</strong><div class="muted" style="font-size:0.72rem;">~$3,330/mo</div></td>
-          <td class="num">$849,240</td>
-        </tr><tr class="yr-milestone">
-          <td><strong>2049</strong></td>
-          <td>83 / 82</td>
-          <td><span class="yr-tag survivor" title="Primary checks end; spouse continues on survivor/own check">+ TOP-UP · Survivor</span><span class="yr-sub">Primary ended</span></td>
-          <td class="num">$0</td>
-          <td class="num">$33,600</td>
-          <td class="num"><strong>$33,600</strong><div class="muted" style="font-size:0.72rem;">~$2,800/mo</div></td>
-          <td class="num">$882,840</td>
-        </tr><tr class="">
-          <td><strong>2050</strong></td>
-          <td>84 / 83</td>
-          <td><span class="yr-tag" title="Spouse receiving checks">Spouse paying</span><span class="yr-sub">Ongoing checks</span></td>
-          <td class="num">$0</td>
-          <td class="num">$33,600</td>
-          <td class="num"><strong>$33,600</strong><div class="muted" style="font-size:0.72rem;">~$2,800/mo</div></td>
-          <td class="num">$916,440</td>
-        </tr><tr class="">
-          <td><strong>2051</strong></td>
-          <td>85 / 84</td>
-          <td><span class="yr-tag" title="Spouse receiving checks">Spouse paying</span><span class="yr-sub">Ongoing checks</span></td>
-          <td class="num">$0</td>
-          <td class="num">$33,600</td>
-          <td class="num"><strong>$33,600</strong><div class="muted" style="font-size:0.72rem;">~$2,800/mo</div></td>
-          <td class="num">$950,040</td>
-        </tr><tr class="">
-          <td><strong>2052</strong></td>
-          <td>86 / 85</td>
-          <td><span class="yr-tag" title="Spouse receiving checks">Spouse paying</span><span class="yr-sub">Ongoing checks</span></td>
-          <td class="num">$0</td>
-          <td class="num">$33,600</td>
-          <td class="num"><strong>$33,600</strong><div class="muted" style="font-size:0.72rem;">~$2,800/mo</div></td>
-          <td class="num">$983,640</td>
-        </tr><tr class="">
-          <td><strong>2053</strong></td>
-          <td>87 / 86</td>
-          <td><span class="yr-tag end" title="End of your selected planning age horizon">= OWN · Plan ends</span><span class="yr-sub">Last modeled year</span></td>
-          <td class="num">$0</td>
-          <td class="num">$28,000</td>
-          <td class="num"><strong>$28,000</strong><div class="muted" style="font-size:0.72rem;">~$2,333/mo</div></td>
-          <td class="num">$1,011,640</td>
-        </tr><tr class="yr-total">
-        <td colspan="3"><strong>Total (20 yrs)</strong></td>
-        <td class="num">$545,832</td>
-        <td class="num">$465,808</td>
-        <td class="num"><strong>$1,011,640</strong></td>
-        <td class="num"><strong>$1,011,640</strong></td>
-      </tr></tbody>
+            <tbody id="opt-yearly"></tbody>
           </table>
         </div>
         <h3 style="margin-top:18px;">Break-Even &amp; Baseline Comparison</h3>
@@ -1760,7 +1589,7 @@
                 <th>Break-Even Age (Primary / Spouse)</th>
               </tr>
             </thead>
-            <tbody id="opt-breakeven"><tr><td>Both claim at 62</td><td class="num">$956,690</td><td>Year 2034 (Ages 68 / 67)</td></tr><tr><td>Both claim at full retirement age</td><td class="num">$1,002,000</td><td>Year 2036 (Ages 70 / 69)</td></tr><tr><td>Both claim at 70</td><td class="num">$1,001,040</td><td>Year 2034 (Ages 68 / 67)</td></tr></tbody>
+            <tbody id="opt-breakeven"></tbody>
           </table>
         </div>
         <div id="opt-value-chart-wrap" style="margin-top:14px; padding:0.95rem 1rem; background:var(--bg, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px;">
@@ -1769,38 +1598,11 @@
             <h4 style="margin:0; font-size:0.95rem; color:var(--primary, #1e3a8a);">Lifetime Value Comparison (Today's $)</h4>
             <span class="muted" id="opt-chart-diff-badge">Optimal is <strong>+$54,950</strong> vs. both at 62</span>
           </div>
-          <svg id="opt-value-chart" viewBox="0 0 760 215" style="width:100%; height:auto; display:block;" role="img" aria-label="Lifetime value comparison bar chart">
-          <rect x="0" y="0" width="760" height="215" fill="transparent"></rect>
-          
-            <text x="168" y="38" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Optimal Strategy</text>
-            <rect x="180" y="22" width="395" height="24" rx="5" fill="#e2e8f0" opacity="0.55"></rect>
-            <rect x="180" y="22" width="395.0" height="24" rx="5" fill="#047857"></rect>
-            <text x="585" y="38" font-size="12.5" font-weight="700" fill="#0f172a">$1,011,640</text>
-            <text x="667" y="38" font-size="11.5" fill="#047857">(+$54,950)</text>
-          
-            <text x="168" y="82" text-anchor="end" font-size="13" font-weight="600" fill="#0f172a">Both claim at 70</text>
-            <rect x="180" y="66" width="395" height="24" rx="5" fill="#e2e8f0" opacity="0.55"></rect>
-            <rect x="180" y="66" width="390.9" height="24" rx="5" fill="#1e3a8a"></rect>
-            <text x="580.8611759123798" y="82" font-size="12.5" font-weight="700" fill="#0f172a">$1,001,040</text>
-            <text x="662.8611759123798" y="82" font-size="11.5" fill="#475569">(+$44,350)</text>
-          
-            <text x="168" y="126" text-anchor="end" font-size="13" font-weight="600" fill="#0f172a">Both claim at FRA</text>
-            <rect x="180" y="110" width="395" height="24" rx="5" fill="#e2e8f0" opacity="0.55"></rect>
-            <rect x="180" y="110" width="391.2" height="24" rx="5" fill="#0284c7"></rect>
-            <text x="581.2360128108813" y="126" font-size="12.5" font-weight="700" fill="#0f172a">$1,002,000</text>
-            <text x="663.2360128108813" y="126" font-size="11.5" fill="#475569">(+$45,310)</text>
-          
-            <text x="168" y="170" text-anchor="end" font-size="13" font-weight="600" fill="#0f172a">Both claim at 62</text>
-            <rect x="180" y="154" width="395" height="24" rx="5" fill="#e2e8f0" opacity="0.55"></rect>
-            <rect x="180" y="154" width="373.5" height="24" rx="5" fill="#c05621"></rect>
-            <text x="563.5444921118185" y="170" font-size="12.5" font-weight="700" fill="#0f172a">$956,690</text>
-            <text x="645.5444921118185" y="170" font-size="11.5" fill="#475569">(baseline)</text>
-          
-        </svg>
+          <svg id="opt-value-chart" viewBox="0 0 760 215" style="width:100%; height:auto; display:block;" role="img" aria-label="Lifetime value comparison bar chart"></svg>
         </div>
         <h3 style="margin-top:18px;">Step-by-Step Filing Plan</h3>
-        <ul class="timeline" id="filing-timeline"><li><strong>Primary Wage Earner:</strong> File in <strong>Jan 2034</strong> (age 68y 9m).</li><li><strong>Spouse:</strong> File in <strong>Nov 2034</strong> (age 68y 0m).</li><li><strong>Deemed Filing Rule:</strong> Because both spouses were born on or after Jan 2, 1954, filing for your own retirement benefit automatically files you for spousal benefits too (restricted application is no longer available).</li><li><strong>Filing Order Check:</strong> Claim survivor early, switch to own at 70 (<strong>$967,538</strong> in today's dollars) vs. claim own early, switch to survivor at full retirement age (<strong>$1,006,032</strong> in today's dollars) — selected path: <em>auto</em>.</li></ul>
-        <div class="callout" id="checklist-note"><strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>$3,192.00/mo</strong>) or 82.5% of the base check (<strong>$2,310.00/mo</strong>).</div>
+        <ul class="timeline" id="filing-timeline"></ul>
+        <div class="callout" id="checklist-note"></div>
         <details style="margin-top:14px; border-top:1px solid var(--border); padding-top:10px;">
           <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Check If One Spouse Passes Away First</summary>
           <div class="row-3" style="margin-top:8px;">
@@ -2167,36 +1969,6 @@
 
     
     
-
-    <details class="options-drawer" id="ssa-upgrades-drawer" style="margin-bottom:1.15rem;">
-      <summary>
-        <span>Upgrades &amp; Portability Tools (CSV History, Shareable Link, JSON Snapshot &amp; Benchmark Checks)</span>
-        <span class="drawer-meta" id="upgrades-state-meta">Local-only · Ready</span>
-      </summary>
-      <div class="drawer-body">
-        <div class="engine-grid">
-          <div class="engine-card">
-            <h3>Shareable State &amp; JSON Snapshot</h3>
-            <p class="engines-sub">Copy a compact local hash link or export/import a full JSON snapshot of your PIA history, optimizer assumptions, and projections.</p>
-            <div class="btn-row">
-              <button type="button" class="btn-secondary" id="btn-copy-share-hash">Copy State Link</button>
-              <button type="button" class="btn-secondary" id="btn-export-json">Export JSON</button>
-              <button type="button" class="btn-secondary" id="btn-import-json">Import JSON</button>
-              <input type="file" id="file-import-json" accept=".json,application/json" class="hidden">
-            </div>
-            <div class="muted" id="upgrades-io-status" style="margin-top:0.5rem;" role="status" aria-live="polite"></div>
-          </div>
-          <div class="engine-card">
-            <h3>Reference Benchmark Check (AnyPIA Parity)</h3>
-            <p class="engines-sub">Quickly verify AIME truncation, dime-rounded PIA, COLA compounding, and MFB caps against the active engine trace.</p>
-            <div class="btn-row">
-              <button type="button" class="btn-secondary" id="btn-run-benchmark">Run Parity Snapshot</button>
-            </div>
-            <pre id="benchmark-output" class="engine-fixtures" style="margin-top:0.6rem;"></pre>
-          </div>
-        </div>
-      </div>
-    </details>
 
     <div class="disclaimer">
       <strong>Planning estimate only:</strong> Models general Social Security rules, wage caps, COLAs through 2027, standard IRS brackets, and 2026/2027 Medicare surcharge tables without appeals; Yearly Summary simplifies lookbacks and earnings checks. Always confirm official figures with SSA and CMS.
@@ -3859,7 +3631,6 @@
     });
     if (tabKey === "projections" && typeof renderProjectionsTab === "function") {
       renderProjectionsTab();
-  wireWindexCalculator();
     } else if (tabKey === "windex" && typeof computeWindexStandalone === "function") {
       computeWindexStandalone();
     } else if (tabKey === "optimizer" && lastBest) {
@@ -3934,6 +3705,7 @@
     return 67 * 12;
   }
 
+  window.computeWindexStandalone = computeWindexStandalone;
   function computeWindexStandalone() {
     const spouseBy = parseInt($("windex-spouse-by")?.value, 10) || 1966;
     const deathYr = parseInt($("windex-death-year")?.value, 10) || 2020;
@@ -4566,8 +4338,8 @@
       const btn = document.getElementById("btn-self-test");
       const status = document.getElementById("self-test-status");
       const logEl = document.getElementById("self-test-log");
-      if (!btn || !status || btn.dataset.bound === "1") return;
-      btn.dataset.bound = "1";
+      if (!btn || !status || btn.dataset.selfTestBound === "1") return;
+      btn.dataset.selfTestBound = "1";
 
       btn.addEventListener("click", () => {
         const checks = [];
@@ -4978,7 +4750,7 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
     <div id="self-test-bar" style="max-width:960px; margin:0 auto 2rem; padding:0 1rem;">
       <div class="card" style="padding:0.9rem 1.1rem; margin-bottom:0;">
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <button type="button" class="btn-secondary" id="btn-self-test" data-bound="1">Run Browser Self-Test</button>
+          <button type="button" class="btn-secondary" id="btn-self-test">Run Browser Self-Test</button>
           <span id="self-test-status" class="muted" style="font-weight:600;"></span>
         </div>
         <pre id="self-test-log" style="display:none; margin:0.65rem 0 0; padding:0.65rem 0.8rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; font-size:0.8rem; line-height:1.45; white-space:pre-wrap; overflow-x:auto;"></pre>
@@ -5119,218 +4891,6 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   });
 })();
 </script>
-
-
-
-
-
-<script>
-(function wireUpgradesSuite() {
-  const $ = (id) => document.getElementById(id);
-  const setStatus = (msg) => {
-    const el = $("upgrades-io-status");
-    if (el) el.textContent = msg;
-  };
-
-  function getEarningsRows() {
-    return Array.from(document.querySelectorAll("#earnings-rows .earnings-row")).map((row) => ({
-      year: row.querySelector(".field-year")?.value || "",
-      raw: row.querySelector(".field-earnings")?.value || "",
-      projected: row.dataset.projected === "1"
-    }));
-  }
-
-  function exportEarningsCsv() {
-    const rows = getEarningsRows();
-    const lines = ["year,earnings,projected"].concat(
-      rows.map((r) => `${r.year},"${String(r.raw).replace(/"/g, '""')}",${r.projected ? 1 : 0}`)
-    );
-    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "ss-earnings-history.csv";
-    a.click();
-    URL.revokeObjectURL(url);
-    setStatus(`Exported ${rows.length} earnings rows to CSV.`);
-  }
-
-  function importEarningsCsvFile(file) {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const text = String(reader.result || "");
-      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-      if (!lines.length) return;
-      const startIdx = /^year\b/i.test(lines[0]) ? 1 : 0;
-      const container = $("earnings-rows");
-      if (!container) return;
-      container.innerHTML = "";
-      let count = 0;
-      for (let i = startIdx; i < lines.length; i++) {
-        const parts = lines[i].split(",").map((s) => s.trim().replace(/^"|"$/g, ""));
-        const yr = parseInt(parts[0], 10);
-        const amt = parseFloat(parts[1]);
-        if (!yr || Number.isNaN(amt)) continue;
-        const btnAdd = $("btnAddYear");
-        if (btnAdd) btnAdd.click();
-        const lastRow = container.lastElementChild;
-        if (lastRow) {
-          lastRow.querySelector(".field-year").value = String(yr);
-          lastRow.querySelector(".field-earnings").value = String(amt);
-          if (parts[2] === "1") lastRow.dataset.projected = "1";
-          count++;
-        }
-      }
-      if (count > 0) {
-        container.lastElementChild?.querySelector(".field-earnings")?.dispatchEvent(new Event("input", { bubbles: true }));
-      }
-      setStatus(`Imported ${count} earnings rows from ${file.name}.`);
-    };
-    reader.readAsText(file);
-  }
-
-  function collectSnapshot() {
-    const ids = [
-      "birthYear","birthMonth","eligYear","colaMode","indexingYear","manualAime",
-      "auxSpouses","auxChildren","divorcedSpouses","spouseOwnBenefit","spouseFactor",
-      "a-by","a-bm","a-bd","a-pia","a-le","a-wages","a-stop","a-mo-wages","a-se-hrs","a-suspend-mo",
-      "b-by","b-bm","b-bd","b-pia","b-le","b-wages","b-stop","b-mo-wages","b-se-hrs","b-suspend-mo",
-      "g-mode","g-step","g-spousal-mode","g-disc","g-cola","g-compare","g-other-inc","g-exempt-inc",
-      "g-tax-rate","g-state-tax","g-magi-spike","g-magi-spike-yr","g-year","g-cms-year","g-met-mode","g-haircut","g-grace",
-      "proj-scenario","proj-pia","proj-birth-year","proj-life-exp","proj-cola","proj-disc","proj-wage",
-      "proj-death-age","proj-spouse-pia","proj-children","proj-dac","proj-child-years","proj-divorced","proj-va-benefit","proj-actual-benefit"
-    ];
-    const values = {};
-    ids.forEach((id) => { const el = $(id); if (el) values[id] = el.value; });
-    const checks = {};
-    ["a-suspend","b-suspend","r-grace","r-frayr","r-cut","r-tax","r-irmaa","r-arf","proj-include-spouse","proj-survivor","proj-disabled-widow","cc-enable"].forEach((id) => {
-      const el = $(id);
-      if (el) checks[id] = el.checked;
-    });
-    return { version: 1, values, checks, earnings: getEarningsRows() };
-  }
-
-  function applySnapshot(snap) {
-    if (!snap || typeof snap !== "object") return false;
-    Object.entries(snap.values || {}).forEach(([id, val]) => {
-      const el = $(id);
-      if (el && val !== undefined) el.value = String(val);
-    });
-    Object.entries(snap.checks || {}).forEach(([id, chk]) => {
-      const el = $(id);
-      if (el) {
-        el.checked = Boolean(chk);
-        el.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-    });
-    if (Array.isArray(snap.earnings) && snap.earnings.length) {
-      const container = $("earnings-rows");
-      const btnAdd = $("btnAddYear");
-      if (container && btnAdd) {
-        container.innerHTML = "";
-        snap.earnings.forEach((r) => {
-          btnAdd.click();
-          const last = container.lastElementChild;
-          if (last) {
-            last.querySelector(".field-year").value = String(r.year);
-            last.querySelector(".field-earnings").value = String(r.raw);
-            if (r.projected) last.dataset.projected = "1";
-          }
-        });
-        container.lastElementChild?.querySelector(".field-earnings")?.dispatchEvent(new Event("input", { bubbles: true }));
-      }
-    }
-    if (typeof window.renderProjectionsTab === "function") {
-      $("proj-birth-year")?.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-    return true;
-  }
-
-  $("btnExportEarningsCsv")?.addEventListener("click", exportEarningsCsv);
-  $("btnImportEarningsCsv")?.addEventListener("click", () => $("fileEarningsCsv")?.click());
-  $("fileEarningsCsv")?.addEventListener("change", (e) => {
-    const f = e.target.files?.[0];
-    if (f) importEarningsCsvFile(f);
-    e.target.value = "";
-  });
-
-  $("btn-export-json")?.addEventListener("click", () => {
-    const snap = collectSnapshot();
-    const blob = new Blob([JSON.stringify(snap, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "ss-estimator-snapshot.json";
-    a.click();
-    URL.revokeObjectURL(url);
-    setStatus("Exported full JSON snapshot.");
-  });
-
-  $("btn-import-json")?.addEventListener("click", () => $("file-import-json")?.click());
-  $("file-import-json")?.addEventListener("change", (e) => {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const snap = JSON.parse(String(reader.result || "{}"));
-        applySnapshot(snap);
-        setStatus(`Restored snapshot from ${f.name}.`);
-      } catch (err) {
-        setStatus(`Invalid JSON file: ${err.message}`);
-      }
-    };
-    reader.readAsText(f);
-    e.target.value = "";
-  });
-
-  $("btn-copy-share-hash")?.addEventListener("click", async () => {
-    try {
-      const bytes = new TextEncoder().encode(JSON.stringify(collectSnapshot()));
-      let bin = "";
-      bytes.forEach(b => { bin += String.fromCharCode(b); });
-      const compact = btoa(bin);
-      const url = `${location.origin}${location.pathname}#state=${compact}`;
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(url);
-        setStatus("Copied shareable state link to clipboard.");
-      } else {
-        location.hash = `state=${compact}`;
-        setStatus("Updated URL hash with encoded state.");
-      }
-    } catch (err) {
-      setStatus(`Could not encode state link: ${err.message}`);
-    }
-  });
-
-  $("btn-run-benchmark")?.addEventListener("click", () => {
-    const out = $("benchmark-output");
-    if (!out) return;
-    const trace = window.__lastPiaTrace || null;
-    const payload = {
-      engine: window.SSEngine ? { version: SSEngine.version, refYear: SSEngine.refYear } : null,
-      piaFinal: trace ? trace.final : null,
-      tablesUsed: trace ? trace.meta.tablesUsed : null,
-      earningsRowCount: getEarningsRows().length
-    };
-    out.textContent = JSON.stringify(payload, null, 2);
-  });
-
-  // Restore from URL hash if present
-  if (location.hash && location.hash.startsWith("#state=")) {
-    try {
-      const bin = atob(location.hash.slice(7));
-      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-      const raw = new TextDecoder().decode(bytes);
-      const snap = JSON.parse(raw);
-      if (applySnapshot(snap)) setStatus("Restored state from URL hash.");
-    } catch (_) {}
-  }
-})();
-</script>
-
-
 
 
 
@@ -5613,5 +5173,54 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
 </script>
 
 
+
+
+<script>
+(function enhanceSsdiFraConversionV11() {
+  const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function updateBanner() {
+    const scenario = document.getElementById("proj-scenario")?.value;
+    const banner = document.getElementById("proj-ssdi-conversion-banner");
+    if (!banner) return;
+    if (scenario !== "ssdi") {
+      banner.classList.add("hidden");
+      return;
+    }
+    banner.classList.remove("hidden");
+
+    const by = parseInt(document.getElementById("proj-birth-year")?.value, 10) || 1965;
+    const bm = Math.min(12, Math.max(1, parseInt(document.getElementById("birthMonth")?.value, 10) || 8));
+    const fraMo = window.SSEngine ? window.SSEngine.getFraMonths(by) : 67 * 12;
+    const fraY = Math.floor(fraMo / 12);
+    const fraM = fraMo % 12;
+
+    const curText = document.getElementById("proj-card-1-hh")?.textContent || "$0/mo";
+    const postText = document.getElementById("proj-card-3-hh")?.textContent || "$0/mo";
+
+    const curEl = document.getElementById("proj-ssdi-banner-cur");
+    const fraEl = document.getElementById("proj-ssdi-banner-fra");
+    const postEl = document.getElementById("proj-ssdi-banner-post");
+    const fraSubEl = document.getElementById("proj-ssdi-banner-fra-sub");
+
+    if (curEl) curEl.textContent = curText;
+    if (fraEl) fraEl.textContent = `${fraY}y ${fraM}m`;
+    if (fraSubEl) {
+      const convYm = `${MONTH_NAMES[(bm - 1 + fraMo) % 12]} ${by + Math.floor((bm - 1 + fraMo) / 12)}`;
+      fraSubEl.textContent = `Automatic OASI handoff (${convYm})`;
+    }
+    if (postEl) postEl.textContent = postText;
+  }
+
+  ["proj-scenario", "proj-birth-year", "birthMonth", "proj-pia", "proj-cola"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("change", () => setTimeout(updateBanner, 0));
+      el.addEventListener("input", () => setTimeout(updateBanner, 0));
+    }
+  });
+  document.addEventListener("DOMContentLoaded", () => setTimeout(updateBanner, 0));
+  setTimeout(updateBanner, 0);
+})();
+</script>
 
 </body></html>
