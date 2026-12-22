@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,6 +21,16 @@
     --err-soft: #fef2f2;
     --primary-soft: #eff6ff;
     --radius: 10px;
+
+    --own-bg: #f1f5f9;
+    --own-text: #334155;
+    --own-border: #cbd5e1;
+    --spousal-bg: #eff6ff;
+    --spousal-text: #1e3a8a;
+    --spousal-border: #93c5fd;
+    --topup-bg: #fffbeb;
+    --topup-text: #92400e;
+    --topup-border: #f59e0b;
   }
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
@@ -103,19 +114,22 @@
   input[type="checkbox"] { width: auto; margin-right: 6px; }
   .check-line { display: flex; align-items: center; font-size: 0.85rem; margin: 6px 0; color: var(--text); font-weight: 500; }
   .spouse-notice {
-    background: var(--primary-soft);
-    border: 1px solid #93c5fd;
-    border-left: 4px solid var(--primary);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--own-border);
     color: var(--text);
     border-radius: 8px;
     padding: 0.7rem 0.95rem;
     font-size: 0.85rem;
     margin-top: 0.85rem;
   }
+  .spouse-notice.spousal {
+    border-left-color: var(--primary);
+  }
   .spouse-notice.eligible {
-    background: var(--success-bg);
-    border-color: #6ee7b7;
-    border-left-color: var(--success);
+    background: var(--card);
+    border-color: var(--border);
+    border-left: 4px solid var(--topup-border);
   }
   .note-box {
     background: var(--warn-bg);
@@ -470,16 +484,33 @@
 
 
   .sp-pill {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
     font-size: 0.72rem;
     font-weight: 700;
-    padding: 0.12rem 0.48rem;
+    padding: 0.12rem 0.5rem;
     border-radius: 999px;
     white-space: nowrap;
+    letter-spacing: 0.02em;
   }
-  .sp-pill.own { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-  .sp-pill.topup { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-  .sp-pill.full-spousal { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .sp-pill.primary { background: var(--success-bg); color: var(--success); border: 1px solid #6ee7b7; }
+  .sp-pill.own { background: var(--own-bg); color: var(--own-text); border: 1px solid var(--own-border); }
+  .sp-pill.full-spousal { background: var(--spousal-bg); color: var(--spousal-text); border: 1px solid var(--spousal-border); }
+  .sp-pill.topup { background: var(--topup-bg); color: var(--topup-text); border: 1px solid var(--topup-border); border-left-width: 3px; }
+  .opt-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.85rem;
+    font-size: 0.79rem;
+    color: var(--muted);
+    margin: 0.35rem 0 0.5rem;
+    padding: 0.45rem 0.7rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
   .sp-breakdown-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -1034,19 +1065,19 @@
         </table>
         <div id="spouseBreakdownCards" class="sp-breakdown-grid" aria-label="Spousal benefit differentiation">
           <div class="sp-breakdown-card">
-            <div class="k"><span class="sp-pill own">Own Record</span> Spouse's Own Check</div>
-            <div class="v" id="spOwnVal">$0.00</div>
-            <div class="s">Paid first from spouse's work history</div>
+            <div class="k"><span class="sp-pill own">= OWN</span> Spouse's Own Check</div>
+            <div class="v" id="spOwnVal">$0.00/mo</div>
+            <div class="s">Own benefit only — $0 top-up</div>
           </div>
           <div class="sp-breakdown-card">
-            <div class="k"><span class="sp-pill full-spousal">Wage Earner Record</span> Spousal Entitlement</div>
-            <div class="v" id="spEntitlementVal">$0.00</div>
-            <div class="s" id="spEntitlementSub">Up to 50% of primary PIA (adjusted)</div>
+            <div class="k"><span class="sp-pill full-spousal">= SPOUSAL</span> Spousal Entitlement</div>
+            <div class="v" id="spEntitlementVal">$1,791.70/mo</div>
+            <div class="s" id="spEntitlementSub">50% FRA is $1,791.70/mo at selected rate</div>
           </div>
           <div class="sp-breakdown-card">
-            <div class="k"><span class="sp-pill topup">Top-Up / Excess</span> Spousal Top-Up</div>
-            <div class="v" id="spTopUpVal">$0.00</div>
-            <div class="s" id="spTopUpSub">Extra added on top of own check</div>
+            <div class="k"><span class="sp-pill topup">+ TOP-UP</span> Spousal Top-Up</div>
+            <div class="v" id="spTopUpVal">$1,791.70/mo</div>
+            <div class="s" id="spTopUpSub">Total spouse check: $1,791.70/mo (own + top-up)</div>
           </div>
         </div>
         <div id="spouseTopUpNotice" class="spouse-notice hidden" role="status" aria-live="polite"></div>
@@ -1064,7 +1095,7 @@
           <button type="button" class="btn-secondary" data-preset="working_early">Working Before Full Retirement</button>
           <button type="button" class="btn-secondary" data-preset="divorced_ex">Divorced Ex-Spouse (15 yrs)</button>
         </div>
-        <div id="preset-note" class="muted" style="margin-top:8px;">Example: Spouse A claims early while still working.</div>
+        <div id="preset-note" class="muted" style="margin-top:8px;">Example: One spouse has a much higher benefit than the other.</div>
       </div>
 
       <div class="grid">
@@ -1303,7 +1334,7 @@
         </details>
         <div class="btn-row" style="margin-top:0.5rem;">
           <button class="btn" id="btn-run">Run Scenario</button>
-          <span class="muted" id="opt-run-status" role="status" aria-live="polite">Updated at 07:38:10 AM (manual)</span>
+          <span class="muted" id="opt-run-status" role="status" aria-live="polite">Updated at 09:11:14 AM (manual)</span>
         </div>
       </div>
 
@@ -1376,11 +1407,11 @@
       <div class="card" id="opt-results" style="display: block;">
         <h2 id="opt-results-title">Optimal Strategy Summary (Monthly Engine — Recommended)</h2>
         <div class="kpi-grid" id="opt-kpis">
-      <div class="kpi"><div class="lbl">Best Household Value</div><div class="val">$922,466</div><div class="muted">+$56,881 vs. both at 62</div></div>
-      <div class="kpi"><div class="lbl">Primary Wage Earner Claim</div><div class="val">70y 0m</div><div class="muted">Apr 2035</div></div>
-      <div class="kpi"><div class="lbl">Spouse Claim</div><div class="val">66y 1m</div><div class="muted">Dec 2032</div></div>
+      <div class="kpi"><div class="lbl">Best Household Value</div><div class="val">$1,210,949</div><div class="muted">+$140,159 vs. both at 62</div></div>
+      <div class="kpi"><div class="lbl">Primary Wage Earner Claim</div><div class="val">69y 3m</div><div class="muted">Sep 2034</div></div>
+      <div class="kpi"><div class="lbl">Spouse Claim</div><div class="val">66y 7m</div><div class="muted">Apr 2035</div></div>
       <div class="kpi"><div class="lbl">Withheld Checks Restored</div><div class="val">0 / 0 mo</div><div class="muted">Primary Wage Earner / Spouse</div></div>
-    <div class="kpi" id="opt-be-headline-kpi"><div class="lbl">Break-Even vs. Both at 62</div><div class="val" style="font-size:1.05rem;">Year 2039 (Ages 73 / 72)</div><div class="muted">+$56,881 lifetime diff</div></div></div>
+    <div class="kpi" id="opt-be-headline-kpi"><div class="lbl">Break-Even vs. Both at 62</div><div class="val" style="font-size:1.05rem;">Year 2036 (Ages 70 / 67)</div><div class="muted">+$140,159 lifetime diff</div></div></div>
         <h3>Top 5 Claiming Pairs (Value in Today's Dollars)</h3>
         <div class="opt-table-wrap">
           <table>
@@ -1394,16 +1425,17 @@
                 <th class="num">Total Household Value (Today's $)</th>
               </tr>
             </thead>
-            <tbody id="opt-top5"><tr><td>#1</td><td>70y 0m (Apr 2035)</td><td>66y 1m (Dec 2032)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$922,466</strong></td></tr><tr><td>#2</td><td>70y 0m (Apr 2035)</td><td>66y 0m (Nov 2032)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$922,464</strong></td></tr><tr><td>#3</td><td>70y 0m (Apr 2035)</td><td>66y 2m (Jan 2033)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$922,450</strong></td></tr><tr><td>#4</td><td>70y 0m (Apr 2035)</td><td>65y 11m (Oct 2032)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$922,444</strong></td></tr><tr><td>#5</td><td>70y 0m (Apr 2035)</td><td>66y 3m (Feb 2033)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$922,416</strong></td></tr></tbody>
+            <tbody id="opt-top5"><tr><td>#1</td><td>69y 3m (Sep 2034)</td><td>66y 7m (Apr 2035)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,210,949</strong></td></tr><tr><td>#2</td><td>69y 3m (Sep 2034)</td><td>66y 8m (May 2035)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,210,933</strong></td></tr><tr><td>#3</td><td>69y 3m (Sep 2034)</td><td>66y 6m (Mar 2035)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,210,930</strong></td></tr><tr><td>#4</td><td>69y 4m (Oct 2034)</td><td>66y 7m (Apr 2035)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,210,922</strong></td></tr><tr><td>#5</td><td>69y 2m (Aug 2034)</td><td>66y 7m (Apr 2035)</td><td>0 mo</td><td>0 mo</td><td class="num"><strong>$1,210,916</strong></td></tr></tbody>
           </table>
         </div>
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem; margin-top:18px;">
           <div>
             <h3 style="margin:0;">Year-by-Year Household Benefit Schedule (Optimal Strategy)</h3>
-            <div class="muted" style="font-size:0.78rem; margin-top:2px;">
-              <span class="sp-pill own">Own Record</span> Own benefit only &nbsp;·&nbsp;
-              <span class="sp-pill topup">Top-Up</span> Own benefit + spousal excess on wage earner's record &nbsp;·&nbsp;
-              <span class="sp-pill full-spousal">Spousal</span> Primarily wage earner's spousal/survivor record
+            <div class="opt-legend" role="note" aria-label="Benefit tag legend">
+              <span class="sp-pill primary">▸ PRIMARY</span> Primary claim start / own record &nbsp;·&nbsp;
+              <span class="sp-pill full-spousal">= SPOUSAL</span> Spousal entitlement (wage-earner record) &nbsp;·&nbsp;
+              <span class="sp-pill topup">+ TOP-UP</span> Spousal top-up / excess &nbsp;·&nbsp;
+              <span class="sp-pill own">= OWN</span> Own benefit only — $0 top-up
             </div>
           </div>
           <span class="muted" id="opt-yearly-caption">Annual totals shown in today’s dollars • Highlighted rows mark benefit start, survivor step-up, or end years</span>
@@ -1421,7 +1453,197 @@
                 <th class="num">Cumulative</th>
               </tr>
             </thead>
-            <tbody id="opt-yearly"><tr class="yr-milestone"><td><strong>2032</strong></td><td>67 / 66</td><td><span class="yr-tag start" title="Primary wage earner begins receiving checks">Primary starts</span><span class="yr-sub">Spouse waiting</span></td><td class="num">$0</td><td class="num"><strong>$1,502</strong><div class="muted" style="font-size:0.72rem;">~$125/mo</div></td><td class="num">$1,502</td></tr><tr class=""><td><strong>2033</strong></td><td>67 / 66</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$0</td><td class="num"><strong>$18,026</strong><div class="muted" style="font-size:0.72rem;">~$1,502/mo</div></td><td class="num">$19,528</td></tr><tr class=""><td><strong>2034</strong></td><td>68 / 67</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$0</td><td class="num"><strong>$18,026</strong><div class="muted" style="font-size:0.72rem;">~$1,502/mo</div></td><td class="num">$37,554</td></tr><tr class="yr-milestone"><td><strong>2035</strong></td><td>69 / 68</td><td><span class="yr-tag start" title="Spouse begins receiving checks">Spouse starts</span><span class="yr-sub">New check added</span></td><td class="num">$31,248</td><td class="num"><strong>$49,274</strong><div class="muted" style="font-size:0.72rem;">~$4,106/mo</div></td><td class="num">$86,828</td></tr><tr class=""><td><strong>2036</strong></td><td>70 / 69</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$146,518</td></tr><tr class=""><td><strong>2037</strong></td><td>71 / 70</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$206,208</td></tr><tr class=""><td><strong>2038</strong></td><td>72 / 71</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$265,898</td></tr><tr class=""><td><strong>2039</strong></td><td>73 / 72</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$325,588</td></tr><tr class=""><td><strong>2040</strong></td><td>74 / 73</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$385,278</td></tr><tr class=""><td><strong>2041</strong></td><td>75 / 74</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$444,968</td></tr><tr class=""><td><strong>2042</strong></td><td>76 / 75</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$504,658</td></tr><tr class=""><td><strong>2043</strong></td><td>77 / 76</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$564,348</td></tr><tr class=""><td><strong>2044</strong></td><td>78 / 77</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$624,038</td></tr><tr class=""><td><strong>2045</strong></td><td>79 / 78</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$683,728</td></tr><tr class=""><td><strong>2046</strong></td><td>80 / 79</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$58,188</strong><div class="muted" style="font-size:0.72rem;">~$4,849/mo</div></td><td class="num">$741,916</td></tr><tr class="yr-milestone"><td><strong>2047</strong></td><td>81 / 80</td><td><span class="yr-tag survivor" title="Primary checks end; spouse continues on survivor/own check">Spouse only (survivor)</span><span class="yr-sub">Primary ended</span></td><td class="num">$41,664</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$783,580</td></tr><tr class=""><td><strong>2048</strong></td><td>82 / 81</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$825,244</td></tr><tr class=""><td><strong>2049</strong></td><td>83 / 82</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$866,908</td></tr><tr class=""><td><strong>2050</strong></td><td>84 / 83</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$908,572</td></tr><tr class=""><td><strong>2051</strong></td><td>85 / 84</td><td><span class="yr-tag end" title="End of your selected planning age horizon">Plan ends</span><span class="yr-sub">Last modeled year</span></td><td class="num">$13,888</td><td class="num"><strong>$13,888</strong><div class="muted" style="font-size:0.72rem;">~$1,157/mo</div></td><td class="num">$922,460</td></tr><tr class="yr-total"><td colspan="3"><strong>Total (20 yrs)</strong></td><td class="num">$670,096</td><td class="num"><strong>$922,460</strong></td><td class="num"><strong>$922,460</strong></td></tr></tbody>
+            <tbody id="opt-yearly"><tr class="yr-milestone">
+          <td><strong>2034</strong></td>
+          <td>69 / 66</td>
+          <td><span class="yr-tag start" title="Primary wage earner begins receiving checks">Primary starts</span><span class="yr-sub">Spouse waiting</span></td>
+          <td class="num">$15,104</td>
+          <td class="num">$0</td>
+          <td class="num"><strong>$15,104</strong><div class="muted" style="font-size:0.72rem;">~$1,259/mo</div></td>
+          <td class="num">$15,104</td>
+        </tr><tr class="yr-milestone">
+          <td><strong>2035</strong></td>
+          <td>69 / 66</td>
+          <td><span class="yr-tag start" title="Spouse begins receiving checks">Spouse starts</span><span class="yr-sub">New check added</span></td>
+          <td class="num">$45,312</td>
+          <td class="num">$13,987</td>
+          <td class="num"><strong>$59,299</strong><div class="muted" style="font-size:0.72rem;">~$4,942/mo</div></td>
+          <td class="num">$74,403</td>
+        </tr><tr class="">
+          <td><strong>2036</strong></td>
+          <td>70 / 67</td>
+          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$45,312</td>
+          <td class="num">$18,649</td>
+          <td class="num"><strong>$63,961</strong><div class="muted" style="font-size:0.72rem;">~$5,330/mo</div></td>
+          <td class="num">$138,364</td>
+        </tr><tr class="">
+          <td><strong>2037</strong></td>
+          <td>71 / 68</td>
+          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$45,312</td>
+          <td class="num">$18,649</td>
+          <td class="num"><strong>$63,961</strong><div class="muted" style="font-size:0.72rem;">~$5,330/mo</div></td>
+          <td class="num">$202,325</td>
+        </tr><tr class="">
+          <td><strong>2038</strong></td>
+          <td>72 / 69</td>
+          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$45,312</td>
+          <td class="num">$18,649</td>
+          <td class="num"><strong>$63,961</strong><div class="muted" style="font-size:0.72rem;">~$5,330/mo</div></td>
+          <td class="num">$266,287</td>
+        </tr><tr class="">
+          <td><strong>2039</strong></td>
+          <td>73 / 70</td>
+          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$45,312</td>
+          <td class="num">$18,649</td>
+          <td class="num"><strong>$63,961</strong><div class="muted" style="font-size:0.72rem;">~$5,330/mo</div></td>
+          <td class="num">$330,248</td>
+        </tr><tr class="">
+          <td><strong>2040</strong></td>
+          <td>74 / 71</td>
+          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$45,312</td>
+          <td class="num">$18,649</td>
+          <td class="num"><strong>$63,961</strong><div class="muted" style="font-size:0.72rem;">~$5,330/mo</div></td>
+          <td class="num">$394,209</td>
+        </tr><tr class="">
+          <td><strong>2041</strong></td>
+          <td>75 / 72</td>
+          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$45,312</td>
+          <td class="num">$18,649</td>
+          <td class="num"><strong>$63,961</strong><div class="muted" style="font-size:0.72rem;">~$5,330/mo</div></td>
+          <td class="num">$458,170</td>
+        </tr><tr class="">
+          <td><strong>2042</strong></td>
+          <td>76 / 73</td>
+          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$45,312</td>
+          <td class="num">$18,649</td>
+          <td class="num"><strong>$63,961</strong><div class="muted" style="font-size:0.72rem;">~$5,330/mo</div></td>
+          <td class="num">$522,131</td>
+        </tr><tr class="">
+          <td><strong>2043</strong></td>
+          <td>77 / 74</td>
+          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$45,312</td>
+          <td class="num">$18,649</td>
+          <td class="num"><strong>$63,961</strong><div class="muted" style="font-size:0.72rem;">~$5,330/mo</div></td>
+          <td class="num">$586,093</td>
+        </tr><tr class="">
+          <td><strong>2044</strong></td>
+          <td>78 / 75</td>
+          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$45,312</td>
+          <td class="num">$18,649</td>
+          <td class="num"><strong>$63,961</strong><div class="muted" style="font-size:0.72rem;">~$5,330/mo</div></td>
+          <td class="num">$650,054</td>
+        </tr><tr class="">
+          <td><strong>2045</strong></td>
+          <td>79 / 76</td>
+          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$45,312</td>
+          <td class="num">$18,649</td>
+          <td class="num"><strong>$63,961</strong><div class="muted" style="font-size:0.72rem;">~$5,330/mo</div></td>
+          <td class="num">$714,015</td>
+        </tr><tr class="">
+          <td><strong>2046</strong></td>
+          <td>80 / 77</td>
+          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$45,312</td>
+          <td class="num">$18,649</td>
+          <td class="num"><strong>$63,961</strong><div class="muted" style="font-size:0.72rem;">~$5,330/mo</div></td>
+          <td class="num">$777,976</td>
+        </tr><tr class="">
+          <td><strong>2047</strong></td>
+          <td>81 / 78</td>
+          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$45,312</td>
+          <td class="num">$18,649</td>
+          <td class="num"><strong>$63,961</strong><div class="muted" style="font-size:0.72rem;">~$5,330/mo</div></td>
+          <td class="num">$841,937</td>
+        </tr><tr class="">
+          <td><strong>2048</strong></td>
+          <td>82 / 79</td>
+          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$45,312</td>
+          <td class="num">$18,649</td>
+          <td class="num"><strong>$63,961</strong><div class="muted" style="font-size:0.72rem;">~$5,330/mo</div></td>
+          <td class="num">$905,898</td>
+        </tr><tr class="">
+          <td><strong>2049</strong></td>
+          <td>83 / 80</td>
+          <td><span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$18,880</td>
+          <td class="num">$30,171</td>
+          <td class="num"><strong>$49,051</strong><div class="muted" style="font-size:0.72rem;">~$4,088/mo</div></td>
+          <td class="num">$954,949</td>
+        </tr><tr class="yr-milestone">
+          <td><strong>2050</strong></td>
+          <td>84 / 81</td>
+          <td><span class="yr-tag survivor" title="Primary checks end; spouse continues on survivor/own check">Spouse only (survivor)</span><span class="yr-sub">Primary ended</span></td>
+          <td class="num">$0</td>
+          <td class="num">$38,400</td>
+          <td class="num"><strong>$38,400</strong><div class="muted" style="font-size:0.72rem;">~$3,200/mo</div></td>
+          <td class="num">$993,349</td>
+        </tr><tr class="">
+          <td><strong>2051</strong></td>
+          <td>85 / 82</td>
+          <td><span class="yr-tag" title="Spouse receiving checks">Spouse paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$0</td>
+          <td class="num">$38,400</td>
+          <td class="num"><strong>$38,400</strong><div class="muted" style="font-size:0.72rem;">~$3,200/mo</div></td>
+          <td class="num">$1,031,749</td>
+        </tr><tr class="">
+          <td><strong>2052</strong></td>
+          <td>86 / 83</td>
+          <td><span class="yr-tag" title="Spouse receiving checks">Spouse paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$0</td>
+          <td class="num">$38,400</td>
+          <td class="num"><strong>$38,400</strong><div class="muted" style="font-size:0.72rem;">~$3,200/mo</div></td>
+          <td class="num">$1,070,149</td>
+        </tr><tr class="">
+          <td><strong>2053</strong></td>
+          <td>87 / 84</td>
+          <td><span class="yr-tag" title="Spouse receiving checks">Spouse paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$0</td>
+          <td class="num">$38,400</td>
+          <td class="num"><strong>$38,400</strong><div class="muted" style="font-size:0.72rem;">~$3,200/mo</div></td>
+          <td class="num">$1,108,549</td>
+        </tr><tr class="">
+          <td><strong>2054</strong></td>
+          <td>88 / 85</td>
+          <td><span class="yr-tag" title="Spouse receiving checks">Spouse paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$0</td>
+          <td class="num">$38,400</td>
+          <td class="num"><strong>$38,400</strong><div class="muted" style="font-size:0.72rem;">~$3,200/mo</div></td>
+          <td class="num">$1,146,949</td>
+        </tr><tr class="">
+          <td><strong>2055</strong></td>
+          <td>89 / 86</td>
+          <td><span class="yr-tag" title="Spouse receiving checks">Spouse paying</span><span class="yr-sub">Ongoing checks</span></td>
+          <td class="num">$0</td>
+          <td class="num">$38,400</td>
+          <td class="num"><strong>$38,400</strong><div class="muted" style="font-size:0.72rem;">~$3,200/mo</div></td>
+          <td class="num">$1,185,349</td>
+        </tr><tr class="">
+          <td><strong>2056</strong></td>
+          <td>90 / 87</td>
+          <td><span class="yr-tag end" title="End of your selected planning age horizon">Plan ends</span><span class="yr-sub">Last modeled year</span></td>
+          <td class="num">$0</td>
+          <td class="num">$25,600</td>
+          <td class="num"><strong>$25,600</strong><div class="muted" style="font-size:0.72rem;">~$2,133/mo</div></td>
+          <td class="num">$1,210,949</td>
+        </tr><tr class="yr-total">
+        <td colspan="3"><strong>Total (23 yrs)</strong></td>
+        <td class="num">$668,352</td>
+        <td class="num">$542,597</td>
+        <td class="num"><strong>$1,210,949</strong></td>
+        <td class="num"><strong>$1,210,949</strong></td>
+      </tr></tbody>
           </table>
         </div>
         <h3 style="margin-top:18px;">Break-Even &amp; Baseline Comparison</h3>
@@ -1434,19 +1656,46 @@
                 <th>Break-Even Age (Primary / Spouse)</th>
               </tr>
             </thead>
-            <tbody id="opt-breakeven"><tr><td>Both claim at 62</td><td class="num">$865,585</td><td>Year 2039 (Ages 73 / 72)</td></tr><tr><td>Both claim at full retirement age</td><td class="num">$892,400</td><td>Year 2047 (Ages 81 / 80)</td></tr><tr><td>Both claim at 70</td><td class="num">$910,160</td><td>Year 2032 (Ages 67 / 66)</td></tr></tbody>
+            <tbody id="opt-breakeven"><tr><td>Both claim at 62</td><td class="num">$1,070,790</td><td>Year 2036 (Ages 70 / 67)</td></tr><tr><td>Both claim at full retirement age</td><td class="num">$1,195,200</td><td>Year 2037 (Ages 71 / 68)</td></tr><tr><td>Both claim at 70</td><td class="num">$1,194,768</td><td>Year 2034 (Ages 69 / 66)</td></tr></tbody>
           </table>
         </div>
         <div id="opt-value-chart-wrap" style="margin-top:14px; padding:0.95rem 1rem; background:var(--bg, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px;">
           <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
             <h4 style="margin:0; font-size:0.95rem; color:var(--primary, #1e3a8a);">Lifetime Value Comparison (Today's $)</h4>
-            <span class="muted" id="opt-chart-diff-badge">Visual difference vs. claiming baselines</span>
+            <span class="muted" id="opt-chart-diff-badge">Optimal is <strong>+$140,159</strong> vs. both at 62</span>
           </div>
-          <svg id="opt-value-chart" viewBox="0 0 760 215" style="width:100%; height:auto; display:block;" role="img" aria-label="Lifetime value comparison bar chart"></svg>
+          <svg id="opt-value-chart" viewBox="0 0 760 215" style="width:100%; height:auto; display:block;" role="img" aria-label="Lifetime value comparison bar chart">
+          <rect x="0" y="0" width="760" height="215" fill="transparent"></rect>
+          
+            <text x="168" y="38" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Optimal Strategy</text>
+            <rect x="180" y="22" width="395" height="24" rx="5" fill="#e2e8f0" opacity="0.55"></rect>
+            <rect x="180" y="22" width="395.0" height="24" rx="5" fill="#047857"></rect>
+            <text x="585" y="38" font-size="12.5" font-weight="700" fill="#0f172a">$1,210,949</text>
+            <text x="667" y="38" font-size="11.5" fill="#047857">(+$140,159)</text>
+          
+            <text x="168" y="82" text-anchor="end" font-size="13" font-weight="600" fill="#0f172a">Both claim at 70</text>
+            <rect x="180" y="66" width="395" height="24" rx="5" fill="#e2e8f0" opacity="0.55"></rect>
+            <rect x="180" y="66" width="389.7" height="24" rx="5" fill="#1e3a8a"></rect>
+            <text x="579.7219123183562" y="82" font-size="12.5" font-weight="700" fill="#0f172a">$1,194,768</text>
+            <text x="661.7219123183562" y="82" font-size="11.5" fill="#475569">(+$123,978)</text>
+          
+            <text x="168" y="126" text-anchor="end" font-size="13" font-weight="600" fill="#0f172a">Both claim at FRA</text>
+            <rect x="180" y="110" width="395" height="24" rx="5" fill="#e2e8f0" opacity="0.55"></rect>
+            <rect x="180" y="110" width="389.9" height="24" rx="5" fill="#0284c7"></rect>
+            <text x="579.8628265930283" y="126" font-size="12.5" font-weight="700" fill="#0f172a">$1,195,200</text>
+            <text x="661.8628265930283" y="126" font-size="11.5" fill="#475569">(+$124,410)</text>
+          
+            <text x="168" y="170" text-anchor="end" font-size="13" font-weight="600" fill="#0f172a">Both claim at 62</text>
+            <rect x="180" y="154" width="395" height="24" rx="5" fill="#e2e8f0" opacity="0.55"></rect>
+            <rect x="180" y="154" width="349.3" height="24" rx="5" fill="#c05621"></rect>
+            <text x="539.2814726301447" y="170" font-size="12.5" font-weight="700" fill="#0f172a">$1,070,790</text>
+            <text x="621.2814726301447" y="170" font-size="11.5" fill="#475569">(baseline)</text>
+          
+        </svg>
         </div>
         <h3 style="margin-top:18px;">Step-by-Step Filing Plan</h3>
-        <ul class="timeline" id="filing-timeline"><li><strong>Primary Wage Earner:</strong> File in <strong>Apr 2035</strong> (age 70y 0m).</li><li><strong>Spouse:</strong> File in <strong>Dec 2032</strong> (age 66y 1m).</li><li><strong>Deemed Filing Rule:</strong> Because both spouses were born on or after Jan 2, 1954, filing for your own retirement benefit automatically files you for spousal benefits too (restricted application is no longer available).</li><li><strong>Filing Order Check:</strong> Claim survivor early, switch to own at 70 (<strong>$862,609</strong> in today's dollars) vs. claim own early, switch to survivor at full retirement age (<strong>$921,296</strong> in today's dollars) — selected path: <em>auto</em>.</li></ul>
-        <div class="callout" id="checklist-note"><strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>$3,472.00/mo</strong>) or 82.5% of the base check (<strong>$2,310.00/mo</strong>).</div>
+        <ul class="timeline" id="filing-timeline"><li><strong>Primary Wage Earner:</strong> File in <strong>Sep 2034</strong> (age 69y 3m).</li><li><strong>Spouse:</strong> File in <strong>Apr 2035</strong> (age 66y 7m).</li><li><strong>Deemed Filing Rule:</strong> Because both spouses were born on or after Jan 2, 1954, filing for your own retirement benefit automatically files you for spousal benefits too (restricted application is no longer available).</li><li><strong>Filing Order Check:</strong> Claim survivor early, switch to own at 70 (<strong>$1,070,784</strong> in today's dollars) vs. claim own early, switch to survivor at full retirement age (<strong>$1,209,024</strong> in today's dollars) — selected path: <em>auto</em>.</li></ul>
+        <div class="callout" id="checklist-note"><strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>$3,776.00/mo</strong>) or 82.5% of the base check (<strong>$2,640.00/mo</strong>).</div>
         <details style="margin-top:14px; border-top:1px solid var(--border); padding-top:10px;">
           <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Check If One Spouse Passes Away First</summary>
           <div class="row-3" style="margin-top:8px;">
@@ -2501,23 +2750,25 @@
     if ($("spTopUpSub")) {
       $("spTopUpSub").textContent = rawTopUp > 0
         ? `Total spouse check: ${fmt(spouseOwn + cappedTopUp)}/mo (own + top-up)`
-        : "No top-up needed (own check ≥ spousal share)";
+        : "Own benefit only — $0 top-up";
     }
     if (spouses > 0) {
       noticeEl.classList.remove("hidden");
       if (rawTopUp > 0) {
         noticeEl.classList.add("eligible");
+        noticeEl.classList.remove("spousal");
         const capNote = cappedTopUp < rawTopUp
           ? ` After the family cap, about <strong>${fmt(cappedTopUp)}/mo</strong> top-up is payable.`
           : "";
-        noticeEl.innerHTML = `<strong>Spousal Top-Up (Dually Entitled):</strong> Spouse collects their <strong>own benefit (${fmt(spouseOwn)}/mo)</strong> first, plus a <strong>spousal top-up of ${fmt(rawTopUp)}/mo</strong> from the wage earner's record (up to <strong>${fmt(reducedSpousalRate)}/mo</strong> total spousal entitlement; 50% FRA is <strong>${fmt(fullSpousalRate)}/mo</strong>).${capNote}`;
+        noticeEl.innerHTML = `<span class="sp-pill topup">+ TOP-UP</span> <strong>Spousal Top-Up (Dually Entitled):</strong> Spouse collects their <strong>own benefit (${fmt(spouseOwn)}/mo)</strong> first, plus a <strong>+ Top-up of ${fmt(rawTopUp)}/mo</strong> from the wage earner's record (up to <strong>${fmt(reducedSpousalRate)}/mo</strong> total spousal entitlement; 50% FRA is <strong>${fmt(fullSpousalRate)}/mo</strong>).${capNote}`;
       } else {
         noticeEl.classList.remove("eligible");
-        noticeEl.innerHTML = `<strong>Own Benefit Exceeds Spousal Share:</strong> Spouse collects their <strong>own benefit (${fmt(spouseOwn)}/mo)</strong> with <strong>$0.00/mo spousal top-up</strong> because their own record already meets or exceeds the spousal entitlement on the wage earner's record (<strong>${fmt(reducedSpousalRate)}/mo</strong>; combined/higher-of total: <strong>${fmt(effectiveSpouseTotal)}/mo</strong>).`;
+        noticeEl.classList.add("spousal");
+        noticeEl.innerHTML = `<span class="sp-pill own">= OWN</span> <strong>Own benefit only — $0 top-up:</strong> Spouse collects their <strong>own benefit (${fmt(spouseOwn)}/mo)</strong> because their own record already covers it relative to the spousal entitlement on the wage earner's record (<strong>${fmt(reducedSpousalRate)}/mo</strong>; combined/higher-of total: <strong>${fmt(effectiveSpouseTotal)}/mo</strong>).`;
       }
     } else {
       noticeEl.classList.add("hidden");
-      noticeEl.classList.remove("eligible");
+      noticeEl.classList.remove("eligible", "spousal");
       noticeEl.innerHTML = "";
     }
   }
@@ -3289,31 +3540,31 @@
         runningCum += total;
         sumA += r.a;
         sumB += r.b;
-        let badge = `<span class="yr-tag" title="Both spouses are in their current payment phase">Paying checks</span><span class="yr-sub">Both in payout</span>`;
+        let badge = `<span class="yr-tag" title="Both spouses are in their current payment phase">= SPOUSAL · Both paying</span><span class="yr-sub">Both in payout</span>`;
         let rowCls = "";
         if (idx === 0 && r.a > 0 && r.b === 0) {
-          badge = `<span class="yr-tag start" title="Primary wage earner begins receiving checks">Primary starts</span><span class="yr-sub">Spouse waiting</span>`;
+          badge = `<span class="yr-tag start" title="Primary wage earner begins receiving checks">▸ PRIMARY · Starts</span><span class="yr-sub">Spouse waiting</span>`;
           rowCls = "yr-milestone";
         } else if (idx === 0 && r.b > 0 && r.a === 0) {
-          badge = `<span class="yr-tag start" title="Spouse begins receiving checks">Spouse starts</span><span class="yr-sub">Primary waiting</span>`;
+          badge = `<span class="yr-tag" title="Spouse begins receiving checks">= SPOUSAL · Starts</span><span class="yr-sub">Primary waiting</span>`;
           rowCls = "yr-milestone";
         } else if (idx === 0) {
-          badge = `<span class="yr-tag start" title="Checks begin this year">Checks start</span><span class="yr-sub">First payout year</span>`;
+          badge = `<span class="yr-tag start" title="Checks begin this year">▸ PRIMARY · Starts</span><span class="yr-sub">First payout year</span>`;
           rowCls = "yr-milestone";
         } else if (prevA === 0 && r.a > 0) {
-          badge = `<span class="yr-tag start" title="Primary wage earner begins receiving checks">Primary starts</span><span class="yr-sub">New check added</span>`;
+          badge = `<span class="yr-tag start" title="Primary wage earner begins receiving checks">▸ PRIMARY · Starts</span><span class="yr-sub">New check added</span>`;
           rowCls = "yr-milestone";
         } else if (prevB === 0 && r.b > 0) {
-          badge = `<span class="yr-tag start" title="Spouse begins receiving checks">Spouse starts</span><span class="yr-sub">New check added</span>`;
+          badge = `<span class="yr-tag" title="Spouse begins receiving checks">= SPOUSAL · Starts</span><span class="yr-sub">New check added</span>`;
           rowCls = "yr-milestone";
         } else if (prevA > 0 && r.a === 0 && r.b > 0) {
-          badge = `<span class="yr-tag survivor" title="Primary checks end; spouse continues on survivor/own check">Spouse only (survivor)</span><span class="yr-sub">Primary ended</span>`;
+          badge = `<span class="yr-tag survivor" title="Primary checks end; spouse continues on survivor/own check">+ TOP-UP · Survivor</span><span class="yr-sub">Primary ended</span>`;
           rowCls = "yr-milestone";
         } else if (prevB > 0 && r.b === 0 && r.a > 0) {
-          badge = `<span class="yr-tag survivor" title="Spouse checks end; primary continues">Primary only</span><span class="yr-sub">Spouse ended</span>`;
+          badge = `<span class="yr-tag start" title="Spouse checks end; primary continues">▸ PRIMARY · Only</span><span class="yr-sub">Spouse ended</span>`;
           rowCls = "yr-milestone";
         } else if (idx === yrKeys.length - 1) {
-          badge = `<span class="yr-tag end" title="End of your selected planning age horizon">Plan ends</span><span class="yr-sub">Last modeled year</span>`;
+          badge = `<span class="yr-tag end" title="End of your selected planning age horizon">= OWN · Plan ends</span><span class="yr-sub">Last modeled year</span>`;
         } else if (r.a > 0 && r.b > 0) {
           badge = `<span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span>`;
         } else if (r.b > 0) {
@@ -4502,6 +4753,7 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   });
 })();
 </script>
+
 
 
 </body></html>
