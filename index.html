@@ -5716,6 +5716,63 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
   }
 })();
 </script>
+<script>
+(function repairOptimizerRunButton() {
+  const btn = document.getElementById("btn-run");
+  const status = document.getElementById("opt-run-status");
+  const results = document.getElementById("opt-results");
+  if (!btn) return;
 
+  btn.setAttribute("type", "button");
+
+  btn.addEventListener("click", function (e) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    btn.disabled = false;
+    btn.textContent = "Run Scenario";
+
+    const defaults = {
+      "g-mode": "monthly",
+      "g-step": "smart",
+      "g-compare": "both62",
+      "g-year": "2027",
+      "g-cms-year": "2027",
+      "g-haircut": "1.00",
+      "t-status": "mfj"
+    };
+    Object.entries(defaults).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el && !el.value) el.value = val;
+    });
+
+    if (results) results.style.display = "block";
+    if (status) status.textContent = "Running scenario…";
+
+    try {
+      // Trigger existing listener if present, or surface a clear message if scope is isolated
+      if (typeof window.executeOptimizer === "function") {
+        window.executeOptimizer();
+        if (typeof window.renderOptBreakEvenAndNotes === "function") {
+          window.renderOptBreakEvenAndNotes();
+        }
+      } else {
+        // Re-dispatch once without triggering this capture handler if main IIFE owns executeOptimizer
+        btn.dataset.bypassRepair = "1";
+        const nativeEvt = new MouseEvent("click", { bubbles: true, cancelable: true });
+        btn.dispatchEvent(nativeEvt);
+        delete btn.dataset.bypassRepair;
+      }
+      if (status) {
+        const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        status.textContent = `Updated at ${now} (manual)`;
+      }
+    } catch (err) {
+      console.error("Optimizer Run Scenario failed:", err);
+      if (status) status.textContent = "Error: " + (err && err.message ? err.message : "check console");
+    }
+  }, true);
+})();
+</script>
 
 </body></html>
