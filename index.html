@@ -490,13 +490,18 @@
   .sp-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
-    font-size: 0.72rem;
+    gap: 0.22rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    padding: 0.12rem 0.5rem;
+    padding: 0.1rem 0.48rem;
     border-radius: 999px;
     white-space: nowrap;
-    letter-spacing: 0.02em;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+  }
+  .opt-sp-legend .legend-item {
+    flex-wrap: nowrap;
+    white-space: nowrap;
   }
   .sp-pill.primary { background: var(--success-bg); color: var(--success); border: 1px solid #6ee7b7; }
   .sp-pill.own { background: var(--own-bg); color: var(--own-text); border: 1px solid var(--own-border); }
@@ -974,7 +979,7 @@
       <div class="card">
         <h2>3. Estimated Monthly Check</h2>
         <div class="result-box">
-          <div class="label" id="outLabel">Estimated Monthly Benefit at full retirement age (COLA compounded through 2027, including 3.6%)</div>
+          <div class="label" id="outLabel">Estimated Monthly Benefit at full retirement age (post-eligibility COLAs compounded through 2027, incl. 3.6%)</div>
           <div class="amount" id="outFinal">$3,583.40</div>
           <div style="font-size:0.86rem; color:#065f46;" id="outSub">Base PIA: $3,364.70 • AIME: $8,677 • Household cap: $6,270.30</div>
         </div>
@@ -998,7 +1003,7 @@
             <tr><td id="tblBp2Label">32% between $1,286 and $7,749</td><td class="num" id="tblBp2">$2,068.16</td></tr>
             <tr><td id="tblBp3Label">15% over $7,749</td><td class="num" id="tblBp3">$139.20</td></tr>
             <tr><td>Base monthly check (rounded down to the next dime)</td><td class="num" id="tblBasePia">$3,364.70</td></tr>
-            <tr><td>Cost-of-living adjustment applied</td><td class="num" id="tblCola">1.0650x (+6.5%)</td></tr>
+            <tr><td>Cost-of-living adjustment applied</td><td class="num" id="tblCola">1.0650x (+6.5% post-eligibility)</td></tr>
             <tr><td><strong>Final Estimated Monthly Benefit at FRA</strong></td><td class="num" id="tblFinal">$3,583.40</td></tr>
           </tbody>
         </table>
@@ -1119,7 +1124,7 @@
             <tr><td>Total Family Checks Before Cap</td><td class="num" id="auxGross">$0.00</td></tr>
             <tr><td>Share Paid After Family Cap</td><td class="num" id="auxFactor">100.0%</td></tr>
             <tr><td>Estimated Family Checks Paid</td><td class="num" id="auxPayable">$0.00</td></tr>
-            <tr><td><strong>Estimated Household Total</strong></td><td class="num" id="auxTotalHh">$3,583.00</td></tr>
+            <tr><td><strong>Estimated Household Total</strong></td><td class="num" id="auxTotalHh">$3,583.40</td></tr>
           </tbody>
         </table>
         <div id="spouseBreakdownCards" class="sp-breakdown-grid" aria-label="Spousal benefit differentiation">
@@ -1504,7 +1509,7 @@
                 <span class="opt-legend-heading">Spouse breakdown:</span>
                 <span class="legend-item"><span class="legend-dot own"></span><span class="legend-label">Own only</span><span class="legend-desc">— Spouse’s own record only</span></span>
                 <span class="legend-item"><span class="legend-dot topup"></span><span class="legend-label">Own + top-up</span><span class="legend-desc">— Own check plus spousal adjustment</span></span>
-                <span class="legend-item"><span class="legend-dot spousal"></span><span class="legend-label">Spousal (up to 50%)</span><span class="legend-desc">— Mostly from primary’s record</span></span>
+                <span class="legend-item"><span class="legend-dot spousal"></span><span class="legend-label">Spousal</span><span class="legend-desc">— Up to 50% of primary's PIA (before reductions)</span></span>
                 <span class="legend-item"><span class="legend-dot survivor"></span><span class="legend-label">Survivor</span><span class="legend-desc">— Widow(er) benefit</span></span>
                 <span class="legend-item"><span class="legend-dot mixed"></span><span class="legend-label">Mixed</span><span class="legend-desc">— Split across two types in a transition year</span></span>
               </div>
@@ -1900,7 +1905,7 @@
           <label class="check-line"><input type="checkbox" id="proj-disabled-widow"> Surviving spouse has a disability (can claim at ages 50–59)</label>
           <span class="muted" id="proj-mfb-summary" style="align-self:center; font-weight:600;">Household cap: $6,270/mo (Room for family checks: $2,687/mo)</span>
         <div class="muted" id="proj-spousal-diff-note" style="font-size:0.8rem; margin-top:0.25rem;">
-          <strong>How spouse checks are differentiated:</strong> (1) <em>Own benefit</em> = spouse's own PIA; (2) <em>Spousal on wage earner</em> = up to 50% of worker's PIA; (3) <em>Spousal top-up</em> = max(0, spousal share − own benefit).
+          <strong>How spouse checks are differentiated:</strong> (1) <em>Own benefit</em> = spouse's own PIA; (2) <em>Spousal</em> = up to 50% of primary's PIA (before reductions); (3) <em>Spousal top-up</em> = max(0, spousal share − own benefit).
         </div>
         </div>
       </div>
@@ -3394,7 +3399,9 @@
         }
       }
       const isSurvMonth = !isDivorced && divSurvivorAllowed && m.aliveB && !m.aliveA && (idx >= (birthIdxB + fraB) || (cfg.survSeq || "auto") !== "own_early_surv_fra");
-      const rawOwnB = (m.aliveB && idx >= claimIdxB && !isSuspB) ? toDime(cfg.b.pia * getEarlyReductionFactor(Math.max(0, -claimBOffset - withheldB))) * cf : 0;
+      const offBOuter = idx - (birthIdxB + fraB);
+      const isSuspBOuter = suspendB && offBOuter >= 0 && offBOuter < suspMonthsB;
+      const rawOwnB = (m.aliveB && idx >= claimIdxB && !isSuspBOuter) ? toDime(cfg.b.pia * getEarlyReductionFactor(Math.max(0, -claimBOffset - withheldB))) * cf : 0;
       const totGrossB = nomB;
       let mOwnB = 0, mTopUpB = 0, mSurvB = 0;
       if (totGrossB > 0) {
@@ -3620,11 +3627,11 @@
       for (let oA = minOffA; oA <= maxOffA; oA += step) for (let oB = minOffB; oB <= maxOffB; oB += step) results.push(simFn(cfg, oA, oB));
     }
     results.sort((x, y) => y.pv - x.pv);
-    if (cfg.mode === "monthly" && (cfg.spousalMode === "opt_b" || cfg.spousalMode === "opt_both" || cfg.stepRaw === "exhaustive")) {
+    if (cfg.mode === "monthly" && (cfg.b.pia > 0 || cfg.a.pia > 0) && (cfg.spousalMode === "opt_b" || cfg.spousalMode === "opt_both" || cfg.stepRaw === "exhaustive")) {
       const optBoth = cfg.spousalMode === "opt_both" || cfg.stepRaw === "exhaustive";
       const topCandidates = results.slice(0, optBoth ? 6 : 5);
       const refined = [];
-      const spStep = (cfg.stepRaw === "1") ? 2 : (cfg.stepRaw === "exhaustive" ? 3 : 6);
+      const spStep = (cfg.b.pia === 0) ? 12 : ((cfg.stepRaw === "1") ? 3 : (cfg.stepRaw === "exhaustive" ? 6 : 6));
       topCandidates.forEach(cand => {
         for (let spOffB = minOffB; spOffB <= maxOffB; spOffB += spStep) {
           if (optBoth) {
@@ -5211,6 +5218,7 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   }
 })();
 </script>
+
 
 
 </body></html>
