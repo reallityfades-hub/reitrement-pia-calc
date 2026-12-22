@@ -625,6 +625,7 @@
   .ssdi-conversion-banner .banner-item .k { font-size: 0.72rem; text-transform: uppercase; font-weight: 700; color: var(--muted); }
   .ssdi-conversion-banner .banner-item .v { font-size: 1.05rem; font-weight: 800; color: var(--text); margin-top: 0.1rem; }
   .ssdi-conversion-banner .banner-item .s { font-size: 0.76rem; color: var(--muted); }
+  .ssdi-active #proj-chart-card { display: none !important; }
   tr.ssdi-oasi-row td { background: #ecfdf5 !important; border-top: 2px solid #047857; border-bottom: 2px solid #047857; }
   .oasi-badge {
     display: inline-block; margin-left: 0.35rem; padding: 0.1rem 0.45rem; border-radius: 999px;
@@ -2202,7 +2203,7 @@
     </div>
   
 
-  </div>
+  
 
   <!-- HELP MODAL -->
   <div id="help-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="help-title">
@@ -4115,11 +4116,11 @@
 
     if (scenario === "ssdi") {
       $("proj-card-1-lbl").textContent = claimSpecs[0].label;
-      $("proj-card-fra-lbl").textContent = claimSpecs[1].label;
+      $("proj-card-2-lbl").textContent = claimSpecs[1].label;
       $("proj-card-3-lbl").textContent = claimSpecs[2].label;
     } else {
       $("proj-card-1-lbl").textContent = `Start at ${claimSpecs[0].label}`;
-      $("proj-card-fra-lbl").textContent = `Start at ${claimSpecs[1].label}`;
+      $("proj-card-2-lbl").textContent = `Start at ${claimSpecs[1].label}`;
       $("proj-card-3-lbl").textContent = `Start at ${claimSpecs[2].label}`;
     }
     if (scenario === "ssdi") {
@@ -4166,7 +4167,9 @@
         const divAdd = divorced * toDime(divSurvAmt);
         stats[s.key] = { worker: widCheck, aux: cappedKids + divAdd, kids: cappedKids, tempKids, hh: widCheck + cappedKids + divAdd, ageYr: s.mo / 12 };
       } else if (scenario === "ssdi") {
-        const worker = s.key === "62" ? ssdiWorkerCurrent : (s.key === "fra" ? ssdiWorkerProtected : Math.floor(pia));
+        const effectivePia = pia > 0 ? pia : (typeof lastCalculatedPIA === "number" && lastCalculatedPIA > 0 ? lastCalculatedPIA : 0);
+        const ssdiBaseWorker = Math.max(0, Math.floor(effectivePia - ssdiOffset));
+        const worker = s.key === "62" ? (ssdiStage === "trial" || ssdiStage === "grace" ? ssdiBaseWorker : ssdiWorkerCurrent) : (s.key === "fra" ? ssdiBaseWorker : Math.floor(effectivePia));
         const workerForCap = s.key === "70" ? Math.floor(pia) : worker;
         const wcAuxTrim = s.key === "70" ? 0 : ssdiAuxOffset;
         const capPool = Math.max(0, ssdiFamilyMax - workerForCap);
@@ -4236,9 +4239,11 @@
           moPay = (age >= st.ageYr ? st.worker : 0) + kidsAmt + divSurvAmt;
         } else if (scenario === "ssdi") {
           const colaGrowth = Math.pow(1 + colaPct / 100, t);
-          const postFraWorker = Math.floor(pia * colaGrowth);
+          const effPiaLoop = pia > 0 ? pia : (typeof lastCalculatedPIA === "number" && lastCalculatedPIA > 0 ? lastCalculatedPIA : 0);
+          const postFraWorker = Math.floor(effPiaLoop * colaGrowth);
           const isPostFra = age >= fraYears;
-          const baseWorker = isPostFra ? postFraWorker : Math.floor(st.worker * colaGrowth);
+          const curSsdiMo = (ssdiStage === "extended" || ssdiStage === "sga") && ssdiOverSga ? 0 : Math.max(0, Math.floor(effPiaLoop - ssdiOffset));
+          const baseWorker = isPostFra ? postFraWorker : Math.floor(curSsdiMo * colaGrowth);
           const divPostAmt = divorced * Math.floor(pia * colaGrowth * 0.5);
           const auxGrowth = isPostFra ? colaGrowth : 1;
           const loopAux = isPostFra
@@ -4279,13 +4284,17 @@
 
 
     const chartCard = $("proj-chart-card");
+    const tabProjEl = $("tab-projections");
+    if (tabProjEl) tabProjEl.classList.toggle("ssdi-active", scenario === "ssdi");
     const showProjChart = scenario === "retirement";
     if (chartCard) chartCard.classList.toggle("hidden", !showProjChart);
     const bannerEl = $("proj-ssdi-conversion-banner");
     if (bannerEl) {
       bannerEl.classList.toggle("hidden", scenario !== "ssdi");
       if (scenario === "ssdi") {
-        if ($("proj-ssdi-banner-cur")) $("proj-ssdi-banner-cur").textContent = fmtMoney(ssdiWorkerCurrent) + "/mo";
+        const effPiaBanner = pia > 0 ? pia : (typeof lastCalculatedPIA === "number" && lastCalculatedPIA > 0 ? lastCalculatedPIA : 0);
+        const bannerCur = (ssdiStage === "extended" || ssdiStage === "sga") && ssdiOverSga ? 0 : Math.max(0, Math.floor(effPiaBanner - ssdiOffset));
+        if ($("proj-ssdi-banner-cur")) $("proj-ssdi-banner-cur").textContent = fmtMoney(bannerCur) + "/mo";
         if ($("proj-ssdi-banner-fra")) $("proj-ssdi-banner-fra").textContent = `${fraYears}y ${fraMo % 12}m`;
         if ($("proj-ssdi-banner-post")) $("proj-ssdi-banner-post").textContent = fmtMoney(Math.floor(pia * handoffCola)) + "/mo";
       }
@@ -4661,7 +4670,7 @@
         const sgaEl = $("proj-ssdi-sga-thresh");
         if (sgaEl && !sgaEl.value) sgaEl.value = "1770";
       }
-      if ($("proj-ssdi-work-card")) $("proj-ssdi-work-card").classList.toggle("hidden", !isSsdi); if ($("proj-card-fra-wrap")) $("proj-card-fra-wrap").classList.toggle("hidden", isSsdi); if ($("proj-leg-2-wrap")) $("proj-leg-2-wrap").classList.toggle("hidden", isSsdi); const projCardsEl = document.querySelector(".proj-cards"); if (projCardsEl) projCardsEl.classList.toggle("ssdi-mode", isSsdi);
+      if ($("proj-ssdi-work-card")) $("proj-ssdi-work-card").classList.toggle("hidden", !isSsdi); if ($("proj-card-2-wrap")) $("proj-card-2-wrap").classList.toggle("hidden", isSsdi); if ($("proj-leg-2-wrap")) $("proj-leg-2-wrap").classList.toggle("hidden", isSsdi); const projCardsEl = document.querySelector(".proj-cards"); if (projCardsEl) projCardsEl.classList.toggle("ssdi-mode", isSsdi);
       if ($("proj-ssdi-horizon-wrap")) $("proj-ssdi-horizon-wrap").classList.toggle("hidden", !isSsdi);
       const widowChk = $("proj-disabled-widow");
       if (widowChk) {
@@ -5602,6 +5611,7 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   });
 })();
 </script>
+
 
 
 </body></html>
