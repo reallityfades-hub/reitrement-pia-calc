@@ -478,6 +478,23 @@
           <div>
             <label for="birthYear">Your Birth Year</label>
             <input type="number" id="birthYear" inputmode="numeric" value="" min="1929" max="2005">
+            <div style="margin-top:0.45rem;">
+              <label for="birthMonth" style="font-size:0.82rem; color:var(--muted);">Birth Month (for exact claiming dates)</label>
+              <select id="birthMonth">
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8" selected>August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+              </select>
+            </div>
             <span class="hint" id="fraHint">Full retirement age: 67y 0m</span>
           </div>
           <div>
@@ -4195,5 +4212,77 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
 })();
 </script>
 
+
+
+<script>
+(function() {
+  const CLAIM_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function getClaimMonthYear(birthYear, birthMonth, totalAgeMonths) {
+    const by = Number(birthYear);
+    const bm = Math.min(12, Math.max(1, Number(birthMonth) || 1));
+    if (!Number.isFinite(by) || by < 1900) return "";
+    const totalIdx = by * 12 + (bm - 1) + Math.round(totalAgeMonths);
+    const year = Math.floor(totalIdx / 12);
+    const monthIdx = ((totalIdx % 12) + 12) % 12;
+    return `${CLAIM_MONTHS[monthIdx]} ${year}`;
+  }
+
+  function formatAgeYM(totalAgeMonths) {
+    const m = Math.max(0, Math.round(totalAgeMonths));
+    return `${Math.floor(m / 12)}y ${m % 12}m`;
+  }
+
+  function getFraMonthsFromBirthYear(by) {
+    if (!Number.isFinite(by)) return 67 * 12;
+    if (by <= 1937) return 65 * 12;
+    if (by < 1943) return 65 * 12 + (by - 1937) * 2;
+    if (by <= 1954) return 66 * 12;
+    if (by < 1960) return 66 * 12 + (by - 1954) * 2;
+    return 67 * 12;
+  }
+
+  function applyClaimingDatesToUI() {
+    const byEl = document.getElementById("birthYear");
+    const bmEl = document.getElementById("birthMonth");
+    const projByEl = document.getElementById("proj-birth-year");
+    const by = (byEl && Number(byEl.value)) || (projByEl && Number(projByEl.value)) || 0;
+    const bm = (bmEl && Number(bmEl.value)) || 8;
+    const fraMo = getFraMonthsFromBirthYear(by);
+
+    const specs = [
+      { ageMo: 62 * 12, subId: "kpi62Sub", projSubId: "proj-card-1-sub", prefix: "Reduced" },
+      { ageMo: fraMo, subId: "kpiFraSub", projSubId: "proj-card-2-sub", prefix: "Full retirement age" },
+      { ageMo: 70 * 12, subId: "kpi70Sub", projSubId: "proj-card-3-sub", prefix: "Delayed credits" }
+    ];
+
+    specs.forEach(({ ageMo, subId, projSubId, prefix }) => {
+      const ym = getClaimMonthYear(by, bm, ageMo);
+      const ageLbl = formatAgeYM(ageMo);
+      const kpiSub = document.getElementById(subId);
+      if (kpiSub) {
+        kpiSub.textContent = ym ? `${prefix} • Age ${ageLbl} • ${ym}` : `${prefix} • Age ${ageLbl}`;
+      }
+      const projSub = document.getElementById(projSubId);
+      if (projSub && ym) {
+        projSub.textContent = `Est. start: ${ym} (${ageLbl})`;
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    applyClaimingDatesToUI();
+    ["birthYear", "birthMonth", "proj-birth-year"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", () => setTimeout(applyClaimingDatesToUI, 0));
+        el.addEventListener("change", () => setTimeout(applyClaimingDatesToUI, 0));
+      }
+    });
+    const obs = new MutationObserver(() => applyClaimingDatesToUI());
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+})();
+</script>
 
 </body></html>
