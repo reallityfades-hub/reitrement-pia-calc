@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -4521,7 +4522,7 @@
       if (st) st.textContent = "Waiting for input";
       return;
     }
-    clearStaleOptimizerTables("Draft changes pending — click Run Scenario to recalculate.");
+    /* preserved prior optimizer results during edits; user can click Run Scenario to refresh */
     if (st) st.textContent = "Draft changes — click Run Scenario to recalculate";
   }
   if (origRunBtn) {
@@ -5379,6 +5380,20 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
     if (typeof window.renderProjectionsTab === "function") {
       window.renderProjectionsTab();
     }
+    if (typeof window.computeWindexStandalone === "function") {
+      window.computeWindexStandalone();
+    }
+    if (window.SSEngine && typeof window.SSEngine.computePiaBreakdown === "function") {
+      const byVal = parseInt(document.getElementById("birthYear")?.value, 10) || 1964;
+      const eligVal = parseInt(document.getElementById("eligYear")?.value, 10) || 2026;
+      const colaVal = document.getElementById("colaMode")?.value || "with";
+      const maVal = parseFloat(document.getElementById("manualAime")?.value) || 0;
+      const outEl = document.getElementById("outFinal");
+      if (outEl && maVal > 0) {
+        const tr = window.SSEngine.computePiaBreakdown({ mode: "quick", birthYear: byVal, eligYear: eligVal, colaMode: colaVal, manualAime: maVal });
+        outEl.textContent = "$" + Number(tr.final.appliedPia || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+    }
   }
 
   if (document.readyState === "loading") {
@@ -5386,6 +5401,147 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
   } else {
     setTimeout(initBlank, 60);
   }
+})();
+</script>
+
+
+<script>
+(function ensureSSEngineAvailable() {
+  if (window.SSEngine && typeof window.SSEngine.computePiaBreakdown === 'function') return;
+  const BEND_POINTS = {
+    2027: [1340, 8077], 2026: [1286, 7749], 2025: [1226, 7391], 2024: [1174, 7078],
+    2023: [1115, 6721], 2022: [1024, 6172], 2021: [996, 6002],  2020: [960, 5785],
+    2000: [531, 3202]
+  };
+  const MFB_BEND_RECENT = {
+    2026: [1643, 2371, 3093],
+    2027: [1712, 2471, 3223]
+  };
+  const COLAS = { 2024: 0.025, 2025: 0.028, 2026: 0.028, 2027: 0.036 };
+  const round = {
+    downToDollar: (x) => Math.floor(Number(x) || 0),
+    downToDime: (x) => Math.floor(((Number(x) || 0) + 1e-9) * 10) / 10,
+    toNearestDollar: (x) => Math.round(Number(x) || 0),
+    toCents: (x) => Math.round((Number(x) || 0) * 100) / 100
+  };
+  function getFraMonths(by) {
+    const y = Number(by);
+    if (!Number.isFinite(y) || y <= 1937) return 65 * 12;
+    if (y < 1943) return 65 * 12 + (y - 1937) * 2;
+    if (y <= 1954) return 66 * 12;
+    if (y < 1960) return 66 * 12 + (y - 1954) * 2;
+    return 67 * 12;
+  }
+  function getEarlyReductionFactor(moEarly) {
+    if (moEarly <= 0) return 1;
+    const f36 = Math.min(36, moEarly);
+    const ex = Math.max(0, moEarly - 36);
+    return 1 - f36 * (5 / 900) - ex * (5 / 1200);
+  }
+  function getDrcFactor(moDelayed) {
+    return moDelayed <= 0 ? 1 : 1 + moDelayed * (2 / 300);
+  }
+  function getSpousalReductionFactor(moEarly) {
+    if (moEarly <= 0) return 1;
+    const f36 = Math.min(36, moEarly);
+    const ex = Math.max(0, moEarly - 36);
+    return 1 - f36 * (25 / 3600) - ex * (5 / 1200);
+  }
+  function computeIndexedEarnings(entries, indexingYear, wageGrowthPct = 3.5) {
+    const wg = (Number(wageGrowthPct) || 3.5) / 100;
+    const taxMaxMap = (typeof TAX_MAX === 'object' && TAX_MAX) ? TAX_MAX : {};
+    const awiMap = (typeof AWI === 'object' && AWI) ? AWI : {};
+    const rows = (entries || []).map((e) => {
+      const y = parseInt(e.year, 10);
+      const raw = Math.max(0, parseFloat(e.raw) || 0);
+      if (!y) return { year: null, raw, valid: false, cap: null, capped: 0, awiRatio: 1, indexed: 0 };
+      const cap = taxMaxMap[y] !== undefined
+        ? taxMaxMap[y]
+        : (y > 2027 ? Math.round((taxMaxMap[2027] || 192300) * Math.pow(1 + wg, y - 2027) / 300) * 300 : Infinity);
+      const capped = Math.min(raw, cap);
+      const awiRatio = (y < indexingYear && awiMap[y] && awiMap[indexingYear]) ? (awiMap[indexingYear] / awiMap[y]) : 1;
+      return { year: y, raw, valid: true, cap, capped, awiRatio, indexed: capped * awiRatio };
+    });
+    const ranked = rows.filter(r => r.valid).sort((a, b) => b.indexed - a.indexed);
+    const top35Years = ranked.slice(0, 35).map(r => r.year);
+    const sumTop35 = ranked.slice(0, 35).reduce((acc, r) => acc + r.indexed, 0);
+    const rawAime = sumTop35 / 420;
+    return {
+      rows, top35Years, rankedCount: ranked.length, sumTop35, rawAime,
+      aime: round.downToDollar(rawAime),
+      roundingBoundary: 'AIME floored down to nearest whole dollar (sumTop35 / 420)'
+    };
+  }
+  function computePiaBreakdown(input) {
+    const bpMap = (typeof BEND_POINTS === 'object' && BEND_POINTS) ? BEND_POINTS : BEND_POINTS;
+    const birthYear = parseInt(input.birthYear, 10) || 1964;
+    const eligYear = parseInt(input.eligYear, 10) || 2026;
+    const indexingYear = parseInt(input.indexingYear, 10) || (eligYear - 2);
+    const colaMode = input.colaMode || 'with';
+    const fraMo = getFraMonths(birthYear);
+    const bp = (typeof BEND_POINTS === 'object' && BEND_POINTS[eligYear]) || BEND_POINTS[2026] || [1286, 7749];
+    const aimeStage = input.mode === 'quick'
+      ? {
+          mode: 'quick', rows: [], top35Years: [], rankedCount: 0, sumTop35: null,
+          rawAime: Math.max(0, parseFloat(input.manualAime) || 0),
+          aime: round.downToDollar(Math.max(0, parseFloat(input.manualAime) || 0)),
+          roundingBoundary: 'Manual AIME floored down to nearest whole dollar'
+        }
+      : { mode: 'full', ...computeIndexedEarnings(input.entries || [], indexingYear, input.wageGrowthPct) };
+    const aime = aimeStage.aime;
+    const part1Raw = Math.min(aime, bp[0]) * 0.90;
+    const part2Raw = Math.max(0, Math.min(aime, bp[1]) - bp[0]) * 0.32;
+    const part3Raw = Math.max(0, aime - bp[1]) * 0.15;
+    const basePiaRaw = part1Raw + part2Raw + part3Raw;
+    const basePia = round.downToDime(basePiaRaw);
+    let colaMult = 1;
+    if (typeof getCohortColaMultiplier === 'function') {
+      colaMult = getCohortColaMultiplier(eligYear, colaMode, 2027);
+    } else if (colaMode === 'with') {
+      const startColaYr = Math.max(2000, eligYear);
+      for (let y = startColaYr; y <= 2027; y++) {
+        if (y === 2027 && eligYear > 2026) continue;
+        if (COLAS[y]) colaMult *= (1 + COLAS[y]);
+      }
+    }
+    const appliedPiaRaw = basePia * colaMult;
+    const appliedPia = round.downToDime(appliedPiaRaw);
+    const b = MFB_BEND_RECENT[eligYear] || MFB_BEND_RECENT[2027] || [1712, 2471, 3223];
+    const mfbBase = round.downToDime(
+      Math.min(basePia, b[0]) * 1.50 +
+      Math.min(Math.max(0, basePia - b[0]), b[1] - b[0]) * 2.72 +
+      Math.min(Math.max(0, basePia - b[1]), b[2] - b[1]) * 1.34 +
+      Math.max(0, basePia - b[2]) * 1.75
+    );
+    const mfb = round.downToDime(mfbBase * colaMult);
+    const early62Raw = appliedPia * getEarlyReductionFactor(fraMo - 62 * 12);
+    const early62 = round.downToDime(early62Raw);
+    const delayed70Raw = appliedPia * getDrcFactor(70 * 12 - fraMo);
+    const delayed70 = round.downToDime(delayed70Raw);
+    return {
+      meta: { engineVersion: '1.0.1-pure-guard', refYear: 2026, tablesUsed: { bendPointYear: eligYear, bendPoints: bp, indexingYear, colaMode } },
+      inputs: { birthYear, eligYear, indexingYear, colaMode, mode: input.mode || 'full' },
+      stages: {
+        fraMonths: fraMo, aimeStage,
+        bendPoints: { bp1: bp[0], bp2: bp[1], part1Raw, part2Raw, part3Raw, basePiaRaw, basePia },
+        cola: { colaMult, appliedPiaRaw, appliedPia },
+        mfb: { mfbBase, mfb },
+        claimingAges: {
+          age62: { raw: early62Raw, rounded: early62, factor: getEarlyReductionFactor(fraMo - 62 * 12) },
+          fra: { raw: appliedPiaRaw, rounded: appliedPia, factor: 1 },
+          age70: { raw: delayed70Raw, rounded: delayed70, factor: getDrcFactor(70 * 12 - fraMo) }
+        }
+      },
+      final: { aime, basePia, appliedPia, appliedPiaWholeDollar: round.downToDollar(appliedPia), mfb, early62, delayed70 }
+    };
+  }
+  window.SSEngine = {
+    version: '1.0.1-pure-guard',
+    refYear: 2026,
+    tables: { BEND_POINTS, MFB_BEND_RECENT, COLAS, TAX_MAX_2027: 192300 },
+    round, getFraMonths, getEarlyReductionFactor, getDrcFactor, getSpousalReductionFactor,
+    computeIndexedEarnings, computePiaBreakdown
+  };
 })();
 </script>
 
