@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -508,35 +507,46 @@
   .sp-pill.own { background: var(--own-bg); color: var(--own-text); border: 1px solid var(--own-border); }
   .sp-pill.full-spousal { background: var(--spousal-bg); color: var(--spousal-text); border: 1px solid var(--spousal-border); }
   .sp-pill.topup { background: var(--topup-bg); color: var(--topup-text); border: 1px solid var(--topup-border); border-left-width: 3px; }
-  details.opt-legend-drawer {
-    margin: 0.35rem 0 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--bg);
-  }
-  details.opt-legend-drawer > summary {
-    cursor: pointer;
-    list-style: none;
-    padding: 0.38rem 0.7rem;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--primary);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-  details.opt-legend-drawer > summary::-webkit-details-marker { display: none; }
-  details.opt-legend-drawer > summary::before { content: "▸ "; font-size: 0.72rem; }
-  details.opt-legend-drawer[open] > summary::before { content: "▾ "; }
-  details.opt-legend-drawer[open] > summary { border-bottom: 1px solid var(--border); }
-  .opt-legends-stack {
+  .opt-legend-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.4rem 1rem;
-    padding: 0.48rem 0.7rem;
+    gap: 0.35rem 0.75rem;
+    margin: 0.35rem 0 0.45rem;
+    padding: 0.38rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    font-size: 0.75rem;
+    color: var(--muted);
   }
+  .opt-legend-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.65rem;
+  }
+  .opt-legend-sep { color: #cbd5e1; font-weight: 700; }
+  .opt-sched-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+  .opt-breakdown-toggle {
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.1rem 0.25rem;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .opt-table.hide-sp-sub .sp-sub { display: none; }
   .opt-legend {
     display: flex;
     flex-wrap: wrap;
@@ -1542,7 +1552,7 @@
           <span class="muted" id="opt-yearly-caption">Totals in today’s dollars</span>
         </div>
         <div class="opt-table-wrap"  style="max-height:340px; overflow-y:auto; margin-top:6px;">
-          <table style="min-width:640px;">
+          <table class="opt-table" id="opt-yearly-table" style="min-width:640px;">
             <thead>
               <tr>
                 <th>Year</th>
@@ -1772,7 +1782,7 @@
         </svg>
         </div>
         <h3 style="margin-top:18px;">Step-by-Step Filing Plan</h3>
-        <ul class="timeline" id="filing-timeline"><li><strong>Primary Wage Earner:</strong> File in <strong>Jan 2034</strong> (age 68y 9m).</li><li><strong>Spouse:</strong> File in <strong>Nov 2034</strong> (age 68y 0m).</li><li><strong>Deemed Filing Rule:</strong> Because both spouses were born on or after Jan 2, 1954, filing for your own retirement benefit automatically files you for spousal benefits too (restricted application is no longer available).</li></ul>
+        <ul class="timeline" id="filing-timeline"><li><strong>Primary Wage Earner:</strong> File in <strong>Jan 2034</strong> (age 68y 9m).</li><li><strong>Spouse:</strong> File in <strong>Nov 2034</strong> (age 68y 0m).</li><li><strong>Deemed Filing Rule:</strong> Because both spouses were born on or after Jan 2, 1954, filing for your own retirement benefit automatically files you for spousal benefits too (restricted application is no longer available).</li><li><strong>Filing Order Check:</strong> Claim survivor early, switch to own at 70 (<strong>$967,538</strong> in today's dollars) vs. claim own early, switch to survivor at full retirement age (<strong>$1,006,032</strong> in today's dollars) — selected path: <em>auto</em>.</li></ul>
         <div class="callout" id="checklist-note"><strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>$3,192.00/mo</strong>) or 82.5% of the base check (<strong>$2,310.00/mo</strong>).</div>
         <details style="margin-top:14px; border-top:1px solid var(--border); padding-top:10px;">
           <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Check If One Spouse Passes Away First</summary>
@@ -2263,7 +2273,37 @@
     
     
 
-        <div class="disclaimer">
+    <details class="options-drawer" id="ssa-upgrades-drawer" style="margin-bottom:1.15rem;">
+      <summary>
+        <span>Upgrades &amp; Portability Tools (CSV History, Shareable Link, JSON Snapshot &amp; Benchmark Checks)</span>
+        <span class="drawer-meta" id="upgrades-state-meta">Local-only · Ready</span>
+      </summary>
+      <div class="drawer-body">
+        <div class="engine-grid">
+          <div class="engine-card">
+            <h3>Shareable State &amp; JSON Snapshot</h3>
+            <p class="engines-sub">Copy a compact local hash link or export/import a full JSON snapshot of your PIA history, optimizer assumptions, and projections.</p>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="btn-copy-share-hash">Copy State Link</button>
+              <button type="button" class="btn-secondary" id="btn-export-json">Export JSON</button>
+              <button type="button" class="btn-secondary" id="btn-import-json">Import JSON</button>
+              <input type="file" id="file-import-json" accept=".json,application/json" class="hidden">
+            </div>
+            <div class="muted" id="upgrades-io-status" style="margin-top:0.5rem;" role="status" aria-live="polite"></div>
+          </div>
+          <div class="engine-card">
+            <h3>Reference Benchmark Check (AnyPIA Parity)</h3>
+            <p class="engines-sub">Quickly verify AIME truncation, dime-rounded PIA, COLA compounding, and MFB caps against the active engine trace.</p>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="btn-run-benchmark">Run Parity Snapshot</button>
+            </div>
+            <pre id="benchmark-output" class="engine-fixtures" style="margin-top:0.6rem;"></pre>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div class="disclaimer">
       <strong>Planning estimate only:</strong> Models general Social Security rules, wage caps, COLAs through 2027, standard IRS brackets, and 2026/2027 Medicare surcharge tables without appeals; Yearly Summary simplifies lookbacks and earnings checks. Always confirm official figures with SSA and CMS.
     </div>
   
@@ -3129,22 +3169,7 @@
     if (!m) return null;
     return { start: Number(m[1]), end: Number(m[2]) };
   }
-  
-function computeSurvivorSequenceStress(baseCfg, simulateCoupleMonthly, minOffA, maxOffB, maxOffA) {
-  const seqA = simulateCoupleMonthly(Object.assign({}, baseCfg, { survSeq: "surv_first_own_70" }), minOffA, maxOffB);
-  const seqB = simulateCoupleMonthly(Object.assign({}, baseCfg, { survSeq: "own_early_surv_fra" }), maxOffA, 0);
-  return {
-    seqA,
-    seqB,
-    mode: baseCfg.survSeq || "auto",
-    assumptions: {
-      seqA: "Survivor early (62y) -> own at 70y (maxOffB)",
-      seqB: "Own early (70y) -> survivor at FRA (0)"
-    }
-  };
-}
-
-function simulateCoupleMonthly(cfg, claimAOffset, claimBOffset, spousalOffsetB, spousalOffsetA) {
+  function simulateCoupleMonthly(cfg, claimAOffset, claimBOffset, spousalOffsetB, spousalOffsetA) {
     const p = AET_PARAMS[cfg.year] || AET_PARAMS[2027];
     const birthIdxA = effectiveBirthIdxSSA(cfg.a.by, cfg.a.bm, cfg.a.bd || 15);
     const birthIdxB = effectiveBirthIdxSSA(cfg.b.by, cfg.b.bm, cfg.b.bd || 15);
@@ -3807,7 +3832,7 @@ function simulateCoupleMonthly(cfg, claimAOffset, claimBOffset, spousalOffsetB, 
       try {
         $("opt-yearly").innerHTML = rowsHtml.join("");
       if ($("opt-yearly-caption")) {
-        $("opt-yearly-caption").textContent = `Totals in today’s dollars · Highlighted rows mark starts, survivor transitions, or the final year · Spouse split: Own ${fmtMoney(sumOwnB)}, Top-up ${fmtMoney(sumTopUpB)}, Survivor ${fmtMoney(sumSurvB)}`;
+        $("opt-yearly-caption").textContent = `Today’s $ · Spouse split: Own ${fmtMoney(sumOwnB)} · Top-up ${fmtMoney(sumTopUpB)} · Survivor ${fmtMoney(sumSurvB)}`;
       }
       } catch (err) {
         console.error("Failed to render #opt-yearly:", err);
@@ -3834,7 +3859,7 @@ function simulateCoupleMonthly(cfg, claimAOffset, claimBOffset, spousalOffsetB, 
       `<li><strong>Primary Wage Earner:</strong> File in <strong>${fmtYM(lastBest.claimIdxA)}</strong> (age ${fmtAgeFromFra(fraA, lastBest.claimAOffset)}).</li>`,
       `<li><strong>Spouse:</strong> File in <strong>${fmtYM(lastBest.claimIdxB)}</strong> (age ${fmtAgeFromFra(fraB, lastBest.claimBOffset)})${spNote}.</li>`,
       ...deemNotes,
-      (seqComparison ? `` : "")
+      (seqComparison ? `<li><strong>Filing Order Check:</strong> Claim survivor early, switch to own at 70 (<strong>${fmtMoney(seqComparison.seqA.pv)}</strong> in today's dollars) vs. claim own early, switch to survivor at full retirement age (<strong>${fmtMoney(seqComparison.seqB.pv)}</strong> in today's dollars) — selected path: <em>${escapeHtml(seqComparison.mode)}</em>.</li>` : "")
     ].join("");
     $("checklist-note").innerHTML = `<strong>Surviving Spouse Note:</strong> If Primary Wage Earner passes first, Spouse steps up based on the higher of Primary Wage Earner's actual benefit (<strong>${fmt(lastBest.actualAtDeathA)}/mo</strong>) or 82.5% of the base check (<strong>${fmt(cfg.a.pia * 0.825)}/mo</strong>).`;
     const claimAgeMoB = fraB + lastBest.claimBOffset;
@@ -5023,8 +5048,13 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
 
 
 <script>
-(function wireEarningsCsvOnly() {
+(function wireUpgradesSuite() {
   const $ = (id) => document.getElementById(id);
+  const setStatus = (msg) => {
+    const el = $("upgrades-io-status");
+    if (el) el.textContent = msg;
+  };
+
   function getEarningsRows() {
     return Array.from(document.querySelectorAll("#earnings-rows .earnings-row")).map((row) => ({
       year: row.querySelector(".field-year")?.value || "",
@@ -5032,6 +5062,7 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
       projected: row.dataset.projected === "1"
     }));
   }
+
   function exportEarningsCsv() {
     const rows = getEarningsRows();
     const lines = ["year,earnings,projected"].concat(
@@ -5044,7 +5075,9 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
     a.download = "ss-earnings-history.csv";
     a.click();
     URL.revokeObjectURL(url);
+    setStatus(`Exported ${rows.length} earnings rows to CSV.`);
   }
+
   function importEarningsCsvFile(file) {
     if (!file) return;
     const reader = new FileReader();
@@ -5075,15 +5108,157 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
       if (count > 0) {
         container.lastElementChild?.querySelector(".field-earnings")?.dispatchEvent(new Event("input", { bubbles: true }));
       }
+      setStatus(`Imported ${count} earnings rows from ${file.name}.`);
     };
     reader.readAsText(file);
   }
+
+  function collectSnapshot() {
+    const ids = [
+      "birthYear","birthMonth","eligYear","colaMode","indexingYear","manualAime",
+      "auxSpouses","auxChildren","divorcedSpouses","spouseOwnBenefit","spouseFactor",
+      "a-by","a-bm","a-bd","a-pia","a-le","a-wages","a-stop","a-mo-wages","a-se-hrs","a-suspend-mo",
+      "b-by","b-bm","b-bd","b-pia","b-le","b-wages","b-stop","b-mo-wages","b-se-hrs","b-suspend-mo",
+      "g-mode","g-step","g-spousal-mode","g-disc","g-cola","g-compare","g-other-inc","g-exempt-inc",
+      "g-tax-rate","g-state-tax","g-magi-spike","g-magi-spike-yr","g-year","g-cms-year","g-met-mode","g-haircut","g-grace",
+      "proj-scenario","proj-pia","proj-birth-year","proj-life-exp","proj-cola","proj-disc","proj-wage",
+      "proj-death-age","proj-spouse-pia","proj-children","proj-dac","proj-child-years","proj-divorced","proj-va-benefit","proj-actual-benefit"
+    ];
+    const values = {};
+    ids.forEach((id) => { const el = $(id); if (el) values[id] = el.value; });
+    const checks = {};
+    ["a-suspend","b-suspend","r-grace","r-frayr","r-cut","r-tax","r-irmaa","r-arf","proj-include-spouse","proj-survivor","proj-disabled-widow","cc-enable"].forEach((id) => {
+      const el = $(id);
+      if (el) checks[id] = el.checked;
+    });
+    return { version: 1, values, checks, earnings: getEarningsRows() };
+  }
+
+  function applySnapshot(snap) {
+    if (!snap || typeof snap !== "object") return false;
+    Object.entries(snap.values || {}).forEach(([id, val]) => {
+      const el = $(id);
+      if (el && val !== undefined) el.value = String(val);
+    });
+    Object.entries(snap.checks || {}).forEach(([id, chk]) => {
+      const el = $(id);
+      if (el) {
+        el.checked = Boolean(chk);
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    });
+    if (Array.isArray(snap.earnings) && snap.earnings.length) {
+      const container = $("earnings-rows");
+      const btnAdd = $("btnAddYear");
+      if (container && btnAdd) {
+        container.innerHTML = "";
+        snap.earnings.forEach((r) => {
+          btnAdd.click();
+          const last = container.lastElementChild;
+          if (last) {
+            last.querySelector(".field-year").value = String(r.year);
+            last.querySelector(".field-earnings").value = String(r.raw);
+            if (r.projected) last.dataset.projected = "1";
+          }
+        });
+        container.lastElementChild?.querySelector(".field-earnings")?.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    }
+    if (typeof window.renderProjectionsTab === "function") {
+      $("proj-birth-year")?.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    return true;
+  }
+
   $("btnExportEarningsCsv")?.addEventListener("click", exportEarningsCsv);
   $("btnImportEarningsCsv")?.addEventListener("click", () => $("fileEarningsCsv")?.click());
   $("fileEarningsCsv")?.addEventListener("change", (e) => {
     const f = e.target.files?.[0];
     if (f) importEarningsCsvFile(f);
     e.target.value = "";
+  });
+
+  $("btn-export-json")?.addEventListener("click", () => {
+    const snap = collectSnapshot();
+    const blob = new Blob([JSON.stringify(snap, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "ss-estimator-snapshot.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    setStatus("Exported full JSON snapshot.");
+  });
+
+  $("btn-import-json")?.addEventListener("click", () => $("file-import-json")?.click());
+  $("file-import-json")?.addEventListener("change", (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const snap = JSON.parse(String(reader.result || "{}"));
+        applySnapshot(snap);
+        setStatus(`Restored snapshot from ${f.name}.`);
+      } catch (err) {
+        setStatus(`Invalid JSON file: ${err.message}`);
+      }
+    };
+    reader.readAsText(f);
+    e.target.value = "";
+  });
+
+  $("btn-copy-share-hash")?.addEventListener("click", async () => {
+    try {
+      const compact = btoa(unescape(encodeURIComponent(JSON.stringify(collectSnapshot()))));
+      const url = `${location.origin}${location.pathname}#state=${compact}`;
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(url);
+        setStatus("Copied shareable state link to clipboard.");
+      } else {
+        location.hash = `state=${compact}`;
+        setStatus("Updated URL hash with encoded state.");
+      }
+    } catch (err) {
+      setStatus(`Could not encode state link: ${err.message}`);
+    }
+  });
+
+  $("btn-run-benchmark")?.addEventListener("click", () => {
+    const out = $("benchmark-output");
+    if (!out) return;
+    const trace = window.__lastPiaTrace || null;
+    const payload = {
+      engine: window.SSEngine ? { version: SSEngine.version, refYear: SSEngine.refYear } : null,
+      piaFinal: trace ? trace.final : null,
+      tablesUsed: trace ? trace.meta.tablesUsed : null,
+      earningsRowCount: getEarningsRows().length
+    };
+    out.textContent = JSON.stringify(payload, null, 2);
+  });
+
+  // Restore from URL hash if present
+  if (location.hash && location.hash.startsWith("#state=")) {
+    try {
+      const raw = decodeURIComponent(escape(atob(location.hash.slice(7))));
+      const snap = JSON.parse(raw);
+      if (applySnapshot(snap)) setStatus("Restored state from URL hash.");
+    } catch (_) {}
+  }
+})();
+</script>
+
+
+
+<script>
+(function wireSpouseBreakdownToggle() {
+  const btn = document.getElementById("opt-toggle-sp-sub");
+  const tbl = document.getElementById("opt-yearly-table");
+  if (!btn || !tbl) return;
+  btn.addEventListener("click", () => {
+    const hidden = tbl.classList.toggle("hide-sp-sub");
+    btn.setAttribute("aria-pressed", String(hidden));
+    btn.textContent = hidden ? "Show spouse sub-lines" : "Hide spouse sub-lines";
   });
 })();
 </script>
