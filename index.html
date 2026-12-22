@@ -1759,6 +1759,10 @@
             </div>
           </div>
         </div>
+                <div class="btn-row" style="margin-top:0.65rem;">
+          <button type="button" class="btn" id="proj-btn-run">Run Scenario</button>
+          <span id="proj-btn-run-status" class="muted" role="status" aria-live="polite" style="font-weight:600;"></span>
+        </div>
         <div id="proj-status-msg" class="muted" style="margin-top:0.55rem; font-weight:600;" aria-live="polite"></div>
         <div class="grid-2" style="margin-top:0.5rem;">
           <label class="check-line"><input type="checkbox" id="proj-include-spouse"> Include spouse or ex-spouse check in household total</label>
@@ -5353,4 +5357,185 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
 </script>
 
 
-</div></body></html>
+</div>
+<script>
+(function fixProjectionsAndSelfTest() {
+  const $ = (id) => document.getElementById(id);
+  const OUTLOOK_PRESETS = {
+    low:    { label: "Low (faster growth)",  cola: 3.0, wage: 4.5, disc: 0.0 },
+    medium: { label: "Medium (middle path)", cola: 2.4, wage: 3.5, disc: 0.0 },
+    high:   { label: "High (slower growth)", cola: 1.8, wage: 2.3, disc: 0.0 }
+  };
+  let activeOutlook = "medium";
+
+  function setOutlookActive(key) {
+    const p = OUTLOOK_PRESETS[key];
+    if (!p) return;
+    activeOutlook = key;
+    if ($("proj-cola")) $("proj-cola").value = String(p.cola);
+    if ($("proj-wage")) $("proj-wage").value = String(p.wage);
+    if ($("proj-disc")) $("proj-disc").value = String(p.disc);
+    document.querySelectorAll("[data-proj-preset]").forEach((btn) => {
+      const isMatch = btn.getAttribute("data-proj-preset") === key;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-pressed", String(isMatch));
+    });
+    const badge = $("proj-mode-badge");
+    if (badge) {
+      badge.textContent = p.label;
+      badge.className = "proj-badge";
+    }
+    const statusEl = $("proj-btn-run-status");
+    if (statusEl) {
+      statusEl.textContent = `Outlook set to ${p.label} (COLA ${p.cola}%, Wage ${p.wage}%, Discount ${p.disc}%)`;
+    }
+    if (typeof window.renderProjectionsTab === "function") {
+      try { window.renderProjectionsTab(); } catch (e) { console.warn("renderProjectionsTab error:", e); }
+    }
+  }
+
+  function applySsdiDefaultAge67() {
+    const scenEl = $("proj-scenario");
+    if (!scenEl || scenEl.value !== "ssdi") return;
+    const lifeEl = $("proj-life-exp");
+    const horizonEl = $("proj-ssdi-horizon");
+    if (horizonEl) horizonEl.value = "fra";
+    if (lifeEl) lifeEl.value = "67";
+    const lbl = $("proj-life-exp-label");
+    if (lbl) lbl.textContent = "Plan through age (default 67)";
+  }
+
+  function runProjectionScenario(source) {
+    const btn = $("proj-btn-run");
+    const statusEl = $("proj-btn-run-status");
+    if (btn) { btn.disabled = true; btn.textContent = "Running..."; }
+    try {
+      const piaEl = $("proj-pia");
+      if (piaEl && (!piaEl.value || parseFloat(piaEl.value) <= 0)) {
+        const outTxt = ($("outFinal")?.textContent || "").replace(/[^0-9.]/g, "");
+        const parsed = parseFloat(outTxt);
+        piaEl.value = (Number.isFinite(parsed) && parsed > 0) ? String(Math.round(parsed)) : "2800";
+      }
+      if ($("proj-scenario") && $("proj-scenario").value === "ssdi") {
+        const lifeEl = $("proj-life-exp");
+        if (lifeEl && (!lifeEl.value || parseInt(lifeEl.value, 10) >= 85)) {
+          lifeEl.value = "67";
+        }
+      }
+      if (typeof window.renderProjectionsTab === "function") {
+        window.renderProjectionsTab();
+      }
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      if (statusEl) {
+        statusEl.textContent = `Updated at ${now}${source ? " (" + source + ")" : ""}`;
+        statusEl.style.color = "var(--success, #047857)";
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.textContent = `Error running scenario: ${err.message}`;
+        statusEl.style.color = "var(--danger, #dc2626)";
+      }
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "Run Scenario"; }
+    }
+  }
+
+  function runSelfTestNow() {
+    const status = $("self-test-status");
+    const logEl = $("self-test-log");
+    const checks = [];
+    const assertCond = (name, cond, detail = "") => checks.push({ name, ok: Boolean(cond), detail });
+    try {
+      assertCond("SSEngine pure module exposed on window", typeof window.SSEngine === "object" && typeof window.SSEngine.computePiaBreakdown === "function");
+      if (window.SSEngine) {
+        const tQuick = window.SSEngine.computePiaBreakdown({ mode: "quick", birthYear: 1964, eligYear: 2026, colaMode: "without", manualAime: 5000.99 });
+        assertCond("SSEngine floors AIME & exposes stages", tQuick.final.aime === 5000 && tQuick.stages.bendPoints.basePia > 0 && tQuick.meta.tablesUsed.bendPointYear === 2026);
+        assertCond("SSEngine FRA for 1960+ is 67y (804 mo)", window.SSEngine.getFraMonths(1965) === 804);
+      }
+      assertCond("Single self-test button in DOM", document.querySelectorAll("#btn-self-test").length === 1);
+      assertCond("Projection Run Scenario button present", Boolean($("proj-btn-run")));
+      assertCond("Economic Outlook preset buttons present (3)", document.querySelectorAll("[data-proj-preset]").length === 3);
+      assertCond("Projections Plan through age input present", Boolean($("proj-life-exp")));
+      assertCond("SSDI scenario option present", Boolean(document.querySelector('#proj-scenario option[value="ssdi"]')));
+      const passed = checks.filter((c) => c.ok).length;
+      if (status) {
+        status.textContent = `Self-test: ${passed}/${checks.length} passed.`;
+        status.style.color = passed === checks.length ? "var(--success, #047857)" : "var(--danger, #dc2626)";
+      }
+      if (logEl) {
+        logEl.style.display = "block";
+        logEl.textContent = checks.map((c) => `${c.ok ? "PASS" : "FAIL"} — ${c.name}${c.detail ? " (" + c.detail + ")" : ""}`).join("\n");
+      }
+    } catch (err) {
+      if (status) {
+        status.textContent = `Self-test error: ${err.message}`;
+        status.style.color = "var(--danger, #dc2626)";
+      }
+      if (logEl) {
+        logEl.style.display = "block";
+        logEl.textContent = err.stack || err.message;
+      }
+    }
+  }
+
+  function initFixes() {
+    // Capture-phase delegation for Outlook preset buttons
+    document.addEventListener("click", (e) => {
+      const presetBtn = e.target && e.target.closest ? e.target.closest("[data-proj-preset]") : null;
+      if (presetBtn) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        setOutlookActive(presetBtn.getAttribute("data-proj-preset"));
+        return;
+      }
+      const resetBtn = e.target && e.target.closest ? e.target.closest("#proj-reset-preset") : null;
+      if (resetBtn) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        setOutlookActive(activeOutlook);
+        return;
+      }
+      const projRunBtn = e.target && e.target.closest ? e.target.closest("#proj-btn-run") : null;
+      if (projRunBtn) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        runProjectionScenario("manual");
+        return;
+      }
+      const selfTestBtn = e.target && e.target.closest ? e.target.closest("#btn-self-test") : null;
+      if (selfTestBtn) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        runSelfTestNow();
+        return;
+      }
+    }, true);
+
+    // SSDI defaults to age 67 when selected
+    const scenEl = $("proj-scenario");
+    if (scenEl) {
+      scenEl.addEventListener("change", () => {
+        if (scenEl.value === "ssdi") {
+          applySsdiDefaultAge67();
+        }
+      });
+      if (scenEl.value === "ssdi") {
+        applySsdiDefaultAge67();
+      }
+    }
+
+    // Seed initial active outlook values so buttons visibly work immediately
+    if (!$("proj-cola")?.value && !$("proj-wage")?.value) {
+      setOutlookActive("medium");
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFixes, { once: true });
+  } else {
+    initFixes();
+  }
+})();
+</script>
+
+</body></html>
