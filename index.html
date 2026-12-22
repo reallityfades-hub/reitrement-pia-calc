@@ -50,7 +50,8 @@
     font-weight: 600;
   }
   .tab-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
-  .tab-btn.active { background: var(--accent); color: #fff; }
+  .tab-btn.active { background: var(--accent); color: #fff; box-shadow: inset 0 -2px 0 #e0f2fe; }
+  .tab-btn.active::before { content: "● "; font-size: 0.65rem; vertical-align: middle; }
   .container { max-width: 960px; margin: 1.25rem auto; padding: 0 1rem 2.5rem; }
   .panel { display: none; }
   .panel.active { display: block; }
@@ -450,18 +451,22 @@
   #opt-yearly tr.yr-milestone td { background: #eff6ff; font-weight: 600; }
   #opt-yearly tr.yr-total td { background: #f8fafc; border-top: 2px solid var(--primary); font-weight: 700; }
   .yr-tag {
-    display: inline-block;
-    font-size: 0.72rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.75rem;
     font-weight: 700;
-    padding: 0.12rem 0.45rem;
+    padding: 0.18rem 0.55rem;
     border-radius: 999px;
-    background: #e2e8f0;
-    color: #334155;
+    background: #e0f2fe;
+    color: #075985;
+    border: 1px solid #bae6fd;
     white-space: nowrap;
   }
-  .yr-tag.start { background: #dcfce7; color: #166534; }
-  .yr-tag.survivor { background: #fef3c7; color: #92400e; }
-  .yr-tag.end { background: #f1f5f9; color: #475569; }
+  .yr-tag.start { background: #dcfce7; color: #166534; border-color: #86efac; }
+  .yr-tag.survivor { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+  .yr-tag.end { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+  .yr-sub { display: block; font-size: 0.7rem; color: var(--muted); margin-top: 0.18rem; line-height: 1.25; }
 
 </style>
 </head>
@@ -555,7 +560,7 @@
         <div class="earnings-toolbar">
           <div>
             <label style="margin:0;">Yearly Social Security–Taxed Pay (1951–2027)</label>
-            <span class="hint" style="margin:0;">Each year is capped at the Social Security wage limit and adjusted to age 60. Green tags show your top 35 years.</span>
+            <span class="hint" style="margin:0;">Each year is capped at the Social Security wage limit and adjusted to age 60. Green <strong>Counted (Top 35)</strong> tags show the 35 highest inflation-adjusted years used in your average; <strong>Not counted</strong> years are dropped.</span>
           </div>
           <div class="earnings-actions">
             <button type="button" class="btn-secondary" id="btnAutofill">Auto-Fill Years</button>
@@ -576,245 +581,245 @@
         <div id="earnings-rows" class="earnings-rows"><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1986">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="24000">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$24,000</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $96,775</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1987">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="25650">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$25,650</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $97,228</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1988">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="27300">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$27,300</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $98,625</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1989">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="28950">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$28,950</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $100,602</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1990">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="30600">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$30,600</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $101,641</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1991">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="32250">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$32,250</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $103,273</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1992">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="33900">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$33,900</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $103,238</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1993">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="35550">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$35,550</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $107,339</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1994">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="37200">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$37,200</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $109,386</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1995">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="38850">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$38,850</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $109,835</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1996">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="40500">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$40,500</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $109,161</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1997">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="42150">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$42,150</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $107,345</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1998">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="43800">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$43,800</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $105,999</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="1999">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="45450">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$45,450</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $104,186</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2000">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="47100">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$47,100</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $102,310</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2001">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="48750">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$48,750</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $103,427</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2002">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="50400">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$50,400</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $105,866</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2003">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="52050">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$52,050</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $106,723</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2004">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="53700">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$53,700</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $105,215</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2005">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="55350">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$55,350</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $104,620</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2006">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="57000">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$57,000</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $103,004</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2007">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="58650">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$58,650</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $101,385</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2008">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="60300">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$60,300</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $101,893</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2009">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="61950">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$61,950</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $106,284</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2010">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="63600">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$63,600</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $106,595</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2011">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="65250">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$65,250</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $106,038</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2012">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="66900">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$66,900</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $105,428</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2013">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="68550">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$68,550</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $106,665</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2014">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="70200">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$70,200</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $105,488</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2015">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="71850">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$71,850</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $104,337</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2016">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="73500">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$73,500</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $105,541</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2017">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="75150">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$75,150</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $104,308</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2018">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="76800">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$76,800</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $102,870</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2019">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="78450">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$78,450</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $101,284</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
     </div><div class="earnings-row comp-year">
       <input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2060" value="2020">
       <input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1" value="80100">
-      <div class="comp-cell"><span class="comp-badge is-comp">Top 35</span></div>
+      <div class="comp-cell"><span class="comp-badge is-comp" title="Included in your highest 35 years">Counted</span></div>
       <div class="num-cell capped-cell">$80,100</div>
       <div class="num-cell indexed-cell"><strong>Indexed: $100,573</strong></div>
       <button type="button" class="btn-remove" aria-label="Remove year">×</button>
@@ -1364,7 +1369,7 @@
                 <th class="num">Cumulative</th>
               </tr>
             </thead>
-            <tbody id="opt-yearly"><tr class="yr-milestone"><td><strong>2032</strong></td><td>67 / 66</td><td><span class="yr-tag start">Benefit Start</span></td><td class="num">$0</td><td class="num"><strong>$1,502</strong><div class="muted" style="font-size:0.72rem;">~$125/mo</div></td><td class="num">$1,502</td></tr><tr class=""><td><strong>2033</strong></td><td>67 / 66</td><td><span class="yr-tag">Active</span></td><td class="num">$0</td><td class="num"><strong>$18,026</strong><div class="muted" style="font-size:0.72rem;">~$1,502/mo</div></td><td class="num">$19,528</td></tr><tr class=""><td><strong>2034</strong></td><td>68 / 67</td><td><span class="yr-tag">Active</span></td><td class="num">$0</td><td class="num"><strong>$18,026</strong><div class="muted" style="font-size:0.72rem;">~$1,502/mo</div></td><td class="num">$37,554</td></tr><tr class="yr-milestone"><td><strong>2035</strong></td><td>69 / 68</td><td><span class="yr-tag start">Benefit Start</span></td><td class="num">$31,248</td><td class="num"><strong>$49,274</strong><div class="muted" style="font-size:0.72rem;">~$4,106/mo</div></td><td class="num">$86,828</td></tr><tr class=""><td><strong>2036</strong></td><td>70 / 69</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$146,518</td></tr><tr class=""><td><strong>2037</strong></td><td>71 / 70</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$206,208</td></tr><tr class=""><td><strong>2038</strong></td><td>72 / 71</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$265,898</td></tr><tr class=""><td><strong>2039</strong></td><td>73 / 72</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$325,588</td></tr><tr class=""><td><strong>2040</strong></td><td>74 / 73</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$385,278</td></tr><tr class=""><td><strong>2041</strong></td><td>75 / 74</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$444,968</td></tr><tr class=""><td><strong>2042</strong></td><td>76 / 75</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$504,658</td></tr><tr class=""><td><strong>2043</strong></td><td>77 / 76</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$564,348</td></tr><tr class=""><td><strong>2044</strong></td><td>78 / 77</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$624,038</td></tr><tr class=""><td><strong>2045</strong></td><td>79 / 78</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$683,728</td></tr><tr class=""><td><strong>2046</strong></td><td>80 / 79</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$58,188</strong><div class="muted" style="font-size:0.72rem;">~$4,849/mo</div></td><td class="num">$741,916</td></tr><tr class="yr-milestone"><td><strong>2047</strong></td><td>81 / 80</td><td><span class="yr-tag survivor">Survivor / Step-Down</span></td><td class="num">$41,664</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$783,580</td></tr><tr class=""><td><strong>2048</strong></td><td>82 / 81</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$825,244</td></tr><tr class=""><td><strong>2049</strong></td><td>83 / 82</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$866,908</td></tr><tr class=""><td><strong>2050</strong></td><td>84 / 83</td><td><span class="yr-tag">Active</span></td><td class="num">$41,664</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$908,572</td></tr><tr class=""><td><strong>2051</strong></td><td>85 / 84</td><td><span class="yr-tag end">Horizon End</span></td><td class="num">$13,888</td><td class="num"><strong>$13,888</strong><div class="muted" style="font-size:0.72rem;">~$1,157/mo</div></td><td class="num">$922,460</td></tr><tr class="yr-total"><td colspan="3"><strong>Total (20 yrs)</strong></td><td class="num">$670,096</td><td class="num"><strong>$922,460</strong></td><td class="num"><strong>$922,460</strong></td></tr></tbody>
+            <tbody id="opt-yearly"><tr class="yr-milestone"><td><strong>2032</strong></td><td>67 / 66</td><td><span class="yr-tag start" title="Primary wage earner begins receiving checks">Primary starts</span><span class="yr-sub">Spouse waiting</span></td><td class="num">$0</td><td class="num"><strong>$1,502</strong><div class="muted" style="font-size:0.72rem;">~$125/mo</div></td><td class="num">$1,502</td></tr><tr class=""><td><strong>2033</strong></td><td>67 / 66</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$0</td><td class="num"><strong>$18,026</strong><div class="muted" style="font-size:0.72rem;">~$1,502/mo</div></td><td class="num">$19,528</td></tr><tr class=""><td><strong>2034</strong></td><td>68 / 67</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$0</td><td class="num"><strong>$18,026</strong><div class="muted" style="font-size:0.72rem;">~$1,502/mo</div></td><td class="num">$37,554</td></tr><tr class="yr-milestone"><td><strong>2035</strong></td><td>69 / 68</td><td><span class="yr-tag start" title="Spouse begins receiving checks">Spouse starts</span><span class="yr-sub">New check added</span></td><td class="num">$31,248</td><td class="num"><strong>$49,274</strong><div class="muted" style="font-size:0.72rem;">~$4,106/mo</div></td><td class="num">$86,828</td></tr><tr class=""><td><strong>2036</strong></td><td>70 / 69</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$146,518</td></tr><tr class=""><td><strong>2037</strong></td><td>71 / 70</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$206,208</td></tr><tr class=""><td><strong>2038</strong></td><td>72 / 71</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$265,898</td></tr><tr class=""><td><strong>2039</strong></td><td>73 / 72</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$325,588</td></tr><tr class=""><td><strong>2040</strong></td><td>74 / 73</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$385,278</td></tr><tr class=""><td><strong>2041</strong></td><td>75 / 74</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$444,968</td></tr><tr class=""><td><strong>2042</strong></td><td>76 / 75</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$504,658</td></tr><tr class=""><td><strong>2043</strong></td><td>77 / 76</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$564,348</td></tr><tr class=""><td><strong>2044</strong></td><td>78 / 77</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$624,038</td></tr><tr class=""><td><strong>2045</strong></td><td>79 / 78</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$59,690</strong><div class="muted" style="font-size:0.72rem;">~$4,974/mo</div></td><td class="num">$683,728</td></tr><tr class=""><td><strong>2046</strong></td><td>80 / 79</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$58,188</strong><div class="muted" style="font-size:0.72rem;">~$4,849/mo</div></td><td class="num">$741,916</td></tr><tr class="yr-milestone"><td><strong>2047</strong></td><td>81 / 80</td><td><span class="yr-tag survivor" title="Primary checks end; spouse continues on survivor/own check">Spouse only (survivor)</span><span class="yr-sub">Primary ended</span></td><td class="num">$41,664</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$783,580</td></tr><tr class=""><td><strong>2048</strong></td><td>82 / 81</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$825,244</td></tr><tr class=""><td><strong>2049</strong></td><td>83 / 82</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$866,908</td></tr><tr class=""><td><strong>2050</strong></td><td>84 / 83</td><td><span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span></td><td class="num">$41,664</td><td class="num"><strong>$41,664</strong><div class="muted" style="font-size:0.72rem;">~$3,472/mo</div></td><td class="num">$908,572</td></tr><tr class=""><td><strong>2051</strong></td><td>85 / 84</td><td><span class="yr-tag end" title="End of your selected planning age horizon">Plan ends</span><span class="yr-sub">Last modeled year</span></td><td class="num">$13,888</td><td class="num"><strong>$13,888</strong><div class="muted" style="font-size:0.72rem;">~$1,157/mo</div></td><td class="num">$922,460</td></tr><tr class="yr-total"><td colspan="3"><strong>Total (20 yrs)</strong></td><td class="num">$670,096</td><td class="num"><strong>$922,460</strong></td><td class="num"><strong>$922,460</strong></td></tr></tbody>
           </table>
         </div>
         <h3 style="margin-top:18px;">Break-Even &amp; Baseline Comparison</h3>
@@ -2384,7 +2389,7 @@
         const used = topSet.has(r.year) && usedCount < 35;
         if (used) usedCount++;
         badge.className = "comp-badge " + (used ? "is-comp" : "not-comp");
-        badge.textContent = used ? "Top 35" : "Dropped";
+        badge.textContent = used ? "Counted" : "Not counted";
         row.classList.toggle("comp-year", used);
       });
       yearsText = `Top ${Math.min(35, aimeStage.rankedCount)} of ${aimeStage.rankedCount} entered years (divided by 420 mo)`;
@@ -3254,16 +3259,37 @@
         runningCum += total;
         sumA += r.a;
         sumB += r.b;
-        let badge = `<span class="yr-tag">Active</span>`;
+        let badge = `<span class="yr-tag" title="Both spouses are in their current payment phase">Paying checks</span><span class="yr-sub">Both in payout</span>`;
         let rowCls = "";
-        if (idx === 0 || (prevA === 0 && r.a > 0) || (prevB === 0 && r.b > 0)) {
-          badge = `<span class="yr-tag start">Benefit Start</span>`;
+        if (idx === 0 && r.a > 0 && r.b === 0) {
+          badge = `<span class="yr-tag start" title="Primary wage earner begins receiving checks">Primary starts</span><span class="yr-sub">Spouse waiting</span>`;
           rowCls = "yr-milestone";
-        } else if ((prevA > 0 && r.a === 0) || (prevB > 0 && r.b === 0)) {
-          badge = `<span class="yr-tag survivor">Survivor / Step-Down</span>`;
+        } else if (idx === 0 && r.b > 0 && r.a === 0) {
+          badge = `<span class="yr-tag start" title="Spouse begins receiving checks">Spouse starts</span><span class="yr-sub">Primary waiting</span>`;
+          rowCls = "yr-milestone";
+        } else if (idx === 0) {
+          badge = `<span class="yr-tag start" title="Checks begin this year">Checks start</span><span class="yr-sub">First payout year</span>`;
+          rowCls = "yr-milestone";
+        } else if (prevA === 0 && r.a > 0) {
+          badge = `<span class="yr-tag start" title="Primary wage earner begins receiving checks">Primary starts</span><span class="yr-sub">New check added</span>`;
+          rowCls = "yr-milestone";
+        } else if (prevB === 0 && r.b > 0) {
+          badge = `<span class="yr-tag start" title="Spouse begins receiving checks">Spouse starts</span><span class="yr-sub">New check added</span>`;
+          rowCls = "yr-milestone";
+        } else if (prevA > 0 && r.a === 0 && r.b > 0) {
+          badge = `<span class="yr-tag survivor" title="Primary checks end; spouse continues on survivor/own check">Spouse only (survivor)</span><span class="yr-sub">Primary ended</span>`;
+          rowCls = "yr-milestone";
+        } else if (prevB > 0 && r.b === 0 && r.a > 0) {
+          badge = `<span class="yr-tag survivor" title="Spouse checks end; primary continues">Primary only</span><span class="yr-sub">Spouse ended</span>`;
           rowCls = "yr-milestone";
         } else if (idx === yrKeys.length - 1) {
-          badge = `<span class="yr-tag end">Horizon End</span>`;
+          badge = `<span class="yr-tag end" title="End of your selected planning age horizon">Plan ends</span><span class="yr-sub">Last modeled year</span>`;
+        } else if (r.a > 0 && r.b > 0) {
+          badge = `<span class="yr-tag" title="Both spouses receiving checks">Both paying</span><span class="yr-sub">Ongoing checks</span>`;
+        } else if (r.b > 0) {
+          badge = `<span class="yr-tag" title="Spouse receiving checks">Spouse paying</span><span class="yr-sub">Ongoing checks</span>`;
+        } else if (r.a > 0) {
+          badge = `<span class="yr-tag" title="Primary wage earner receiving checks">Primary paying</span><span class="yr-sub">Ongoing checks</span>`;
         }
         prevA = r.a;
         prevB = r.b;
@@ -4245,7 +4271,7 @@
       if (st) st.textContent = "Waiting for input";
       return;
     }
-    if (st) st.textContent = "Inputs changed — click Run Scenario to update";
+    if (st) st.textContent = "Draft changes — click Run Scenario to recalculate";
   }
   if (origRunBtn) {
     origRunBtn.addEventListener("click", (e) => {
