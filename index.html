@@ -510,7 +510,7 @@
                 <option value="5">May</option>
                 <option value="6">June</option>
                 <option value="7">July</option>
-                <option value="8" selected>August</option>
+                <option value="8" selected="">August</option>
                 <option value="9">September</option>
                 <option value="10">October</option>
                 <option value="11">November</option>
@@ -862,9 +862,9 @@
         </div>
 
         <div class="kpi-grid" style="margin-top:0.9rem;">
-          <div class="kpi"><div class="lbl">Claim Early (Age 62)</div><div class="val" id="kpi62">$2,508.30</div><div class="muted" id="kpi62Sub">Reduced</div></div>
-          <div class="kpi"><div class="lbl">At Full Retirement Age</div><div class="val" id="kpiFra">$3,583.40</div><div class="muted" id="kpiFraSub">Age 67y 0m</div></div>
-          <div class="kpi"><div class="lbl">Delay to Age 70</div><div class="val" id="kpi70">$4,443.40</div><div class="muted" id="kpi70Sub">Includes delayed-claiming boosts</div></div>
+          <div class="kpi"><div class="lbl">Claim Early (Age 62)</div><div class="val" id="kpi62">$2,508.30</div><div class="muted" id="kpi62Sub">Reduced • Age 62y 0m</div></div>
+          <div class="kpi"><div class="lbl">At Full Retirement Age</div><div class="val" id="kpiFra">$3,583.40</div><div class="muted" id="kpiFraSub">Full retirement age • Age 65y 0m</div></div>
+          <div class="kpi"><div class="lbl">Delay to Age 70</div><div class="val" id="kpi70">$4,443.40</div><div class="muted" id="kpi70Sub">Delayed credits • Age 70y 0m</div></div>
         </div>
 
         <div class="btn-row" style="justify-content:center; margin-bottom:0.75rem;">
@@ -1354,7 +1354,7 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem; margin-top:18px;">
           <h3 style="margin:0;">Year-by-Year Household Benefit Schedule (Optimal Strategy)</h3>
-          <span class="muted" id="opt-yearly-caption">Annual totals shown in today&rsquo;s dollars &bull; Highlighted rows mark benefit start, survivor step-up, or end years</span>
+          <span class="muted" id="opt-yearly-caption">Annual totals shown in today’s dollars • Highlighted rows mark benefit start, survivor step-up, or end years</span>
         </div>
         <div class="opt-table-wrap" style="max-height:340px; overflow-y:auto; margin-top:6px;">
           <table style="min-width:640px;">
@@ -1548,7 +1548,7 @@
         </div>
         <div class="grid-2" style="margin-top:0.3rem;">
           <label class="check-line"><input type="checkbox" id="proj-disabled-widow"> Surviving spouse has a disability (can claim at ages 50–59)</label>
-          <span class="muted" id="proj-mfb-summary" style="align-self:center; font-weight:600;">Household cap: $0/mo (Room for family checks: $0/mo)</span>
+          <span class="muted" id="proj-mfb-summary" style="align-self:center; font-weight:600;">Household cap: $6,270/mo (Room for family checks: $2,687/mo)</span>
         </div>
       </div>
 
@@ -1588,29 +1588,29 @@
             <input type="number" id="proj-ssdi-avg-ace" min="0" step="50" placeholder="Auto-estimated from your check">
           </div>
         </div>
-        <div class="callout" id="proj-ssdi-work-summary" style="margin-top:0.75rem;"><strong>Work check estimate:</strong> Countable pay is <strong>$0/mo</strong> (after $0/mo disability costs). In your 9-month test window — your full check stays on even if earnings pass the limit. Estimated worker check: <strong>$0/mo</strong>.</div>
+        <div class="callout" id="proj-ssdi-work-summary" style="margin-top:0.75rem;"><strong>Work check estimate:</strong> Countable pay is <strong>$0/mo</strong> (after $0/mo disability costs). In your 9-month test window — your full check stays on even if earnings pass the limit. Estimated worker check: <strong>$3,583/mo</strong>.</div>
       </div>
 
             <div class="proj-cards">
         <div class="proj-card c62">
           <div class="lbl" id="proj-card-1-lbl">Start at Age 62</div>
-          <div class="amt" id="proj-card-62-hh">$0/mo</div>
+          <div class="amt" id="proj-card-62-hh">$2,508/mo</div>
           <div class="muted" id="proj-card-1-sub">Household check (est. 1st year)</div>
-          <div class="line"><span id="proj-card-1-wlbl">Worker check</span><strong id="proj-card-62-w">$0/mo</strong></div>
+          <div class="line"><span id="proj-card-1-wlbl">Worker check</span><strong id="proj-card-62-w">$2,508/mo</strong></div>
           <div class="line"><span id="proj-card-1-flbl">Spouse / aux check</span><strong id="proj-card-62-f">$0/mo</strong></div>
         </div>
         <div class="proj-card cfra" id="proj-card-fra-wrap">
           <div class="lbl" id="proj-card-fra-lbl">Start at Full Age (67y)</div>
-          <div class="amt" id="proj-card-fra-hh">$0/mo</div>
+          <div class="amt" id="proj-card-fra-hh">$3,583/mo</div>
           <div class="muted" id="proj-card-2-sub">Household check (est. 1st year)</div>
-          <div class="line"><span id="proj-card-2-wlbl">Worker check</span><strong id="proj-card-fra-w">$0/mo</strong></div>
+          <div class="line"><span id="proj-card-2-wlbl">Worker check</span><strong id="proj-card-fra-w">$3,583/mo</strong></div>
           <div class="line"><span id="proj-card-2-flbl">Spouse / aux check</span><strong id="proj-card-fra-f">$0/mo</strong></div>
         </div>
         <div class="proj-card c70">
           <div class="lbl" id="proj-card-3-lbl">Start at Age 70</div>
-          <div class="amt" id="proj-card-70-hh">$0/mo</div>
+          <div class="amt" id="proj-card-70-hh">$4,442/mo</div>
           <div class="muted" id="proj-card-3-sub">Household check (est. 1st year)</div>
-          <div class="line"><span id="proj-card-3-wlbl">Worker check</span><strong id="proj-card-70-w">$0/mo</strong></div>
+          <div class="line"><span id="proj-card-3-wlbl">Worker check</span><strong id="proj-card-70-w">$4,442/mo</strong></div>
           <div class="line"><span id="proj-card-3-flbl">Spouse / aux check</span><strong id="proj-card-70-f">$0/mo</strong></div>
         </div>
       </div>
@@ -1618,12 +1618,12 @@
       <div class="card">
         <h2 style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <span>Total Dollars Received Over Time</span>
-          <span id="proj-be-badge" class="proj-badge">Full Age (67y) behind Age 62 · Age 70 behind Full Age (67y)</span>
+          <span id="proj-be-badge" class="proj-badge">Full Age (67y) passes Age 62 at 78 · Age 70 passes Full Age (67y) at 82</span>
         </h2>
-        <svg id="proj-chart" viewBox="0 0 820 270" style="width:100%; height:auto; min-height:220px; display:block;" width="820" height="270" aria-label="Total dollars received over time" tabindex="0" role="img"><rect x="0" y="0" width="820" height="270" fill="#fff"></rect><text x="410" y="135" text-anchor="middle" font-size="13" fill="#64748b">Calculating projection curve…</text><line id="proj-hover-line" x1="64" y1="16" x2="64" y2="240" stroke="#64748b" stroke-dasharray="4 3" opacity="0"></line></svg>
+        <svg id="proj-chart" viewBox="0 0 820 270" style="width:100%; height:auto; min-height:220px; display:block;" width="820" height="270" aria-label="Total dollars received over time" tabindex="0" role="img"><rect x="0" y="0" width="820" height="270" fill="#fff"></rect><line x1="64" y1="240.0" x2="804" y2="240.0" stroke="#e2e8f0"></line><text x="58" y="244" text-anchor="end" font-size="11" fill="#475569">$0k</text><line x1="64" y1="184.0" x2="804" y2="184.0" stroke="#e2e8f0"></line><text x="58" y="188" text-anchor="end" font-size="11" fill="#475569">$173k</text><line x1="64" y1="128.0" x2="804" y2="128.0" stroke="#e2e8f0"></line><text x="58" y="132" text-anchor="end" font-size="11" fill="#475569">$346k</text><line x1="64" y1="72.0" x2="804" y2="72.0" stroke="#e2e8f0"></line><text x="58" y="76" text-anchor="end" font-size="11" fill="#475569">$520k</text><line x1="64" y1="16.0" x2="804" y2="16.0" stroke="#e2e8f0"></line><text x="58" y="20" text-anchor="end" font-size="11" fill="#475569">$693k</text><text x="64.0" y="262" text-anchor="middle" font-size="11" fill="#475569">62</text><text x="196.1" y="262" text-anchor="middle" font-size="11" fill="#475569">67</text><text x="328.3" y="262" text-anchor="middle" font-size="11" fill="#475569">72</text><text x="460.4" y="262" text-anchor="middle" font-size="11" fill="#475569">77</text><text x="592.6" y="262" text-anchor="middle" font-size="11" fill="#475569">82</text><text x="724.7" y="262" text-anchor="middle" font-size="11" fill="#475569">87</text><polyline fill="none" stroke="#c05621" stroke-width="2.5" points="64.0,230.3 90.4,220.5 116.9,210.8 143.3,201.1 169.7,191.4 196.1,181.6 222.6,171.9 249.0,162.2 275.4,152.4 301.9,142.7 328.3,133.0 354.7,123.3 381.1,113.5 407.6,103.8 434.0,94.1 460.4,84.3 486.9,74.6 513.3,64.9 539.7,55.2 566.1,45.4 592.6,35.7 619.0,35.7 645.4,35.7 671.9,35.7 698.3,35.7 724.7,35.7 751.1,35.7 777.6,35.7 804.0,35.7"></polyline><polyline fill="none" stroke="#1e3a8a" stroke-width="2.5" points="64.0,240.0 90.4,240.0 116.9,240.0 143.3,240.0 169.7,240.0 196.1,226.1 222.6,212.2 249.0,198.3 275.4,184.4 301.9,170.5 328.3,156.6 354.7,142.7 381.1,128.8 407.6,114.9 434.0,101.0 460.4,87.1 486.9,73.2 513.3,59.3 539.7,45.4 566.1,31.5 592.6,17.6 619.0,17.6 645.4,17.6 671.9,17.6 698.3,17.6 724.7,17.6 751.1,17.6 777.6,17.6 804.0,17.6"></polyline><polyline fill="none" stroke="#047857" stroke-width="2.5" points="64.0,240.0 90.4,240.0 116.9,240.0 143.3,240.0 169.7,240.0 196.1,240.0 222.6,240.0 249.0,240.0 275.4,222.8 301.9,205.5 328.3,188.3 354.7,171.1 381.1,153.8 407.6,136.6 434.0,119.4 460.4,102.2 486.9,84.9 513.3,67.7 539.7,50.5 566.1,33.2 592.6,16.0 619.0,16.0 645.4,16.0 671.9,16.0 698.3,16.0 724.7,16.0 751.1,16.0 777.6,16.0 804.0,16.0"></polyline><circle cx="486.9" cy="73.2" r="4.5" fill="#1e3a8a" stroke="#fff" stroke-width="1.5"></circle><circle cx="592.6" cy="16.0" r="4.5" fill="#047857" stroke="#fff" stroke-width="1.5"></circle><line id="proj-hover-line" x1="64" y1="16" x2="64" y2="240" stroke="#64748b" stroke-dasharray="4 3" opacity="0"></line></svg>
         <div class="proj-chart-readout" id="proj-chart-readout">
           <span>Hover or tap the chart to inspect an age.</span>
-          <span id="proj-readout-vals">Age 95: <strong>Age 62</strong> $0 · <strong>Full Age (67y)</strong> $0 · <strong>Age 70</strong> $0</span>
+          <span id="proj-readout-vals">Age 90: <strong>Age 62</strong> $632,016 · <strong>Full Age (67y)</strong> $687,936 · <strong>Age 70</strong> $692,952</span>
         </div>
         <div class="proj-legend">
           <span><span class="proj-dot" style="background:#c05621;"></span><span id="proj-leg-1">Start at Age 62</span></span>
@@ -1667,239 +1667,204 @@
             <tbody id="proj-tbody">
       <tr>
         <td>62</td><td class="proj-extra">2027</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$30,096</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 62</strong></td>
       </tr>
     
       <tr>
         <td>63</td><td class="proj-extra">2028</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$60,192</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 62</strong></td>
       </tr>
     
       <tr>
         <td>64</td><td class="proj-extra">2029</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$90,288</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 62</strong></td>
       </tr>
     
       <tr>
         <td>65</td><td class="proj-extra">2030</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$120,384</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 62</strong></td>
       </tr>
     
       <tr>
         <td>66</td><td class="proj-extra">2031</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$150,480</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 62</strong></td>
       </tr>
     
       <tr>
         <td>67</td><td class="proj-extra">2032</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$0</td>
+        <td class="num">$180,576</td><td class="num">$42,996</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 62</strong></td>
       </tr>
     
       <tr>
         <td>68</td><td class="proj-extra">2033</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$0</td>
+        <td class="num">$210,672</td><td class="num">$85,992</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 62</strong></td>
       </tr>
     
       <tr>
         <td>69</td><td class="proj-extra">2034</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$0</td>
+        <td class="num">$240,768</td><td class="num">$128,988</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Age 62</strong></td>
       </tr>
     
       <tr>
         <td>70</td><td class="proj-extra">2035</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
+        <td class="num">$270,864</td><td class="num">$171,984</td><td class="num">$53,304</td>
+        <td class="proj-extra"><strong>Age 62</strong></td>
       </tr>
     
       <tr>
         <td>71</td><td class="proj-extra">2036</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
+        <td class="num">$300,960</td><td class="num">$214,980</td><td class="num">$106,608</td>
+        <td class="proj-extra"><strong>Age 62</strong></td>
       </tr>
     
       <tr>
         <td>72</td><td class="proj-extra">2037</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
+        <td class="num">$331,056</td><td class="num">$257,976</td><td class="num">$159,912</td>
+        <td class="proj-extra"><strong>Age 62</strong></td>
       </tr>
     
       <tr>
         <td>73</td><td class="proj-extra">2038</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
+        <td class="num">$361,152</td><td class="num">$300,972</td><td class="num">$213,216</td>
+        <td class="proj-extra"><strong>Age 62</strong></td>
       </tr>
     
       <tr>
         <td>74</td><td class="proj-extra">2039</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
+        <td class="num">$391,248</td><td class="num">$343,968</td><td class="num">$266,520</td>
+        <td class="proj-extra"><strong>Age 62</strong></td>
       </tr>
     
       <tr>
         <td>75</td><td class="proj-extra">2040</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
+        <td class="num">$421,344</td><td class="num">$386,964</td><td class="num">$319,824</td>
+        <td class="proj-extra"><strong>Age 62</strong></td>
       </tr>
     
       <tr>
         <td>76</td><td class="proj-extra">2041</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
+        <td class="num">$451,440</td><td class="num">$429,960</td><td class="num">$373,128</td>
+        <td class="proj-extra"><strong>Age 62</strong></td>
       </tr>
     
       <tr>
         <td>77</td><td class="proj-extra">2042</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
+        <td class="num">$481,536</td><td class="num">$472,956</td><td class="num">$426,432</td>
+        <td class="proj-extra"><strong>Age 62</strong></td>
       </tr>
     
       <tr>
         <td>78</td><td class="proj-extra">2043</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
+        <td class="num">$511,632</td><td class="num">$515,952</td><td class="num">$479,736</td>
+        <td class="proj-extra"><strong>Full Age (67y)</strong></td>
       </tr>
     
       <tr>
         <td>79</td><td class="proj-extra">2044</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
+        <td class="num">$541,728</td><td class="num">$558,948</td><td class="num">$533,040</td>
+        <td class="proj-extra"><strong>Full Age (67y)</strong></td>
       </tr>
     
       <tr>
         <td>80</td><td class="proj-extra">2045</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
+        <td class="num">$571,824</td><td class="num">$601,944</td><td class="num">$586,344</td>
+        <td class="proj-extra"><strong>Full Age (67y)</strong></td>
       </tr>
     
       <tr>
         <td>81</td><td class="proj-extra">2046</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
+        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
+        <td class="num">$601,920</td><td class="num">$644,940</td><td class="num">$639,648</td>
+        <td class="proj-extra"><strong>Full Age (67y)</strong></td>
       </tr>
     
       <tr>
         <td>82</td><td class="proj-extra">2047</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$30,096</td><td class="num">$42,996</td><td class="num">$53,304</td>
+        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>83</td><td class="proj-extra">2048</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>84</td><td class="proj-extra">2049</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>85</td><td class="proj-extra">2050</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>86</td><td class="proj-extra">2051</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>87</td><td class="proj-extra">2052</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>88</td><td class="proj-extra">2053</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>89</td><td class="proj-extra">2054</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     
       <tr>
         <td>90</td><td class="proj-extra">2055</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
-      </tr>
-    
-      <tr>
-        <td>91</td><td class="proj-extra">2056</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
-      </tr>
-    
-      <tr>
-        <td>92</td><td class="proj-extra">2057</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
-      </tr>
-    
-      <tr>
-        <td>93</td><td class="proj-extra">2058</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
-      </tr>
-    
-      <tr>
-        <td>94</td><td class="proj-extra">2059</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="proj-extra"><strong>Age 70</strong></td>
-      </tr>
-    
-      <tr>
-        <td>95</td><td class="proj-extra">2060</td>
-        <td class="num">$0</td><td class="num">$0</td>
-        <td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$632,016</td><td class="num">$687,936</td><td class="num">$692,952</td>
         <td class="proj-extra"><strong>Age 70</strong></td>
       </tr>
     </tbody>
@@ -3311,7 +3276,12 @@
         <td class="num"><strong>${fmtMoney(sumA + sumB)}</strong></td>
         <td class="num"><strong>${fmtMoney(runningCum)}</strong></td>
       </tr>`);
-      $("opt-yearly").innerHTML = rowsHtml.join("");
+      try {
+        $("opt-yearly").innerHTML = rowsHtml.join("");
+      } catch (err) {
+        console.error("Failed to render #opt-yearly:", err);
+        $("opt-yearly").innerHTML = `<tr><td colspan="7" class="muted">Could not render year-by-year schedule.</td></tr>`;
+      }
     } else {
       $("opt-yearly").innerHTML = `<tr><td colspan="7" class="muted">Switch to Monthly mode to see the year-by-year schedule.</td></tr>`;
     }
@@ -4128,107 +4098,123 @@
   }
   function renderOptBreakEvenAndNotes() {
     if (!lastBest || !lastCfg) return;
-    const fraA = getFraMonths(lastCfg.a.by), fraB = getFraMonths(lastCfg.b.by);
-    const minOffA = 62 * 12 - fraA, maxOffA = 70 * 12 - fraA;
-    const minOffB = 62 * 12 - fraB, maxOffB = 70 * 12 - fraB;
-    const simFn = lastCfg.mode === "annual" ? simulateCoupleAnnual : simulateCoupleMonthly;
-    const b62 = simFn(lastCfg, minOffA, minOffB);
-    const bFra = simFn(lastCfg, 0, 0);
-    const b70 = simFn(lastCfg, maxOffA, maxOffB);
-    const calcBe = (base) => {
-      const diff = lastBest.pv - base.pv;
-      if (!lastBest.yearly || !base.yearly) return { diff, label: "Monthly mode only" };
-      const yrs = Object.keys(lastBest.yearly).map(Number).sort((a, b) => a - b);
-      let cOpt = 0, cBase = 0;
-      for (const y of yrs) {
-        const o = lastBest.yearly[y];
-        const bs = base.yearly[y] || { a: 0, b: 0, ageA: o.ageA, ageB: o.ageB };
-        cOpt += (o.a + o.b);
-        cBase += (bs.a + bs.b);
-        if (cOpt >= cBase && diff > 0) {
-          return { diff, label: `Year ${y} (Ages ${o.ageA} / ${o.ageB})` };
+    try {
+      const fraA = getFraMonths(lastCfg.a.by), fraB = getFraMonths(lastCfg.b.by);
+      const minOffA = 62 * 12 - fraA, maxOffA = 70 * 12 - fraA;
+      const minOffB = 62 * 12 - fraB, maxOffB = 70 * 12 - fraB;
+      const simFn = lastCfg.mode === "annual" ? simulateCoupleAnnual : simulateCoupleMonthly;
+      const b62 = simFn(lastCfg, minOffA, minOffB);
+      const bFra = simFn(lastCfg, 0, 0);
+      const b70 = simFn(lastCfg, maxOffA, maxOffB);
+      const safePv = (sim) => (sim && Number.isFinite(sim.pv) ? sim.pv : 0);
+      const bestPv = safePv(lastBest);
+      const pv62 = safePv(b62), pvFra = safePv(bFra), pv70 = safePv(b70);
+
+      const calcBe = (base, basePv) => {
+        const diff = bestPv - basePv;
+        if (!lastBest.yearly || !base || !base.yearly) return { diff, label: "Monthly mode only" };
+        const yrs = Object.keys(lastBest.yearly).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+        let cOpt = 0, cBase = 0;
+        for (const y of yrs) {
+          const o = lastBest.yearly[y];
+          if (!o) continue;
+          const bs = base.yearly[y] || { a: 0, b: 0, ageA: o.ageA, ageB: o.ageB };
+          cOpt += (Number(o.a) || 0) + (Number(o.b) || 0);
+          cBase += (Number(bs.a) || 0) + (Number(bs.b) || 0);
+          if (cOpt >= cBase && diff > 0) {
+            return { diff, label: `Year ${y} (Ages ${o.ageA} / ${o.ageB})` };
+          }
         }
-      }
-      return { diff, label: diff > 0 ? "At end of horizon" : "Baseline higher" };
-    };
-    const rows = [
-      { name: "Both claim at 62", base: b62 },
-      { name: "Both claim at full retirement age", base: bFra },
-      { name: "Both claim at 70", base: b70 }
-    ].map(item => {
-      const r = calcBe(item.base);
-      return `<tr><td>${item.name}</td><td class="num">${fmtMoney(item.base.pv)}</td><td>${r.label}</td></tr>`;
-    }).join("");
-    if ($("opt-breakeven")) $("opt-breakeven").innerHTML = rows;
-    const be62 = calcBe(b62);
-    if ($("opt-kpis") && be62) {
-      let beCard = $("opt-be-headline-kpi");
-      if (!beCard) {
-        beCard = document.createElement("div");
-        beCard.className = "kpi";
-        beCard.id = "opt-be-headline-kpi";
-        $("opt-kpis").appendChild(beCard);
-      }
-      beCard.innerHTML = `<div class="lbl">Break-Even vs. Both at 62</div><div class="val" style="font-size:1.05rem;">${be62.label}</div><div class="muted">${be62.diff >= 0 ? "+" : ""}${fmtMoney(be62.diff)} lifetime diff</div>`;
-    }
-    if ($("cc-enable") && $("cc-enable").checked && $("filing-timeline")) {
-      const ex1Yrs = +($("cc-ex1-yrs") && $("cc-ex1-yrs").value) || 0;
-      const ex1Pia = +($("cc-ex1-pia") && $("cc-ex1-pia").value) || 0;
-      const ex1St = ($("cc-ex1-status") && $("cc-ex1-status").value) || "living_div";
-      const kids = +($("cc-kids") && $("cc-kids").value) || 0;
-      const aetLim = getAetLimitsV9(lastCfg.year);
-      const extra = [];
-      if (ex1Yrs >= 10 && ex1Pia > 0) {
-        extra.push(`<li><strong>Prior Marriage:</strong> ${ex1Yrs} yrs (${ex1St.replace("_", " ")}), ex-spouse full monthly check ${fmt(ex1Pia)}/mo evaluated separately from current household cap.</li>`);
-      }
-      if (kids > 0) {
-        extra.push(`<li><strong>Household Family Cap:</strong> ${kids} child(ren) checked against the household cap; 2026/2027 work-earnings limits ($${aetLim.under.toLocaleString()} / $${aetLim.fraYear.toLocaleString()}) exposed.</li>`);
-      }
-      if (extra.length) $("filing-timeline").innerHTML += extra.join("");
-    }
-
-    const chartSvg = document.getElementById("opt-value-chart");
-    if (chartSvg) {
-      const isSolo = Boolean(lastCfg.soloMode);
-      const chartData = [
-        { label: "Optimal Strategy", val: lastBest.pv, color: "#047857" },
-        { label: isSolo ? "Claim at 70" : "Both claim at 70", val: b70.pv, color: "#1e3a8a" },
-        { label: isSolo ? "Claim at FRA" : "Both claim at FRA", val: bFra.pv, color: "#0284c7" },
-        { label: isSolo ? "Claim at 62" : "Both claim at 62", val: b62.pv, color: "#c05621" }
-      ];
-      const maxVal = Math.max(1, ...chartData.map(d => d.val));
-      const barStart = 180;
-      const barMaxW = 395;
-      const rowH = 44;
-      const startY = 18;
-
-      const diffBestVs62 = lastBest.pv - b62.pv;
-      const badgeEl = document.getElementById("opt-chart-diff-badge");
-      if (badgeEl) {
-        badgeEl.innerHTML = `Optimal is <strong>${diffBestVs62 >= 0 ? "+" : ""}${fmtMoney(diffBestVs62)}</strong> vs. ${isSolo ? "62" : "both at 62"}`;
-      }
-
-      const barsHtml = chartData.map((d, i) => {
-        const y = startY + i * rowH;
-        const w = Math.max(8, (d.val / maxVal) * barMaxW);
-        const diff = d.val - b62.pv;
-        const diffText = i === chartData.length - 1
-          ? "(baseline)"
-          : `(${diff >= 0 ? "+" : ""}${fmtMoney(diff)})`;
-        const isBest = i === 0;
-        return `
-          <text x="${barStart - 12}" y="${y + 20}" text-anchor="end" font-size="13" font-weight="${isBest ? "700" : "600"}" fill="#0f172a">${d.label}</text>
-          <rect x="${barStart}" y="${y + 4}" width="${barMaxW}" height="24" rx="5" fill="#e2e8f0" opacity="0.55"></rect>
-          <rect x="${barStart}" y="${y + 4}" width="${w.toFixed(1)}" height="24" rx="5" fill="${d.color}"></rect>
-          <text x="${barStart + w + 10}" y="${y + 20}" font-size="12.5" font-weight="700" fill="#0f172a">${fmtMoney(d.val)}</text>
-          <text x="${barStart + w + 92}" y="${y + 20}" font-size="11.5" fill="${isBest ? "#047857" : "#475569"}">${diffText}</text>
-        `;
+        return { diff, label: diff > 0 ? "At end of horizon" : "Baseline higher" };
+      };
+      const rows = [
+        { name: "Both claim at 62", base: b62, pv: pv62 },
+        { name: "Both claim at full retirement age", base: bFra, pv: pvFra },
+        { name: "Both claim at 70", base: b70, pv: pv70 }
+      ].map(item => {
+        const r = calcBe(item.base, item.pv);
+        return `<tr><td>${item.name}</td><td class="num">${fmtMoney(item.pv)}</td><td>${r.label}</td></tr>`;
       }).join("");
+      if ($("opt-breakeven")) $("opt-breakeven").innerHTML = rows;
+      const be62 = calcBe(b62, pv62);
+      if ($("opt-kpis") && be62) {
+        let beCard = $("opt-be-headline-kpi");
+        if (!beCard) {
+          beCard = document.createElement("div");
+          beCard.className = "kpi";
+          beCard.id = "opt-be-headline-kpi";
+          $("opt-kpis").appendChild(beCard);
+        }
+        beCard.innerHTML = `<div class="lbl">Break-Even vs. Both at 62</div><div class="val" style="font-size:1.05rem;">${be62.label}</div><div class="muted">${be62.diff >= 0 ? "+" : ""}${fmtMoney(be62.diff)} lifetime diff</div>`;
+      }
+      if ($("cc-enable") && $("cc-enable").checked && $("filing-timeline")) {
+        const ex1Yrs = +($("cc-ex1-yrs") && $("cc-ex1-yrs").value) || 0;
+        const ex1Pia = +($("cc-ex1-pia") && $("cc-ex1-pia").value) || 0;
+        const ex1St = ($("cc-ex1-status") && $("cc-ex1-status").value) || "living_div";
+        const kids = +($("cc-kids") && $("cc-kids").value) || 0;
+        const aetLim = getAetLimitsV9(lastCfg.year);
+        const extra = [];
+        if (ex1Yrs >= 10 && ex1Pia > 0) {
+          extra.push(`<li><strong>Prior Marriage:</strong> ${ex1Yrs} yrs (${ex1St.replace("_", " ")}), ex-spouse full monthly check ${fmt(ex1Pia)}/mo evaluated separately from current household cap.</li>`);
+        }
+        if (kids > 0) {
+          extra.push(`<li><strong>Household Family Cap:</strong> ${kids} child(ren) checked against the household cap; 2026/2027 work-earnings limits ($${aetLim.under.toLocaleString()} / $${aetLim.fraYear.toLocaleString()}) exposed.</li>`);
+        }
+        if (extra.length) $("filing-timeline").innerHTML += extra.join("");
+      }
 
-      chartSvg.innerHTML = `
-        <rect x="0" y="0" width="760" height="215" fill="transparent"></rect>
-        ${barsHtml}
-      `;
+      const chartSvg = document.getElementById("opt-value-chart");
+      if (chartSvg) {
+        const isSolo = Boolean(lastCfg.soloMode);
+        const chartData = [
+          { label: "Optimal Strategy", val: bestPv, color: "#047857" },
+          { label: isSolo ? "Claim at 70" : "Both claim at 70", val: pv70, color: "#1e3a8a" },
+          { label: isSolo ? "Claim at FRA" : "Both claim at FRA", val: pvFra, color: "#0284c7" },
+          { label: isSolo ? "Claim at 62" : "Both claim at 62", val: pv62, color: "#c05621" }
+        ];
+        const maxVal = Math.max(1, ...chartData.map(d => d.val));
+        const barStart = 180;
+        const barMaxW = 395;
+        const rowH = 44;
+        const startY = 18;
+
+        const diffBestVs62 = bestPv - pv62;
+        const badgeEl = document.getElementById("opt-chart-diff-badge");
+        if (badgeEl) {
+          badgeEl.innerHTML = `Optimal is <strong>${diffBestVs62 >= 0 ? "+" : ""}${fmtMoney(diffBestVs62)}</strong> vs. ${isSolo ? "62" : "both at 62"}`;
+        }
+
+        const barsHtml = chartData.map((d, i) => {
+          const y = startY + i * rowH;
+          const w = Math.max(8, (d.val / maxVal) * barMaxW);
+          const diff = d.val - pv62;
+          const diffText = i === chartData.length - 1
+            ? "(baseline)"
+            : `(${diff >= 0 ? "+" : ""}${fmtMoney(diff)})`;
+          const isBest = i === 0;
+          return `
+            <text x="${barStart - 12}" y="${y + 20}" text-anchor="end" font-size="13" font-weight="${isBest ? "700" : "600"}" fill="#0f172a">${d.label}</text>
+            <rect x="${barStart}" y="${y + 4}" width="${barMaxW}" height="24" rx="5" fill="#e2e8f0" opacity="0.55"></rect>
+            <rect x="${barStart}" y="${y + 4}" width="${w.toFixed(1)}" height="24" rx="5" fill="${d.color}"></rect>
+            <text x="${barStart + w + 10}" y="${y + 20}" font-size="12.5" font-weight="700" fill="#0f172a">${fmtMoney(d.val)}</text>
+            <text x="${barStart + w + 92}" y="${y + 20}" font-size="11.5" fill="${isBest ? "#047857" : "#475569"}">${diffText}</text>
+          `;
+        }).join("");
+
+        chartSvg.innerHTML = `
+          <rect x="0" y="0" width="760" height="215" fill="transparent"></rect>
+          ${barsHtml}
+        `;
+      }
+    } catch (err) {
+      console.error("Claiming Optimizer render guard caught error:", err);
+      const chartSvg = document.getElementById("opt-value-chart");
+      if (chartSvg) {
+        chartSvg.innerHTML = `<rect x="0" y="0" width="760" height="215" fill="#fff"></rect><text x="20" y="40" font-size="13" fill="#dc2626">Unable to render chart for this scenario — check inputs or run again.</text>`;
+      }
+      if ($("opt-yearly") && !$("opt-yearly").innerHTML.trim()) {
+        $("opt-yearly").innerHTML = `<tr><td colspan="7" class="muted">Unable to render year-by-year schedule for this scenario.</td></tr>`;
+      }
     }
   }
   const origRunBtn = $("btn-run");
@@ -4451,5 +4437,6 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   });
 })();
 </script>
+
 
 </body></html>
