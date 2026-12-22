@@ -1809,6 +1809,7 @@
             <select id="proj-scenario">
               <option value="retirement" selected="">Retirement (Worker &amp; Family)</option>
               <option value="ssdi">Disability (SSDI)</option>
+              <option value="dac">Disabled Adult Child (DAC / CDB)</option>
               <option value="survivor">Survivor / Widow(er) Benefit (Age 60+)</option>
             </select>
             <span class="hint">Switch to compare early widow(er) checks vs. waiting.</span>
@@ -1973,7 +1974,49 @@
         <div class="callout" id="proj-ssdi-work-summary" style="margin-top:0.75rem;"><strong>Work check estimate:</strong> Countable pay is <strong>$0/mo</strong> (after $0/mo disability costs). In your 9-month test window — your full check stays on even if earnings pass the limit. Estimated worker check: <strong>$3,583/mo</strong>.</div>
       </div>
 
-            <div class="proj-cards">
+            
+      <div class="card hidden" id="proj-dac-card">
+        <h2>Disabled Adult Child (DAC / CDB) Projection Settings</h2>
+        <div class="grid-3">
+          <div>
+            <label for="proj-dac-parent-status">Parent Record Status</label>
+            <select id="proj-dac-parent-status">
+              <option value="retired" selected="">Retired Parent (50% base, MFB pool)</option>
+              <option value="disabled">Disabled Parent / SSDI (50% base, MFB pool)</option>
+              <option value="deceased">Deceased Parent / Survivor (75% base, MFB pool)</option>
+            </select>
+            <span class="hint">Living parent records pay up to 50% of PIA; deceased parent records pay up to 75% of PIA before family-max pooling.</span>
+          </div>
+          <div>
+            <label for="proj-dac-parent-pia">Parent Base Monthly Check / PIA ($)</label>
+            <input type="number" id="proj-dac-parent-pia" min="0" step="10" placeholder="Uses Base PIA above if blank">
+            <span class="hint">Overrides the worker PIA box for parent-record DAC checks when entered.</span>
+          </div>
+          <div>
+            <label for="proj-dac-count">Number of Eligible DACs on Record</label>
+            <input type="number" id="proj-dac-count" min="1" max="10" value="1">
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:0.65rem;">
+          <div>
+            <label for="proj-dac-age">DAC Current Age</label>
+            <input type="number" id="proj-dac-age" min="18" max="95" value="32">
+          </div>
+          <div>
+            <label for="proj-dac-other-aux">Other Family Auxiliaries Sharing Family Max</label>
+            <input type="number" id="proj-dac-other-aux" min="0" max="10" value="0">
+            <span class="hint">Spouse or minor children sharing the parent's family-max pool.</span>
+          </div>
+          <div>
+            <label for="proj-dac-own-ssdi">DAC Own SSDI / Work Record Check ($/mo)</label>
+            <input type="number" id="proj-dac-own-ssdi" min="0" step="10" value="0">
+            <span class="hint">Dual-entitlement check: DAC receives the higher of own SSDI or parent-record CDB.</span>
+          </div>
+        </div>
+        <div class="callout" id="proj-dac-summary" style="margin-top:0.75rem;"><strong>DAC Parent-Record Check:</strong> Ready to project CDB/DAC benefits against the parent's family maximum.</div>
+      </div>
+
+      <div class="proj-cards">
         <div class="proj-card c62">
           <div class="lbl" id="proj-card-1-lbl">Start at Age 62</div>
           <div class="amt" id="proj-card-62-hh">$2,508/mo</div>
@@ -5235,6 +5278,174 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
       if (applySnapshot(snap)) setStatus("Restored state from URL hash.");
     } catch (_) {}
   }
+
+  // === SSDI PARENT-RECORD CDB/DAC CHECK & DEDICATED DAC PROJECTION MODE ===
+  (function wireDacAndSsdiParentCheck() {
+    const dacIds = [
+      "proj-scenario", "proj-pia", "proj-birth-year", "proj-life-exp", "proj-cola", "proj-disc",
+      "proj-dac-parent-status", "proj-dac-parent-pia", "proj-dac-count", "proj-dac-age",
+      "proj-dac-other-aux", "proj-dac-own-ssdi", "proj-include-spouse", "proj-spouse-pia",
+      "proj-children", "proj-dac", "proj-ssdi-workers-comp", "proj-ssdi-avg-ace"
+    ];
+
+    function computeParentFamilyMax(parentPia, status, aceVal) {
+      const mfb = typeof calcRetirementMFB === "function" ? calcRetirementMFB(parentPia, 2027) : parentPia * 1.5;
+      if (status === "disabled") {
+        const cap = Math.floor(Math.min(mfb, parentPia * 1.5));
+        return aceVal > 0 ? Math.max(cap, aceVal * 0.80) : cap;
+      }
+      if (status === "deceased") {
+        return Math.max(mfb, parentPia * 1.5);
+      }
+      return mfb;
+    }
+
+    function refreshDacMode() {
+      const scenarioEl = document.getElementById("proj-scenario");
+      if (!scenarioEl) return;
+      const scenario = scenarioEl.value;
+      const isDac = scenario === "dac";
+      const isSsdi = scenario === "ssdi";
+
+      const dacCard = document.getElementById("proj-dac-card");
+      if (dacCard) dacCard.classList.toggle("hidden", !isDac);
+
+      const piaLabel = document.getElementById("proj-pia-label");
+      if (piaLabel) {
+        if (isDac) piaLabel.textContent = "Parent base monthly check / PIA ($)";
+        else if (isSsdi) piaLabel.textContent = "Monthly disability check (SSDI, $)";
+        else piaLabel.textContent = "Base monthly benefit at full age ($)";
+      }
+
+      const basePia = Math.max(0, parseFloat(document.getElementById("proj-pia")?.value) || 0);
+      const parentPiaInput = parseFloat(document.getElementById("proj-dac-parent-pia")?.value);
+      const parentPia = (!isNaN(parentPiaInput) && parentPiaInput > 0) ? parentPiaInput : basePia;
+      const dacStatus = document.getElementById("proj-dac-parent-status")?.value || "retired";
+      const dacCount = Math.max(1, parseInt(document.getElementById("proj-dac-count")?.value, 10) || 1);
+      const dacAge = Math.max(18, Math.min(95, parseInt(document.getElementById("proj-dac-age")?.value, 10) || 32));
+      const otherAux = Math.max(0, parseInt(document.getElementById("proj-dac-other-aux")?.value, 10) || 0);
+      const ownSsdi = Math.max(0, parseFloat(document.getElementById("proj-dac-own-ssdi")?.value) || 0);
+      const wc = Math.max(0, parseFloat(document.getElementById("proj-ssdi-workers-comp")?.value) || 0);
+      const aceIn = parseFloat(document.getElementById("proj-ssdi-avg-ace")?.value);
+      const ace = (!isNaN(aceIn) && aceIn > 0) ? aceIn : (parentPia > 0 ? parentPia / 0.35 : 0);
+
+      const famMax = computeParentFamilyMax(parentPia, dacStatus, ace);
+      const poolRemaining = Math.max(0, famMax - parentPia);
+      const ratePerDac = dacStatus === "deceased" ? 0.75 : 0.50;
+      const grossDac = dacCount * parentPia * ratePerDac;
+      const grossOther = otherAux * parentPia * 0.50;
+      const grossAux = grossDac + grossOther;
+      const capFactor = (grossAux > poolRemaining && grossAux > 0) ? (poolRemaining / grossAux) : 1;
+      const payableDacPool = Math.floor(grossDac * capFactor);
+      const perDacPool = Math.floor(payableDacPool / dacCount);
+      const effectiveDac = Math.max(ownSsdi, perDacPool) * dacCount;
+      const topUpOverOwn = Math.max(0, effectiveDac - ownSsdi * dacCount);
+
+      // Update SSDI mode note to explicitly clarify parent-record/family-max check for CDB/DAC
+      if (isSsdi) {
+        const workSummary = document.getElementById("proj-ssdi-work-summary");
+        const ssdiFamMax = computeParentFamilyMax(basePia, "disabled", ace);
+        const ssdiPool = Math.max(0, ssdiFamMax - basePia);
+        const dacCountOnRecord = Math.max(0, parseInt(document.getElementById("proj-dac")?.value, 10) || 0);
+        const note = dacCountOnRecord > 0
+          ? ` Parent-record/family-max check (not a DAC eligibility calculator): ${dacCountOnRecord} DAC(s) share ~$${Math.round(ssdiPool).toLocaleString()}/mo pool under $${Math.round(ssdiFamMax).toLocaleString()}/mo family max.`
+          : ` Parent-record/family-max check only (not a DAC eligibility calculator; family max $${Math.round(ssdiFamMax).toLocaleString()}/mo, pool room $${Math.round(ssdiPool).toLocaleString()}/mo).`;
+        if (workSummary && !workSummary.dataset.dacAppended) {
+          workSummary.innerHTML += `<span class="muted">${note}</span>`;
+          workSummary.dataset.dacAppended = "1";
+        } else if (workSummary) {
+          const spans = workSummary.querySelectorAll("span.muted");
+          if (spans.length) spans[spans.length - 1].textContent = note;
+        }
+      }
+
+      if (!isDac) return;
+
+      const summaryEl = document.getElementById("proj-dac-summary");
+      if (summaryEl) {
+        summaryEl.innerHTML = `<strong>DAC Parent-Record Check:</strong> ${dacStatus.toUpperCase()} parent PIA <strong>$${Math.round(parentPia).toLocaleString()}/mo</strong> · Family max <strong>$${Math.round(famMax).toLocaleString()}/mo</strong> (pool room: <strong>$${Math.round(poolRemaining).toLocaleString()}/mo</strong>) · CDB/DAC share: <strong>$${Math.round(effectiveDac).toLocaleString()}/mo</strong> (incl. $${Math.round(topUpOverOwn).toLocaleString()}/mo top-up over own SSDI; cap factor ${(capFactor * 100).toFixed(1)}%).`;
+      }
+
+      const colaPct = parseFloat(document.getElementById("proj-cola")?.value) || 0;
+      const discPct = parseFloat(document.getElementById("proj-disc")?.value) || 0;
+      const lifeExp = Math.max(dacAge + 5, Math.min(100, parseInt(document.getElementById("proj-life-exp")?.value, 10) || 90));
+      const by = parseInt(document.getElementById("proj-birth-year")?.value, 10) || 1965;
+      const fraYears = typeof getFraMonths === "function" ? Math.floor(getFraMonths(by) / 12) : 67;
+      const parentCurAge = Math.max(18, Math.min(99, 2026 - by));
+      const yearsToParentFra = Math.max(0, fraYears - parentCurAge);
+
+      // Update 3 cards for DAC projection scenarios
+      const setCard = (prefix, lbl, moVal, wVal, fVal) => {
+        const l = document.getElementById(`proj-card-${prefix}-lbl`);
+        const h = document.getElementById(`proj-card-${prefix}-hh`);
+        const w = document.getElementById(`proj-card-${prefix}-w`);
+        const f = document.getElementById(`proj-card-${prefix}-f`);
+        if (l) l.textContent = lbl;
+        if (h) h.textContent = `$${Math.round(moVal).toLocaleString()}/mo`;
+        if (w) w.textContent = `$${Math.round(wVal).toLocaleString()}/mo`;
+        if (f) f.textContent = `$${Math.round(fVal).toLocaleString()}/mo`;
+      };
+      const livingRate = Math.floor(parentPia * 0.50 * Math.min(1, poolRemaining / Math.max(1, grossAux || parentPia * 0.50))) * dacCount;
+      const survRate = Math.floor(parentPia * 0.75 * Math.min(1, (Math.max(mfb = (typeof calcRetirementMFB === "function" ? calcRetirementMFB(parentPia, 2027) : parentPia * 1.5), parentPia * 1.5) - parentPia) / Math.max(1, parentPia * 0.75 * dacCount))) * dacCount;
+      const projectedAfterCola = Math.round(effectiveDac * Math.pow(1 + colaPct / 100, yearsToParentFra));
+      setCard("1", "Current DAC Check", effectiveDac, effectiveDac - topUpOverOwn, topUpOverOwn);
+      setCard("fra", "Living Parent (50% Pool)", Math.max(ownSsdi * dacCount, livingRate), ownSsdi * dacCount, Math.max(0, livingRate - ownSsdi * dacCount));
+      setCard("3", `Survivor Step-Up (${yearsToParentFra}y COLA)`, projectedAfterCola, Math.max(survRate, effectiveDac), Math.max(0, projectedAfterCola - survRate));
+
+      const leg1 = document.getElementById("proj-leg-1");
+      const leg2 = document.getElementById("proj-leg-2");
+      const leg3 = document.getElementById("proj-leg-3");
+      if (leg1) leg1.textContent = "Current DAC Check";
+      if (leg2) leg2.textContent = "Living Parent (50% Pool)";
+      if (leg3) leg3.textContent = "Survivor / COLA Path";
+
+      // Rebuild projection rows & chart for DAC horizon
+      const rows = [];
+      let c1 = 0, c2 = 0, c3 = 0;
+      for (let age = dacAge; age <= lifeExp; age++) {
+        const t = age - dacAge;
+        const mult = Math.pow(1 + colaPct / 100, t) / Math.pow(1 + discPct / 100, t);
+        const a1 = effectiveDac * 12 * mult;
+        const a2 = Math.max(ownSsdi * dacCount, livingRate) * 12 * mult;
+        const a3 = (t >= yearsToParentFra ? Math.max(survRate, effectiveDac) : effectiveDac) * 12 * mult;
+        c1 += a1; c2 += a2; c3 += a3;
+        const topVal = Math.max(c1, c2, c3);
+        const lead = topVal === c3 ? "Survivor / COLA" : (topVal === c2 ? "Living Pool" : "Current DAC");
+        rows.push({ age, yr: 2026 + t, a62: a1, afra: a2, a70: a3, c62: c1, cfra: c2, c70: c3, lead });
+      }
+      window.__projLastRows = rows;
+      window.__projLastSpecs = [
+        { label: "Current DAC" },
+        { label: "Living Pool" },
+        { label: "Survivor / COLA" }
+      ];
+      const tbody = document.getElementById("proj-tbody");
+      if (tbody) {
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td>${r.age}</td><td class="proj-extra">${r.yr}</td>
+            <td class="num">$${Math.round(r.a62).toLocaleString()}</td><td class="num">$${Math.round(r.afra).toLocaleString()}</td><td class="num">$${Math.round(r.a70).toLocaleString()}</td>
+            <td class="num">$${Math.round(r.c62).toLocaleString()}</td><td class="num">$${Math.round(r.cfra).toLocaleString()}</td><td class="num">$${Math.round(r.c70).toLocaleString()}</td>
+            <td class="proj-extra"><strong>${r.lead}</strong></td>
+          </tr>
+        `).join("");
+      }
+      const beBadge = document.getElementById("proj-be-badge");
+      if (beBadge) beBadge.textContent = `DAC Mode · Parent ${dacStatus} · Family Max $${Math.round(famMax).toLocaleString()}/mo`;
+    }
+
+    dacIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", () => setTimeout(refreshDacMode, 10));
+        el.addEventListener("change", () => setTimeout(refreshDacMode, 10));
+      }
+    });
+    const origRender = window.renderProjectionsTab;
+    window.addEventListener("DOMContentLoaded", () => setTimeout(refreshDacMode, 50));
+    setTimeout(refreshDacMode, 100);
+  })();
+
 })();
 </script>
 
