@@ -3,7 +3,7 @@
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Social Security Benefit &amp; Claiming Estimator (v11 — Fixed)</title>
+<title>Social Security Benefit &amp; Claiming Estimator </title>
 <style>
   :root {
     --primary: #1e3a8a;
@@ -1832,7 +1832,7 @@
         <div class="grid-3">
           <div>
             <label for="proj-scenario">Scenario to Model</label>
-            <select id="proj-scenario">
+            <select id="proj-scenario" data-ssdi-fra-bound="1">
               <option value="retirement" selected="">Retirement (Worker &amp; Family)</option>
               <option value="ssdi">Disability (SSDI)</option>
               <option value="survivor">Survivor / Widow(er) Benefit (Age 60+)</option>
@@ -2012,29 +2012,7 @@
                         
             </div>
 
-            <div class="proj-cards">
-        <div class="proj-card c62">
-          <div class="lbl" id="proj-card-1-lbl">Start at Age 62</div>
-          <div class="amt" id="proj-card-62-hh">$2,508/mo</div>
-          <div class="muted" id="proj-card-1-sub">Household check (est. 1st year)</div>
-          <div class="line"><span id="proj-card-1-wlbl">Worker check</span><strong id="proj-card-62-w">$2,508/mo</strong></div>
-          <div class="line"><span id="proj-card-1-flbl">Spouse / aux check</span><strong id="proj-card-62-f">$0/mo</strong></div>
-        </div>
-        <div class="proj-card cfra" id="proj-card-fra-wrap">
-          <div class="lbl" id="proj-card-fra-lbl">Start at Full Age (67y)</div>
-          <div class="amt" id="proj-card-fra-hh">$3,583/mo</div>
-          <div class="muted" id="proj-card-2-sub">Household check (est. 1st year)</div>
-          <div class="line"><span id="proj-card-2-wlbl">Worker check</span><strong id="proj-card-fra-w">$3,583/mo</strong></div>
-          <div class="line"><span id="proj-card-2-flbl">Spouse / aux check</span><strong id="proj-card-fra-f">$0/mo</strong></div>
-        </div>
-        <div class="proj-card c70">
-          <div class="lbl" id="proj-card-3-lbl">Start at Age 70</div>
-          <div class="amt" id="proj-card-70-hh">$4,442/mo</div>
-          <div class="muted" id="proj-card-3-sub">Household check (est. 1st year)</div>
-          <div class="line"><span id="proj-card-3-wlbl">Worker check</span><strong id="proj-card-70-w">$4,442/mo</strong></div>
-          <div class="line"><span id="proj-card-3-flbl">Spouse / aux check</span><strong id="proj-card-70-f">$0/mo</strong></div>
-        </div>
-      </div>
+            
 
       <div class="card">
         <h2 style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
@@ -2066,7 +2044,7 @@
       </div>
 
 
-    </div>
+    
 
         <!-- TAB: WINDEX -->
     <div id="tab-windex" class="panel">
@@ -3899,24 +3877,6 @@
   }
 
   window.renderProjectionsTab = renderProjectionsTab;
-  
-  function $(id) {
-    const el = document.getElementById(id);
-    if (!el) {
-      return new Proxy({}, {
-        get(_, prop) {
-          if (prop === 'classList') return { add() {}, remove() {}, toggle() {}, contains() { return false; } };
-          if (prop === 'style') return {};
-          if (prop === 'addEventListener' || prop === 'removeEventListener') return () => {};
-          return undefined;
-        },
-        set(_, prop, val) { return true; }
-      });
-    }
-    return el;
-  }
-
-  const _origGetEl = (id) => document.getElementById(id);
   function renderProjectionsTab() {
     const scenario = $("proj-scenario").value;
     const by = parseInt($("proj-birth-year").value, 10) || 1965;
@@ -4004,7 +3964,7 @@
     const startBaseAge = (scenario === "survivor" || scenario === "disabled_widow")
       ? (disabledWidow ? 50 : 60)
       : (scenario === "dac" ? Math.max(18, Math.min(curAgeEst, fraYears))
-      : (scenario === "ssdi" ? Math.min(curAgeEst, fraYears) : 62));
+      : (scenario === "ssdi" ? fraYears : 62));
     const claimSpecs = (scenario === "survivor" || scenario === "disabled_widow")
       ? [
           { key: "62", mo: disabledWidow ? 50 * 12 : 60 * 12, label: disabledWidow ? "Age 50 (Disabled)" : "Age 60" },
@@ -4440,9 +4400,13 @@
   populateEligYears();
   updateDivorceNote();
   runTaxCalc();
-  /* Blank on load: loadSample35() only runs on explicit button click */
+  if (!$("earnings-rows").children.length) {
+    loadSample35();
+  }
   setMode("full");
-  /* Blank on load: proj-pia only pulls when user clicks Use check from calculator */
+  if ($("proj-pia") && ($("proj-pia").value === "" || Number($("proj-pia").value) === 0) && lastCalculatedPIA > 0) {
+    $("proj-pia").value = String(lastCalculatedPIA);
+  }
   renderProjectionsTab();
   if (hasOptimizerInput()) {
     executeOptimizer();
@@ -5333,103 +5297,164 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
     }
   });
 })();
+
+(function wireSsdiFraPrefillFix() {
+  const scenEl = document.getElementById("proj-scenario");
+  if (!scenEl || scenEl.dataset.ssdiFraBound === "1") return;
+  scenEl.dataset.ssdiFraBound = "1";
+  scenEl.addEventListener("change", () => {
+    if (scenEl.value === "ssdi") {
+      const byEl = document.getElementById("proj-birth-year");
+      const by = parseInt(byEl && byEl.value, 10) || 1965;
+      const fraYears = (typeof getFraMonths === "function") ? Math.floor(getFraMonths(by) / 12) : 67;
+      const lifeEl = document.getElementById("proj-life-exp");
+      const horizonEl = document.getElementById("proj-ssdi-horizon");
+      if (horizonEl) horizonEl.value = "fra";
+      if (lifeEl) lifeEl.value = String(fraYears);
+      if (typeof window.renderProjectionsTab === "function") {
+        window.renderProjectionsTab();
+      }
+    }
+  });
+})();
 </script>
 
+
+
 <script>
-(function wireWindexTabPatch() {
-  const AWI_TABLE = {
-    1951:2799.16,1952:2973.32,1953:3139.44,1954:3155.64,1955:3301.44,1956:3532.36,
-    1957:3641.72,1958:3673.80,1959:3855.80,1960:4007.12,1961:4086.76,1962:4291.40,
-    1963:4396.64,1964:4576.32,1965:4658.72,1966:4938.36,1967:5213.44,1968:5571.76,
-    1969:5893.76,1970:6186.24,1971:6497.08,1972:7133.80,1973:7580.16,1974:8030.76,
-    1975:8630.92,1976:9226.48,1977:9779.44,1978:10556.03,1979:11479.46,1980:12513.46,
-    1981:13773.10,1982:14531.34,1983:15239.24,1984:16135.07,1985:16822.51,1986:17321.82,
-    1987:18426.51,1988:19334.04,1989:20099.55,1990:21027.98,1991:21811.60,1992:22935.42,
-    1993:23132.67,1994:23753.53,1995:24705.66,1996:25913.90,1997:27426.00,1998:28861.44,
-    1999:30469.84,2000:32154.82,2001:32921.92,2002:33252.09,2003:34064.95,2004:35648.55,
-    2005:36952.94,2006:38651.41,2007:40405.48,2008:41334.97,2009:40711.61,2010:41673.83,
-    2011:42979.61,2012:44321.67,2013:44888.16,2014:46481.52,2015:48098.63,2016:48642.15,
-    2017:50321.89,2018:52145.80,2019:54099.99,2020:55628.60,2021:60575.07,2022:63795.13,
-    2023:66621.80,2024:69845.55,2025:72500.00
+(function wireWindexCalculator() {
+  const $ = (id) => document.getElementById(id);
+  const AWI_REF = {
+    2018: 52145.80, 2019: 54099.99, 2020: 55628.60, 2021: 60575.07,
+    2022: 63795.13, 2023: 66621.80, 2024: 69846.57, 2025: 72800.33
   };
-  const byId = (id) => document.getElementById(id);
-  function computeWindex() {
-    const spouseBy = parseInt(byId("windex-spouse-by")?.value, 10);
-    const deathYr  = parseInt(byId("windex-death-year")?.value, 10);
-    const survBy   = parseInt(byId("windex-survivor-by")?.value, 10);
-    const basePia  = parseFloat(byId("windex-base-pia")?.value);
-    const claimAge = parseFloat(byId("windex-claim-age")?.value) || 67;
-    const isDis    = !!byId("windex-disabled")?.checked;
+  function getFraMonthsLocal(by) {
+    if (by <= 1937) return 65 * 12;
+    if (by < 1943) return 65 * 12 + (by - 1937) * 2;
+    if (by <= 1954) return 66 * 12;
+    if (by < 1960) return 66 * 12 + (by - 1954) * 2;
+    return 67 * 12;
+  }
+  function calcSurvivorFactorLocal(claimAge, fraYears, disabled) {
+    if (disabled && claimAge < 60) return 0.715;
+    const clamped = Math.max(60, Math.min(fraYears, claimAge));
+    const span = Math.max(1, fraYears - 60);
+    return Math.max(0.715, 1 - 0.285 * ((fraYears - clamped) / span));
+  }
+  function compute() {
+    const spBy = parseInt($("windex-spouse-by")?.value, 10) || 1966;
+    const deathYr = parseInt($("windex-death-year")?.value, 10) || 2020;
+    const survBy = parseInt($("windex-survivor-by")?.value, 10) || 1968;
+    const basePia = Math.max(0, parseFloat($("windex-base-pia")?.value) || 0);
+    const claimAge = Math.max(50, Math.min(70, parseFloat($("windex-claim-age")?.value) || 60));
+    const disabled = Boolean($("windex-disabled")?.checked);
 
-    const outYr   = byId("windex-out-year");
-    const outPia  = byId("windex-out-pia");
-    const outSurv = byId("windex-out-surv");
-    const status  = byId("windex-status");
-    if (!outYr || !outPia || !outSurv) return;
-
-    if (!spouseBy || !deathYr || !basePia || basePia <= 0) {
-      outYr.textContent = "—";
-      outPia.textContent = "$—";
-      outSurv.textContent = "$—";
-      if (status) status.textContent = "Enter deceased worker birth year, year of death, and base PIA to calculate.";
-      return;
+    const ageAtDeath = deathYr - spBy;
+    if ($("windex-death-age-hint")) {
+      $("windex-death-age-hint").textContent = ageAtDeath < 60
+        ? `Age at death: ~${ageAtDeath} (under 60 — WINDEX eligible)`
+        : `Age at death: ~${ageAtDeath} (60+ — standard indexing applies)`;
     }
-    const eligYr = spouseBy + 62;
-    const indexYr = Math.min(deathYr - 2, eligYr - 2);
-    const awiBase = AWI_TABLE[indexYr] || AWI_TABLE[2024];
-    const awiElig = AWI_TABLE[eligYr - 2] || AWI_TABLE[2024];
-    const ratio = (deathYr < eligYr && awiElig > awiBase) ? (awiElig / awiBase) : 1.0;
-    const indexedPia = Math.floor((basePia * ratio) * 10) / 10;
 
-    let factor = 1.0;
-    if (!isDis && survBy) {
-      const fra = (survBy <= 1956) ? 66 : (survBy === 1957 ? 66.167 : (survBy === 1958 ? 66.333 : (survBy === 1959 ? 66.5 : (survBy === 1960 ? 66.667 : (survBy === 1961 ? 66.833 : 67)))));
-      const diffMonths = Math.round((fra - claimAge) * 12);
-      if (diffMonths > 0) {
-        const maxRed = 0.285;
-        const fraMonths = Math.round((fra - 60) * 12);
-        factor = Math.max(0.715, 1 - maxRed * Math.min(1, diffMonths / Math.max(1, fraMonths)));
-      }
+    const indexYr = Math.min(deathYr - 2, spBy + 60);
+    const awiDeath = AWI_REF[deathYr - 2] || AWI_REF[2024];
+    const awiIdx = AWI_REF[indexYr] || awiDeath;
+    const ratio = (ageAtDeath < 60 && awiDeath && awiIdx) ? (awiDeath / awiIdx) : 1;
+    const windexPia = Math.floor((basePia * ratio) * 10) / 10;
+    const diff = windexPia - basePia;
+
+    const survFraMo = getFraMonthsLocal(survBy);
+    const survFraYrs = survFraMo / 12;
+    const factor = calcSurvivorFactorLocal(claimAge, survFraYrs, disabled);
+    const survCheck = Math.floor((windexPia * factor) * 10) / 10;
+
+    if ($("windex-out-year")) $("windex-out-year").textContent = String(indexYr);
+    if ($("windex-out-ratio")) $("windex-out-ratio").textContent = `AWI Ratio: ${ratio.toFixed(4)}x`;
+    if ($("windex-out-pia")) $("windex-out-pia").textContent = "$" + windexPia.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if ($("windex-out-diff")) $("windex-out-diff").textContent = `${diff >= 0 ? "+" : ""}$${diff.toFixed(2)} vs. Base PIA`;
+    if ($("windex-out-surv")) $("windex-out-surv").textContent = "$" + survCheck.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if ($("windex-out-factor")) $("windex-out-factor").textContent = `Factor: ${(factor * 100).toFixed(1)}% (FRA ${survFraYrs.toFixed(1)}y)`;
+    if ($("windex-out-explain")) {
+      $("windex-out-explain").textContent = ageAtDeath < 60
+        ? `Deceased spouse died around age ${ageAtDeath} (before 60). Indexing to ${indexYr} yields a ${ratio.toFixed(4)}x ratio and a WINDEX PIA of $${windexPia.toFixed(2)}/mo.`
+        : `Deceased spouse was 60+ at death; standard unindexed PIA ($${basePia.toFixed(2)}/mo) is used as the baseline.`;
     }
-    const estSurv = Math.round(indexedPia * factor);
-    outYr.textContent = String(eligYr);
-    outPia.textContent = "$" + indexedPia.toFixed(2);
-    outSurv.textContent = "$" + estSurv.toLocaleString();
-    if (status) status.textContent = `AWI ratio: ${ratio.toFixed(4)} (index yr ${indexYr} → ${eligYr - 2}).`;
   }
 
-  ["windex-spouse-by","windex-death-year","windex-survivor-by","windex-base-pia","windex-claim-age","windex-disabled"]
-    .forEach(id => {
-      const el = byId(id);
+  document.addEventListener("DOMContentLoaded", () => {
+    ["windex-spouse-by","windex-death-year","windex-survivor-by","windex-base-pia","windex-claim-age","windex-disabled"].forEach((id) => {
+      const el = $(id);
       if (el) {
-        el.addEventListener("input", computeWindex);
-        el.addEventListener("change", computeWindex);
+        el.addEventListener("input", compute);
+        el.addEventListener("change", compute);
       }
     });
+    const pullBtn = $("btn-windex-pull");
+    if (pullBtn) {
+      pullBtn.addEventListener("click", () => {
+        const projPia = parseFloat($("proj-pia")?.value) || 0;
+        const outFinal = parseFloat(($("outFinal")?.textContent || "").replace(/[^0-9.]/g, "")) || 0;
+        const pia = projPia > 0 ? projPia : outFinal;
+        if (pia > 0 && $("windex-base-pia")) {
+          $("windex-base-pia").value = String(Math.round(pia));
+          compute();
+        }
+      });
+    }
+    const applyBtn = $("btn-windex-apply");
+    if (applyBtn) {
+      applyBtn.addEventListener("click", () => {
+        const windexTxt = ($("windex-out-pia")?.textContent || "").replace(/[^0-9.]/g, "");
+        const val = parseFloat(windexTxt) || 0;
+        if (val > 0 && $("proj-pia")) {
+          $("proj-pia").value = String(Math.round(val));
+          if ($("proj-scenario")) $("proj-scenario").value = "survivor";
+          if (typeof window.renderProjectionsTab === "function") window.renderProjectionsTab();
+          if (typeof window.activateTopTab === "function") window.activateTopTab("projections");
+        }
+      });
+    }
+    compute();
+  });
+})();
+</script>
 
-  const pullBtn = byId("btn-windex-pull");
-  if (pullBtn) {
-    pullBtn.addEventListener("click", () => {
-      const piaEl = byId("windex-base-pia");
-      const calcPia = parseFloat(byId("piaResult")?.textContent?.replace(/[^0-9.]/g, "") || "0");
-      if (piaEl && calcPia > 0) {
-        piaEl.value = String(calcPia);
-        computeWindex();
-      }
+
+<script>
+(function ensureInteractiveControlsFixed() {
+  const $ = (id) => document.getElementById(id);
+  document.addEventListener("DOMContentLoaded", () => {
+    const quickBtn = $("tab-quick");
+    const fullBtn = $("tab-full");
+    if (quickBtn && !quickBtn.dataset.fixedQuick) {
+      quickBtn.dataset.fixedQuick = "1";
+      quickBtn.addEventListener("click", () => {
+        const fullCard = $("fullEarningsCard");
+        const quickWrap = $("quickAimeWrap");
+        if (fullCard) fullCard.classList.add("hidden");
+        if (quickWrap) quickWrap.classList.remove("hidden");
+        quickBtn.classList.add("active");
+        if (fullBtn) fullBtn.classList.remove("active");
+        quickBtn.setAttribute("aria-selected", "true");
+        if (fullBtn) fullBtn.setAttribute("aria-selected", "false");
+      });
+    }
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      if (btn.dataset.fixedPreset) return;
+      btn.dataset.fixedPreset = "1";
+      btn.addEventListener("click", () => {
+        const runBtn = $("btn-run");
+        if (runBtn && !runBtn.disabled) {
+          setTimeout(() => {
+            const res = $("opt-results");
+            if (res && res.style.display === "none") {
+              runBtn.click();
+            }
+          }, 80);
+        }
+      });
     });
-  }
-  const applyBtn = byId("btn-windex-apply");
-  if (applyBtn) {
-    applyBtn.addEventListener("click", () => {
-      const survTxt = byId("windex-out-surv")?.textContent?.replace(/[^0-9.]/g, "") || "";
-      const projPia = byId("proj-pia");
-      if (projPia && survTxt) {
-        projPia.value = survTxt;
-        if (typeof renderProjectionsTab === "function") renderProjectionsTab();
-      }
-    });
-  }
-  computeWindex();
+  });
 })();
 </script>
 
