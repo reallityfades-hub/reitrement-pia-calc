@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -616,8 +617,8 @@
 
   <nav class="tabs" role="tablist">
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="pia">PIA Calc</button>
-    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="optimizer">Claiming Optimizer</button>
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="projections">Project Future Benefits</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="optimizer">Claiming Optimizer</button>
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="projections">Project Future Benefits</button>
   </nav>
 
   <div class="container">
@@ -1167,7 +1168,7 @@
     </div>
 
     <!-- TAB 2: CLAIMING OPTIMIZER -->
-    <div id="tab-optimizer" class="panel active">
+    <div id="tab-optimizer" class="panel">
       <div class="card">
         <h2>Try a Sample Scenario</h2>
         <p class="muted" style="margin-top:0;">Not sure what to type yet? Pick an example below to fill in the boxes—or use the buttons on the <strong>PIA Calc</strong> tab to send your calculated check here.</p>
@@ -1541,7 +1542,7 @@
           </div>
           <span class="muted" id="opt-yearly-caption">Totals in today’s dollars</span>
         </div>
-        <div class="opt-table-wrap"  style="max-height:340px; overflow-y:auto; margin-top:6px;">
+        <div class="opt-table-wrap" style="max-height:340px; overflow-y:auto; margin-top:6px;">
           <table style="min-width:640px;">
             <thead>
               <tr>
@@ -1789,7 +1790,7 @@
     </div>
 
     <!-- TAB: PROJECTIONS & SCENARIOS (COMPREHENSIVE) -->
-    <div id="tab-projections" class="panel">
+    <div id="tab-projections" class="panel active">
       <div class="card">
         <h2 style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <span>Economic Outlook &amp; Scenario Mode</span>
@@ -1810,6 +1811,8 @@
               <option value="retirement" selected="">Retirement (Worker &amp; Family)</option>
               <option value="ssdi">Disability (SSDI)</option>
               <option value="survivor">Survivor / Widow(er) Benefit (Age 60+)</option>
+              <option value="disabled_widow">Disabled Widow(er) Benefit (Ages 50–59)</option>
+              <option value="dac">Disabled Adult Child (DAC)</option>
             </select>
             <span class="hint">Switch to compare early widow(er) checks vs. waiting.</span>
           </div>
@@ -1886,6 +1889,14 @@
             <label for="proj-dac">Adult children with disabilities (before age 22)</label>
             <input type="number" id="proj-dac" min="0" max="10" value="">
             <span class="hint">Stays included for the full timeline (disability started before age 22; still shares the family cap).</span>
+          </div>
+          <div>
+            <label for="proj-dac-parent-status">DAC Parent Record Status</label>
+            <select id="proj-dac-parent-status">
+              <option value="living" selected="">Living (50% PIA / family cap)</option>
+              <option value="deceased">Deceased (75% PIA survivor)</option>
+            </select>
+            <span class="hint">Used when DAC is selected as the projection scenario.</span>
           </div>
           <div>
             <label for="proj-divorced">Divorced Ex-Spouses (Counted Separately)</label>
@@ -1973,7 +1984,56 @@
         <div class="callout" id="proj-ssdi-work-summary" style="margin-top:0.75rem;"><strong>Work check estimate:</strong> Countable pay is <strong>$0/mo</strong> (after $0/mo disability costs). In your 9-month test window — your full check stays on even if earnings pass the limit. Estimated worker check: <strong>$3,583/mo</strong>.</div>
       </div>
 
-            <div class="proj-cards">
+            <div class="card" id="proj-windex-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <h2 style="margin:0; border:none; padding:0;">WINDEX (Windfall Indexing) Check</h2>
+          <span id="proj-windex-badge" class="proj-badge">Off</span>
+        </div>
+        <p class="muted" style="margin:0.35rem 0 0.75rem;">
+          Models dual-entitlement / windfall-indexing adjustments (e.g., AWI ratio indexing against a reference year, custom factor, or floor/cap blend). Note: WEP and GPO were repealed by the Social Security Fairness Act for months after Dec 2023; this is a planning estimate for indexing/WINDEX comparisons.
+        </p>
+        <div class="grid-3">
+          <div>
+            <label class="check-line" style="margin-top:0.35rem;">
+              <input type="checkbox" id="proj-windex-enable"> Enable WINDEX modeling
+            </label>
+            <span class="hint">Applies a windfall-indexing ratio to the reference PIA in projections.</span>
+          </div>
+          <div>
+            <label for="proj-windex-ref-year">Reference Indexing Year</label>
+            <input type="number" id="proj-windex-ref-year" min="1979" max="2027" value="2025">
+            <span class="hint">Compares AWI indexing ratio vs. eligibility/base year.</span>
+          </div>
+          <div>
+            <label for="proj-windex-mode">WINDEX Adjustment Method</label>
+            <select id="proj-windex-mode">
+              <option value="awi_ratio" selected="">AWI Ratio (Ref Year / Elig Year)</option>
+              <option value="custom_factor">Custom Multiplier (%)</option>
+              <option value="floor_cap">Floor / Cap Blend</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:0.65rem;">
+          <div>
+            <label for="proj-windex-custom-pct">Custom WINDEX Factor (%)</label>
+            <input type="number" id="proj-windex-custom-pct" min="0" max="200" step="0.5" value="100">
+            <span class="hint">Used when Custom Multiplier (%) is selected.</span>
+          </div>
+          <div>
+            <label for="proj-windex-floor">Floor PIA ($/mo, optional)</label>
+            <input type="number" id="proj-windex-floor" min="0" step="10" placeholder="Auto (base PIA)">
+          </div>
+          <div>
+            <label for="proj-windex-cap">Cap PIA ($/mo, optional)</label>
+            <input type="number" id="proj-windex-cap" min="0" step="10" placeholder="No cap">
+          </div>
+        </div>
+        <div class="callout" id="proj-windex-summary" style="margin-top:0.75rem;">
+          <strong>WINDEX status:</strong> Disabled (using unadjusted PIA).
+        </div>
+      </div>
+
+      <div class="proj-cards">
         <div class="proj-card c62">
           <div class="lbl" id="proj-card-1-lbl">Start at Age 62</div>
           <div class="amt" id="proj-card-62-hh">$2,508/mo</div>
@@ -3972,13 +4032,58 @@
     return 1 - 0.285 * (monthsEarly / Math.max(1, fraMo - 60 * 12));
   }
 
+  function computeWindexPia(basePia, eligYear) {
+    const enabled = $("proj-windex-enable") && $("proj-windex-enable").checked;
+    if (!enabled) {
+      return { pia: basePia, factor: 1, active: false, summary: "Disabled (using unadjusted PIA)." };
+    }
+    const mode = ($("proj-windex-mode") && $("proj-windex-mode").value) || "awi_ratio";
+    const refYr = parseInt($("proj-windex-ref-year") && $("proj-windex-ref-year").value, 10) || 2025;
+    const customPct = parseFloat($("proj-windex-custom-pct") && $("proj-windex-custom-pct").value);
+    const floorRaw = parseFloat($("proj-windex-floor") && $("proj-windex-floor").value);
+    const capRaw = parseFloat($("proj-windex-cap") && $("proj-windex-cap").value);
+
+    let factor = 1;
+    let methodLabel = "AWI Ratio";
+    if (mode === "custom_factor") {
+      factor = (Number.isFinite(customPct) ? customPct : 100) / 100;
+      methodLabel = `Custom (${(factor * 100).toFixed(1)}%)`;
+    } else {
+      const awiRef = AWI[refYr] || AWI[2025];
+      const awiElig = AWI[eligYear - 2] || AWI[2024];
+      factor = (awiRef && awiElig) ? (awiRef / awiElig) : 1;
+      methodLabel = mode === "floor_cap"
+        ? `Floor/Cap Blend (AWI ${refYr} vs ${eligYear - 2})`
+        : `AWI Ratio (${refYr} vs ${eligYear - 2})`;
+    }
+
+    let adj = toDime(basePia * factor);
+    if (Number.isFinite(floorRaw) && floorRaw > 0) adj = Math.max(adj, floorRaw);
+    if (Number.isFinite(capRaw) && capRaw > 0) adj = Math.min(adj, capRaw);
+    return {
+      pia: adj,
+      factor,
+      active: true,
+      summary: `${methodLabel} -> factor ${factor.toFixed(4)}x -> WINDEX PIA ${fmt(adj)}/mo (from ${fmt(basePia)}/mo).`
+    };
+  }
+
   function renderProjectionsTab() {
     const scenario = $("proj-scenario").value;
     const by = parseInt($("proj-birth-year").value, 10) || 1965;
     const fraMo = getFraMonths(by);
     $("proj-fra-hint").textContent = `Full retirement age: ${Math.floor(fraMo / 12)}y ${fraMo % 12}m`;
 
-    const pia = Math.max(0, parseFloat($("proj-pia").value) || 0);
+    const rawPia = Math.max(0, parseFloat($("proj-pia").value) || 0);
+    const windexRes = computeWindexPia(rawPia, by + 62);
+    const pia = windexRes.pia;
+    if ($("proj-windex-badge")) {
+      $("proj-windex-badge").textContent = windexRes.active ? `Active (${windexRes.factor.toFixed(3)}x)` : "Off";
+      $("proj-windex-badge").className = windexRes.active ? "proj-badge custom" : "proj-badge";
+    }
+    if ($("proj-windex-summary")) {
+      $("proj-windex-summary").innerHTML = `<strong>WINDEX status:</strong> ${escapeHtml(windexRes.summary)}`;
+    }
     const curAgeEst = Math.max(18, Math.min(99, REF_YEAR - by));
     const fraYears = Math.floor(fraMo / 12);
     const horizonMode = ($("proj-ssdi-horizon") && $("proj-ssdi-horizon").value) || "fra";
@@ -4002,7 +4107,7 @@
     const totalKids = children + dacChildren;
     const childYears = Math.max(0, parseInt($("proj-child-years").value, 10) || 0);
     const divorced = Math.max(0, parseInt($("proj-divorced").value, 10) || 0);
-    const disabledWidow = $("proj-disabled-widow").checked;
+    const disabledWidow = $("proj-disabled-widow").checked || scenario === "disabled_widow";
 
     const badge = $("proj-mode-badge");
     if (projMode === "custom") {
@@ -4045,15 +4150,23 @@
     const ssdiWorkerProtected = Math.max(0, Math.floor(pia - ssdiOffset));
     const ssdiWorkerCurrent = ssdiWorkerSgaStop;
 
-    const startBaseAge = scenario === "survivor"
+    const dacParentStatus = ($("proj-dac-parent-status") && $("proj-dac-parent-status").value) || "living";
+    const startBaseAge = (scenario === "survivor" || scenario === "disabled_widow")
       ? (disabledWidow ? 50 : 60)
-      : (scenario === "ssdi" ? Math.min(curAgeEst, fraYears) : 62);
-    const claimSpecs = scenario === "survivor"
+      : (scenario === "dac" ? Math.max(18, Math.min(curAgeEst, fraYears))
+      : (scenario === "ssdi" ? Math.min(curAgeEst, fraYears) : 62));
+    const claimSpecs = (scenario === "survivor" || scenario === "disabled_widow")
       ? [
           { key: "62", mo: disabledWidow ? 50 * 12 : 60 * 12, label: disabledWidow ? "Age 50 (Disabled)" : "Age 60" },
           { key: "fra", mo: 63 * 12, label: "Age 63" },
           { key: "70", mo: fraMo, label: `Full Age (${Math.floor(fraMo/12)}y)` }
         ]
+      : (scenario === "dac"
+        ? [
+            { key: "62", mo: startBaseAge * 12, label: "Current DAC" },
+            { key: "fra", mo: fraMo, label: "Parent FRA / Living" },
+            { key: "70", mo: fraMo, label: "Survivor DAC (75%)" }
+          ])
       : (scenario === "ssdi"
         ? [
             { key: "62", mo: startBaseAge * 12, label: "Current Check" },
@@ -4093,7 +4206,14 @@
 
     const stats = {};
     claimSpecs.forEach(s => {
-      if (scenario === "survivor") {
+      if (scenario === "dac") {
+        const dacRate = s.key === "70" ? 0.75 : (dacParentStatus === "deceased" ? 0.75 : 0.50);
+        const dacAmt = toDime(pia * dacRate);
+        const cappedDac = Math.min(dacAmt, mfbMo);
+        const spAmt = incSpouse ? toDime(Math.max(spousePia, pia * 0.5)) : 0;
+        const divAdd = divorced * toDime(pia * 0.5);
+        stats[s.key] = { worker: cappedDac, aux: spAmt + divAdd, kids: 0, tempKids: 0, hh: cappedDac + spAmt + divAdd, ageYr: startBaseAge };
+      } else if (scenario === "survivor" || scenario === "disabled_widow") {
         const actualRaw = parseFloat($("proj-actual-benefit").value);
         const decActual = (!isNaN(actualRaw) && actualRaw > 0) ? actualRaw : pia;
         const marrStartYr = $("v102-marr-start") ? (+$("v102-marr-start").value || 0) : 0;
@@ -4169,7 +4289,13 @@
         const kidsAmt = kidsActive ? st.kids : Math.max(0, st.kids - (st.tempKids || 0));
         const droppedKids = kidsActive ? 0 : (st.tempKids || 0);
         let moPay = 0;
-        if (scenario === "survivor") {
+        if (scenario === "dac") {
+          const isPostDeath = age >= deathAge;
+          const dacMult = isPostDeath ? 0.75 : (dacParentStatus === "deceased" ? 0.75 : 0.50);
+          const dacMo = Math.min(mfbMo, Math.floor(pia * dacMult));
+          const divAdd = divorced * Math.floor(pia * 0.5);
+          moPay = dacMo + (incSpouse ? spousePia : 0) + kidsAmt + divAdd;
+        } else if (scenario === "survivor" || scenario === "disabled_widow") {
           const divSurvAmt = divorced * Math.floor(pia * calcSurvivorFactor(s.mo, fraMo, disabledWidow));
           moPay = (age >= st.ageYr ? st.worker : 0) + kidsAmt + divSurvAmt;
         } else if (scenario === "ssdi") {
@@ -4276,7 +4402,7 @@
   $("proj-reset-preset").addEventListener("click", () => applyProjPreset(projLastPreset));
   $("proj-pull-pia").addEventListener("click", () => { $("proj-pia").value = lastCalculatedPIA; renderProjectionsTab(); });
   ["proj-cola", "proj-wage", "proj-disc"].forEach(id => $(id).addEventListener("input", () => { projMode = "custom"; renderProjectionsTab(); }));
-  ["proj-scenario", "proj-pia", "proj-birth-year", "proj-life-exp", "proj-spouse-pia", "proj-include-spouse", "proj-survivor", "proj-death-age", "proj-children", "proj-dac", "proj-child-years", "proj-divorced", "proj-va-benefit", "proj-disabled-widow", "proj-actual-benefit"].forEach(id => {
+  ["proj-scenario", "proj-pia", "proj-birth-year", "proj-life-exp", "proj-spouse-pia", "proj-include-spouse", "proj-survivor", "proj-death-age", "proj-children", "proj-dac", "proj-dac-parent-status", "proj-child-years", "proj-divorced", "proj-va-benefit", "proj-disabled-widow", "proj-actual-benefit", "proj-windex-enable", "proj-windex-ref-year", "proj-windex-mode", "proj-windex-custom-pct", "proj-windex-floor", "proj-windex-cap"].forEach(id => {
     $(id).addEventListener("input", renderProjectionsTab);
     $(id).addEventListener("change", renderProjectionsTab);
   });
@@ -5237,6 +5363,7 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   }
 })();
 </script>
+
 
 
 
