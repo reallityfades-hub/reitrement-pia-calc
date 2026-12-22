@@ -3,7 +3,7 @@
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Social Security Benefit &amp; Claiming Estimator (v8 — Full + SSDI FRA Conversion Fix)</title>
+<title>Social Security Benefit &amp; Claiming Estimator (v11 — Fixed)</title>
 <style>
   :root {
     --primary: #1e3a8a;
@@ -4983,8 +4983,8 @@
     const btn = $("btn-run");
     const st = $("opt-run-status");
     isRunningOptimizer = true;
-    if (btn) { btn.disabled = true; btn.textContent = "Calculating…"; }
-    if (st) st.textContent = "Updating results…";
+    if (btn) { btn.disabled = true; btn.textContent = "Calculating..."; }
+    if (st) st.textContent = "Updating results...";
     window.setTimeout(() => {
       try {
         executeOptimizer();
@@ -5521,6 +5521,17 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   } else {
     setTimeout(syncV11, 50);
   }
+})();
+</script>
+<script>
+(function ensureGlobalErrorGuard() {
+  if (window.__ssaErrorGuardInstalled) return;
+  window.__ssaErrorGuardInstalled = true;
+  window.addEventListener("error", function (ev) {
+    if (ev && ev.message) {
+      console.warn("[SSA Estimator Guard]", ev.message, ev.filename || "", ev.lineno || "");
+    }
+  });
 })();
 </script>
 </body></html>
