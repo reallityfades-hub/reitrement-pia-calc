@@ -3,7 +3,7 @@
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Social Security Benefit &amp; Claiming Estimator</title>
+<title>Social Security Benefit &amp; Claiming Estimator (v8 — Full + SSDI Age 67 Conversion)</title>
 <style>
   :root {
     --primary: #1e3a8a;
@@ -4334,7 +4334,7 @@
       const twpNote = ssdiCountable > ssdiTwpThresh(2027) ? "TWP service mo (>$1,270)" : "Below TWP ($1,270)";
       const sgaNote = ssdiOverSga ? `Over SGA · ${twpNote}` : `Within SGA · ${twpNote}`;
       const wcNote = ssdiTotalOffset > 0 ? ` · WC offset ${fmtMoney(ssdiTotalOffset)}/mo` : "";
-      $("proj-be-badge").textContent = `SSDI: ${stageLbl} (${sgaNote})${wcNote} · Handoff ${fraYears}y`;
+      $("proj-be-badge").textContent = `SSDI: ${stageLbl} (${sgaNote})${wcNote} · Converts to Retirement at Age ${fraYears} (${by + fraYears})`;
     } else {
       $("proj-be-badge").textContent =
         (be12 ? `${claimSpecs[1].label} passes ${claimSpecs[0].label} at ${be12}` : `${claimSpecs[1].label} behind ${claimSpecs[0].label}`) + " · " +
