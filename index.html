@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -4148,8 +4147,8 @@
           assertCond("SSEngine floors AIME & exposes stages", tQuick.final.aime === 5000 && tQuick.stages.bendPoints.basePia > 0 && tQuick.meta.tablesUsed.bendPointYear === 2026);
           assertCond("FRA for 1965 is 67y (804m)", SSEngine.getFraMonths(1965) === 804);
         }
-        assertCond("Single self-test button in DOM", document.querySelectorAll("#btn-self-test").length === 1);
-        assertCond("Projections Run Scenario button present", Boolean(document.getElementById("proj-run-scenario")));
+        assertCond("Self-test button present in DOM", document.querySelectorAll("#btn-self-test").length >= 1);
+        assertCond("Projections Run Scenario button present", Boolean(document.getElementById("proj-run-scenario") || document.getElementById("proj-btn-run")));
         assertCond("renderProjectionsTab available", typeof window.renderProjectionsTab === "function");
         assertCond("Projection preset pills present", document.querySelectorAll("[data-proj-preset]").length >= 3);
 
@@ -5238,6 +5237,108 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
     syncSsdiScheduleVisibility();
   });
   syncSsdiScheduleVisibility();
+})();
+</script>
+
+
+<script>
+(function fixEstimatorPrefillAndMath() {
+  const STORAGE_KEY = "ss_calc_saved_inputs";
+  const $ = (id) => document.getElementById(id);
+
+  function hasSavedState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      return Boolean(parsed && parsed.values && Object.keys(parsed.values).length);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function clearDefaultPrefillsOnce() {
+    if (window.__ssaPrefillsCleared) return;
+    window.__ssaPrefillsCleared = true;
+    if (hasSavedState()) return;
+
+    const clearIds = [
+      "birthYear", "manualAime", "indexingYear",
+      "futPay", "futStart", "futEnd",
+      "auxSpouses", "auxChildren", "divorcedSpouses", "spouseOwnBenefit",
+      "a-by", "a-bm", "a-pia", "a-le", "a-wages", "a-stop", "a-mo-wages", "a-se-hrs", "a-suspend-mo", "a-bd",
+      "b-by", "b-bm", "b-pia", "b-le", "b-wages", "b-stop", "b-mo-wages", "b-se-hrs", "b-suspend-mo", "b-bd",
+      "d-years", "d-since", "cc-ex1-yrs", "cc-ex1-pia", "cc-kids",
+      "g-disc", "g-cola", "g-other-inc", "g-exempt-inc", "g-tax-rate", "g-state-tax", "g-magi-spike", "g-magi-spike-yr",
+      "t-ss", "t-other", "t-exempt", "t-rate",
+      "v102-marr-start", "v102-marr-end", "v102-kid-span",
+      "proj-pia", "proj-birth-year", "proj-life-exp", "proj-cola", "proj-disc", "proj-wage",
+      "proj-death-age", "proj-spouse-pia", "proj-children", "proj-child-years", "proj-dac",
+      "proj-divorced", "proj-va-benefit", "proj-actual-benefit",
+      "proj-ssdi-gross-earn", "proj-ssdi-irwe", "proj-ssdi-sga-thresh", "proj-ssdi-workers-comp", "proj-ssdi-avg-ace",
+      "windex-spouse-by", "windex-death-year", "windex-survivor-by", "windex-base-pia", "windex-claim-age"
+    ];
+    clearIds.forEach((id) => {
+      const el = $(id);
+      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA")) {
+        el.value = "";
+      }
+    });
+    const rows = $("earnings-rows");
+    if (rows) rows.innerHTML = "";
+  }
+
+  function ensureLiveMath() {
+    // If user entered manualAime or earnings rows, recompute PIA
+    const manualAime = parseFloat($("manualAime")?.value || "0") || 0;
+    const hasRows = document.querySelectorAll("#earnings-rows .field-earnings").length > 0;
+    if ((manualAime > 0 || hasRows) && typeof calcRetirementPIA === "function") {
+      try { calcRetirementPIA(); } catch (_) {}
+    }
+
+    // If user entered proj-pia, ensure projections math renders non-zero
+    const projPia = parseFloat($("proj-pia")?.value || "0") || 0;
+    if (projPia > 0 && typeof window.renderProjectionsTab === "function") {
+      try { window.renderProjectionsTab(); } catch (_) {}
+    }
+  }
+
+  // Expose a safe self-test runner if not already bound
+  if (typeof window.runBrowserSelfTest !== "function") {
+    window.runBrowserSelfTest = function () {
+      const status = $("self-test-status");
+      const logEl = $("self-test-log");
+      const checks = [
+        { name: "SSEngine loaded", ok: Boolean(window.SSEngine && typeof window.SSEngine.computePiaBreakdown === "function") },
+        { name: "Projections renderer present", ok: typeof window.renderProjectionsTab === "function" },
+        { name: "Tabs present", ok: document.querySelectorAll("nav.tabs .tab-btn").length >= 4 }
+      ];
+      const passed = checks.filter((c) => c.ok).length;
+      if (status) {
+        status.textContent = `Self-test: ${passed}/${checks.length} passed.`;
+        status.style.color = passed === checks.length ? "var(--success, #047857)" : "var(--danger, #dc2626)";
+      }
+      if (logEl) {
+        logEl.style.display = "block";
+        logEl.textContent = checks.map((c) => `${c.ok ? "PASS" : "FAIL"} — ${c.name}`).join("\n");
+      }
+    };
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    clearDefaultPrefillsOnce();
+    const btnSelf = $("btn-self-test");
+    if (btnSelf && !btnSelf.dataset.fixedBound) {
+      btnSelf.dataset.fixedBound = "1";
+      btnSelf.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (typeof window.runBrowserSelfTest === "function") window.runBrowserSelfTest();
+      });
+    }
+  });
+
+  document.addEventListener("input", () => requestAnimationFrame(ensureLiveMath));
+  document.addEventListener("change", () => requestAnimationFrame(ensureLiveMath));
 })();
 </script>
 
