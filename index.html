@@ -642,15 +642,15 @@
   </header>
 
   <nav class="tabs" role="tablist">
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="pia">PIA Calc</button>
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="pia">PIA Calc</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="optimizer">Claiming Optimizer</button>
-    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="projections">Project Future Benefits</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="projections">Project Future Benefits</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="windex">WINDEX</button>
   </nav>
 
   <div class="container">
     <!-- TAB 1: RETIREMENT PIA CALCULATOR (Full vs. Quick) -->
-    <div id="tab-pia" class="panel">
+    <div id="tab-pia" class="panel active">
       <div class="mode-toggle" role="group" aria-label="PIA calculation mode">
         <button type="button" class="mode-btn" id="tab-full" aria-selected="false">
           Detailed Year-by-Year Estimate
@@ -786,9 +786,9 @@
         </div>
 
         <div class="kpi-grid" style="margin-top:0.9rem;">
-          <div class="kpi"><div class="lbl">Claim Early (Age 62)</div><div class="val" id="kpi62">$2,508.30</div><div class="muted" id="kpi62Sub">Reduced • Age 62y 0m</div></div>
-          <div class="kpi"><div class="lbl">At Full Retirement Age</div><div class="val" id="kpiFra">$3,583.40</div><div class="muted" id="kpiFraSub">Full retirement age • Age 67y 0m</div></div>
-          <div class="kpi"><div class="lbl">Delay to Age 70</div><div class="val" id="kpi70">$4,443.40</div><div class="muted" id="kpi70Sub">Delayed credits • Age 70y 0m</div></div>
+          <div class="kpi"><div class="lbl">Claim Early (Age 62)</div><div class="val" id="kpi62">$2,508.30</div><div class="muted" id="kpi62Sub">Reduced • Age 62y 0m • Aug 2046</div></div>
+          <div class="kpi"><div class="lbl">At Full Retirement Age</div><div class="val" id="kpiFra">$3,583.40</div><div class="muted" id="kpiFraSub">Full retirement age • Age 67y 0m • Aug 2051</div></div>
+          <div class="kpi"><div class="lbl">Delay to Age 70</div><div class="val" id="kpi70">$4,443.40</div><div class="muted" id="kpi70Sub">Delayed credits • Age 70y 0m • Aug 2054</div></div>
         </div>
 
         <div class="btn-row" style="justify-content:center; margin-bottom:0.75rem;">
@@ -1374,15 +1374,15 @@
     </div>
 
     <!-- TAB: PROJECTIONS & SCENARIOS (COMPREHENSIVE) -->
-    <div id="tab-projections" class="panel active">
+    <div id="tab-projections" class="panel">
       <div class="card">
         <h2 style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <span>Economic Outlook &amp; Scenario Mode</span>
-          <span id="proj-mode-badge" class="proj-badge">Low (faster growth)</span>
+          <span id="proj-mode-badge" class="proj-badge">Medium (middle path)</span>
         </h2>
         <div class="proj-pills" style="margin-bottom:0.85rem;">
-          <button type="button" class="proj-pill active" data-proj-preset="low" title="Trustees Report Low-Cost (Alt. I)" data-proj-preset-bound="1">Low — Faster growth</button>
-          <button type="button" class="proj-pill" data-proj-preset="medium" title="Trustees Report Intermediate (Alt. II)" data-proj-preset-bound="1">Medium — Middle path</button>
+          <button type="button" class="proj-pill" data-proj-preset="low" title="Trustees Report Low-Cost (Alt. I)" data-proj-preset-bound="1">Low — Faster growth</button>
+          <button type="button" class="proj-pill active" data-proj-preset="medium" title="Trustees Report Intermediate (Alt. II)" data-proj-preset-bound="1">Medium — Middle path</button>
           <button type="button" class="proj-pill" data-proj-preset="high" title="Trustees Report High-Cost (Alt. III)" data-proj-preset-bound="1">High — Slower growth</button>
           <button type="button" class="btn-secondary" id="proj-reset-preset">Reset to Preset</button>
           <button type="button" class="btn-secondary" id="proj-pull-pia">Use check from calculator</button>
@@ -1517,7 +1517,7 @@
         </div>
         <div class="proj-run-footer" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem;">
           <button type="button" class="btn" id="proj-run-scenario">Run Scenario</button>
-          <div id="proj-status-msg" class="muted" style="font-weight:600;" aria-live="polite">Scenario updated at 04:42:10 PM (ssdi, through age 67, manual run).</div>
+          <div id="proj-status-msg" class="muted" style="font-weight:600;" aria-live="polite">Scenario updated at 05:24:37 PM (ssdi, through age 67, manual run).</div>
         </div>
         <div class="grid-2" style="margin-top:0.5rem;">
           <label class="check-line"><input type="checkbox" id="proj-include-spouse" data-v19-bound="1"> Include spouse or ex-spouse check in household total</label>
@@ -1574,23 +1574,23 @@
             <div class="ssdi-conversion-banner hidden" id="proj-ssdi-conversion-banner" role="region" aria-label="SSDI to Retirement Conversion Summary">
         <div class="banner-top">
           <span class="banner-title">SSDI to Retirement Conversion</span>
-          <span class="proj-badge" id="proj-ssdi-banner-date">Conversion: FRA</span>
+          <span class="proj-badge" id="proj-ssdi-banner-date">Conversion: Aug 2051 (Age 67)</span>
         </div>
         <div class="banner-grid">
-          <div class="banner-item"><div class="k">Current SSDI</div><div class="v" id="proj-ssdi-banner-cur">$0/mo</div><div class="s" id="proj-ssdi-banner-pre">$0/mo</div></div>
+          <div class="banner-item"><div class="k">Current SSDI</div><div class="v" id="proj-ssdi-banner-cur">$1,096/mo</div><div class="s" id="proj-ssdi-banner-pre">$1,096/mo</div></div>
           <div class="banner-item"><div class="k">FRA Handoff</div><div class="v" id="proj-ssdi-banner-fra">67y 0m</div><div class="s">Automatic OASI conversion</div></div>
-          <div class="banner-item"><div class="k">Post-FRA Check</div><div class="v" id="proj-ssdi-banner-post">$0/mo</div><div class="s" id="proj-ssdi-banner-lift">+$0/mo</div></div>
+          <div class="banner-item"><div class="k">Post-FRA Check</div><div class="v" id="proj-ssdi-banner-post">$1,982/mo</div><div class="s" id="proj-ssdi-banner-lift">+$886/mo</div></div>
         </div>
       </div>
-      <div class="proj-cards" id="proj-cards">
+      <div class="proj-cards ssdi-mode" id="proj-cards">
         <div class="proj-card c62" id="proj-card-1-wrap">
           <div class="lbl" id="proj-card-1-lbl">Current SSDI Check</div>
-          <div class="amt" id="proj-card-1-hh">$0/mo</div>
-          <div class="line"><span id="proj-card-1-wlbl">Worker check</span><strong id="proj-card-1-w">$0/mo</strong></div>
+          <div class="amt" id="proj-card-1-hh">$1,096/mo</div>
+          <div class="line"><span id="proj-card-1-wlbl">Worker check</span><strong id="proj-card-1-w">$1,096/mo</strong></div>
           <div class="line"><span id="proj-card-1-flbl">Spouse / aux check</span><strong id="proj-card-1-f">$0/mo</strong></div>
-          <div class="muted" id="proj-card-1-sub" style="margin-top:0.35rem; font-size:0.78rem;">Projected monthly total</div>
+          <div class="muted" id="proj-card-1-sub" style="margin-top:0.35rem; font-size:0.78rem;">Active disability benefit (in pay)</div>
         </div>
-        <div class="proj-card cfra" id="proj-card-2-wrap">
+        <div class="proj-card cfra hidden" id="proj-card-2-wrap">
           <div class="lbl" id="proj-card-2-lbl">Projection Option 2</div>
           <div class="amt" id="proj-card-2-hh">$0/mo</div>
           <div class="line"><span id="proj-card-2-wlbl">Worker check</span><strong id="proj-card-2-w">$0/mo</strong></div>
@@ -1599,10 +1599,10 @@
         </div>
         <div class="proj-card c70" id="proj-card-3-wrap">
           <div class="lbl" id="proj-card-3-lbl">Conversion to Retirement (67y)</div>
-          <div class="amt" id="proj-card-3-hh">$0/mo</div>
-          <div class="line"><span id="proj-card-3-wlbl">Worker check</span><strong id="proj-card-3-w">$0/mo</strong></div>
+          <div class="amt" id="proj-card-3-hh">$1,982/mo</div>
+          <div class="line"><span id="proj-card-3-wlbl">Worker check</span><strong id="proj-card-3-w">$1,982/mo</strong></div>
           <div class="line"><span id="proj-card-3-flbl">Spouse / aux check</span><strong id="proj-card-3-f">$0/mo</strong></div>
-          <div class="muted" id="proj-card-3-sub" style="margin-top:0.35rem; font-size:0.78rem;">Projected monthly total</div>
+          <div class="muted" id="proj-card-3-sub" style="margin-top:0.35rem; font-size:0.78rem;">Conversion: Aug 2051 (67y 0m)</div>
         </div>
       </div>
 
@@ -1612,7 +1612,7 @@
           <button type="button" class="btn-secondary" id="proj-compact-btn">Compact Columns</button>
         </div>
         <div class="proj-table-wrap">
-          <table id="proj-table" class="proj-table">
+          <table id="proj-table" class="proj-table ssdi-mode">
             <thead>
               <tr>
                 <th>Age</th>
@@ -1741,118 +1741,137 @@
   // PURE CALCULATION ENGINE (No DOM access, explicit rounding boundaries)
   // =========================================================================
   const SSEngine = {
-    version: "1.0.0-pure",
+    version: "1.0.1-pure",
     refYear: 2026,
-
-    // Explicit rounding policy helpers
+    tables: {
+      BEND_POINTS: {
+        2027: [1340, 8077], 2026: [1286, 7749], 2025: [1226, 7391], 2024: [1174, 7078],
+        2023: [1115, 6721], 2022: [1024, 6172], 2021: [996, 6002],  2020: [960, 5785],
+        2000: [531, 3202]
+      },
+      MFB_BEND_RECENT: {
+        2026: [1643, 2371, 3093],
+        2027: [1712, 2471, 3223]
+      },
+      COLAS: {
+        2024: 0.025, 2025: 0.028, 2026: 0.028, 2027: 0.036
+      },
+      TAX_MAX_2027: 192300
+    },
     round: {
       downToDollar: (x) => Math.floor(Number(x) || 0),
       downToDime: (x) => Math.floor(((Number(x) || 0) + 1e-9) * 10) / 10,
       toNearestDollar: (x) => Math.round(Number(x) || 0),
       toCents: (x) => Math.round((Number(x) || 0) * 100) / 100
     },
-
-    // Stage 1: Full Retirement Age & Adjustment Factors
     getFraMonths(by) {
-      if (by <= 1937) return 65 * 12;
-      if (by < 1943) return 65 * 12 + (by - 1937) * 2;
-      if (by <= 1954) return 66 * 12;
-      if (by < 1960) return 66 * 12 + (by - 1954) * 2;
+      const y = Number(by);
+      if (!Number.isFinite(y) || y <= 1937) return 65 * 12;
+      if (y < 1943) return 65 * 12 + (y - 1937) * 2;
+      if (y <= 1954) return 66 * 12;
+      if (y < 1960) return 66 * 12 + (y - 1954) * 2;
       return 67 * 12;
     },
-
     getEarlyReductionFactor(moEarly) {
       if (moEarly <= 0) return 1;
       const f36 = Math.min(36, moEarly);
       const ex = Math.max(0, moEarly - 36);
       return 1 - f36 * (5 / 900) - ex * (5 / 1200);
     },
-
     getDrcFactor(moDelayed) {
-      if (moDelayed <= 0) return 1;
-      return 1 + moDelayed * (2 / 300);
+      return moDelayed <= 0 ? 1 : 1 + moDelayed * (2 / 300);
     },
-
     getSpousalReductionFactor(moEarly) {
       if (moEarly <= 0) return 1;
       const f36 = Math.min(36, moEarly);
       const ex = Math.max(0, moEarly - 36);
       return 1 - f36 * (25 / 3600) - ex * (5 / 1200);
     },
-
-    // Stage 2: Indexed Earnings -> AIME (explicit truncation boundary)
     computeIndexedEarnings(entries, indexingYear, wageGrowthPct = 3.5) {
       const wg = (Number(wageGrowthPct) || 3.5) / 100;
+      const taxMaxMap = (typeof TAX_MAX === "object" && TAX_MAX) ? TAX_MAX : {};
+      const awiMap = (typeof AWI === "object" && AWI) ? AWI : {};
       const rows = (entries || []).map((e) => {
         const y = parseInt(e.year, 10);
         const raw = Math.max(0, parseFloat(e.raw) || 0);
         if (!y) return { year: null, raw, valid: false, cap: null, capped: 0, awiRatio: 1, indexed: 0 };
-        const cap = TAX_MAX[y] !== undefined
-          ? TAX_MAX[y]
-          : (y > 2027 ? Math.round((TAX_MAX[2027] || 192300) * Math.pow(1 + wg, y - 2027) / 300) * 300 : Infinity);
+        const cap = taxMaxMap[y] !== undefined
+          ? taxMaxMap[y]
+          : (y > 2027 ? Math.round((taxMaxMap[2027] || SSEngine.tables.TAX_MAX_2027) * Math.pow(1 + wg, y - 2027) / 300) * 300 : Infinity);
         const capped = Math.min(raw, cap);
-        const awiRatio = (y < indexingYear && AWI[y] && AWI[indexingYear]) ? (AWI[indexingYear] / AWI[y]) : 1;
-        const indexed = capped * awiRatio;
-        return { year: y, raw, valid: true, cap, capped, awiRatio, indexed };
+        const awiRatio = (y < indexingYear && awiMap[y] && awiMap[indexingYear]) ? (awiMap[indexingYear] / awiMap[y]) : 1;
+        return { year: y, raw, valid: true, cap, capped, awiRatio, indexed: capped * awiRatio };
       });
       const ranked = rows.filter(r => r.valid).sort((a, b) => b.indexed - a.indexed);
       const top35Years = ranked.slice(0, 35).map(r => r.year);
       const sumTop35 = ranked.slice(0, 35).reduce((acc, r) => acc + r.indexed, 0);
       const rawAime = sumTop35 / 420;
-      const aime = SSEngine.round.downToDollar(rawAime); // Statutory boundary: floor to whole dollar
       return {
         rows,
         top35Years,
         rankedCount: ranked.length,
         sumTop35,
         rawAime,
-        aime,
+        aime: SSEngine.round.downToDollar(rawAime),
         roundingBoundary: "AIME floored down to nearest whole dollar (sumTop35 / 420)"
       };
     },
-
-    // Stage 3: Bend Points -> Base PIA -> COLA-adjusted PIA -> MFB
     computePiaBreakdown(input) {
+      const bpMap = (typeof BEND_POINTS === "object" && BEND_POINTS) ? BEND_POINTS : SSEngine.tables.BEND_POINTS;
       const birthYear = parseInt(input.birthYear, 10) || 1964;
       const eligYear = parseInt(input.eligYear, 10) || 2026;
       const indexingYear = parseInt(input.indexingYear, 10) || (eligYear - 2);
       const colaMode = input.colaMode || "with";
       const fraMo = SSEngine.getFraMonths(birthYear);
-      const bp = BEND_POINTS[eligYear] || BEND_POINTS[2026];
+      const bp = bpMap[eligYear] || bpMap[2026] || [1286, 7749];
 
-      let aimeStage;
-      if (input.mode === "quick") {
-        const manual = Math.max(0, parseFloat(input.manualAime) || 0);
-        const aime = SSEngine.round.downToDollar(manual);
-        aimeStage = {
-          mode: "quick",
-          rows: [],
-          top35Years: [],
-          rankedCount: 0,
-          sumTop35: null,
-          rawAime: manual,
-          aime,
-          roundingBoundary: "Manual AIME floored down to nearest whole dollar"
-        };
-      } else {
-        aimeStage = {
-          mode: "full",
-          ...SSEngine.computeIndexedEarnings(input.entries || [], indexingYear, input.wageGrowthPct)
-        };
-      }
+      const aimeStage = input.mode === "quick"
+        ? {
+            mode: "quick",
+            rows: [],
+            top35Years: [],
+            rankedCount: 0,
+            sumTop35: null,
+            rawAime: Math.max(0, parseFloat(input.manualAime) || 0),
+            aime: SSEngine.round.downToDollar(Math.max(0, parseFloat(input.manualAime) || 0)),
+            roundingBoundary: "Manual AIME floored down to nearest whole dollar"
+          }
+        : { mode: "full", ...SSEngine.computeIndexedEarnings(input.entries || [], indexingYear, input.wageGrowthPct) };
 
       const aime = aimeStage.aime;
       const part1Raw = Math.min(aime, bp[0]) * 0.90;
       const part2Raw = Math.max(0, Math.min(aime, bp[1]) - bp[0]) * 0.32;
       const part3Raw = Math.max(0, aime - bp[1]) * 0.15;
       const basePiaRaw = part1Raw + part2Raw + part3Raw;
-      const basePia = SSEngine.round.downToDime(basePiaRaw); // Statutory boundary: floor to dime
+      const basePia = SSEngine.round.downToDime(basePiaRaw);
 
-      const colaMult = getCohortColaMultiplier(eligYear, colaMode, 2027);
+      let colaMult = 1;
+      if (typeof getCohortColaMultiplier === "function") {
+        colaMult = getCohortColaMultiplier(eligYear, colaMode, 2027);
+      } else if (colaMode === "with") {
+        const colas = (typeof COLAS === "object" && COLAS) ? COLAS : SSEngine.tables.COLAS;
+        const startColaYr = Math.max(2000, eligYear);
+        for (let y = startColaYr; y <= 2027; y++) {
+          if (y === 2027 && eligYear > 2026) continue;
+          if (colas[y]) colaMult *= (1 + colas[y]);
+        }
+      }
       const appliedPiaRaw = basePia * colaMult;
-      const appliedPia = SSEngine.round.downToDime(appliedPiaRaw); // Statutory boundary: floor to dime
+      const appliedPia = SSEngine.round.downToDime(appliedPiaRaw);
 
-      const mfbBase = calcRetirementMFB(basePia, eligYear);
+      let mfbBase = SSEngine.round.downToDime(basePia * 1.75);
+      if (typeof calcRetirementMFB === "function") {
+        mfbBase = calcRetirementMFB(basePia, eligYear);
+      } else {
+        const mfbMap = (typeof MFB_BEND_RECENT === "object" && MFB_BEND_RECENT) ? MFB_BEND_RECENT : SSEngine.tables.MFB_BEND_RECENT;
+        const b = mfbMap[eligYear] || mfbMap[2027] || [1712, 2471, 3223];
+        mfbBase = SSEngine.round.downToDime(
+          Math.min(basePia, b[0]) * 1.50 +
+          Math.min(Math.max(0, basePia - b[0]), b[1] - b[0]) * 2.72 +
+          Math.min(Math.max(0, basePia - b[1]), b[2] - b[1]) * 1.34 +
+          Math.max(0, basePia - b[2]) * 1.75
+        );
+      }
       const mfb = SSEngine.round.downToDime(mfbBase * colaMult);
 
       const early62Raw = appliedPia * SSEngine.getEarlyReductionFactor(fraMo - 62 * 12);
@@ -4540,9 +4559,14 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
       <div class="card" style="padding:0.9rem 1.1rem; margin-bottom:0;">
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
           <button type="button" class="btn-secondary" id="btn-self-test">Run Browser Self-Test</button>
-          <span id="self-test-status" class="muted" style="font-weight:600;"></span>
+          <span id="self-test-status" class="muted" style="font-weight: 600; color: rgb(220, 38, 38);">Self-test: 5/6 passed.</span>
         </div>
-        <pre id="self-test-log" style="display:none; margin:0.65rem 0 0; padding:0.65rem 0.8rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; font-size:0.8rem; line-height:1.45; white-space:pre-wrap; overflow-x:auto;"></pre>
+        <pre id="self-test-log" style="display: block; margin: 0.65rem 0px 0px; padding: 0.65rem 0.8rem; background: rgb(248, 250, 252); border: 1px solid rgb(226, 232, 240); border-radius: 6px; font-size: 0.8rem; line-height: 1.45; white-space: pre-wrap; overflow-x: auto;">FAIL — SSEngine available
+PASS — Projections PIA input exists
+PASS — Projections Run Scenario button exists
+PASS — renderProjectionsTab is function
+PASS — Projection preset pills &gt;= 3
+PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
       </div>
     </div>
 
@@ -5191,6 +5215,10 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
     document.querySelectorAll("select").forEach((sel) => {
       if (sel.id === "proj-scenario") {
         sel.value = "ssdi";
+      } else if (sel.id === "eligYear") {
+        sel.value = "2026";
+      } else if (sel.id === "colaMode") {
+        sel.value = "with";
       } else if (sel.querySelector('option[value=""]')) {
         sel.value = "";
       } else {
@@ -5360,4 +5388,5 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   }
 })();
 </script>
+
 </body></html>
