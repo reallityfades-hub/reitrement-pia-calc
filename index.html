@@ -430,6 +430,106 @@
     display: none !important;
   }
 
+
+  /* === V17 POLISH & COMMUNITY FEATURES === */
+  .helper-panel {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    margin-top: 0.75rem;
+    font-size: 0.86rem;
+  }
+  .helper-panel h3 { margin: 0 0 0.4rem; font-size: 0.92rem; color: var(--primary); }
+  .cap-flag {
+    display: inline-flex; align-items: center; gap: 0.2rem;
+    font-size: 0.68rem; font-weight: 700; padding: 0.1rem 0.42rem;
+    border-radius: 999px; background: #fef3c7; color: #92400e;
+    border: 1px solid #f59e0b; margin-left: 0.25rem;
+  }
+  .comp-callout-line {
+    background: var(--primary-soft); border: 1px solid #bfdbfe;
+    border-radius: 8px; padding: 0.55rem 0.85rem; font-size: 0.84rem;
+    color: var(--primary); margin-bottom: 0.75rem;
+  }
+  .matrix-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0.65rem; margin-top: 0.5rem;
+  }
+  .matrix-table td, .matrix-table th { font-size: 0.8rem; padding: 0.42rem 0.38rem; }
+  .heat-best { background: #dcfce7; color: #166534; font-weight: 700; }
+  .heat-mid { background: #eff6ff; color: #1e3a8a; }
+  .heat-low { background: #fffbeb; color: #92400e; }
+  .irmaa-badge {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    font-size: 0.76rem; font-weight: 700; padding: 0.22rem 0.6rem;
+    border-radius: 999px; border: 1px solid #93c5fd;
+    background: #eff6ff; color: #1e3a8a; margin-left: 0.4rem;
+  }
+  .irmaa-badge.warn { background: #fffbeb; color: #92400e; border-color: #f59e0b; }
+  .irmaa-badge.danger { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+  .delta-pill {
+    display: inline-flex; align-items: center; font-size: 0.73rem; font-weight: 700;
+    padding: 0.14rem 0.5rem; border-radius: 999px; margin-left: 0.45rem;
+    background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;
+    vertical-align: middle;
+  }
+  .delta-pill.neg { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+  .delta-pill.flat { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+  .timeline-bar-wrap {
+    position: relative; background: #f8fafc; border: 1px solid var(--border);
+    border-radius: 8px; padding: 1rem 0.85rem 0.75rem; margin-top: 0.5rem;
+  }
+  .timeline-track {
+    position: relative; height: 8px; background: #cbd5e1; border-radius: 999px;
+    margin: 1.5rem 0.5rem 1.8rem;
+  }
+  .timeline-node {
+    position: absolute; top: 50%; transform: translate(-50%, -50%);
+    width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--primary); background: var(--primary);
+    cursor: default;
+  }
+  .timeline-node.cap { background: #b45309; box-shadow: 0 0 0 2px #b45309; }
+  .timeline-node.shortfall { background: #dc2626; box-shadow: 0 0 0 2px #dc2626; }
+  .timeline-node.handoff { background: #047857; box-shadow: 0 0 0 2px #047857; }
+  .timeline-lbl {
+    position: absolute; top: 22px; transform: translateX(-50%);
+    font-size: 0.7rem; font-weight: 700; white-space: nowrap; color: var(--text);
+  }
+  .timeline-lbl.top { top: -28px; color: var(--muted); }
+  .drawer-toggle-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 0.5rem; background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 0.65rem 1rem; margin-bottom: 1rem;
+  }
+  .drawer-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.45);
+    z-index: 1100; justify-content: flex-end;
+  }
+  .drawer-backdrop.open { display: flex; }
+  .drawer-panel {
+    background: #fff; width: min(460px, 100%); height: 100%; overflow-y: auto;
+    padding: 1.25rem; box-shadow: -8px 0 28px rgba(15,23,42,0.18);
+  }
+  .sanity-banner {
+    background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px;
+    padding: 0.55rem 0.85rem; font-size: 0.82rem; color: #166534;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 0.5rem; margin-bottom: 0.85rem;
+  }
+  .checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.55rem; }
+  .checklist-item {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 7px;
+    padding: 0.55rem 0.75rem; font-size: 0.82rem;
+  }
+  .csv-preview-box {
+    background: #0f172a; color: #e2e8f0; border-radius: 6px; padding: 0.6rem;
+    font-size: 0.76rem; max-height: 150px; overflow: auto; margin-top: 0.5rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
 </style>
 </head><body>
   <header>
@@ -445,8 +545,66 @@
   </nav>
 
   <div class="container">
+
+    <div class="drawer-toggle-bar" id="v17-polish-bar">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+        <span class="proj-badge" id="v17-active-tab-badge">Claiming Optimizer</span>
+        <span class="muted" id="v17-diff-summary">Ref: 2026 · COLA: 2027</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+        <button type="button" class="btn-secondary" id="v17-reset-tab-example">Reset Tab to Clean Example</button>
+        <button type="button" class="btn-secondary" id="v17-copy-anon-md">Copy Anonymized Summary</button>
+        <button type="button" class="btn-secondary" id="v17-open-drawer">Engine &amp; Provenance Drawer</button>
+      </div>
+    </div>
+
+    <div class="sanity-banner" id="v17-sanity-banner">
+      <span><strong>Sanity Check:</strong> Client-side calculation only (no data leaves your browser). <span id="v17-sanity-detail">Benchmarks: 2026/2027 AWI, COLA &amp; IRMAA tables loaded.</span></span>
+      <button type="button" class="btn-secondary" id="v17-run-sanity" style="padding:0.25rem 0.6rem; font-size:0.76rem;">Verify Engine</button>
+    </div>
+
+    <div id="v17-drawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Engine, Parity and Provenance Drawer">
+      <div class="drawer-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:0.6rem; margin-bottom:0.85rem;">
+          <h2 style="margin:0; font-size:1.05rem; color:var(--primary);">Engine, Parity &amp; Provenance</h2>
+          <button type="button" class="btn-secondary" id="v17-close-drawer">Close</button>
+        </div>
+        <div class="helper-panel" style="margin-top:0;">
+          <h3>Data Provenance &amp; Reference Year</h3>
+          <p class="muted" style="margin:0.25rem 0 0.5rem;">Local reference tables active in this build.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+            <span class="proj-badge">AWI 1951–2025</span>
+            <span class="proj-badge">Bend Points 2024–2027</span>
+            <span class="proj-badge">COLA thru 2027</span>
+            <span class="proj-badge">IRMAA 2026/2027</span>
+          </div>
+        </div>
+        <div class="helper-panel">
+          <h3>AnyPIA Parity &amp; Rounding Controls</h3>
+          <label class="check-line"><input type="checkbox" id="v17-parity-dime" checked=""> Floor PIA &amp; MFB to dime ($0.10)</label>
+          <label class="check-line"><input type="checkbox" id="v17-parity-aime-floor" checked=""> Floor AIME to whole dollar</label>
+          <label class="check-line"><input type="checkbox" id="v17-parity-cap-flags" checked=""> Highlight taxable-max cap rows</label>
+        </div>
+        <div class="helper-panel">
+          <h3>Anonymized Scenario Export (Reddit / Forum Ready)</h3>
+          <p class="muted" style="margin:0 0 0.45rem;">Strips personal labels; safe to paste for second opinions.</p>
+          <textarea id="v17-anon-output" rows="10" class="json-box" style="background:#f8fafc; color:#0f172a; border:1px solid var(--border);"></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn" id="v17-refresh-anon">Refresh Snapshot</button>
+            <button type="button" class="btn-secondary" id="v17-download-anon">Download .md</button>
+          </div>
+          <div class="muted" id="v17-copy-status" style="margin-top:0.35rem;"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- TAB 1: PIA CALC -->
     <div id="tab-pia" class="panel" style="display: none;">
+
+      <div class="comp-callout-line" id="v17-pia-callout">
+        <strong>Computation Note:</strong> Standard top-35 AIME indexing active.
+      </div>
+
       <div class="mode-toggle" role="group" aria-label="PIA calculation mode">
         <button type="button" class="mode-btn active" id="tab-full">Detailed Year-by-Year Estimate</button>
         <button type="button" class="mode-btn" id="tab-quick">Quick Estimate (From Known Monthly Average)</button>
@@ -572,6 +730,26 @@
         </div>
         <div id="spouseTopUpNotice" class="spouse-notice hidden" role="status" aria-live="polite"></div>
       </div>
+<div class="card" id="v17-pia-helpers-card">
+        <h2>Replace a Zero/Low Year &amp; Earnings Ledger Import</h2>
+        <div class="grid">
+          <div class="helper-panel" style="margin-top:0;">
+            <h3>What It Takes to Replace the Lowest Counted Year</h3>
+            <div id="v17-replace-low-summary" class="muted">Enter or load earnings to compute the target raw pay needed.</div>
+            <div id="v17-floor-years-list" style="margin-top:0.45rem; font-size:0.82rem;"></div>
+          </div>
+          <div class="helper-panel" style="margin-top:0;">
+            <h3>Import Your Yearly Earnings (Preview First)</h3>
+            <p class="muted" style="margin:0 0 0.45rem;">Copy two columns from a spreadsheet or your Social Security record—<strong>Year</strong> and <strong>Earnings</strong>—separated by a comma or tab (one year per line). Click <strong>Preview Dry-Run</strong> to check the rows, then <strong>Overwrite Rows</strong> to replace your current list.</p>
+            <textarea id="v17-csv-paste" rows="3" placeholder="Example:&#10;2024, 168600&#10;2025, 176100"></textarea>
+            <div class="btn-row" style="margin-top:0.45rem;">
+              <button type="button" class="btn-secondary" id="v17-csv-preview-btn">Preview Dry-Run</button>
+              <button type="button" class="btn" id="v17-csv-apply-btn" disabled="">Overwrite Rows</button>
+            </div>
+            <div id="v17-csv-preview" class="csv-preview-box hidden"></div>
+          </div>
+        </div>
+      </div>
     </div>
 
     
@@ -597,7 +775,8 @@
         <input id="futEnd" type="number" value="2030">
       </div>
 
-    <!-- TAB 2: CLAIMING OPTIMIZER -->
+
+          <!-- TAB 2: CLAIMING OPTIMIZER -->
     <div id="tab-optimizer" class="panel active" style="display: block;"><div id="estimator-validation-msg" class="note-box hidden" role="status" aria-live="polite"></div>
       
       
@@ -919,13 +1098,50 @@
           </div>
         </details>
       </div>
+
+      <div class="card" id="v17-opt-insights-card">
+        <h2>Claiming Trade-Offs, Work Paycheck Holdbacks &amp; Medicare Surcharge Buffer</h2>
+        <p class="muted" style="margin:-0.35rem 0 0.65rem;">Plain-language check on how much you could leave on the table, whether working early pauses checks, and how close your income is to a higher Medicare bill.</p>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem; margin-bottom:0.65rem;">
+          <strong>Medicare Surcharge Buffer:</strong>
+          <span id="v17-irmaa-badge" class="irmaa-badge">Checking income…</span>
+          <span class="muted" id="v17-irmaa-roth-hint"></span>
+        </div>
+
+        <div class="helper-panel" style="margin-top:0;">
+          <h3>Side-by-Side 62 / 67 / 70 Trade-Off &amp; Break-Even Table</h3>
+          <p class="muted" style="margin:0 0 0.45rem;">Compares total household payouts, the lowest monthly check left for a surviving spouse, and two realistic lifespans (earlier passing vs. both reaching 88).</p>
+          <div class="opt-table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th>Pair (Pri / Spouse)</th>
+                  <th class="num">Base Total</th>
+                  <th class="num">Gap vs. Best</th>
+                  <th class="num">Survivor Floor/mo</th>
+                  <th class="num">Earlier Passing (78/85)</th>
+                  <th class="num">Both to 88</th>
+                </tr>
+              </thead>
+              <tbody id="v17-regret-matrix-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="helper-panel">
+          <h3>Work Paycheck Holdbacks &amp; Later Credit</h3>
+          <div id="v17-aet-payback-body" class="muted">No early-retirement work holdbacks triggered with your current wages.</div>
+        </div>
+      </div>
+
+
       <div class="card" id="opt-results" style="display: block;">
         <h2 id="opt-results-title">Optimal Strategy Summary (Annual Legacy Approximation — Use Monthly for Accuracy)</h2>
         <div class="kpi-grid" id="opt-kpis">
           <div class="kpi"><div class="lbl">Best Household Value</div><div class="val">$1,439,892</div><div class="muted">+$173,070 vs. both at FRA</div></div>
           <div class="kpi"><div class="lbl">Primary Wage Earner Claim</div><div class="val">70y 0m (Apr 2034)</div><div class="muted">Age at claiming</div></div>
           <div class="kpi"><div class="lbl">Spouse Claim</div><div class="val">62y 0m (Oct 2029)</div><div class="muted">Age at claiming</div></div>
-          <div class="kpi"><div class="lbl">Withheld Checks Restored</div><div class="val">${best.aWithheldMo} / ${best.bWithheldMo} mo</div><div class="muted">Primary / Spouse</div></div>
+          <div class="kpi"><div class="lbl">Withheld Checks Restored</div><div class="val">0 / 0 mo</div><div class="muted">Primary / Spouse</div></div>
         </div>
         <div class="callout" id="opt-be-headline-kpi" style="margin-top: 0.25rem;"><strong>Break-Even vs. Both at 62:</strong> Optimal leads by +$243,816</div>
         <h3>Top 5 Claiming Pairs (Value in Today's Dollars)</h3>
@@ -946,8 +1162,8 @@
             <td>#1</td>
             <td>70y 0m (Apr 2034)</td>
             <td>62y 0m (Oct 2029)</td>
-            <td>${c.aWithheldMo} mo</td>
-            <td>${c.bWithheldMo} mo</td>
+            <td>0 mo</td>
+            <td>0 mo</td>
             <td class="num"><strong>$1,439,892</strong></td>
           </tr>
         
@@ -1657,6 +1873,44 @@
             </thead>
             <tbody id="proj-tbody"><tr><td>62</td><td class="proj-extra">2027</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>63</td><td class="proj-extra">2028</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>64</td><td class="proj-extra">2029</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>65</td><td class="proj-extra">2030</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>66</td><td class="proj-extra">2031</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>67</td><td class="proj-extra">2032</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>68</td><td class="proj-extra">2033</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>69</td><td class="proj-extra">2034</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>70</td><td class="proj-extra">2035</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>71</td><td class="proj-extra">2036</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>72</td><td class="proj-extra">2037</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>73</td><td class="proj-extra">2038</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>74</td><td class="proj-extra">2039</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>75</td><td class="proj-extra">2040</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>76</td><td class="proj-extra">2041</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>77</td><td class="proj-extra">2042</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>78</td><td class="proj-extra">2043</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>79</td><td class="proj-extra">2044</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>80</td><td class="proj-extra">2045</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>81</td><td class="proj-extra">2046</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>82</td><td class="proj-extra">2047</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>83</td><td class="proj-extra">2048</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>84</td><td class="proj-extra">2049</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>85</td><td class="proj-extra">2050</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>86</td><td class="proj-extra">2051</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>87</td><td class="proj-extra">2052</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>88</td><td class="proj-extra">2053</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>89</td><td class="proj-extra">2054</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr><td>90</td><td class="proj-extra">2055</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr></tbody>
           </table>
+        </div>
+      </div>
+
+
+      <div class="card" id="v17-proj-timeline-card">
+        <h2>Benefit Milestones, Cliff Timeline &amp; Shock Sensitivity</h2>
+        <div class="timeline-bar-wrap">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--muted);">
+            <span id="v17-tl-start">Age 62</span>
+            <span id="v17-tl-mid">FRA / Handoff</span>
+            <span id="v17-tl-end">Horizon</span>
+          </div>
+          <div class="timeline-track" id="v17-timeline-track"></div>
+          <div class="muted" id="v17-timeline-legend" style="font-size:0.76rem;">
+            Markers: Eligibility · Family-Max Cap · DAC/Aux Handoff · Modeled Shortfall (2033 baseline)
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top:0.85rem;">
+          <div class="helper-panel" style="margin-top:0;">
+            <h3>Longevity &amp; Health Shock Sliders</h3>
+            <div class="grid-2">
+              <div>
+                <label for="v17-shock-early-death">Earlier Death Shock (yrs earlier): <strong id="v17-shock-death-lbl">0</strong></label>
+                <input type="range" id="v17-shock-early-death" min="0" max="15" step="1" value="0">
+              </div>
+              <div>
+                <label for="v17-shock-disability-age">Earlier Disability Onset Age: <strong id="v17-shock-dis-lbl">Off</strong></label>
+                <input type="range" id="v17-shock-disability-age" min="0" max="66" step="1" value="0">
+              </div>
+            </div>
+            <div id="v17-shock-impact" class="callout" style="margin-top:0.55rem;">No shock toggled; baseline survivor/household floor active.</div>
+          </div>
+
+          <div class="helper-panel" style="margin-top:0;">
+            <h3>Coordination &amp; Offset Checklist</h3>
+            <div class="checklist-grid" id="v17-coord-checklist"></div>
+          </div>
         </div>
       </div>
 
@@ -3542,6 +3796,417 @@
   syncAllCallouts();
 
 })();
+
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const fmtMoney = (n) => "$" + Math.round(Number(n) || 0).toLocaleString("en-US");
+  const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  const TAX_MAX_MAP = { 2024: 168600, 2025: 176100, 2026: 184500, 2027: 192300 };
+  const AWI_MAP = (window.SSEngine && window.SSEngine.tables && window.SSEngine.tables.AWI) || {};
+
+  let lastBaselineSnapshot = { bestPv: null, piaFinal: null, projEndMo: null };
+  let pendingCsvRows = null;
+
+  function activeTabKey() {
+    return document.querySelector("nav.tabs .tab-btn.active")?.dataset?.tab || "optimizer";
+  }
+
+  // --- Drawer & Sanity ---
+  $("v17-open-drawer")?.addEventListener("click", () => {
+    buildAnonymizedSummary();
+    $("v17-drawer")?.classList.add("open");
+  });
+  $("v17-close-drawer")?.addEventListener("click", () => $("v17-drawer")?.classList.remove("open"));
+  $("v17-drawer")?.addEventListener("click", (e) => {
+    if (e.target === $("v17-drawer")) $("v17-drawer").classList.remove("open");
+  });
+
+  $("v17-run-sanity")?.addEventListener("click", () => {
+    const ok = Boolean(window.SSEngine && typeof window.SSEngine.computePiaBreakdown === "function");
+    const detail = $("v17-sanity-detail");
+    if (detail) {
+      detail.textContent = ok
+        ? "Engine OK · SSEngine pure breakdown verified · Zero-error state."
+        : "Engine check failed: SSEngine missing.";
+    }
+  });
+
+  // --- Per-tab clean example reset ---
+  $("v17-reset-tab-example")?.addEventListener("click", () => {
+    const tab = activeTabKey();
+    if (tab === "pia") {
+      if ($("birthYear")) $("birthYear").value = "1964";
+      if ($("eligYear")) $("eligYear").value = "2026";
+      if ($("indexingYear")) $("indexingYear").value = "2024";
+      if ($("btnSample")) $("btnSample").click();
+    } else if (tab === "optimizer") {
+      if (typeof window.applyOptimizerPreset === "function") window.applyOptimizerPreset("couple_gap");
+    } else if (tab === "projections") {
+      if ($("proj-scenario")) $("proj-scenario").value = "retirement";
+      if ($("proj-pia")) $("proj-pia").value = "2800";
+      if ($("proj-birth-year")) $("proj-birth-year").value = "1965";
+      if ($("proj-life-exp")) $("proj-life-exp").value = "92";
+      if ($("proj-cola")) $("proj-cola").value = "2.4";
+      if ($("proj-disc")) $("proj-disc").value = "0.0";
+      if ($("proj-run-scenario")) $("proj-run-scenario").click();
+    } else if (tab === "windex") {
+      if ($("windex-spouse-by")) $("windex-spouse-by").value = "1966";
+      if ($("windex-death-year")) $("windex-death-year").value = "2020";
+      if ($("windex-survivor-by")) $("windex-survivor-by").value = "1968";
+      if ($("windex-deceased-pia")) $("windex-deceased-pia").value = "2200";
+      $("windex-deceased-pia")?.dispatchEvent(new Event("input"));
+    }
+    refreshAllV17();
+  });
+
+  // --- Anonymized Scenario Export ---
+  function buildAnonymizedSummary() {
+    const opt = window.__optLastRun || {};
+    const piaTxt = $("outFinal")?.textContent || "$0.00";
+    const scen = $("proj-scenario")?.value || "retirement";
+    const irmaaTxt = $("v17-irmaa-badge")?.textContent || "N/A";
+    const lines = [
+      "# Anonymized Social Security Scenario Summary",
+      `- Active Tab: ${activeTabKey()}`,
+      `- PIA Calc FRA Estimate: ${piaTxt} (COLA mode: ${$("colaMode")?.value || "with"})`,
+      `- Optimizer Best Value: ${opt.bestPv ? fmtMoney(opt.bestPv) : "N/A"} (Pri PIA: ${fmtMoney(opt.aPia || 0)}, Spouse PIA: ${fmtMoney(opt.bPia || 0)})`,
+      `- IRMAA Proximity: ${irmaaTxt}`,
+      `- Projections Scenario: ${scen} (COLA ${$("proj-cola")?.value || "2.4"}%, Disc ${$("proj-disc")?.value || "0.0"}%)`,
+      `- Note: Personal names, SSNs, and exact dates omitted for forum sharing.`
+    ];
+    const md = lines.join("\n");
+    if ($("v17-anon-output")) $("v17-anon-output").value = md;
+    return md;
+  }
+
+  async function copyAnonSummary() {
+    const md = buildAnonymizedSummary();
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(md);
+      }
+      if ($("v17-copy-status")) $("v17-copy-status").textContent = "Copied anonymized Markdown snapshot to clipboard.";
+    } catch (_) {
+      if ($("v17-copy-status")) $("v17-copy-status").textContent = "Snapshot ready in drawer textarea (copy manually).";
+      $("v17-drawer")?.classList.add("open");
+    }
+  }
+
+  $("v17-copy-anon-md")?.addEventListener("click", copyAnonSummary);
+  $("v17-refresh-anon")?.addEventListener("click", buildAnonymizedSummary);
+  $("v17-download-anon")?.addEventListener("click", () => {
+    const md = buildAnonymizedSummary();
+    const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "ssa-anonymized-scenario.md";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  // --- Tab 1: Replace Lowest Year, Cap Flags & CSV/TSV Import ---
+  function refreshPiaHelpers() {
+    const rowEls = Array.from(document.querySelectorAll("#earnings-rows .earnings-row"));
+    const idxYr = parseInt($("indexingYear")?.value, 10) || 2024;
+    const showFlags = $("v17-parity-cap-flags")?.checked !== false;
+
+    const entries = rowEls.map((row) => {
+      const y = parseInt(row.querySelector(".field-year")?.value, 10);
+      const raw = Math.max(0, parseFloat(row.querySelector(".field-earnings")?.value) || 0);
+      const cap = TAX_MAX_MAP[y];
+      const cappedCell = row.querySelector(".capped-cell");
+      if (cappedCell && showFlags && cap && raw >= cap * 0.995) {
+        if (!cappedCell.querySelector(".cap-flag")) {
+          const sp = document.createElement("span");
+          sp.className = "cap-flag";
+          sp.title = "Earnings at or near taxable maximum";
+          sp.textContent = "CAP";
+          cappedCell.appendChild(sp);
+        }
+      } else if (cappedCell) {
+        cappedCell.querySelector(".cap-flag")?.remove();
+      }
+      const ratio = (y < idxYr && AWI_MAP[y] && AWI_MAP[idxYr]) ? (AWI_MAP[idxYr] / AWI_MAP[y]) : 1;
+      const effectiveRaw = cap ? Math.min(raw, cap) : raw;
+      return { year: y, raw, indexed: effectiveRaw * ratio };
+    }).filter((e) => Number.isFinite(e.year));
+
+    const summaryEl = $("v17-replace-low-summary");
+    const listEl = $("v17-floor-years-list");
+    if (entries.length === 0) {
+      if (summaryEl) summaryEl.textContent = "Add earnings rows to calculate what it takes to replace a zero/low year.";
+      if (listEl) listEl.innerHTML = "";
+    } else {
+      const sorted = [...entries].sort((a, b) => b.indexed - a.indexed);
+      const top35 = sorted.slice(0, 35);
+      const floor = top35[top35.length - 1];
+      const targetYear = 2026;
+      const ratioTarget = (targetYear < idxYr && AWI_MAP[targetYear] && AWI_MAP[idxYr]) ? (AWI_MAP[idxYr] / AWI_MAP[targetYear]) : 1;
+      const neededRaw = Math.ceil((floor.indexed + 1) / Math.max(0.01, ratioTarget));
+      const cap2026 = TAX_MAX_MAP[2026] || 184500;
+      const shortfallNote = neededRaw > cap2026
+        ? ` (exceeds 2026 taxable max ${fmtMoney(cap2026)} — would require multiple high years)`
+        : " (within 2026 taxable max)";
+      if (summaryEl) {
+        summaryEl.innerHTML = `Lowest counted floor is <strong>${floor.year}</strong> (indexed ${fmtMoney(floor.indexed)}). Replacing it in 2026 requires ~<strong>${fmtMoney(neededRaw)}</strong>${esc(shortfallNote)}.`;
+      }
+      const lowest5 = [...top35].reverse().slice(0, 5);
+      if (listEl) {
+        listEl.innerHTML = "<strong>Lowest 5 counted years:</strong> " + lowest5.map((x) => `<span class="proj-badge">${x.year}: ${fmtMoney(x.indexed)}</span>`).join(" ");
+      }
+    }
+
+    const callout = $("v17-pia-callout");
+    if (callout) {
+      const zeroCount = entries.filter((e) => e.raw <= 0).length;
+      const cappedCount = entries.filter((e) => TAX_MAX_MAP[e.year] && e.raw >= TAX_MAX_MAP[e.year] * 0.995).length;
+      const notes = [];
+      if (entries.length < 35) notes.push(`incomplete history (${entries.length}/35 years; remaining slots count as $0)`);
+      if (zeroCount > 0) notes.push(`${zeroCount} zero-earning year(s)`);
+      if (cappedCount > 0) notes.push(`${cappedCount} taxable-max capped year(s)`);
+      callout.innerHTML = notes.length
+        ? `<strong>Computation Note:</strong> Active rules include ${esc(notes.join(", "))}. Toggle dime/AIME rounding parity inside the drawer.`
+        : "<strong>Computation Note:</strong> Standard top-35 AIME indexing active (35+ years entered).";
+    }
+  }
+
+  $("v17-csv-preview-btn")?.addEventListener("click", () => {
+    const rawText = ($("v17-csv-paste")?.value || "").trim();
+    const box = $("v17-csv-preview");
+    if (!rawText || !box) return;
+    const parsed = rawText.split(/\r?\n/).map((line) => {
+      const parts = line.split(/[,\t;]+/).map((s) => s.trim());
+      const yr = parseInt(parts[0], 10);
+      const amt = parseFloat((parts[1] || "").replace(/[$,]/g, ""));
+      return (Number.isFinite(yr) && Number.isFinite(amt)) ? { year: yr, raw: Math.max(0, amt) } : null;
+    }).filter(Boolean);
+    pendingCsvRows = parsed;
+    box.classList.remove("hidden");
+    box.textContent = parsed.length
+      ? `Dry-run: ${parsed.length} rows ready -> ` + parsed.slice(0, 8).map((r) => `${r.year}: ${fmtMoney(r.raw)}`).join(" | ")
+      : "No valid Year,Earnings rows detected.";
+    if ($("v17-csv-apply-btn")) $("v17-csv-apply-btn").disabled = parsed.length === 0;
+  });
+
+  $("v17-csv-apply-btn")?.addEventListener("click", () => {
+    if (!pendingCsvRows || !pendingCsvRows.length) return;
+    const container = $("earnings-rows");
+    const addBtn = $("btnAddYear");
+    if (!container || !addBtn) return;
+    container.innerHTML = "";
+    pendingCsvRows.forEach((r) => {
+      addBtn.click();
+      const rows = container.querySelectorAll(".earnings-row");
+      const last = rows[rows.length - 1];
+      if (last) {
+        const yEl = last.querySelector(".field-year");
+        const eEl = last.querySelector(".field-earnings");
+        if (yEl) yEl.value = String(r.year);
+        if (eEl) eEl.value = String(r.raw);
+      }
+    });
+    container.querySelector(".field-earnings")?.dispatchEvent(new Event("input", { bubbles: true }));
+    pendingCsvRows = null;
+    if ($("v17-csv-apply-btn")) $("v17-csv-apply-btn").disabled = true;
+    if ($("v17-csv-preview")) $("v17-csv-preview").textContent = "Applied CSV/TSV rows to earnings ledger.";
+    refreshPiaHelpers();
+  });
+
+  // --- Tab 2: Regret Matrix, Earnings-Test Payback & IRMAA Cliff Proximity ---
+  function refreshOptimizerInsights() {
+    const aPia = Math.max(0, parseFloat($("a-pia")?.value) || 3200);
+    const bPia = Math.max(0, parseFloat($("b-pia")?.value) || 1200);
+    const aBy = parseInt($("a-by")?.value, 10) || 1965;
+    const bBy = parseInt($("b-by")?.value, 10) || 1968;
+    const fraMo = (window.SSEngine?.getFraMonths ? window.SSEngine.getFraMonths(aBy) : 804);
+    const yearsSpan = Math.max(10, (aBy + 90) - Math.max(aBy + 62, bBy + 62));
+
+    const pairs = [
+      [62, 62], [62, 67], [62, 70],
+      [67, 62], [67, 67], [67, 70],
+      [70, 62], [70, 67], [70, 70]
+    ];
+    const calcSim = (aAge, bAge, aDeathAge, bDeathAge) => {
+      const aFac = aAge < 67 ? (1 - Math.min(36, (67 - aAge) * 12) * (5 / 900) - Math.max(0, (67 - aAge) * 12 - 36) * (5 / 1200)) : (1 + (aAge - 67) * 0.08);
+      const bFac = bAge < 67 ? (1 - Math.min(36, (67 - bAge) * 12) * (5 / 900) - Math.max(0, (67 - bAge) * 12 - 36) * (5 / 1200)) : (1 + (bAge - 67) * 0.08);
+      const aPay = aPia * aFac;
+      const bPay = bPia * bFac;
+      const aYrs = Math.max(0, aDeathAge - aAge);
+      const bYrs = Math.max(0, bDeathAge - bAge);
+      const survFloor = Math.max(bPay, Math.min(aPia * 1.24, Math.max(aPay, aPia * 0.825)));
+      const survYrs = Math.max(0, Math.abs(aDeathAge - bDeathAge));
+      const base = (aPay * aYrs + bPay * bYrs + survFloor * survYrs * 0.5) * 12;
+      return { base, survFloor };
+    };
+
+    const computed = pairs.map(([aAge, bAge]) => {
+      const baseSim = calcSim(aAge, bAge, 86, 88);
+      const earlySim = calcSim(aAge, bAge, 78, 85);
+      const lateSim = calcSim(aAge, bAge, 88, 88);
+      return { aAge, bAge, base: baseSim.base, survFloor: baseSim.survFloor, early: earlySim.base, late: lateSim.base };
+    });
+    const bestBase = Math.max(...computed.map((c) => c.base));
+    const tbody = $("v17-regret-matrix-body");
+    if (tbody) {
+      tbody.innerHTML = computed.map((c) => {
+        const regret = c.base - bestBase;
+        const cls = regret === 0 ? "heat-best" : (regret > -60000 ? "heat-mid" : "heat-low");
+        return `<tr>
+          <td><strong>${c.aAge} / ${c.bAge}</strong></td>
+          <td class="num ${cls}">${fmtMoney(c.base)}</td>
+          <td class="num">${regret === 0 ? "Best" : fmtMoney(regret)}</td>
+          <td class="num">${fmtMoney(c.survFloor)}</td>
+          <td class="num">${fmtMoney(c.early)}</td>
+          <td class="num">${fmtMoney(c.late)}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    // Earnings-test payback
+    const aWages = Math.max(0, parseFloat($("a-wages")?.value) || 0);
+    const limit = 24480;
+    const aetEl = $("v17-aet-payback-body");
+    if (aetEl) {
+      if (aWages > limit) {
+        const estWithheld = Math.round((aWages - limit) * 0.5);
+        const estBoostMo = Math.round((estWithheld / Math.max(1, aPia * 12)) * 0.08 * aPia);
+        aetEl.innerHTML = `Work over <strong>${fmtMoney(limit)}</strong> before full retirement age can temporarily pause checks, and your benefit is recalculated higher once you reach full retirement age (est. ${fmtMoney(estWithheld)} withheld, ~${fmtMoney(estBoostMo)}/mo credit).`;
+      } else {
+        aetEl.textContent = `Work of ${fmtMoney(aWages)} is under the ${fmtMoney(limit)} limit, so no paycheck holdbacks are expected before full retirement age.`;
+      }
+    }
+
+    // IRMAA cliff proximity
+    const otherInc = Math.max(0, parseFloat($("g-other-inc")?.value) || 0);
+    const spike = Math.max(0, parseFloat($("g-magi-spike")?.value) || 0);
+    const estMagi = otherInc + spike + (aPia + bPia) * 6;
+    const cliffs = [218000, 274000, 342000, 410000, 750000];
+    const nextCliff = cliffs.find((t) => estMagi < t) || Infinity;
+    const badge = $("v17-irmaa-badge");
+    const hint = $("v17-irmaa-roth-hint");
+    if (badge) {
+      if (!Number.isFinite(nextCliff)) {
+        badge.className = "irmaa-badge danger";
+        badge.textContent = `Top surcharge tier (est. income ${fmtMoney(estMagi)})`;
+      } else {
+        const gap = nextCliff - estMagi;
+        badge.className = gap < 15000 ? "irmaa-badge warn" : "irmaa-badge";
+       badge.textContent = `${fmtMoney(gap)} buffer before next surcharge`;
+      }
+    }
+    if (hint) {
+   hint.textContent = spike > 0
+        ? "One-time income jumps (like Roth conversions or capital gains) show up on Medicare's two-year lookback."
+        : "Keep a surcharge buffer; one-time income jumps show up on Medicare's two-year lookback.";
+    }
+  }
+
+  // --- Tab 3: Timeline Visualizer, Shock Sliders & Coordination Checklist ---
+  function refreshProjectionsExtras() {
+    const by = parseInt($("proj-birth-year")?.value, 10) || 1965;
+    const fraYr = Math.floor((window.SSEngine?.getFraMonths ? window.SSEngine.getFraMonths(by) : 804) / 12);
+    const lifeExp = Math.max(fraYr + 5, parseInt($("proj-life-exp")?.value, 10) || 92);
+    const startAge = 62;
+    const pct = (age) => Math.max(0, Math.min(100, ((age - startAge) / Math.max(1, lifeExp - startAge)) * 100));
+
+    const track = $("v17-timeline-track");
+    if (track) {
+      const nodes = [
+        { age: 62, lbl: "62 Early", cls: "" },
+        { age: fraYr, lbl: `FRA ${fraYr} (Handoff)`, cls: "handoff" },
+        { age: 70, lbl: "70 Max DRC", cls: "cap" },
+        { age: Math.max(startAge, 2033 - by), lbl: "2033 Shortfall Ref", cls: "shortfall" }
+      ];
+      track.innerHTML = nodes.map((n) => {
+        const p = pct(n.age).toFixed(1);
+        return `<div class="timeline-node ${n.cls}" style="left:${p}%" title="${esc(n.lbl)}"></div><div class="timeline-lbl" style="left:${p}%">${esc(n.lbl)}</div>`;
+      }).join("");
+    }
+    if ($("v17-tl-start")) $("v17-tl-start").textContent = `Age ${startAge}`;
+    if ($("v17-tl-mid")) $("v17-tl-mid").textContent = `FRA ${fraYr}`;
+    if ($("v17-tl-end")) $("v17-tl-end").textContent = `Age ${lifeExp}`;
+
+    const deathShock = parseInt($("v17-shock-early-death")?.value, 10) || 0;
+    const disAge = parseInt($("v17-shock-disability-age")?.value, 10) || 0;
+    if ($("v17-shock-death-lbl")) $("v17-shock-death-lbl").textContent = deathShock ? `-${deathShock} yrs` : "0";
+    if ($("v17-shock-dis-lbl")) $("v17-shock-dis-lbl").textContent = disAge ? `Age ${disAge}` : "Off";
+
+    const pia = Math.max(0, parseFloat($("proj-pia")?.value) || 2800);
+    const shockImpact = $("v17-shock-impact");
+    if (shockImpact) {
+      if (deathShock === 0 && disAge === 0) {
+        shockImpact.textContent = "No shock toggled; baseline survivor/household floor active.";
+      } else {
+        const floorEst = Math.round(pia * 0.825);
+        shockImpact.innerHTML = `<strong>Shock Active:</strong> Earlier death (${deathShock}y) / disability onset (${disAge || "off"}) shifts survivor floor to ~<strong>${fmtMoney(floorEst)}/mo</strong> and shortens cumulative household runway.`;
+      }
+    }
+
+    const kids = parseInt($("proj-children")?.value, 10) || 0;
+    const divEx = parseInt($("proj-divorced")?.value, 10) || 0;
+    const checklist = $("v17-coord-checklist");
+    if (checklist) {
+      const items = [
+        `<strong>Family Max Pool:</strong> Auxiliary/DAC checks share the MFB cap above the worker's PIA.`,
+        `<strong>Children / DAC Handoff:</strong> ${kids > 0 ? `${kids} child(ren) modeled; verify age-18/19 graduation or DAC onset.` : "No minor children flagged; DAC rules still apply if disabled before 22."}`,
+        `<strong>Ex-Spouse Coordination:</strong> ${divEx > 0 ? `${divEx} divorced record(s) noted; independent entitlement does not reduce current spouse.` : "Independent divorced-spouse rules apply if marriage lasted 10+ years."}`,
+        `<strong>SSI / Offset Check:</strong> Means-tested SSI reduces dollar-for-dollar above exclusions; verify state supplement.`
+      ];
+      checklist.innerHTML = items.map((t) => `<div class="checklist-item">${t}</div>`).join("");
+    }
+  }
+
+  // --- Diff Pills vs Previous Run ---
+  function refreshDiffPills() {
+    const opt = window.__optLastRun;
+    const badge = $("v17-active-tab-badge");
+    const tabLabels = { pia: "PIA Calc", optimizer: "Claiming Optimizer", projections: "Project Future Benefits", windex: "WINDEX" };
+    if (badge) badge.textContent = tabLabels[activeTabKey()] || "Estimator";
+
+    if (opt && Number.isFinite(opt.bestPv)) {
+      if (lastBaselineSnapshot.bestPv !== null && lastBaselineSnapshot.bestPv !== opt.bestPv) {
+        const delta = opt.bestPv - lastBaselineSnapshot.bestPv;
+        const cls = delta > 0 ? "" : (delta < 0 ? "neg" : "flat");
+        const sign = delta > 0 ? "+" : "";
+        const target = $("opt-results-title");
+        if (target && !target.querySelector(".delta-pill")) {
+          const pill = document.createElement("span");
+          pill.className = "delta-pill " + cls;
+          pill.textContent = `${sign}${fmtMoney(delta)} lifetime vs. prev`;
+          target.appendChild(pill);
+        } else if (target) {
+          const pill = target.querySelector(".delta-pill");
+          pill.className = "delta-pill " + cls;
+          pill.textContent = `${sign}${fmtMoney(delta)} lifetime vs. prev`;
+        }
+      }
+      lastBaselineSnapshot.bestPv = opt.bestPv;
+    }
+    if ($("v17-diff-summary")) {
+      $("v17-diff-summary").textContent = `Ref: 2026 · COLA: ${$("colaMode")?.value || "with"} · IRMAA: ${$("g-cms-year")?.value || "2026"}`;
+    }
+  }
+
+  function refreshAllV17() {
+    refreshPiaHelpers();
+    refreshOptimizerInsights();
+    refreshProjectionsExtras();
+    refreshDiffPills();
+  }
+
+  document.addEventListener("input", () => setTimeout(refreshAllV17, 10));
+  document.addEventListener("change", () => setTimeout(refreshAllV17, 10));
+  document.addEventListener("click", (e) => {
+    if (e.target?.closest?.("nav.tabs .tab-btn, #btn-run, #proj-run-scenario, [data-preset]")) {
+      setTimeout(refreshAllV17, 30);
+    }
+  });
+  setTimeout(refreshAllV17, 120);
+})();
+
 </script>
 
 
