@@ -3791,6 +3791,7 @@
     const yearsToFra = Math.max(0, fraYears - curAgeEst);
     const handoffCola = Math.pow(1 + colaPct / 100, yearsToFra);
     const cardIdMap = { "62": "1", "fra": "2", "70": "3" };
+    console.log("STATS_CHECK", JSON.parse(JSON.stringify(stats)));
     ["62", "fra", "70"].forEach(k => {
       const cid = cardIdMap[k];
       const cardCola = (scenario === "ssdi" && k === "70") ? handoffCola : 1;
