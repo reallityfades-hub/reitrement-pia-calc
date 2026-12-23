@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3622,7 +3621,6 @@
     const totalKids = children + dacChildren;
     const childYears = Math.max(0, parseInt($("proj-child-years").value, 10) || 0);
     const divorced = Math.max(0, parseInt($("proj-divorced").value, 10) || 0);
-     let disabledWidow = $("proj-disabled-widow").checked || scenario === "disabled_widow";
 
     const badge = $("proj-mode-badge");
     if (projMode === "custom") {
@@ -4947,6 +4945,7 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   }
 })();
 </script>
+
 
 
 
