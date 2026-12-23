@@ -6109,5 +6109,94 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
   }
 })();
 </script>
+<script>
+(function forceOptimizerRenderFix() {
+  const $ = (id) => document.getElementById(id);
 
+  const DEFAULTS = {
+    "a-by": "1965", "a-bm": "6", "a-pia": "3200", "a-le": "84", "a-wages": "40000", "a-stop": "65",
+    "b-by": "1968", "b-bm": "9", "b-pia": "1400", "b-le": "88", "b-wages": "0", "b-stop": "62",
+    "d-status": "married", "d-years": "20", "d-since": "0", "d-remarried": "no",
+    "g-mode": "monthly", "g-step": "smart", "g-compare": "both62",
+    "g-year": "2027", "g-cms-year": "2027", "g-haircut": "1.00", "t-status": "mfj"
+  };
+
+  function ensureOptimizerInputs() {
+    Object.entries(DEFAULTS).forEach(([id, fallback]) => {
+      const el = $(id);
+      if (!el) return;
+      const val = String(el.value ?? "").trim();
+      if (val === "") el.value = fallback;
+    });
+
+    const aBy = $("a-by"), bBy = $("b-by");
+    if (aBy && (parseInt(aBy.value, 10) < 1920 || parseInt(aBy.value, 10) > 2010)) aBy.value = "1965";
+    if (bBy && (parseInt(bBy.value, 10) < 1920 || parseInt(bBy.value, 10) > 2010)) bBy.value = "1968";
+
+    const aLe = $("a-le"), bLe = $("b-le");
+    if (aLe && (parseInt(aLe.value, 10) || 0) < 62) aLe.value = "84";
+    if (bLe && (parseInt(bLe.value, 10) || 0) < 62) bLe.value = "88";
+  }
+
+  function runNow(source = "manual") {
+    const btn = $("btn-run");
+    const status = $("opt-run-status");
+    const results = $("opt-results");
+
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "Run Scenario";
+    }
+    if (results) results.style.display = "block";
+
+    ensureOptimizerInputs();
+
+    try {
+      if (typeof window.executeOptimizer === "function") {
+        window.executeOptimizer();
+      }
+      if (typeof window.renderOptBreakEvenAndNotes === "function") {
+        window.renderOptBreakEvenAndNotes();
+      }
+      const survKpis = $("surv-kpis");
+      const survBtn = $("btn-surv");
+      if (survBtn && survKpis && !survKpis.innerHTML.trim()) {
+        survBtn.click();
+      }
+      if (status) {
+        const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        status.textContent = `Updated at ${now} (${source})`;
+      }
+    } catch (err) {
+      console.error("[Optimizer runNow]", err);
+      const msg = String(err && err.message ? err.message : err)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      if ($("opt-kpis")) {
+        $("opt-kpis").innerHTML = `<div class="kpi"><div class="lbl">Status</div><div class="val">Check Inputs</div><div class="muted">${msg}</div></div>`;
+      }
+      if (status) status.textContent = "Error generating results — see console.";
+    }
+  }
+
+  const runBtn = $("btn-run");
+  if (runBtn && !runBtn.dataset.forceOptBound) {
+    runBtn.dataset.forceOptBound = "1";
+    runBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      runNow("manual");
+    }, true);
+  }
+
+  // Initial render once DOM/scripts settle if tables are still empty
+  window.setTimeout(() => {
+    const kpis = $("opt-kpis");
+    const top5 = $("opt-top5");
+    const yearly = $("opt-yearly");
+    if ((kpis && !kpis.innerHTML.trim()) || (top5 && !top5.innerHTML.trim()) || (yearly && !yearly.innerHTML.trim())) {
+      runNow("init");
+    }
+  }, 250);
+})();
+</script>
 </body></html>
