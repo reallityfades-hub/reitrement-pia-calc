@@ -3721,18 +3721,33 @@
     $("proj-th-c3").textContent = `${claimSpecs[2].label} Total`;
 
     const stats = {};
+    const safePia = Number.isFinite(pia) && pia > 0 ? pia : 0;
+    const safeSpousePia = Number.isFinite(spousePia) && spousePia > 0 ? spousePia : 0;
+    const safeMfbMo = Number.isFinite(mfbMo) && mfbMo > 0 ? mfbMo : Infinity;
+
     claimSpecs.forEach(s => {
       if (scenario === "dac") {
         const dacRate = s.key === "70" ? 0.75 : (dacParentStatus === "deceased" ? 0.75 : 0.50);
-        const dacAmt = toDime(pia * dacRate);
-        const cappedDac = Math.min(dacAmt, mfbMo);
-        const spAmt = incSpouse ? toDime(Math.max(spousePia, pia * 0.5)) : 0;
-        const divAdd = divorced * toDime(pia * 0.5);
-        stats[s.key] = { worker: cappedDac, aux: spAmt + divAdd, kids: 0, tempKids: 0, hh: cappedDac + spAmt + divAdd, ageYr: startBaseAge };
+        const dacAmt = toDime(safePia * dacRate);
+        const cappedDac = Math.min(dacAmt, safeMfbMo);
+        const spAmt = incSpouse ? toDime(Math.max(safeSpousePia, safePia * 0.5)) : 0;
+        const divAdd = divorced * toDime(safePia * 0.5);
+        stats[s.key] = {
+          worker: cappedDac,
+          aux: spAmt + divAdd,
+          kids: 0,
+          tempKids: 0,
+          hh: cappedDac + spAmt + divAdd,
+          ageYr: startBaseAge
+        };
       } else if (scenario === "survivor" || scenario === "disabled_widow") {
         const actualRaw = parseFloat($("proj-actual-benefit").value);
         const decActual = (!isNaN(actualRaw) && actualRaw > 0) ? actualRaw : pia;
-        const marrStartYr = $("v102-marr-start") ? (+$("v102-marr-start").value || 0) : 0;
+        const decCap = (Number.isFinite(mfbMo) && mfbMo > 0) ? mfbMo : Infinity;
+     const decWorker = Math.min(toDime(decActual), decCap);
+     stats[s.key] = { worker: decWorker, aux: 0, kids: 0, tempKids: 0, hh: decWorker, ageYr: startBaseAge };
+        
+        t marrStartYr = $("v102-marr-start") ? (+$("v102-marr-start").value || 0) : 0;
         const marrEndYr = $("v102-marr-end") ? (+$("v102-marr-end").value || 0) : 0;
         const marrMonths = marrStartYr > 0 ? Math.max(0, ((marrEndYr || (by + deathAge)) - marrStartYr) * 12) : 999;
         const dStatus = $("d-status") ? $("d-status").value : "married";
