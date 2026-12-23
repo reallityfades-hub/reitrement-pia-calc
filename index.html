@@ -3839,12 +3839,18 @@
             const survFloor = Math.floor(Math.max(st.worker, pia * 0.825, spousePia));
             moPay = (age >= st.ageYr ? survFloor : spousePia) + kidsAmt;
           } else if (age >= st.ageYr && age < deathAge) {
-            moPay = st.hh - droppedKids;
-          } else {
-            moPay = (incSpouse ? spousePia : 0) + kidsAmt;
-          }
-        }
-        ann[s.key] = moPay * 12 * mult;
+         const hh = Number.isFinite(st.hh) ? st.hh : 0;
+         const kids = Number.isFinite(droppedKids) ? droppedKids : 0;
+         moPay = Math.max(0, hh - kids);
+       } else {
+         const sp = incSpouse && Number.isFinite(spousePia) ? spousePia : 0;
+         const kd = Number.isFinite(kidsAmt) ? kidsAmt : 0;
+         moPay = sp + kd;
+       }
+     }
+     const safeMoPay = Number.isFinite(moPay) ? moPay : 0;
+     const safeMult = Number.isFinite(mult) && mult > 0 ? mult : 1;
+     ann[s.key] = safeMoPay * 12 * safeMult;
         cum[s.key] += ann[s.key];
       });
       if (be12 === null && cum.fra > cum["62"] && age > startBaseAge) be12 = age;
