@@ -6008,6 +6008,106 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
   setTimeout(updateProjectionsBottomSummary, 200);
 })();
 </script>
+<script>
+(function fixOptimizerScenarioDisplay() {
+  const $ = (id) => document.getElementById(id);
 
+  function setIfMissing(id, fallback, { min = -Infinity } = {}) {
+    const el = $(id);
+    if (!el) return;
+    const raw = String(el.value ?? "").trim();
+    const num = Number(raw);
+    if (raw === "" || (el.type === "number" && (!Number.isFinite(num) || num < min))) {
+      el.value = fallback;
+    }
+  }
+
+  function normalizeOptimizerInputs() {
+    const defaults = {
+      "a-by": "1965", "a-bm": "6", "a-pia": "3200", "a-le": "84", "a-wages": "40000", "a-stop": "65",
+      "b-by": "1968", "b-bm": "9", "b-pia": "1400", "b-le": "88", "b-wages": "0", "b-stop": "62",
+      "g-mode": "monthly", "g-step": "smart", "g-compare": "both62",
+      "g-year": "2027", "g-cms-year": "2027", "g-haircut": "1.00", "t-status": "mfj"
+    };
+    Object.entries(defaults).forEach(([id, fallback]) => {
+      setIfMissing(id, fallback, { min: id.endsWith("-wages") || id.endsWith("-pia") ? 0 : -Infinity });
+    });
+
+    const haircutEl = $("g-haircut");
+    if (haircutEl && Number(haircutEl.value) <= 0) haircutEl.value = "1.00";
+
+    const aByEl = $("a-by");
+    const bByEl = $("b-by");
+    const aBy = parseInt(aByEl?.value, 10);
+    const bBy = parseInt(bByEl?.value, 10);
+    if (aByEl && (!Number.isFinite(aBy) || aBy < 1920 || aBy > 2010)) aByEl.value = "1965";
+    if (bByEl && (!Number.isFinite(bBy) || bBy < 1920 || bBy > 2010)) bByEl.value = "1968";
+
+    const aLeEl = $("a-le");
+    const bLeEl = $("b-le");
+    if (aLeEl && (parseInt(aLeEl.value, 10) || 0) < 62) aLeEl.value = "84";
+    if (bLeEl && (parseInt(bLeEl.value, 10) || 0) < 62) bLeEl.value = "88";
+  }
+
+  function wrapExecuteOptimizer() {
+    const fn = window.executeOptimizer;
+    if (typeof fn !== "function" || fn.__safeWrapped) return;
+    const safeExec = function () {
+      normalizeOptimizerInputs();
+      try {
+        return fn.apply(this, arguments);
+      } catch (err) {
+        console.error("[Optimizer safeExec]", err);
+        const results = $("opt-results");
+        const kpis = $("opt-kpis");
+        if (results) results.style.display = "block";
+        if (kpis) {
+          const msg = String(err && err.message ? err.message : err)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          kpis.innerHTML = `<div class="kpi"><div class="lbl">Status</div><div class="val">Check Inputs</div><div class="muted">${msg}</div></div>`;
+        }
+      }
+    };
+    safeExec.__safeWrapped = true;
+    window.executeOptimizer = safeExec;
+  }
+
+  wrapExecuteOptimizer();
+
+  const runBtn = $("btn-run");
+  const statusEl = $("opt-run-status");
+  const resultsEl = $("opt-results");
+  let pendingRaf = 0;
+
+  if (runBtn && !runBtn.dataset.optFixBound) {
+    runBtn.dataset.optFixBound = "1";
+    runBtn.addEventListener("click", () => {
+      wrapExecuteOptimizer();
+      runBtn.disabled = false;
+      runBtn.textContent = "Run Scenario";
+      normalizeOptimizerInputs();
+
+      if (resultsEl) resultsEl.style.display = "block";
+      if (statusEl) statusEl.textContent = "Updating results...";
+
+      if (pendingRaf) cancelAnimationFrame(pendingRaf);
+      pendingRaf = requestAnimationFrame(() => {
+        pendingRaf = 0;
+        if (typeof window.executeOptimizer === "function") window.executeOptimizer();
+        if (typeof window.renderOptBreakEvenAndNotes === "function") window.renderOptBreakEvenAndNotes();
+
+        const survKpis = $("surv-kpis");
+        const survBtn = $("btn-surv");
+        if (survBtn && survKpis && !survKpis.innerHTML.trim()) survBtn.click();
+
+        if (statusEl) {
+          const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          statusEl.textContent = `Updated at ${now} (manual)`;
+        }
+      });
+    });
+  }
+})();
+</script>
 
 </body></html>
