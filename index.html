@@ -961,7 +961,7 @@
           <button type="button" class="btn-secondary" data-preset="working_early" data-fixed-preset="1">Working Before Full Retirement</button>
           <button type="button" class="btn-secondary" data-preset="divorced_ex" data-fixed-preset="1">Divorced Ex-Spouse (15 yrs)</button>
         </div>
-        <div id="preset-note" class="muted" style="margin-top:8px;">Example: One spouse has a much higher benefit than the other.</div>
+        <div id="preset-note" class="muted" style="margin-top:8px;">Example: Both spouses earned similar amounts.</div>
       </div>
 
       <div class="grid">
@@ -1199,8 +1199,8 @@
           </div>
         </details>
         <div class="btn-row" style="margin-top:0.5rem;">
-          <button class="btn" id="btn-run" type="button" data-opt-fix-bound="1" data-force-opt-bound="1">Run Scenario</button>
-          <span class="muted" id="opt-run-status" role="status" aria-live="polite">Updated at 07:56:12 PM (manual)</span>
+          <button class="btn" id="btn-run" type="button" data-opt-fix-bound="1" data-force-opt-bound="1" data-consolidated-bound="1">Run Scenario</button>
+          <span class="muted" id="opt-run-status" role="status" aria-live="polite">Updated at 08:35:15 PM (manual)</span>
         </div>
       </div>
 
@@ -1272,7 +1272,7 @@
       </div>
       <div class="card" id="opt-results" style="display: block;">
         <h2 id="opt-results-title">Optimal Strategy Summary (Monthly Engine — Recommended)</h2>
-        <div class="kpi-grid" id="opt-kpis"></div>
+        <div class="kpi-grid" id="opt-kpis"><div class="kpi"><div class="lbl">Status</div><div class="val">Empty</div><div class="muted">Scenario completed with no chart rows.</div></div></div>
         <div class="callout" id="opt-be-headline-kpi" style="margin-top: 0.25rem;"><strong>Break-Even vs. Both at 62:</strong> Year 2034 (Ages 68 / 67) (+$54,950 lifetime diff)</div>
         <h3>Top 5 Claiming Pairs (Value in Today's Dollars)</h3>
         <div class="opt-table-wrap">
@@ -1355,14 +1355,14 @@
             <h4 style="margin:0; font-size:0.95rem; color:var(--primary, #1e3a8a);">Lifetime Value Comparison (Today's $)</h4>
             <span class="muted" id="opt-chart-diff-badge">Optimal is <strong>+$54,950</strong> vs. both at 62</span>
           </div>
-          <svg id="opt-value-chart" viewBox="0 0 760 215" style="width:100%; min-height:180px; height:auto; display:block;" role="img" aria-label="Lifetime value comparison bar chart"></svg>
+          <svg id="opt-value-chart" viewBox="0 0 760 215" style="width:100%; min-height:180px; height:auto; display:block;" role="img" aria-label="Lifetime value comparison bar chart"><rect x="0" y="0" width="760" height="215" fill="#ffffff"></rect><text x="20" y="42" font-size="13" fill="#475569">Scenario completed with no chart rows.</text></svg>
         </div>
         <div id="opt-cum-chart-wrap" style="margin-top:12px; padding:0.95rem 1rem; background:var(--bg, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px;">
           <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
             <h4 style="margin:0; font-size:0.95rem; color:var(--primary, #1e3a8a);">Cumulative Lifetime Crossover (Optimal vs. Baseline Claiming Ages)</h4>
             <span class="muted" id="opt-cum-chart-badge">Runs automatically with scenario</span>
           </div>
-          <svg id="opt-cum-chart" viewBox="0 0 760 220" style="width:100%; min-height:180px; height:auto; display:block;" role="img" aria-label="Cumulative lifetime benefit crossover chart"></svg>
+          <svg id="opt-cum-chart" viewBox="0 0 760 220" style="width:100%; min-height:180px; height:auto; display:block;" role="img" aria-label="Cumulative lifetime benefit crossover chart"><rect x="0" y="0" width="760" height="220" fill="#ffffff"></rect><text x="20" y="42" font-size="13" fill="#475569">Scenario completed with no chart rows.</text></svg>
         </div>
         <h3 style="margin-top:18px;">Step-by-Step Filing Plan</h3>
         <ul class="timeline" id="filing-timeline"></ul>
@@ -1378,7 +1378,7 @@
           <button class="btn-secondary" id="btn-surv">Check Surviving Partner Limit</button>
           <div class="kpi-grid" id="surv-kpis" style="margin-top:12px;">
       <div class="kpi"><div class="lbl">Highest Surviving Check Allowed</div><div class="val">$3,200.00</div><div class="muted">Higher of 82.5% of base check or actual check</div></div>
-      <div class="kpi"><div class="lbl">Survivor Benefit</div><div class="val">$3,200.00</div><div class="muted">At claiming age 67.00</div></div>
+      <div class="kpi"><div class="lbl">Survivor Benefit</div><div class="val">$2,600.00</div><div class="muted">At claiming age 67.00</div></div>
       
     </div>
         </details>
@@ -1624,7 +1624,7 @@
           <button type="button" class="btn-secondary" id="proj-compact-btn">Compact Columns</button>
         </div>
         <div class="proj-table-wrap">
-          <table id="proj-table" class="proj-table">
+          <table id="proj-table" class="proj-table ssdi-mode">
             <thead>
               <tr>
                 <th>Age</th>
@@ -1643,7 +1643,7 @@
         </div>
       </div><div id="proj-bottom-summary" class="callout" style="margin-top: 0.75rem;"><strong>Scenario (ssdi):</strong> Enter a benefit amount above or click <em>Use check from calculator</em> to generate totals.</div>
 
-    <button type="button" id="proj-btn-run" style="display: none;" data-v19-bound="1"></button><span id="proj-btn-run-status" style="display: none;"></span><canvas id="proj-chart-card" style="display: none;"></canvas><canvas id="proj-chart" style="display: none;" tabindex="0" role="img"></canvas><span id="proj-be-badge" style="display: none;"></span><span id="proj-readout-vals" style="display: none;"></span><span id="proj-leg-1" style="display: none;"></span><span id="proj-leg-2" style="display: none;"></span><span id="proj-leg-2-wrap" class="" style="display: none;"></span><span id="proj-leg-3" style="display: none;"></span><span id="proj-birth-month" style="display: none;"></span><span id="proj-windex-enable" style="display: none;"></span><span id="proj-windex-mode" style="display: none;"></span><span id="proj-windex-ref-year" style="display: none;"></span><span id="proj-windex-custom-pct" style="display: none;"></span><span id="proj-windex-floor" style="display: none;"></span><span id="proj-windex-cap" style="display: none;"></span><span id="proj-windex-badge" style="display: none;"></span><span id="proj-windex-summary" style="display: none;"></span></div>
+    </div>
 
     <!-- TAB: WINDEX -->
     <div id="tab-windex" class="panel">
@@ -1715,6 +1715,7 @@
         <div class="callout" id="windex-out-explain" style="margin-top:0.75rem;">Deceased spouse died around age 54 (before 60). Indexing to 2018 yields a 1.0000x ratio and a WINDEX PIA of $0.00/mo.</div>
       </div>
     </div>
+  </div>
 
     <div class="kofi-card">
       <p>These calculators are completely free to use. If they helped you navigate Social Security rules, optional tips are always appreciated to help keep these tools updated.</p>
@@ -1727,6 +1728,7 @@
     <div class="disclaimer">
       <strong>Planning estimate only:</strong> Models general Social Security rules, wage caps, COLAs through 2027, standard IRS brackets, and 2026/2027 Medicare surcharge tables without appeals; Yearly Summary simplifies lookbacks and earnings checks. Always confirm official figures with SSA and CMS.
     </div>
+
   
 
   
@@ -4678,46 +4680,229 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
       <div class="card" style="padding:0.9rem 1.1rem; margin-bottom:0;">
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
           <button type="button" class="btn-secondary" id="btn-self-test">Run Browser Self-Test</button>
-          <span id="self-test-status" class="muted" style="font-weight: 600; color: rgb(4, 120, 87);">Self-test: 8/8 passed.</span>
+          <span id="self-test-status" class="muted" style="font-weight:600;color:#64748b;">Self-test: Not run yet.</span>
         </div>
-        <pre id="self-test-log" style="display: block; margin: 0.65rem 0px 0px; padding: 0.65rem 0.8rem; background: rgb(248, 250, 252); border: 1px solid rgb(226, 232, 240); border-radius: 6px; font-size: 0.8rem; line-height: 1.45; white-space: pre-wrap; overflow-x: auto;">PASS — SSEngine available
-PASS — Quick PIA floors AIME
-PASS — FRA 1965 is 804m
-PASS — Projections PIA input exists
-PASS — Projections Run Scenario button exists
-PASS — renderProjectionsTab is function
-PASS — Projection preset pills &gt;= 3
-PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
+        <pre id="self-test-log" style="display:none;margin:0.65rem 0 0;padding:0.65rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:0.8rem;line-height:1.45;white-space:pre-wrap;overflow-x:auto;"></pre>
       </div>
     </div>
+<script id="ssa-consolidated-init">
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const STORAGE_KEY = "ss_calc_saved_inputs";
+  let isRunning = false;
+  let lastOptBest = null;
+  let lastOptCfg = null;
 
+  const PRESETS = {
+    couple_gap: { note: "Example: One spouse has a much higher benefit than the other.", a: { by: 1965, bm: 6, pia: 3200, le: 84, wages: 40000, stop: 65, suspend: false }, b: { by: 1968, bm: 9, pia: 1400, le: 88, wages: 0, stop: 62, suspend: false }, div: { status: "married", years: 20, since: 0, remarried: "no" } },
+    dual_equal: { note: "Example: Both spouses earned similar amounts.", a: { by: 1964, bm: 3, pia: 2600, le: 84, wages: 0, stop: 62, suspend: false }, b: { by: 1965, bm: 7, pia: 2500, le: 86, wages: 0, stop: 62, suspend: false }, div: { status: "married", years: 25, since: 0, remarried: "no" } },
+    working_early: { note: "Example: Spouse A claims early while still working.", a: { by: 1965, bm: 4, pia: 2800, le: 83, wages: 52000, stop: 66, suspend: false }, b: { by: 1966, bm: 11, pia: 1600, le: 87, wages: 18000, stop: 64, suspend: false }, div: { status: "married", years: 18, since: 0, remarried: "no" } },
+    divorced_ex: { note: "Example: Divorced after 15 years of marriage.", a: { by: 1963, bm: 2, pia: 3400, le: 82, wages: 0, stop: 62, suspend: false }, b: { by: 1966, bm: 8, pia: 1100, le: 87, wages: 0, stop: 62, suspend: false }, div: { status: "divorced", years: 15, since: 4, remarried: "no" } }
+  };
 
-<script>
-(function applyModeTabAriaSync() {
-  const tabFull = document.getElementById("tab-full");
-  const tabQuick = document.getElementById("tab-quick");
-  if (tabFull && tabQuick) {
-    const syncAria = () => {
-      tabFull.setAttribute("aria-selected", String(tabFull.classList.contains("active")));
-      tabQuick.setAttribute("aria-selected", String(tabQuick.classList.contains("active")));
+  // Single authoritative survivor + RIB-limitation function (exact month-by-month 60..FRA + floor/actual cap)
+  function calcSurvivorExactRibLim(deceasedPia, deceasedActualBenefit, claimAgeMonths, fraMonths) {
+    const pia = Math.max(0, Number(deceasedPia) || 0);
+    const actual = Math.max(0, Number(deceasedActualBenefit) || 0);
+    const fraMo = Math.max(60 * 12, Number(fraMonths) || 67 * 12);
+    const clampedMo = Math.max(60 * 12, Math.min(fraMo, Number(claimAgeMonths) || fraMo));
+    const monthsEarly = Math.max(0, fraMo - clampedMo);
+    const span = Math.max(1, fraMo - 60 * 12);
+    const factor = 1 - 0.285 * (monthsEarly / span);
+    const ribLim = Math.max(pia * 0.825, actual);
+    const raw = Math.min(pia * factor, ribLim);
+    return {
+      benefit: Math.floor((raw + 1e-9) * 10) / 10,
+      ribLim,
+      factor,
+      monthsEarly,
+      fraMo
     };
-    tabFull.addEventListener("click", () => setTimeout(syncAria, 0));
-    tabQuick.addEventListener("click", () => setTimeout(syncAria, 0));
   }
-})();
-</script>
+  window.calcSurvivorWithRibLim = function (pia, actual, claimMo, fraMo) {
+    return calcSurvivorExactRibLim(pia, actual, claimMo, fraMo).benefit;
+  };
 
+  // Centralized form validation with calm inline feedback
+  function validateEstimatorInputs() {
+    const messages = [];
+    const byEl = $("birthYear");
+    if (byEl && byEl.value !== "") {
+      const y = Number(byEl.value);
+      if (!Number.isFinite(y) || y < 1929 || y > 2005) {
+        messages.push("Birth year should be between 1929 and 2005.");
+      }
+    }
+    const leEl = $("a-le");
+    if (leEl && leEl.value !== "") {
+      const le = Number(leEl.value);
+      if (!Number.isFinite(le) || le < 50 || le > 110) {
+        messages.push("Life expectancy should be between 50 and 110.");
+      }
+    }
+    const projLeEl = $("proj-life-exp");
+    if (projLeEl && projLeEl.value !== "") {
+      const ple = Number(projLeEl.value);
+      if (!Number.isFinite(ple) || ple < 50 || ple > 105) {
+        messages.push("Projection plan-through age should be between 50 and 105.");
+      }
+    }
+    const taxEl = $("g-tax-rate");
+    if (taxEl && taxEl.value !== "") {
+      const tr = Number(taxEl.value);
+      if (!Number.isFinite(tr) || tr < 0 || tr > 37) {
+        messages.push("Marginal tax rate should be between 0% and 37%.");
+      }
+    }
 
+    let box = $("estimator-validation-msg");
+    if (!box) {
+      const host = $("tab-optimizer") || document.body;
+      box = document.createElement("div");
+      box.id = "estimator-validation-msg";
+      box.className = "note-box hidden";
+      box.setAttribute("role", "status");
+      box.setAttribute("aria-live", "polite");
+      host.prepend(box);
+    }
+    if (messages.length) {
+      box.classList.remove("hidden");
+      box.textContent = "Input check: " + messages.join(" ");
+      return false;
+    }
+    box.classList.add("hidden");
+    box.textContent = "";
+    return true;
+  }
 
-<script>
-(function enhanceAccessibility() {
-  // Keyboard arrow navigation for top navigation tabs
-  const navTabs = Array.from(document.querySelectorAll('nav.tabs .tab-btn'));
+  function clearStaleOptimizerOutputs(message) {
+    lastOptBest = null;
+    lastOptCfg = null;
+    if ($("opt-kpis")) $("opt-kpis").innerHTML = "";
+    if ($("opt-top5")) $("opt-top5").innerHTML = "";
+    if ($("opt-yearly")) $("opt-yearly").innerHTML = "";
+    if ($("opt-breakeven")) $("opt-breakeven").innerHTML = "";
+    if ($("filing-timeline")) $("filing-timeline").innerHTML = "";
+    if ($("checklist-note")) $("checklist-note").innerHTML = "";
+    if ($("opt-value-chart")) $("opt-value-chart").innerHTML = "";
+    if ($("opt-cum-chart")) $("opt-cum-chart").innerHTML = "";
+    const sr = $("opt-value-chart-sr");
+    if (sr) sr.textContent = message || "No optimizer run yet.";
+  }
+
+  function hasSavedLocalStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      return Boolean(parsed && parsed.values && Object.keys(parsed.values).length > 0);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function runOptimizerOnce(sourceLabel) {
+    if (isRunning) return;
+    if (!validateEstimatorInputs()) return;
+    isRunning = true;
+    const btn = $("btn-run");
+    const st = $("opt-run-status");
+    if (btn) { btn.disabled = true; btn.textContent = "Calculating..."; }
+    try {
+      if (typeof window.executeOptimizer === "function") window.executeOptimizer();
+      if (typeof window.renderOptBreakEvenAndNotes === "function") window.renderOptBreakEvenAndNotes();
+      if ($("opt-results")) $("opt-results").style.display = "block";
+      if (st) {
+        const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        st.textContent = `Updated at ${now} (${sourceLabel || "manual"})`;
+      }
+    } finally {
+      isRunning = false;
+      if (btn) { btn.disabled = false; btn.textContent = "Run Scenario"; }
+    }
+  }
+
+  function runProjectionsOnce(sourceLabel) {
+    if (!validateEstimatorInputs()) return;
+    if (typeof window.renderProjectionsTab === "function") window.renderProjectionsTab();
+    const st = $("proj-status-msg");
+    if (st) {
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const scen = $("proj-scenario")?.value || "retirement";
+      const ageThru = $("proj-life-exp")?.value || "90";
+      st.textContent = `Scenario updated at ${now} (${scen}, through age ${ageThru}, ${sourceLabel || "update"}).`;
+    }
+  }
+
+  // Single delegated click handler for presets, optimizer run, projections run, and self-test
+  document.addEventListener("click", (e) => {
+    const target = e.target && e.target.closest ? e.target : null;
+    if (!target) return;
+
+    const presetBtn = target.closest("[data-preset]");
+    if (presetBtn) {
+      const p = PRESETS[presetBtn.dataset.preset];
+      if (!p) return;
+      ["by", "bm", "pia", "le", "wages", "stop"].forEach((k) => {
+        if ($("a-" + k)) $("a-" + k).value = p.a[k];
+        if ($("b-" + k)) $("b-" + k).value = p.b[k];
+      });
+      if ($("a-suspend")) $("a-suspend").checked = p.a.suspend;
+      if ($("b-suspend")) $("b-suspend").checked = p.b.suspend;
+      if ($("d-status")) $("d-status").value = p.div.status;
+      if ($("d-years")) $("d-years").value = p.div.years;
+      if ($("d-since")) $("d-since").value = p.div.since;
+      if ($("d-remarried")) $("d-remarried").value = p.div.remarried;
+      if ($("preset-note")) $("preset-note").textContent = p.note;
+      runOptimizerOnce("preset");
+      return;
+    }
+
+    if (target.closest("#btn-run")) {
+      e.preventDefault();
+      runOptimizerOnce("manual");
+      return;
+    }
+
+    const projPreset = target.closest("[data-proj-preset]");
+    if (projPreset) {
+      const key = projPreset.dataset.projPreset;
+      const map = {
+        low: { cola: 3.0, wage: 4.5, disc: 0.0, label: "Low (faster growth)" },
+        medium: { cola: 2.4, wage: 3.5, disc: 0.0, label: "Medium (middle path)" },
+        high: { cola: 1.8, wage: 2.3, disc: 0.0, label: "High (slower growth)" }
+      };
+      const cfg = map[key];
+      if (cfg) {
+        if ($("proj-cola")) $("proj-cola").value = String(cfg.cola);
+        if ($("proj-wage")) $("proj-wage").value = String(cfg.wage);
+        if ($("proj-disc")) $("proj-disc").value = String(cfg.disc);
+        if ($("proj-mode-badge")) $("proj-mode-badge").textContent = cfg.label;
+        runProjectionsOnce("outlook: " + key);
+      }
+      return;
+    }
+
+    if (target.closest("#proj-run-scenario") || target.closest("#proj-reset-preset")) {
+      e.preventDefault();
+      runProjectionsOnce("manual");
+      return;
+    }
+
+    if (target.closest("#btn-self-test")) {
+      e.preventDefault();
+      if (typeof window.runBrowserSelfTest === "function") window.runBrowserSelfTest();
+    }
+  });
+
+  // Keyboard arrow navigation for top tabs
+  const navTabs = Array.from(document.querySelectorAll("nav.tabs .tab-btn"));
   navTabs.forEach((btn, idx) => {
-    btn.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         e.preventDefault();
-        const dir = e.key === 'ArrowRight' ? 1 : -1;
+        const dir = e.key === "ArrowRight" ? 1 : -1;
         const next = navTabs[(idx + dir + navTabs.length) % navTabs.length];
         next.focus();
         next.click();
@@ -4725,815 +4910,10 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
     });
   });
 
-  // Make projection chart keyboard focusable with arrow-key inspection
-  const chart = document.getElementById('proj-chart');
-  if (chart) {
-    chart.setAttribute('tabindex', '0');
-    chart.setAttribute('role', 'img');
-    let kbAgeIdx = null;
-    chart.addEventListener('keydown', (e) => {
-      const rows = window.__projLastRows;
-      const specs = window.__projLastSpecs;
-      if (!rows || !rows.length || !specs) return;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        e.preventDefault();
-        if (kbAgeIdx === null) kbAgeIdx = rows.length - 1;
-        kbAgeIdx = Math.max(0, Math.min(rows.length - 1, kbAgeIdx + (e.key === 'ArrowRight' ? 1 : -1)));
-        const r = rows[kbAgeIdx];
-        const readout = document.getElementById('proj-readout-vals');
-        if (readout) {
-          readout.textContent = `Age ${r.age} (${r.yr}): ${specs[0].label} $${Math.round(r.c62).toLocaleString()} · ${specs[1].label} $${Math.round(r.cfra).toLocaleString()} · ${specs[2].label} $${Math.round(r.c70).toLocaleString()}`;
-        }
-      }
-    });
-  }
-})();
-</script>
-
-
-
-<script>
-(function() {
-  const CLAIM_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-  function getClaimMonthYear(birthYear, birthMonth, totalAgeMonths) {
-    const by = Number(birthYear);
-    const bm = Math.min(12, Math.max(1, Number(birthMonth) || 1));
-    if (!Number.isFinite(by) || by < 1900) return "";
-    const totalIdx = by * 12 + (bm - 1) + Math.round(totalAgeMonths);
-    const year = Math.floor(totalIdx / 12);
-    const monthIdx = ((totalIdx % 12) + 12) % 12;
-    return `${CLAIM_MONTHS[monthIdx]} ${year}`;
-  }
-
-  function formatAgeYM(totalAgeMonths) {
-    const m = Math.max(0, Math.round(totalAgeMonths));
-    return `${Math.floor(m / 12)}y ${m % 12}m`;
-  }
-
-  function getFraMonthsFromBirthYear(by) {
-    if (!Number.isFinite(by)) return 67 * 12;
-    if (by <= 1937) return 65 * 12;
-    if (by < 1943) return 65 * 12 + (by - 1937) * 2;
-    if (by <= 1954) return 66 * 12;
-    if (by < 1960) return 66 * 12 + (by - 1954) * 2;
-    return 67 * 12;
-  }
-
-  function applyClaimingDatesToUI() {
-    const byEl = document.getElementById("birthYear");
-    const bmEl = document.getElementById("birthMonth");
-    const projByEl = document.getElementById("proj-birth-year");
-    const by = (byEl && Number(byEl.value)) || (projByEl && Number(projByEl.value)) || 0;
-    const hasBirthYear = Number.isFinite(by) && by >= 1900;
-    const bm = (bmEl && Number(bmEl.value)) || 8;
-    const fraMo = getFraMonthsFromBirthYear(hasBirthYear ? by : 1965);
-
-    const specs = [
-      { ageMo: 62 * 12, subId: "kpi62Sub", projSubId: "proj-card-1-sub", prefix: "Reduced" },
-      { ageMo: fraMo, subId: "kpiFraSub", projSubId: "proj-card-2-sub", prefix: "Full retirement age" },
-      { ageMo: 70 * 12, subId: "kpi70Sub", projSubId: "proj-card-3-sub", prefix: "Delayed credits" }
-    ];
-
-    specs.forEach(({ ageMo, subId, projSubId, prefix }) => {
-      const ym = hasBirthYear ? getClaimMonthYear(by, bm, ageMo) : "";
-      const ageLbl = formatAgeYM(ageMo);
-      const kpiSub = document.getElementById(subId);
-      if (kpiSub) {
-        kpiSub.textContent = ym ? `${prefix} • Age ${ageLbl} • ${ym}` : `${prefix} • Age ${ageLbl}`;
-      }
-      const projSub = document.getElementById(projSubId);
-      if (projSub) {
-        const scenEl = document.getElementById("proj-scenario");
-        const isSsdi = scenEl && scenEl.value === "ssdi";
-        if (isSsdi) {
-          const fraYm = hasBirthYear ? getClaimMonthYear(by, bm, fraMo) : "";
-          const fraLbl = formatAgeYM(fraMo);
-          if (projSubId === "proj-card-1-sub") {
-            projSub.textContent = "Active disability benefit (in pay)";
-          } else if (projSubId === "proj-card-3-sub") {
-            projSub.textContent = fraYm ? `Conversion: ${fraYm} (${fraLbl})` : `Conversion at FRA (${fraLbl})`;
-          }
-        } else if (hasBirthYear && ym) {
-          projSub.textContent = `Est. start: ${ym} (${ageLbl})`;
-        } else {
-          projSub.textContent = "Projected monthly total";
-        }
-      }
-    });
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    applyClaimingDatesToUI();
-    ["birthYear", "birthMonth", "proj-birth-year"].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener("input", () => setTimeout(applyClaimingDatesToUI, 0));
-        el.addEventListener("change", () => setTimeout(applyClaimingDatesToUI, 0));
-      }
-    });
-    let __claimDatesTimer = null;
-    window.scheduleClaimingDatesUpdate = () => {
-      if (__claimDatesTimer) clearTimeout(__claimDatesTimer);
-      __claimDatesTimer = setTimeout(applyClaimingDatesToUI, 120);
-    };
-  });
-})();
-</script>
-
-
-
-
-
-<script>
-(function() {
-  function switchTabSafe(tabKey) {
-    if (!tabKey) return;
-    const panel = document.getElementById("tab-" + tabKey);
-    if (!panel) return;
-    document.querySelectorAll("nav.tabs .tab-btn").forEach(function(btn) {
-      const active = btn.getAttribute("data-tab") === tabKey;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-selected", active ? "true" : "false");
-    });
-    document.querySelectorAll(".container > .panel").forEach(function(p) {
-      p.classList.toggle("active", p === panel);
-    });
-    try {
-      if ((tabKey === "projections" || tabKey === "windex") && typeof window.renderProjectionsTab === "function") {
-        window.renderProjectionsTab();
-      } else if (tabKey === "optimizer" && typeof window.renderOptBreakEvenAndNotes === "function") {
-        window.renderOptBreakEvenAndNotes();
-      }
-    } catch (_) {}
-  }
-
-  document.addEventListener("click", function(e) {
-    const btn = e.target && e.target.closest ? e.target.closest("nav.tabs .tab-btn[data-tab]") : null;
-    if (!btn) return;
-    const tabKey = btn.getAttribute("data-tab");
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    switchTabSafe(tabKey);
-  }, true);
-
-  window.activateTopTab = switchTabSafe;
-})();
-</script>
-
-
-<script>
-(function enhanceSsdiFraConversionV11() {
-  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const $ = (id) => document.getElementById(id);
-  const fmt = (n) => "$" + Math.round(Number(n) || 0).toLocaleString("en-US");
-
-  function syncV11() {
-    const scenarioEl = $("proj-scenario");
-    const isSsdi = Boolean(scenarioEl?.value === "ssdi");
-    const tableEl = $("proj-table");
-    const leg2Wrap = $("proj-leg-2-wrap");
-    if (tableEl) tableEl.classList.toggle("ssdi-mode", isSsdi);
-    if (leg2Wrap) leg2Wrap.classList.toggle("hidden", isSsdi);
-    if (!isSsdi) return;
-
-    const by = parseInt($("proj-birth-year")?.value || "1965", 10);
-    const bm = parseInt($("proj-birth-month")?.value || "8", 10);
-    const fraYears = by >= 1960 ? 67 : (by >= 1955 ? 66 + Math.min(6, by - 1954) / 12 : 66);
-    const fraInt = Math.floor(fraYears);
-    const convMonth = MONTHS[Math.max(0, Math.min(11, bm - 1))];
-    const convYear = by + fraInt;
-
-    const preHh = $("proj-card-1-hh")?.textContent || "$0/mo";
-    const postHh = $("proj-card-3-hh")?.textContent || "$0/mo";
-    const preW = parseFloat(($("proj-card-1-w")?.textContent || "0").replace(/[^0-9.]/g, "")) || 0;
-    const postW = parseFloat(($("proj-card-3-w")?.textContent || "0").replace(/[^0-9.]/g, "")) || 0;
-    const lift = Math.max(0, postW - preW);
-
-    if ($("proj-ssdi-banner-date")) $("proj-ssdi-banner-date").textContent = `Conversion: ${convMonth} ${convYear} (Age ${fraInt})`;
-    if ($("proj-ssdi-banner-pre")) $("proj-ssdi-banner-pre").textContent = preHh;
-    if ($("proj-ssdi-banner-post")) $("proj-ssdi-banner-post").textContent = postHh;
-    if ($("proj-ssdi-banner-lift")) $("proj-ssdi-banner-lift").textContent = (lift > 0 ? "+" : "") + fmt(lift) + "/mo";
-
-    // Highlight FRA row in table
-    const tbody = $("proj-tbody");
-    if (tbody) {
-      tbody.querySelectorAll("tr").forEach(tr => {
-        const firstTd = tr.querySelector("td");
-        if (!firstTd) return;
-        const ageTxt = (firstTd.textContent || "").trim();
-        const isFraRow = parseInt(ageTxt, 10) === fraInt;
-        tr.classList.toggle("ssdi-oasi-row", isFraRow);
-        if (isFraRow && !firstTd.querySelector(".oasi-badge")) {
-          const badge = document.createElement("span");
-          badge.className = "oasi-badge";
-          badge.textContent = "OASI";
-          firstTd.appendChild(badge);
-        }
-      });
-    }
-  }
-
-  document.addEventListener("input", () => requestAnimationFrame(syncV11));
-  document.addEventListener("change", () => requestAnimationFrame(syncV11));
-  document.addEventListener("click", () => requestAnimationFrame(syncV11));
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(syncV11, 50));
-  } else {
-    setTimeout(syncV11, 50);
-  }
-})();
-</script>
-<script>
-(function ensureGlobalErrorGuard() {
-  if (window.__ssaErrorGuardInstalled) return;
-  window.__ssaErrorGuardInstalled = true;
-  window.addEventListener("error", function (ev) {
-    if (ev && ev.message) {
-      console.warn("[SSA Estimator Guard]", ev.message, ev.filename || "", ev.lineno || "");
-    }
-  });
-})();
-
-(function wireSsdiFraPrefillFix() {
-  const scenEl = document.getElementById("proj-scenario");
-  if (!scenEl || scenEl.dataset.ssdiFraBound === "1") return;
-  scenEl.dataset.ssdiFraBound = "1";
-  scenEl.addEventListener("change", () => {
-    if (scenEl.value === "ssdi") {
-      const byEl = document.getElementById("proj-birth-year");
-      const by = parseInt(byEl && byEl.value, 10) || 1965;
-      const fraYears = (typeof getFraMonths === "function") ? Math.floor(getFraMonths(by) / 12) : 67;
-      const lifeEl = document.getElementById("proj-life-exp");
-      const horizonEl = document.getElementById("proj-ssdi-horizon");
-      if (horizonEl) horizonEl.value = "fra";
-      if (lifeEl) lifeEl.value = String(fraYears);
-      if (typeof window.renderProjectionsTab === "function") {
-        window.renderProjectionsTab();
-      }
-    }
-  });
-})();
-</script>
-
-
-
-
-<script>
-(function ensureInteractiveControlsFixed() {
-  const $ = (id) => document.getElementById(id);
-  const applyPiaMode = (nextMode) => {
-    const isFull = nextMode === "full";
-    const fullCard = $("fullEarningsCard");
-    const quickWrap = $("quickAimeWrap");
-    const fullBtn = $("tab-full");
-    const quickBtn = $("tab-quick");
-    if (fullCard) fullCard.classList.toggle("hidden", !isFull);
-    if (quickWrap) quickWrap.classList.toggle("hidden", isFull);
-    if (fullBtn) {
-      fullBtn.classList.toggle("active", isFull);
-      fullBtn.setAttribute("aria-selected", String(isFull));
-    }
-    if (quickBtn) {
-      quickBtn.classList.toggle("active", !isFull);
-      quickBtn.setAttribute("aria-selected", String(!isFull));
-    }
-    if (typeof window.calcRetirementPIA === "function") {
-      window.calcRetirementPIA();
-    }
-  };
-  document.addEventListener("DOMContentLoaded", () => {
-    const quickBtn = $("tab-quick");
-    const fullBtn = $("tab-full");
-    if (quickBtn) {
-      quickBtn.dataset.fixedQuick = "1";
-      quickBtn.addEventListener("click", () => applyPiaMode("quick"));
-    }
-    if (fullBtn) {
-      fullBtn.dataset.fixedFull = "1";
-      fullBtn.addEventListener("click", () => applyPiaMode("full"));
-    }
-    document.querySelectorAll("[data-preset]").forEach((btn) => {
-      if (btn.dataset.fixedPreset) return;
-      btn.dataset.fixedPreset = "1";
-      btn.addEventListener("click", () => {
-        const runBtn = $("btn-run");
-        if (runBtn && !runBtn.disabled) {
-          setTimeout(() => {
-            const res = $("opt-results");
-            if (res && res.style.display === "none") {
-              runBtn.click();
-            }
-          }, 80);
-        }
-      });
-    });
-  });
-})();
-</script>
-
-
-
-
-
-
-
-
-<script>
-(function auditAndRepairAll() {
-  const $ = (id) => document.getElementById(id);
-
-  // 1. Normalize tab panels so exactly one is active
-  function normalizePanels(activeTab) {
-    const tab = activeTab || (document.querySelector('nav.tabs .tab-btn.active')?.dataset.tab) || 'pia';
-    document.querySelectorAll('nav.tabs .tab-btn').forEach((btn) => {
-      const match = btn.dataset.tab === tab;
-      btn.classList.toggle('active', match);
-      btn.setAttribute('aria-selected', match ? 'true' : 'false');
-    });
-    document.querySelectorAll('.container > .panel').forEach((panel) => {
-      panel.classList.toggle('active', panel.id === 'tab-' + tab);
-    });
-    if (tab === 'projections' && typeof window.renderProjectionsTab === 'function') {
-      window.renderProjectionsTab();
-    } else if (tab === 'windex' && typeof window.computeWindexStandalone === 'function') {
-      window.computeWindexStandalone();
-    }
-  }
-
-  // 2. Ensure Projections PIA is seeded from calculator if 0/empty
-  function seedProjectionsPiaIfEmpty() {
-    const projPia = $('proj-pia');
-    if (!projPia) return;
-    const cur = parseFloat(projPia.value);
-    if (!Number.isFinite(cur) || cur <= 0) {
-      const outTxt = ($('outFinal')?.textContent || '').replace(/[^0-9.]/g, '');
-      const calcVal = parseFloat(outTxt);
-      if (Number.isFinite(calcVal) && calcVal > 0) {
-        projPia.value = String(Math.round(calcVal));
-      } else {
-        projPia.value = '2800';
-      }
-    }
-    if ($('proj-birth-year') && !$('proj-birth-year').value) {
-      $('proj-birth-year').value = $('birthYear')?.value || '1965';
-    }
-  }
-
-  // 3. Re-bind preset buttons cleanly (capture phase to avoid stale/duplicate handlers)
-  const PRESET_DATA = {
-    couple_gap: { note: 'Example: One spouse has a much higher benefit than the other.', a: { by: 1965, bm: 6, pia: 3200, le: 84, wages: 40000, stop: 65, suspend: false }, b: { by: 1968, bm: 9, pia: 1400, le: 88, wages: 0, stop: 62, suspend: false }, div: { status: 'married', years: 20, since: 0, remarried: 'no' } },
-    dual_equal: { note: 'Example: Both spouses earned similar amounts.', a: { by: 1964, bm: 3, pia: 2600, le: 84, wages: 0, stop: 62, suspend: false }, b: { by: 1965, bm: 7, pia: 2500, le: 86, wages: 0, stop: 62, suspend: false }, div: { status: 'married', years: 25, since: 0, remarried: 'no' } },
-    working_early: { note: 'Example: Spouse A claims early while still working.', a: { by: 1965, bm: 4, pia: 2800, le: 83, wages: 52000, stop: 66, suspend: false }, b: { by: 1966, bm: 11, pia: 1600, le: 87, wages: 18000, stop: 64, suspend: false }, div: { status: 'married', years: 18, since: 0, remarried: 'no' } },
-    divorced_ex: { note: 'Example: Divorced after 15 years of marriage.', a: { by: 1963, bm: 2, pia: 3400, le: 82, wages: 0, stop: 62, suspend: false }, b: { by: 1966, bm: 8, pia: 1100, le: 87, wages: 0, stop: 62, suspend: false }, div: { status: 'divorced', years: 15, since: 4, remarried: 'no' } }
-  };
-
-  document.querySelectorAll('[data-preset]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      const key = btn.getAttribute('data-preset');
-      const p = PRESET_DATA[key];
-      if (!p) return;
-      ['by', 'bm', 'pia', 'le', 'wages', 'stop'].forEach((k) => {
-        if ($('a-' + k)) $('a-' + k).value = p.a[k];
-        if ($('b-' + k)) $('b-' + k).value = p.b[k];
-      });
-      if ($('a-suspend')) $('a-suspend').checked = p.a.suspend;
-      if ($('b-suspend')) $('b-suspend').checked = p.b.suspend;
-      if ($('d-status')) $('d-status').value = p.div.status;
-      if ($('d-years')) $('d-years').value = p.div.years;
-      if ($('d-since')) $('d-since').value = p.div.since;
-      if ($('d-remarried')) $('d-remarried').value = p.div.remarried;
-      if ($('preset-note')) $('preset-note').textContent = p.note;
-      const runBtn = $('btn-run');
-      if (runBtn && !runBtn.disabled) {
-        setTimeout(() => runBtn.click(), 40);
-      }
-    }, true);
-  });
-
-  // 4. Sync SSDI projection cards & hide retirement-only Start at Age 62/67/70 labels when in SSDI mode
-  function syncSsdiProjectionView() {
-    const scen = $('proj-scenario')?.value;
-    const isSsdi = scen === 'ssdi';
-    const cardsWrap = $('proj-cards');
-    if (cardsWrap) cardsWrap.classList.toggle('ssdi-mode', isSsdi);
-    if ($('proj-card-2-wrap')) $('proj-card-2-wrap').classList.toggle('hidden', isSsdi);
-    if ($('proj-leg-2-wrap')) $('proj-leg-2-wrap').classList.toggle('hidden', isSsdi);
-    if (isSsdi) {
-      const by = parseInt($('proj-birth-year')?.value, 10) || 1965;
-      const fraY = window.SSEngine ? Math.floor(window.SSEngine.getFraMonths(by) / 12) : 67;
-      if ($('proj-card-1-lbl')) $('proj-card-1-lbl').textContent = 'Current SSDI Check';
-      if ($('proj-card-3-lbl')) $('proj-card-3-lbl').textContent = `Conversion to Retirement (${fraY}y)`;
-    }
-  }
-
-  function bindProjPresetsOnce() {
-    document.querySelectorAll('[data-proj-preset]').forEach((btn) => {
-      if (btn.dataset.projPresetBound === '1') return;
-      btn.dataset.projPresetBound = '1';
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-proj-preset');
-        // Do not prefill proj-pia on load
-        if (typeof window.renderProjectionsTab === 'function') {
-          window.renderProjectionsTab();
-        }
-      });
-    });
-  }
-
-  function runInitialAuditSync() {
-    // Do not prefill proj-pia on load
-    bindProjPresetsOnce();
-    if (typeof window.renderProjectionsTab === 'function') {
-      window.renderProjectionsTab();
-    }
-    syncSsdiProjectionView();
-    if (typeof window.computeWindexStandalone === 'function') {
-      window.computeWindexStandalone();
-    }
-    const activeBtn = document.querySelector('nav.tabs .tab-btn.active');
-    normalizePanels(activeBtn ? activeBtn.dataset.tab : 'pia');
-  }
-
-  ['proj-scenario', 'proj-birth-year', 'proj-pia', 'proj-cola'].forEach((id) => {
-    const el = $(id);
-    if (el) {
-      el.addEventListener('change', () => setTimeout(syncSsdiProjectionView, 20));
-      el.addEventListener('input', () => setTimeout(syncSsdiProjectionView, 20));
-    }
-  });
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(runInitialAuditSync, 30), { once: true });
-  } else {
-    setTimeout(runInitialAuditSync, 30);
-  }
-})();
-</script>
-
-
-</div>
-<script>
-(function fixProjectionsControlsAndSsdiDefault() {
-  const $ = (id) => document.getElementById(id);
-  const PRESETS = {
-    low:    { label: "Low (faster growth)",  cola: 3.0, wage: 4.5, disc: 0.0 },
-    medium: { label: "Medium (middle path)", cola: 2.4, wage: 3.5, disc: 0.0 },
-    high:   { label: "High (slower growth)", cola: 1.8, wage: 2.3, disc: 0.0 }
-  };
-  let lastPreset = "medium";
-
-  function ensurePiaSeeded() {
-    const piaEl = $("proj-pia");
-    if (!piaEl) return;
-    const v = parseFloat(piaEl.value);
-    if (!Number.isFinite(v) || v <= 0) {
-      const outVal = parseFloat(($("outFinal")?.textContent || "").replace(/[^0-9.]/g, ""));
-      piaEl.value = String(Number.isFinite(outVal) && outVal > 0 ? Math.round(outVal) : 2800);
-    }
-    if ($("proj-birth-year") && !$("proj-birth-year").value) {
-      $("proj-birth-year").value = $("birthYear")?.value || "1965";
-    }
-  }
-
-  function applySsdiAge67Default() {
-    const scenEl = $("proj-scenario");
-    const lifeEl = $("proj-life-exp");
-    const horizonEl = $("proj-ssdi-horizon");
-    if (scenEl && scenEl.value === "ssdi") {
-      if (horizonEl) horizonEl.value = "fra";
-      if (lifeEl) lifeEl.value = "67";
-    }
-  }
-
-  function runProjectionScenario(sourceLabel) {
-    ensurePiaSeeded();
-    applySsdiAge67Default();
-    if (typeof window.renderProjectionsTab === "function") {
-      window.renderProjectionsTab();
-    }
-    const status = $("proj-status-msg");
-    if (status) {
-      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      const scen = $("proj-scenario")?.value || "retirement";
-      const ageThru = $("proj-life-exp")?.value || "90";
-      status.textContent = `Scenario updated at ${now} (${scen}, through age ${ageThru}${sourceLabel ? ", " + sourceLabel : ""}).`;
-    }
-  }
-
-  // Capture-phase delegation for projection outlook pills & Run Scenario
-  document.addEventListener("click", (e) => {
-    const pill = e.target && e.target.closest ? e.target.closest("[data-proj-preset]") : null;
-    if (pill) {
-      const key = pill.getAttribute("data-proj-preset");
-      const p = PRESETS[key];
-      if (!p) return;
-      lastPreset = key;
-      if ($("proj-cola")) $("proj-cola").value = String(p.cola);
-      if ($("proj-wage")) $("proj-wage").value = String(p.wage);
-      if ($("proj-disc")) $("proj-disc").value = String(p.disc);
-      document.querySelectorAll("[data-proj-preset]").forEach(b => b.classList.toggle("active", b === pill));
-      if ($("proj-mode-badge")) {
-        $("proj-mode-badge").textContent = p.label;
-        $("proj-mode-badge").className = "proj-badge";
-      }
-      runProjectionScenario("outlook: " + key);
-      return;
-    }
-
-    if (e.target && e.target.closest && e.target.closest("#proj-reset-preset")) {
-      const p = PRESETS[lastPreset] || PRESETS.medium;
-      if ($("proj-cola")) $("proj-cola").value = String(p.cola);
-      if ($("proj-wage")) $("proj-wage").value = String(p.wage);
-      if ($("proj-disc")) $("proj-disc").value = String(p.disc);
-      runProjectionScenario("reset preset");
-      return;
-    }
-
-    if (e.target && e.target.closest && e.target.closest("#proj-run-scenario")) {
-      e.preventDefault();
-      runProjectionScenario("manual run");
-    }
-  }, true);
-
-  const scenEl = $("proj-scenario");
-  if (scenEl) {
-    scenEl.addEventListener("change", () => {
-      applySsdiAge67Default();
-      runProjectionScenario("scenario change");
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => { applySsdiAge67Default(); ensurePiaSeeded(); }, { once: true });
-  } else {
-    applySsdiAge67Default();
-    ensurePiaSeeded();
-  }
-})();
-</script>
-
-<script>
-(function fixProjectionsAndNoPrefillV19() {
-  const $ = (id) => document.getElementById(id);
-
-  // Sync SSDI visibility (remove Year-by-Year Projection Schedule when SSDI is selected)
-  function syncSsdiScheduleVisibility() {
-    const scenEl = $("proj-scenario");
-    const isSsdi = Boolean(scenEl && scenEl.value === "ssdi");
-    const schedCard = $("proj-schedule-card");
-    const tabProj = $("tab-projections");
-    if (tabProj) tabProj.classList.toggle("ssdi-active", isSsdi);
-    if (schedCard) schedCard.classList.toggle("hidden", isSsdi);
-  }
-
-  // Ensure clicking "Run Scenario" on Projections tab always runs renderProjectionsTab
-  const runBtn = $("proj-btn-run");
-  if (runBtn && !runBtn.dataset.v19Bound) {
-    runBtn.dataset.v19Bound = "1";
-    runBtn.addEventListener("click", () => {
-      if (typeof window.renderProjectionsTab === "function") {
-        window.renderProjectionsTab();
-      }
-      syncSsdiScheduleVisibility();
-      const st = $("proj-btn-run-status");
-      if (st) {
-        st.textContent = "Updated at " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      }
-    });
-  }
-
-  // Bind live input/change on all projection inputs so typing always updates the math immediately
-  const projIds = [
-    "proj-scenario", "proj-pia", "proj-birth-year", "proj-life-exp", "proj-ssdi-horizon",
-    "proj-cola", "proj-disc", "proj-wage", "proj-death-age", "proj-spouse-pia",
-    "proj-children", "proj-dac", "proj-dac-parent-status", "proj-child-years",
-    "proj-divorced", "proj-va-benefit", "proj-actual-benefit",
-    "proj-ssdi-gross-earn", "proj-ssdi-irwe", "proj-ssdi-stage",
-    "proj-ssdi-sga-thresh", "proj-ssdi-workers-comp", "proj-ssdi-avg-ace"
-  ];
-  projIds.forEach((id) => {
-    const el = $(id);
-    if (!el || el.dataset.v19Bound === "1") return;
-    el.dataset.v19Bound = "1";
-    const handler = () => {
-      if (typeof window.renderProjectionsTab === "function") {
-        window.renderProjectionsTab();
-      }
-      syncSsdiScheduleVisibility();
-    };
-    el.addEventListener("input", handler);
-    el.addEventListener("change", handler);
-  });
-  syncSsdiScheduleVisibility();
-})();
-</script>
-
-
-
-<script>
-(function enforceBlankEveryModeAndFixSsdi() {
-  const $ = (id) => document.getElementById(id);
-
-  function clearAllFieldsBlank() {
-    document.querySelectorAll("input").forEach((inp) => {
-      if (inp.type === "file" || inp.type === "button" || inp.type === "submit") return;
-      if (inp.closest && inp.closest(".earnings-row")) return;
-      if (inp.type === "checkbox" || inp.type === "radio") {
-        inp.checked = false;
-      } else {
-        inp.value = "";
-      }
-    });
-    document.querySelectorAll("textarea").forEach((ta) => {
-      ta.value = "";
-    });
-    document.querySelectorAll("select").forEach((sel) => {
-      if (sel.id === "proj-scenario") {
-        sel.value = "ssdi";
-      } else if (sel.id === "eligYear") {
-        sel.value = "2026";
-      } else if (sel.id === "colaMode") {
-        sel.value = "with";
-      } else if (sel.id === "g-mode") {
-        sel.value = "monthly";
-      } else if (sel.id === "g-step") {
-        sel.value = "smart";
-      } else if (sel.id === "g-compare") {
-        sel.value = "both62";
-      } else if (sel.id === "g-year" || sel.id === "g-cms-year") {
-        sel.value = "2027";
-      } else if (sel.id === "g-haircut") {
-        sel.value = "1.00";
-      } else if (sel.id === "t-status") {
-        sel.value = "mfj";
-      } else if (sel.querySelector('option[value=""]')) {
-        sel.value = "";
-      } else {
-        sel.selectedIndex = -1;
-      }
-    });
-    const er = $("earnings-rows");
-    if (er) er.innerHTML = "";
-  }
-
-  // Expose core math helpers globally if defined inside IIFE
-  if (typeof window.getFraMonths !== "function") {
-    window.getFraMonths = function(by) {
-      const y = parseInt(by, 10);
-      if (!Number.isFinite(y)) return 67 * 12;
-      if (y <= 1937) return 65 * 12;
-      if (y < 1943) return 65 * 12 + (y - 1937) * 2;
-      if (y <= 1954) return 66 * 12;
-      if (y < 1960) return 66 * 12 + (y - 1954) * 2;
-      return 67 * 12;
-    };
-  }
-
-  // Fix SSDI projection calculation: if user enters proj-pia, use it; if blank/0, show $0/mo (do NOT silently seed 2800 unless user clicks Pull PIA)
-  const origRenderProj = window.renderProjectionsTab;
-  window.renderProjectionsTab = function() {
-    const piaRaw = parseFloat(($("proj-pia")?.value || "").replace(/[^0-9.-]/g, ""));
-    const hasPia = Number.isFinite(piaRaw) && piaRaw > 0;
-    const scenario = $("proj-scenario")?.value || "ssdi";
-
-    if (typeof origRenderProj === "function") {
-      origRenderProj();
-    }
-
-    if (!hasPia) {
-      ["proj-card-1-hh","proj-card-1-w","proj-card-1-f","proj-card-2-hh","proj-card-2-w","proj-card-2-f","proj-card-3-hh","proj-card-3-w","proj-card-3-f"].forEach((id) => {
-        const el = $(id);
-        if (el) el.textContent = "$0/mo";
-      });
-      if ($("proj-ssdi-banner-cur")) $("proj-ssdi-banner-cur").textContent = "$0/mo";
-      if ($("proj-ssdi-banner-post")) $("proj-ssdi-banner-post").textContent = "$0/mo";
-      if ($("proj-ssdi-banner-lift")) $("proj-ssdi-banner-lift").textContent = "$0/mo";
-      if ($("proj-mfb-summary")) $("proj-mfb-summary").textContent = "Household cap: $0/mo (Room for family checks: $0/mo)";
-      if ($("proj-tbody")) $("proj-tbody").innerHTML = "";
-    } else if (scenario === "ssdi") {
-      const by = parseInt($("proj-birth-year")?.value, 10) || 1965;
-      const fraMo = window.getFraMonths(by);
-      const fraYears = Math.floor(fraMo / 12);
-      const colaPct = parseFloat($("proj-cola")?.value) || 0;
-      const gross = Math.max(0, parseFloat($("proj-ssdi-gross-earn")?.value) || 0);
-      const irwe = Math.max(0, parseFloat($("proj-ssdi-irwe")?.value) || 0);
-      const stage = $("proj-ssdi-stage")?.value || "trial";
-      const sga = Math.max(0, parseFloat($("proj-ssdi-sga-thresh")?.value) || 1770);
-      const wc = Math.max(0, parseFloat($("proj-ssdi-workers-comp")?.value) || 0);
-      const countable = Math.max(0, gross - irwe);
-      const overSga = countable > sga;
-      const baseWorker = (stage === "extended" || stage === "sga") && overSga ? 0 : Math.max(0, Math.floor(piaRaw - wc));
-      const incSpouse = Boolean($("proj-include-spouse")?.checked);
-      const spousePia = Math.max(0, parseFloat($("proj-spouse-pia")?.value) || 0);
-      const kids = Math.max(0, parseInt($("proj-children")?.value, 10) || 0) + Math.max(0, parseInt($("proj-dac")?.value, 10) || 0);
-      const auxMo = (incSpouse ? Math.max(0, Math.floor(piaRaw * 0.5 - spousePia) + spousePia) : 0) + Math.floor(kids * piaRaw * 0.5);
-      const curTotal = baseWorker + auxMo;
-      const curYr = new Date().getFullYear();
-      const yrsToFra = Math.max(0, fraYears - Math.max(18, curYr - by));
-      const postWorker = Math.floor(piaRaw * Math.pow(1 + colaPct / 100, yrsToFra));
-      const postTotal = postWorker + auxMo;
-      const fmtM = (n) => "$" + Math.round(n).toLocaleString("en-US") + "/mo";
-
-      if ($("proj-card-1-lbl")) $("proj-card-1-lbl").textContent = "Current SSDI Check";
-      if ($("proj-card-1-hh")) $("proj-card-1-hh").textContent = fmtM(curTotal);
-      if ($("proj-card-1-w")) $("proj-card-1-w").textContent = fmtM(baseWorker);
-      if ($("proj-card-1-f")) $("proj-card-1-f").textContent = fmtM(auxMo);
-
-      if ($("proj-card-3-lbl")) $("proj-card-3-lbl").textContent = `Conversion to Retirement (${fraYears}y)`;
-      if ($("proj-card-3-hh")) $("proj-card-3-hh").textContent = fmtM(postTotal);
-      if ($("proj-card-3-w")) $("proj-card-3-w").textContent = fmtM(postWorker);
-      if ($("proj-card-3-f")) $("proj-card-3-f").textContent = fmtM(auxMo);
-
-      if ($("proj-ssdi-banner-cur")) $("proj-ssdi-banner-cur").textContent = fmtM(curTotal);
-      if ($("proj-ssdi-banner-post")) $("proj-ssdi-banner-post").textContent = fmtM(postTotal);
-      if ($("proj-ssdi-banner-lift")) $("proj-ssdi-banner-lift").textContent = (postWorker >= baseWorker ? "+" : "") + fmtM(postWorker - baseWorker);
-    }
-  };
-
-  // Reliable Browser Self-Test runner
-  window.runBrowserSelfTest = function() {
-    const status = $("self-test-status");
-    const logEl = $("self-test-log");
-    const checks = [];
-    const assertCond = (name, cond, detail = "") => checks.push({ name, ok: Boolean(cond), detail });
-
-    try {
-      assertCond("SSEngine available", typeof window.SSEngine === "object" && typeof window.SSEngine.computePiaBreakdown === "function");
-      if (window.SSEngine) {
-        const t = window.SSEngine.computePiaBreakdown({ mode: "quick", birthYear: 1964, eligYear: 2026, colaMode: "without", manualAime: 5000.99 });
-        assertCond("Quick PIA floors AIME", t.final.aime === 5000 && t.final.basePia > 0);
-        assertCond("FRA 1965 is 804m", window.SSEngine.getFraMonths(1965) === 804);
-      }
-      assertCond("Projections PIA input exists", Boolean($("proj-pia")));
-      assertCond("Projections Run Scenario button exists", Boolean($("proj-run-scenario")));
-      assertCond("renderProjectionsTab is function", typeof window.renderProjectionsTab === "function");
-      assertCond("Projection preset pills >= 3", document.querySelectorAll("[data-proj-preset]").length >= 3);
-
-      // Test SSDI projection calculation with non-zero PIA
-      const piaEl = $("proj-pia");
-      const prevPia = piaEl ? piaEl.value : "";
-      if (piaEl) {
-        piaEl.value = "2800";
-        window.renderProjectionsTab();
-        const card1 = ($("proj-card-1-hh")?.textContent || "").replace(/[^0-9.]/g, "");
-        assertCond("SSDI projection computes > $0 when PIA entered", parseFloat(card1) > 0, "got $" + card1);
-        piaEl.value = prevPia;
-        window.renderProjectionsTab();
-      }
-
-      const passed = checks.filter(c => c.ok).length;
-      if (status) {
-        status.textContent = `Self-test: ${passed}/${checks.length} passed.`;
-        status.style.color = passed === checks.length ? "#047857" : "#dc2626";
-      }
-      if (logEl) {
-        logEl.style.display = "block";
-        logEl.textContent = checks.map(c => `${c.ok ? "PASS" : "FAIL"} — ${c.name}${c.detail ? " (" + c.detail + ")" : ""}`).join("\n");
-      }
-    } catch (err) {
-      if (status) {
-        status.textContent = "Self-test error: " + err.message;
-        status.style.color = "#dc2626";
-      }
-      if (logEl) {
-        logEl.style.display = "block";
-        logEl.textContent = err.stack || err.message;
-      }
-    }
-  };
-
-  document.addEventListener("click", (e) => {
-    const btn = e.target && e.target.closest ? e.target.closest("#btn-self-test") : null;
-    if (!btn) return;
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    window.runBrowserSelfTest();
-  }, true);
-
-  function initBlank() {
-    let restored = false;
-    try {
-      const saved = JSON.parse(localStorage.getItem("ss_calc_saved_inputs") || "null");
-      if (saved && saved.values && Object.keys(saved.values).length > 0) {
-        Object.entries(saved.values).forEach(([id, val]) => { if ($(id) && val !== undefined) $(id).value = val; });
-        Object.entries(saved.checks || {}).forEach(([id, chk]) => { if ($(id)) $(id).checked = Boolean(chk); });
-        restored = true;
-      }
-    } catch (_) {}
-    if (!restored) {
-      clearAllFieldsBlank();
-      const defaults = {
-        "a-by": "1965", "a-bm": "6", "a-pia": "3200", "a-le": "84", "a-wages": "40000", "a-stop": "65",
-        "b-by": "1968", "b-bm": "9", "b-pia": "1400", "b-le": "88", "b-wages": "0", "b-stop": "62",
-        "d-status": "married", "d-years": "20", "d-since": "0", "d-remarried": "no",
-        "g-mode": "monthly", "g-step": "smart", "g-compare": "both62",
-        "g-year": "2027", "g-cms-year": "2027", "g-haircut": "1.00", "t-status": "mfj"
-      };
-      Object.entries(defaults).forEach(([id, val]) => {
-        const el = $(id);
-        if (el) el.value = val;
-      });
+  // Explicit blank-mode vs. saved-state initialization (no silent re-seeding on empty localStorage)
+  function initOnce() {
+    if (!hasSavedLocalStorage()) {
+      clearStaleOptimizerOutputs("True blank mode — select a sample scenario or enter values and click Run Scenario.");
     }
     if (typeof window.renderProjectionsTab === "function") {
       window.renderProjectionsTab();
@@ -5541,758 +4921,14 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
     if (typeof window.computeWindexStandalone === "function") {
       window.computeWindexStandalone();
     }
-    if (window.SSEngine && typeof window.SSEngine.computePiaBreakdown === "function") {
-      const byVal = parseInt(document.getElementById("birthYear")?.value, 10) || 1964;
-      const eligVal = parseInt(document.getElementById("eligYear")?.value, 10) || 2026;
-      const colaVal = document.getElementById("colaMode")?.value || "with";
-      const maVal = parseFloat(document.getElementById("manualAime")?.value) || 0;
-      const outEl = document.getElementById("outFinal");
-      if (outEl && maVal > 0) {
-        const tr = window.SSEngine.computePiaBreakdown({ mode: "quick", birthYear: byVal, eligYear: eligVal, colaMode: colaVal, manualAime: maVal });
-        outEl.textContent = "$" + Number(tr.final.appliedPia || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      }
-    }
-    const hasCouple = ["a-by", "b-by", "a-pia", "b-pia"].some((id) => {
-      const el = $(id);
-      return el && String(el.value || "").trim() !== "";
-    });
-    if (hasCouple) {
-      if (typeof window.executeOptimizer === "function") window.executeOptimizer();
-      if (typeof window.renderOptBreakEvenAndNotes === "function") window.renderOptBreakEvenAndNotes();
-      const runBtn = $("btn-run");
-      if (runBtn && !runBtn.disabled && (!$("opt-top5")?.innerHTML.trim() || !$("opt-yearly")?.innerHTML.trim())) {
-        runBtn.click();
-      }
-    }
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(initBlank, 60), { once: true });
+    document.addEventListener("DOMContentLoaded", initOnce, { once: true });
   } else {
-    setTimeout(initBlank, 60);
+    initOnce();
   }
 })();
 </script>
 
-
-<script>
-(function ensureSSEngineAvailable() {
-  if (window.SSEngine && typeof window.SSEngine.computePiaBreakdown === 'function') return;
-  const BEND_POINTS = {
-    2027: [1340, 8077], 2026: [1286, 7749], 2025: [1226, 7391], 2024: [1174, 7078],
-    2023: [1115, 6721], 2022: [1024, 6172], 2021: [996, 6002],  2020: [960, 5785],
-    2000: [531, 3202]
-  };
-  const MFB_BEND_RECENT = {
-    2026: [1643, 2371, 3093],
-    2027: [1712, 2471, 3223]
-  };
-  const COLAS = { 2024: 0.025, 2025: 0.028, 2026: 0.028, 2027: 0.036 };
-  const round = {
-    downToDollar: (x) => Math.floor(Number(x) || 0),
-    downToDime: (x) => Math.floor(((Number(x) || 0) + 1e-9) * 10) / 10,
-    toNearestDollar: (x) => Math.round(Number(x) || 0),
-    toCents: (x) => Math.round((Number(x) || 0) * 100) / 100
-  };
-  function getFraMonths(by) {
-    const y = Number(by);
-    if (!Number.isFinite(y) || y <= 1937) return 65 * 12;
-    if (y < 1943) return 65 * 12 + (y - 1937) * 2;
-    if (y <= 1954) return 66 * 12;
-    if (y < 1960) return 66 * 12 + (y - 1954) * 2;
-    return 67 * 12;
-  }
-  function getEarlyReductionFactor(moEarly) {
-    if (moEarly <= 0) return 1;
-    const f36 = Math.min(36, moEarly);
-    const ex = Math.max(0, moEarly - 36);
-    return 1 - f36 * (5 / 900) - ex * (5 / 1200);
-  }
-  function getDrcFactor(moDelayed) {
-    return moDelayed <= 0 ? 1 : 1 + moDelayed * (2 / 300);
-  }
-  function getSpousalReductionFactor(moEarly) {
-    if (moEarly <= 0) return 1;
-    const f36 = Math.min(36, moEarly);
-    const ex = Math.max(0, moEarly - 36);
-    return 1 - f36 * (25 / 3600) - ex * (5 / 1200);
-  }
-  function computeIndexedEarnings(entries, indexingYear, wageGrowthPct = 3.5) {
-    const wg = (Number(wageGrowthPct) || 3.5) / 100;
-    const taxMaxMap = (typeof TAX_MAX === 'object' && TAX_MAX) ? TAX_MAX : {};
-    const awiMap = (typeof AWI === 'object' && AWI) ? AWI : {};
-    const rows = (entries || []).map((e) => {
-      const y = parseInt(e.year, 10);
-      const raw = Math.max(0, parseFloat(e.raw) || 0);
-      if (!y) return { year: null, raw, valid: false, cap: null, capped: 0, awiRatio: 1, indexed: 0 };
-      const cap = taxMaxMap[y] !== undefined
-        ? taxMaxMap[y]
-        : (y > 2027 ? Math.round((taxMaxMap[2027] || 192300) * Math.pow(1 + wg, y - 2027) / 300) * 300 : Infinity);
-      const capped = Math.min(raw, cap);
-      const awiRatio = (y < indexingYear && awiMap[y] && awiMap[indexingYear]) ? (awiMap[indexingYear] / awiMap[y]) : 1;
-      return { year: y, raw, valid: true, cap, capped, awiRatio, indexed: capped * awiRatio };
-    });
-    const ranked = rows.filter(r => r.valid).sort((a, b) => b.indexed - a.indexed);
-    const top35Years = ranked.slice(0, 35).map(r => r.year);
-    const sumTop35 = ranked.slice(0, 35).reduce((acc, r) => acc + r.indexed, 0);
-    const rawAime = sumTop35 / 420;
-    return {
-      rows, top35Years, rankedCount: ranked.length, sumTop35, rawAime,
-      aime: round.downToDollar(rawAime),
-      roundingBoundary: 'AIME floored down to nearest whole dollar (sumTop35 / 420)'
-    };
-  }
-  function computePiaBreakdown(input) {
-    const bpMap = (typeof BEND_POINTS === 'object' && BEND_POINTS) ? BEND_POINTS : BEND_POINTS;
-    const birthYear = parseInt(input.birthYear, 10) || 1964;
-    const eligYear = parseInt(input.eligYear, 10) || 2026;
-    const indexingYear = parseInt(input.indexingYear, 10) || (eligYear - 2);
-    const colaMode = input.colaMode || 'with';
-    const fraMo = getFraMonths(birthYear);
-    const bp = (typeof BEND_POINTS === 'object' && BEND_POINTS[eligYear]) || BEND_POINTS[2026] || [1286, 7749];
-    const aimeStage = input.mode === 'quick'
-      ? {
-          mode: 'quick', rows: [], top35Years: [], rankedCount: 0, sumTop35: null,
-          rawAime: Math.max(0, parseFloat(input.manualAime) || 0),
-          aime: round.downToDollar(Math.max(0, parseFloat(input.manualAime) || 0)),
-          roundingBoundary: 'Manual AIME floored down to nearest whole dollar'
-        }
-      : { mode: 'full', ...computeIndexedEarnings(input.entries || [], indexingYear, input.wageGrowthPct) };
-    const aime = aimeStage.aime;
-    const part1Raw = Math.min(aime, bp[0]) * 0.90;
-    const part2Raw = Math.max(0, Math.min(aime, bp[1]) - bp[0]) * 0.32;
-    const part3Raw = Math.max(0, aime - bp[1]) * 0.15;
-    const basePiaRaw = part1Raw + part2Raw + part3Raw;
-    const basePia = round.downToDime(basePiaRaw);
-    let colaMult = 1;
-    if (typeof getCohortColaMultiplier === 'function') {
-      colaMult = getCohortColaMultiplier(eligYear, colaMode, 2027);
-    } else if (colaMode === 'with') {
-      const startColaYr = Math.max(2000, eligYear);
-      for (let y = startColaYr; y <= 2027; y++) {
-        if (y === 2027 && eligYear > 2026) continue;
-        if (COLAS[y]) colaMult *= (1 + COLAS[y]);
-      }
-    }
-    const appliedPiaRaw = basePia * colaMult;
-    const appliedPia = round.downToDime(appliedPiaRaw);
-    const b = MFB_BEND_RECENT[eligYear] || MFB_BEND_RECENT[2027] || [1712, 2471, 3223];
-    const mfbBase = round.downToDime(
-      Math.min(basePia, b[0]) * 1.50 +
-      Math.min(Math.max(0, basePia - b[0]), b[1] - b[0]) * 2.72 +
-      Math.min(Math.max(0, basePia - b[1]), b[2] - b[1]) * 1.34 +
-      Math.max(0, basePia - b[2]) * 1.75
-    );
-    const mfb = round.downToDime(mfbBase * colaMult);
-    const early62Raw = appliedPia * getEarlyReductionFactor(fraMo - 62 * 12);
-    const early62 = round.downToDime(early62Raw);
-    const delayed70Raw = appliedPia * getDrcFactor(70 * 12 - fraMo);
-    const delayed70 = round.downToDime(delayed70Raw);
-    return {
-      meta: { engineVersion: '1.0.1-pure-guard', refYear: 2026, tablesUsed: { bendPointYear: eligYear, bendPoints: bp, indexingYear, colaMode } },
-      inputs: { birthYear, eligYear, indexingYear, colaMode, mode: input.mode || 'full' },
-      stages: {
-        fraMonths: fraMo, aimeStage,
-        bendPoints: { bp1: bp[0], bp2: bp[1], part1Raw, part2Raw, part3Raw, basePiaRaw, basePia },
-        cola: { colaMult, appliedPiaRaw, appliedPia },
-        mfb: { mfbBase, mfb },
-        claimingAges: {
-          age62: { raw: early62Raw, rounded: early62, factor: getEarlyReductionFactor(fraMo - 62 * 12) },
-          fra: { raw: appliedPiaRaw, rounded: appliedPia, factor: 1 },
-          age70: { raw: delayed70Raw, rounded: delayed70, factor: getDrcFactor(70 * 12 - fraMo) }
-        }
-      },
-      final: { aime, basePia, appliedPia, appliedPiaWholeDollar: round.downToDollar(appliedPia), mfb, early62, delayed70 }
-    };
-  }
-  window.SSEngine = {
-    version: '1.0.1-pure-guard',
-    refYear: 2026,
-    tables: { BEND_POINTS, MFB_BEND_RECENT, COLAS, TAX_MAX_2027: 192300 },
-    round, getFraMonths, getEarlyReductionFactor, getDrcFactor, getSpousalReductionFactor,
-    computeIndexedEarnings, computePiaBreakdown
-  };
-})();
-</script>
-
-
-<script id="patch-missing-dom-and-aliases">
-(function() {
-  function ensureEl(id, tag, parent, attrs) {
-    if (!id || document.getElementById(id)) return document.getElementById(id);
-    var el = document.createElement(tag || 'span');
-    el.id = id;
-    el.style.display = 'none';
-    if (attrs) {
-      Object.keys(attrs).forEach(function(k) { el.setAttribute(k, attrs[k]); });
-    }
-    (parent || document.body).appendChild(el);
-    return el;
-  }
-
-  // Alias proj-run-scenario <-> proj-btn-run and proj-status-msg <-> proj-btn-run-status if needed
-  var projTab = document.getElementById('tab-projections') || document.body;
-  var runBtn = document.getElementById('proj-run-scenario');
-  if (runBtn && !document.getElementById('proj-btn-run')) {
-    var aliasBtn = document.createElement('button');
-    aliasBtn.type = 'button';
-    aliasBtn.id = 'proj-btn-run';
-    aliasBtn.style.display = 'none';
-    aliasBtn.addEventListener('click', function() { runBtn.click(); });
-    projTab.appendChild(aliasBtn);
-  }
-  var statusMsg = document.getElementById('proj-status-msg');
-  if (statusMsg && !document.getElementById('proj-btn-run-status')) {
-    var aliasStatus = document.createElement('span');
-    aliasStatus.id = 'proj-btn-run-status';
-    aliasStatus.style.display = 'none';
-    projTab.appendChild(aliasStatus);
-  }
-
-  // Ensure missing projection chart, legend, badge, birth-month, and WINDEX helper nodes exist safely
-  ['proj-chart-card', 'proj-chart', 'proj-be-badge', 'proj-readout-vals',
-   'proj-leg-1', 'proj-leg-2', 'proj-leg-2-wrap', 'proj-leg-3',
-   'proj-birth-month', 'proj-windex-enable', 'proj-windex-mode',
-   'proj-windex-ref-year', 'proj-windex-custom-pct', 'proj-windex-floor',
-   'proj-windex-cap', 'proj-windex-badge', 'proj-windex-summary'].forEach(function(id) {
-    ensureEl(id, id.indexOf('chart') !== -1 ? 'canvas' : 'span', projTab);
-  });
-
-  // Ensure opt-annual-caveat exists without breaking checklist-note
-  var checklistNote = document.getElementById('checklist-note');
-  if (checklistNote && !document.getElementById('opt-annual-caveat')) {
-    ensureEl('opt-annual-caveat', 'span', checklistNote.parentNode || document.body);
-  }
-})();
-</script>
-<script>
-(function repairOptimizerRunButton() {
-  const btn = document.getElementById("btn-run");
-  const status = document.getElementById("opt-run-status");
-  const results = document.getElementById("opt-results");
-  if (!btn) return;
-
-  btn.setAttribute("type", "button");
-
-  const COUPLE_GAP_DEFAULTS = {
-    "a-by": "1965",
-    "a-bm": "6",
-    "a-pia": "3200",
-    "a-le": "84",
-    "a-wages": "40000",
-    "a-stop": "65",
-    "b-by": "1968",
-    "b-bm": "9",
-    "b-pia": "1400",
-    "b-le": "88",
-    "b-wages": "0",
-    "b-stop": "62"
-  };
-
-  function seedCoupleDefaultsIfEmpty() {
-    const hasAnyCoupleInput = ["a-by", "b-by", "a-pia", "b-pia"].some((id) => {
-      const el = document.getElementById(id);
-      return el && String(el.value || "").trim() !== "";
-    });
-    if (hasAnyCoupleInput) return;
-
-    Object.entries(COUPLE_GAP_DEFAULTS).forEach(([id, val]) => {
-      const el = document.getElementById(id);
-      if (el && String(el.value || "").trim() === "") {
-        el.value = val;
-      }
-    });
-    const dStatus = document.getElementById("d-status");
-    if (dStatus && !dStatus.value) dStatus.value = "married";
-    const dYears = document.getElementById("d-years");
-    if (dYears && !dYears.value) dYears.value = "20";
-    const dSince = document.getElementById("d-since");
-    if (dSince && !dSince.value) dSince.value = "0";
-    const dRem = document.getElementById("d-remarried");
-    if (dRem && !dRem.value) dRem.value = "no";
-    const presetNote = document.getElementById("preset-note");
-    if (presetNote && (!presetNote.textContent || presetNote.textContent.includes("similar"))) {
-      presetNote.textContent = "Example: One spouse has a much higher benefit than the other.";
-    }
-  }
-
-  function renderSurvivorCardSafe() {
-    const survKpis = document.getElementById("surv-kpis");
-    if (!survKpis) return;
-
-    const aPia = parseFloat(document.getElementById("a-pia")?.value) || 0;
-    const bPia = parseFloat(document.getElementById("b-pia")?.value) || 0;
-    const aBy = parseInt(document.getElementById("a-by")?.value, 10) || 1965;
-    const bBy = parseInt(document.getElementById("b-by")?.value, 10) || 1968;
-    const diedUnder62 = Boolean(document.getElementById("m-died-under62")?.checked);
-
-    const getFraYears = (by) => {
-      if (window.SSEngine && typeof window.SSEngine.getFraMonths === "function") {
-        return window.SSEngine.getFraMonths(by) / 12;
-      }
-      if (by <= 1937) return 65;
-      if (by < 1943) return 65 + (by - 1937) * (2 / 12);
-      if (by <= 1954) return 66;
-      if (by < 1960) return 66 + (by - 1954) * (2 / 12);
-      return 67;
-    };
-
-    const mActualEl = document.getElementById("m-actual");
-    const mWageEl = document.getElementById("m-wage");
-    const mWfraEl = document.getElementById("m-wfra");
-
-    const pia = aPia > 0 ? aPia : (bPia > 0 ? bPia : 3200);
-    let actual = parseFloat(mActualEl?.value);
-    if (!Number.isFinite(actual) || actual < 0) actual = pia;
-    if (mActualEl && String(mActualEl.value || "").trim() === "") {
-      mActualEl.value = actual.toFixed(2);
-    }
-
-    const fraYearsB = getFraYears(bBy);
-    let claimAge = parseFloat(mWageEl?.value);
-    if (!Number.isFinite(claimAge) || claimAge <= 0) claimAge = fraYearsB;
-    if (mWageEl && String(mWageEl.value || "").trim() === "") {
-      mWageEl.value = claimAge.toFixed(4);
-      mWageEl.dataset.exactMonths = String(Math.round(claimAge * 12));
-    }
-
-    let fraAge = parseFloat(mWfraEl?.value);
-    if (!Number.isFinite(fraAge) || fraAge <= 0) fraAge = getFraYears(aBy);
-    if (mWfraEl && String(mWfraEl.value || "").trim() === "") {
-      mWfraEl.value = fraAge.toFixed(4);
-      mWfraEl.dataset.exactMonths = String(Math.round(fraAge * 12));
-    }
-
-    const ribLim = Math.max(pia * 0.825, actual);
-    const claimMo = Math.round(claimAge * 12);
-    const fraMo = Math.max(1, Math.round(fraAge * 12));
-    const clampedMo = Math.max(60 * 12, Math.min(fraMo, claimMo));
-    const monthsEarly = Math.max(0, fraMo - clampedMo);
-    const span = Math.max(1, fraMo - 60 * 12);
-    const rawFactor = 1 - 0.285 * (monthsEarly / span);
-    const survBenefit = Math.floor((Math.min(pia * rawFactor, ribLim) + 1e-9) * 10) / 10;
-
-    const fmtCur = (n) => "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const pre62Note = diedUnder62
-      ? `<div class="callout" style="grid-column:1 / -1; margin-top:4px;"><strong>Died before age 62 note:</strong> SSA may apply an alternate indexing year and compare it against the worker's regular PIA.</div>`
-      : "";
-
-    survKpis.innerHTML = `
-      <div class="kpi"><div class="lbl">Highest Surviving Check Allowed</div><div class="val">${fmtCur(ribLim)}</div><div class="muted">Higher of 82.5% of base check or actual check</div></div>
-      <div class="kpi"><div class="lbl">Survivor Benefit</div><div class="val">${fmtCur(survBenefit)}</div><div class="muted">At claiming age ${claimAge.toFixed(2)}</div></div>
-      ${pre62Note}
-    `;
-  }
-
-  // Do NOT intercept capture phase with stopImmediatePropagation; let normal listeners run,
-  // and seed defaults / ensure results & survivor card render reliably.
-  btn.addEventListener("click", function () {
-    btn.disabled = false;
-    btn.textContent = "Run Scenario";
-
-    seedCoupleDefaultsIfEmpty();
-
-    const defaults = {
-      "g-mode": "monthly",
-      "g-step": "smart",
-      "g-compare": "both62",
-      "g-year": "2027",
-      "g-cms-year": "2027",
-      "g-haircut": "1.00",
-      "t-status": "mfj"
-    };
-    Object.entries(defaults).forEach(([id, val]) => {
-      const el = document.getElementById(id);
-      if (el && !el.value) el.value = val;
-    });
-
-    if (results) results.style.display = "block";
-
-    // Defer slightly so any existing bubble/main-IIFE listeners execute first,
-    // then guarantee rendering + #surv-kpis population even on edge cases.
-    window.setTimeout(() => {
-      try {
-        const tablesEmpty = !document.getElementById("opt-kpis")?.innerHTML.trim()
-          || !document.getElementById("opt-top5")?.innerHTML.trim()
-          || !document.getElementById("opt-yearly")?.innerHTML.trim();
-        if (tablesEmpty && typeof window.executeOptimizer === "function") {
-          window.executeOptimizer();
-        }
-        if (typeof window.renderOptBreakEvenAndNotes === "function") {
-          window.renderOptBreakEvenAndNotes();
-        }
-        renderSurvivorCardSafe();
-        if (status) {
-          const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-          status.textContent = `Updated at ${now} (manual)`;
-        }
-      } catch (err) {
-        console.error("Optimizer Run Scenario fallback failed:", err);
-        renderSurvivorCardSafe();
-        if (status) status.textContent = "Error: " + (err && err.message ? err.message : "check console");
-      }
-    }, 60);
-  }, false);
-
-  // Also keep #surv-kpis populated when #btn-surv is clicked or when scenario results exist
-  const survBtn = document.getElementById("btn-surv");
-  if (survBtn) {
-    survBtn.addEventListener("click", () => window.setTimeout(renderSurvivorCardSafe, 30));
-  }
-  ["m-actual", "m-wage", "m-wfra", "m-died-under62"].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener("input", renderSurvivorCardSafe);
-      el.addEventListener("change", renderSurvivorCardSafe);
-    }
-  });
-
-  // Render #surv-kpis by default on load/after initial sync if couple fields are present
-  window.setTimeout(() => {
-    const hasCouple = ["a-by", "b-by", "a-pia", "b-pia"].some((id) => {
-      const el = document.getElementById(id);
-      return el && String(el.value || "").trim() !== "";
-    });
-    if (hasCouple) {
-      renderSurvivorCardSafe();
-    }
-  }, 180);
-})();
-</script>
-<script>
-(function fixScenarioBottomNumbers() {
-  const $ = (id) => document.getElementById(id);
-
-  // 1. Add a visible bottom readout on Projections tab (works for SSDI & all scenarios)
-  const projTab = $("tab-projections");
-  if (projTab && !$("proj-bottom-summary")) {
-    const box = document.createElement("div");
-    box.id = "proj-bottom-summary";
-    box.className = "callout";
-    box.style.marginTop = "0.75rem";
-    const anchor = $("proj-schedule-card") || $("proj-cards");
-    if (anchor && anchor.parentNode) {
-      anchor.insertAdjacentElement("afterend", box);
-    }
-  }
-
-  function updateProjectionsBottomSummary() {
-    const box = $("proj-bottom-summary");
-    if (!box) return;
-    const scen = $("proj-scenario")?.value || "retirement";
-    const pia = parseFloat(($("proj-pia")?.value || "").replace(/[^0-9.-]/g, ""));
-    const c1 = $("proj-card-1-hh")?.textContent || "$0/mo";
-    const c3 = $("proj-card-3-hh")?.textContent || "$0/mo";
-
-    if (!Number.isFinite(pia) || pia <= 0) {
-      box.innerHTML = `<strong>Scenario (${scen}):</strong> Enter a benefit amount above or click <em>Use check from calculator</em> to generate totals.`;
-      return;
-    }
-    if (scen === "ssdi") {
-      const conv = $("proj-ssdi-banner-date")?.textContent || "FRA";
-      box.innerHTML = `<strong>SSDI Summary:</strong> Current <strong>${c1}</strong> → Post-conversion <strong>${c3}</strong> (${conv}).`;
-    } else {
-      const c2 = $("proj-card-2-hh")?.textContent || "$0/mo";
-      box.innerHTML = `<strong>${scen} Summary:</strong> Option 1 <strong>${c1}</strong> · Option 2 <strong>${c2}</strong> · Option 3 <strong>${c3}</strong>.`;
-    }
-  }
-
-  // 2. Refresh Optimizer survivor numbers + scroll/highlight when a preset is chosen
-  document.addEventListener("click", (e) => {
-    const presetBtn = e.target?.closest?.("[data-preset]");
-    if (presetBtn) {
-      setTimeout(() => {
-        if (typeof window.executeOptimizer === "function") window.executeOptimizer();
-        if (typeof window.renderOptBreakEvenAndNotes === "function") window.renderOptBreakEvenAndNotes();
-        $("btn-surv")?.click();
-      }, 120);
-    }
-    if (e.target?.closest?.("[data-proj-preset], #proj-run-scenario, #proj-reset-preset")) {
-      setTimeout(updateProjectionsBottomSummary, 80);
-    }
-  }, true);
-
-  $("proj-scenario")?.addEventListener("change", () => setTimeout(updateProjectionsBottomSummary, 80));
-  $("proj-pia")?.addEventListener("input", () => setTimeout(updateProjectionsBottomSummary, 80));
-  setTimeout(updateProjectionsBottomSummary, 200);
-})();
-</script>
-<script>
-(function fixOptimizerScenarioDisplay() {
-  const $ = (id) => document.getElementById(id);
-
-  function setIfMissing(id, fallback, { min = -Infinity } = {}) {
-    const el = $(id);
-    if (!el) return;
-    const raw = String(el.value ?? "").trim();
-    const num = Number(raw);
-    if (raw === "" || (el.type === "number" && (!Number.isFinite(num) || num < min))) {
-      el.value = fallback;
-    }
-  }
-
-  function normalizeOptimizerInputs() {
-    const defaults = {
-      "a-by": "1965", "a-bm": "6", "a-pia": "3200", "a-le": "84", "a-wages": "40000", "a-stop": "65",
-      "b-by": "1968", "b-bm": "9", "b-pia": "1400", "b-le": "88", "b-wages": "0", "b-stop": "62",
-      "g-mode": "monthly", "g-step": "smart", "g-compare": "both62",
-      "g-year": "2027", "g-cms-year": "2027", "g-haircut": "1.00", "t-status": "mfj"
-    };
-    Object.entries(defaults).forEach(([id, fallback]) => {
-      setIfMissing(id, fallback, { min: id.endsWith("-wages") || id.endsWith("-pia") ? 0 : -Infinity });
-    });
-
-    const haircutEl = $("g-haircut");
-    if (haircutEl && Number(haircutEl.value) <= 0) haircutEl.value = "1.00";
-
-    const aByEl = $("a-by");
-    const bByEl = $("b-by");
-    const aBy = parseInt(aByEl?.value, 10);
-    const bBy = parseInt(bByEl?.value, 10);
-    if (aByEl && (!Number.isFinite(aBy) || aBy < 1920 || aBy > 2010)) aByEl.value = "1965";
-    if (bByEl && (!Number.isFinite(bBy) || bBy < 1920 || bBy > 2010)) bByEl.value = "1968";
-
-    const aLeEl = $("a-le");
-    const bLeEl = $("b-le");
-    if (aLeEl && (parseInt(aLeEl.value, 10) || 0) < 62) aLeEl.value = "84";
-    if (bLeEl && (parseInt(bLeEl.value, 10) || 0) < 62) bLeEl.value = "88";
-  }
-
-  function wrapExecuteOptimizer() {
-    const fn = window.executeOptimizer;
-    if (typeof fn !== "function" || fn.__safeWrapped) return;
-    const safeExec = function () {
-      normalizeOptimizerInputs();
-      try {
-        return fn.apply(this, arguments);
-      } catch (err) {
-        console.error("[Optimizer safeExec]", err);
-        const results = $("opt-results");
-        const kpis = $("opt-kpis");
-        if (results) results.style.display = "block";
-        if (kpis) {
-          const msg = String(err && err.message ? err.message : err)
-            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-          kpis.innerHTML = `<div class="kpi"><div class="lbl">Status</div><div class="val">Check Inputs</div><div class="muted">${msg}</div></div>`;
-        }
-      }
-    };
-    safeExec.__safeWrapped = true;
-    window.executeOptimizer = safeExec;
-  }
-
-  wrapExecuteOptimizer();
-
-  const runBtn = $("btn-run");
-  const statusEl = $("opt-run-status");
-  const resultsEl = $("opt-results");
-  let pendingRaf = 0;
-
-  if (runBtn && !runBtn.dataset.optFixBound) {
-    runBtn.dataset.optFixBound = "1";
-    runBtn.addEventListener("click", () => {
-      wrapExecuteOptimizer();
-      runBtn.disabled = false;
-      runBtn.textContent = "Run Scenario";
-      normalizeOptimizerInputs();
-
-      if (resultsEl) resultsEl.style.display = "block";
-      if (statusEl) statusEl.textContent = "Updating results...";
-
-      if (pendingRaf) cancelAnimationFrame(pendingRaf);
-      pendingRaf = requestAnimationFrame(() => {
-        pendingRaf = 0;
-        if (typeof window.executeOptimizer === "function") window.executeOptimizer();
-        if (typeof window.renderOptBreakEvenAndNotes === "function") window.renderOptBreakEvenAndNotes();
-
-        const survKpis = $("surv-kpis");
-        const survBtn = $("btn-surv");
-        if (survBtn && survKpis && !survKpis.innerHTML.trim()) survBtn.click();
-
-        if (statusEl) {
-          const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-          statusEl.textContent = `Updated at ${now} (manual)`;
-        }
-      });
-    });
-  }
-})();
-</script>
-<script>
-(function forceOptimizerRenderFix() {
-  const $ = (id) => document.getElementById(id);
-
-  const DEFAULTS = {
-    "a-by": "1965", "a-bm": "6", "a-pia": "3200", "a-le": "84", "a-wages": "40000", "a-stop": "65",
-    "b-by": "1968", "b-bm": "9", "b-pia": "1400", "b-le": "88", "b-wages": "0", "b-stop": "62",
-    "d-status": "married", "d-years": "20", "d-since": "0", "d-remarried": "no",
-    "g-mode": "monthly", "g-step": "smart", "g-compare": "both62",
-    "g-year": "2027", "g-cms-year": "2027", "g-haircut": "1.00", "t-status": "mfj"
-  };
-
-  function ensureOptimizerInputs() {
-    Object.entries(DEFAULTS).forEach(([id, fallback]) => {
-      const el = $(id);
-      if (!el) return;
-      const val = String(el.value ?? "").trim();
-      if (val === "") el.value = fallback;
-    });
-
-    const aBy = $("a-by"), bBy = $("b-by");
-    if (aBy && (parseInt(aBy.value, 10) < 1920 || parseInt(aBy.value, 10) > 2010)) aBy.value = "1965";
-    if (bBy && (parseInt(bBy.value, 10) < 1920 || parseInt(bBy.value, 10) > 2010)) bBy.value = "1968";
-
-    const aLe = $("a-le"), bLe = $("b-le");
-    if (aLe && (parseInt(aLe.value, 10) || 0) < 62) aLe.value = "84";
-    if (bLe && (parseInt(bLe.value, 10) || 0) < 62) bLe.value = "88";
-  }
-
-  function runNow(source = "manual") {
-    const btn = $("btn-run");
-    const status = $("opt-run-status");
-    const results = $("opt-results");
-
-    if (btn) {
-      btn.disabled = false;
-      btn.textContent = "Run Scenario";
-    }
-    if (results) results.style.display = "block";
-
-    ensureOptimizerInputs();
-
-    try {
-      if (typeof window.executeOptimizer === "function") {
-        window.executeOptimizer();
-      }
-      if (typeof window.renderOptBreakEvenAndNotes === "function") {
-        window.renderOptBreakEvenAndNotes();
-      }
-      const survKpis = $("surv-kpis");
-      const survBtn = $("btn-surv");
-      if (survBtn && survKpis && !survKpis.innerHTML.trim()) {
-        survBtn.click();
-      }
-      if (status) {
-        const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        status.textContent = `Updated at ${now} (${source})`;
-      }
-    } catch (err) {
-      console.error("[Optimizer runNow]", err);
-      const msg = String(err && err.message ? err.message : err)
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      if ($("opt-kpis")) {
-        $("opt-kpis").innerHTML = `<div class="kpi"><div class="lbl">Status</div><div class="val">Check Inputs</div><div class="muted">${msg}</div></div>`;
-      }
-      if (status) status.textContent = "Error generating results — see console.";
-    }
-  }
-
-  const runBtn = $("btn-run");
-  if (runBtn && !runBtn.dataset.forceOptBound) {
-    runBtn.dataset.forceOptBound = "1";
-    runBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      runNow("manual");
-    }, true);
-  }
-
-  // Initial render once DOM/scripts settle if tables are still empty
-  window.setTimeout(() => {
-    const kpis = $("opt-kpis");
-    const top5 = $("opt-top5");
-    const yearly = $("opt-yearly");
-    if ((kpis && !kpis.innerHTML.trim()) || (top5 && !top5.innerHTML.trim()) || (yearly && !yearly.innerHTML.trim())) {
-      runNow("init");
-    }
-  }, 250);
-})();
-</script>
-
-<script>
-(function consolidatedOptimizerPatches() {
-  const $ = (id) => document.getElementById(id);
-  const escapeText = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-  const COUPLE_GAP_DEFAULTS = {
-    "a-by": "1965", "a-bm": "6", "a-pia": "3200", "a-le": "84", "a-wages": "40000", "a-stop": "65",
-    "b-by": "1968", "b-bm": "9", "b-pia": "1400", "b-le": "88", "b-wages": "0", "b-stop": "62"
-  };
-
-  function ensureOptimizerInputs() {
-    const hasAny = ["a-by", "b-by", "a-pia", "b-pia"].some((id) => {
-      const el = $(id);
-      return el && String(el.value || "").trim() !== "";
-    });
-    if (!hasAny) {
-      Object.entries(COUPLE_GAP_DEFAULTS).forEach(([id, val]) => {
-        const el = $(id);
-        if (el && String(el.value || "").trim() === "") el.value = val;
-      });
-    }
-    const haircutEl = $("g-haircut");
-    if (haircutEl && Number(haircutEl.value) <= 0) haircutEl.value = "1.00";
-  }
-
-  function renderEmptyOrErrorStates(msg) {
-    const results = $("opt-results");
-    if (results) results.style.display = "block";
-    const safeMsg = escapeText(msg || "No scenario results available yet. Click Run Scenario.");
-    if ($("opt-kpis") && !$("opt-kpis").innerHTML.trim()) {
-      $("opt-kpis").innerHTML = `<div class="kpi"><div class="lbl">Status</div><div class="val">Empty</div><div class="muted">${safeMsg}</div></div>`;
-    }
-    const valSvg = $("opt-value-chart");
-    if (valSvg && !valSvg.innerHTML.trim()) {
-      valSvg.innerHTML = `<rect x="0" y="0" width="760" height="215" fill="#ffffff"></rect><text x="20" y="42" font-size="13" fill="#475569">${safeMsg}</text>`;
-    }
-    const cumSvg = $("opt-cum-chart");
-    if (cumSvg && !cumSvg.innerHTML.trim()) {
-      cumSvg.innerHTML = `<rect x="0" y="0" width="760" height="220" fill="#ffffff"></rect><text x="20" y="42" font-size="13" fill="#475569">${safeMsg}</text>`;
-    }
-  }
-
-  function runOptimizerSingleListener(source = "manual") {
-    const btn = $("btn-run");
-    const status = $("opt-run-status");
-    const results = $("opt-results");
-    if (btn) { btn.setAttribute("type", "button"); btn.disabled = false; btn.textContent = "Run Scenario"; }
-    if (results) results.style.display = "block";
-    if (status) status.textContent = "Updating results...";
-    ensureOptimizerInputs();
-    try {
-      if (typeof window.executeOptimizer === "function") window.executeOptimizer();
-      if (typeof window.renderOptBreakEvenAndNotes === "function") window.renderOptBreakEvenAndNotes();
-      const survBtn = $("btn-surv");
-      if (survBtn) survBtn.click();
-      renderEmptyOrErrorStates("Scenario completed with no chart rows.");
-      if (status) {
-        const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        status.textContent = `Updated at ${now} (${source})`;
-      }
-    } catch (err) {
-      const msg = escapeText(err && err.message ? err.message : err);
-      if ($("opt-kpis")) {
-        $("opt-kpis").innerHTML = `<div class="kpi"><div class="lbl">Status</div><div class="val">Check Inputs</div><div class="muted">${msg}</div></div>`;
-      }
-      renderEmptyOrErrorStates("Unable to render scenario: " + msg);
-      if (status) status.textContent = "Error generating results — see console.";
-    }
-  }
-
-  const runBtn = $("btn-run");
-  if (runBtn && !runBtn.dataset.consolidatedBound) {
-    runBtn.dataset.consolidatedBound = "1";
-    runBtn.addEventListener("click", (e) => { e.preventDefault(); runOptimizerSingleListener("manual"); }, false);
-  }
-
-  window.setTimeout(() => {
-    const kpis = $("opt-kpis"), top5 = $("opt-top5"), yearly = $("opt-yearly");
-    if ((kpis && !kpis.innerHTML.trim()) || (top5 && !top5.innerHTML.trim()) || (yearly && !yearly.innerHTML.trim())) {
-      runOptimizerSingleListener("init");
-    } else {
-      renderEmptyOrErrorStates("No scenario results available yet. Click Run Scenario.");
-    }
-  }, 260);
-})();
-</script>
 </body></html>
