@@ -3033,7 +3033,7 @@
       magiSpikeYr: +($("g-magi-spike-yr") && $("g-magi-spike-yr").value) || 2028,
       year: +$("g-year").value, cmsYear: +$("g-cms-year").value, metMode: $("g-met-mode").value,
       stepRaw: $("g-step").value, step: Math.max(1, parseInt($("g-step").value, 10) || 1),
-      haircut: +$("g-haircut").value, grace: $("g-grace").value === "1",
+      haircut: (() => { const v = parseFloat($("g-haircut")?.value); return Number.isFinite(v) && v > 0 ? v : 1.0; })(),
       div: { status: $("d-status").value, years: +$("d-years").value || 0, since: +$("d-since").value || 0, remarried: $("d-remarried").value },
       spousalMode: $("g-spousal-mode").value,
       ccEnable: $("cc-enable") ? $("cc-enable").checked : false,
