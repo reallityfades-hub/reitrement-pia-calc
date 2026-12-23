@@ -3955,18 +3955,32 @@
   function seedProjPiaFallback() {
     const piaEl = $("proj-pia");
     if (!piaEl) return;
+
     const cur = parseFloat(piaEl.value);
-    if (!Number.isFinite(cur) || cur <= 0) {
-      const outTxt = ($("outFinal")?.textContent || "").replace(/[^0-9.]/g, "");
-      const outVal = parseFloat(outTxt);
-      if (typeof lastCalculatedPIA === "number" && lastCalculatedPIA > 0) {
-        piaEl.value = String(Math.round(lastCalculatedPIA));
-      } else if (Number.isFinite(outVal) && outVal > 0) {
-        piaEl.value = String(Math.round(outVal));
-      } else {
-        piaEl.value = "2800";
-      }
+    if (Number.isFinite(cur) && cur > 0) return;
+
+    const aPia = parseFloat($("a-pia")?.value);
+    const bPia = parseFloat($("b-pia")?.value);
+    const outTxt = ($("outFinal")?.textContent || "").replace(/[^0-9.]/g, "");
+    const outVal = parseFloat(outTxt);
+
+    let nextVal = 0;
+    if (Number.isFinite(aPia) && aPia > 0) {
+      nextVal = aPia;
+    } else if (Number.isFinite(bPia) && bPia > 0) {
+      nextVal = bPia;
+    } else if (typeof lastCalculatedPIA === "number" && lastCalculatedPIA > 0) {
+      nextVal = lastCalculatedPIA;
+    } else if (Number.isFinite(outVal) && outVal > 0) {
+      nextVal = outVal;
+    } else {
+      nextVal = 2800;
     }
+
+    piaEl.value = String(Math.round(nextVal));
+    piaEl.dispatchEvent(new Event("input", { bubbles: true }));
+    piaEl.dispatchEvent(new Event("change", { bubbles: true }));
+  }
   }
   function applyProjPreset(key) {
     const p = PROJ_PRESETS[key];
