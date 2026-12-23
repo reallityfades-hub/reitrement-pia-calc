@@ -1199,7 +1199,7 @@
           </div>
         </details>
         <div class="btn-row" style="margin-top:0.5rem;">
-          <button class="btn" id="btn-run">Run Scenario</button>
+          <button class="btn" id="btn-run" type="button">Run Scenario</button>
           <span class="muted" id="opt-run-status" role="status" aria-live="polite">Updated at 09:51:16 AM (preset)</span>
         </div>
       </div>
@@ -1270,7 +1270,7 @@
           </div>
         </details>
       </div>
-      <div class="card" id="opt-results" style="display: none;">
+      <div class="card" id="opt-results" style="display: block;">
         <h2 id="opt-results-title">Optimal Strategy Summary (Monthly Engine — Recommended)</h2>
         <div class="kpi-grid" id="opt-kpis"></div>
         <div class="callout" id="opt-be-headline-kpi" style="margin-top: 0.25rem;"><strong>Break-Even vs. Both at 62:</strong> Year 2034 (Ages 68 / 67) (+$54,950 lifetime diff)</div>
@@ -5727,11 +5727,123 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
 
   btn.setAttribute("type", "button");
 
-  btn.addEventListener("click", function (e) {
-    if (btn.dataset.bypassRepair === "1") return;
+  const COUPLE_GAP_DEFAULTS = {
+    "a-by": "1965",
+    "a-bm": "6",
+    "a-pia": "3200",
+    "a-le": "84",
+    "a-wages": "40000",
+    "a-stop": "65",
+    "b-by": "1968",
+    "b-bm": "9",
+    "b-pia": "1400",
+    "b-le": "88",
+    "b-wages": "0",
+    "b-stop": "62"
+  };
 
+  function seedCoupleDefaultsIfEmpty() {
+    const hasAnyCoupleInput = ["a-by", "b-by", "a-pia", "b-pia"].some((id) => {
+      const el = document.getElementById(id);
+      return el && String(el.value || "").trim() !== "";
+    });
+    if (hasAnyCoupleInput) return;
+
+    Object.entries(COUPLE_GAP_DEFAULTS).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el && String(el.value || "").trim() === "") {
+        el.value = val;
+      }
+    });
+    const dStatus = document.getElementById("d-status");
+    if (dStatus && !dStatus.value) dStatus.value = "married";
+    const dYears = document.getElementById("d-years");
+    if (dYears && !dYears.value) dYears.value = "20";
+    const dSince = document.getElementById("d-since");
+    if (dSince && !dSince.value) dSince.value = "0";
+    const dRem = document.getElementById("d-remarried");
+    if (dRem && !dRem.value) dRem.value = "no";
+    const presetNote = document.getElementById("preset-note");
+    if (presetNote && (!presetNote.textContent || presetNote.textContent.includes("similar"))) {
+      presetNote.textContent = "Example: One spouse has a much higher benefit than the other.";
+    }
+  }
+
+  function renderSurvivorCardSafe() {
+    const survKpis = document.getElementById("surv-kpis");
+    if (!survKpis) return;
+
+    const aPia = parseFloat(document.getElementById("a-pia")?.value) || 0;
+    const bPia = parseFloat(document.getElementById("b-pia")?.value) || 0;
+    const aBy = parseInt(document.getElementById("a-by")?.value, 10) || 1965;
+    const bBy = parseInt(document.getElementById("b-by")?.value, 10) || 1968;
+    const diedUnder62 = Boolean(document.getElementById("m-died-under62")?.checked);
+
+    const getFraYears = (by) => {
+      if (window.SSEngine && typeof window.SSEngine.getFraMonths === "function") {
+        return window.SSEngine.getFraMonths(by) / 12;
+      }
+      if (by <= 1937) return 65;
+      if (by < 1943) return 65 + (by - 1937) * (2 / 12);
+      if (by <= 1954) return 66;
+      if (by < 1960) return 66 + (by - 1954) * (2 / 12);
+      return 67;
+    };
+
+    const mActualEl = document.getElementById("m-actual");
+    const mWageEl = document.getElementById("m-wage");
+    const mWfraEl = document.getElementById("m-wfra");
+
+    const pia = aPia > 0 ? aPia : (bPia > 0 ? bPia : 3200);
+    let actual = parseFloat(mActualEl?.value);
+    if (!Number.isFinite(actual) || actual < 0) actual = pia;
+    if (mActualEl && String(mActualEl.value || "").trim() === "") {
+      mActualEl.value = actual.toFixed(2);
+    }
+
+    const fraYearsB = getFraYears(bBy);
+    let claimAge = parseFloat(mWageEl?.value);
+    if (!Number.isFinite(claimAge) || claimAge <= 0) claimAge = fraYearsB;
+    if (mWageEl && String(mWageEl.value || "").trim() === "") {
+      mWageEl.value = claimAge.toFixed(4);
+      mWageEl.dataset.exactMonths = String(Math.round(claimAge * 12));
+    }
+
+    let fraAge = parseFloat(mWfraEl?.value);
+    if (!Number.isFinite(fraAge) || fraAge <= 0) fraAge = getFraYears(aBy);
+    if (mWfraEl && String(mWfraEl.value || "").trim() === "") {
+      mWfraEl.value = fraAge.toFixed(4);
+      mWfraEl.dataset.exactMonths = String(Math.round(fraAge * 12));
+    }
+
+    const ribLim = Math.max(pia * 0.825, actual);
+    const claimMo = Math.round(claimAge * 12);
+    const fraMo = Math.max(1, Math.round(fraAge * 12));
+    const clampedMo = Math.max(60 * 12, Math.min(fraMo, claimMo));
+    const monthsEarly = Math.max(0, fraMo - clampedMo);
+    const span = Math.max(1, fraMo - 60 * 12);
+    const rawFactor = 1 - 0.285 * (monthsEarly / span);
+    const survBenefit = Math.floor((Math.min(pia * rawFactor, ribLim) + 1e-9) * 10) / 10;
+
+    const fmtCur = (n) => "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const pre62Note = diedUnder62
+      ? `<div class="callout" style="grid-column:1 / -1; margin-top:4px;"><strong>Died before age 62 note:</strong> SSA may apply an alternate indexing year and compare it against the worker's regular PIA.</div>`
+      : "";
+
+    survKpis.innerHTML = `
+      <div class="kpi"><div class="lbl">Highest Surviving Check Allowed</div><div class="val">${fmtCur(ribLim)}</div><div class="muted">Higher of 82.5% of base check or actual check</div></div>
+      <div class="kpi"><div class="lbl">Survivor Benefit</div><div class="val">${fmtCur(survBenefit)}</div><div class="muted">At claiming age ${claimAge.toFixed(2)}</div></div>
+      ${pre62Note}
+    `;
+  }
+
+  // Do NOT intercept capture phase with stopImmediatePropagation; let normal listeners run,
+  // and seed defaults / ensure results & survivor card render reliably.
+  btn.addEventListener("click", function () {
     btn.disabled = false;
     btn.textContent = "Run Scenario";
+
+    seedCoupleDefaultsIfEmpty();
 
     const defaults = {
       "g-mode": "monthly",
@@ -5749,26 +5861,55 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
 
     if (results) results.style.display = "block";
 
-    // Let the main IIFE's click handler run normally instead of stopping propagation
-    if (typeof window.executeOptimizer === "function") {
-      e.preventDefault();
-      e.stopImmediatePropagation();
+    // Defer slightly so any existing bubble/main-IIFE listeners execute first,
+    // then guarantee rendering + #surv-kpis population even on edge cases.
+    window.setTimeout(() => {
       try {
-        window.executeOptimizer();
+        const kpisEmpty = !document.getElementById("opt-kpis")?.innerHTML.trim();
+        if (kpisEmpty && typeof window.executeOptimizer === "function") {
+          window.executeOptimizer();
+        }
         if (typeof window.renderOptBreakEvenAndNotes === "function") {
           window.renderOptBreakEvenAndNotes();
         }
+        renderSurvivorCardSafe();
         if (status) {
           const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
           status.textContent = `Updated at ${now} (manual)`;
         }
       } catch (err) {
-        console.error("Optimizer Run Scenario failed:", err);
+        console.error("Optimizer Run Scenario fallback failed:", err);
+        renderSurvivorCardSafe();
         if (status) status.textContent = "Error: " + (err && err.message ? err.message : "check console");
       }
+    }, 60);
+  }, false);
+
+  // Also keep #surv-kpis populated when #btn-surv is clicked or when scenario results exist
+  const survBtn = document.getElementById("btn-surv");
+  if (survBtn) {
+    survBtn.addEventListener("click", () => window.setTimeout(renderSurvivorCardSafe, 30));
+  }
+  ["m-actual", "m-wage", "m-wfra", "m-died-under62"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", renderSurvivorCardSafe);
+      el.addEventListener("change", renderSurvivorCardSafe);
     }
-  }, true);
+  });
+
+  // Render #surv-kpis by default on load/after initial sync if couple fields are present
+  window.setTimeout(() => {
+    const hasCouple = ["a-by", "b-by", "a-pia", "b-pia"].some((id) => {
+      const el = document.getElementById(id);
+      return el && String(el.value || "").trim() !== "";
+    });
+    if (hasCouple) {
+      renderSurvivorCardSafe();
+    }
+  }, 180);
 })();
 </script>
+
 
 </body></html>
