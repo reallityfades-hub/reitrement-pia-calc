@@ -3670,19 +3670,20 @@
     const ssdiWorkerCurrent = ssdiWorkerSgaStop;
 
     const dacParentStatus = ($("proj-dac-parent-status") && $("proj-dac-parent-status").value) || "living";
-    const claimSpecs = (scenario === "survivor" || scenario === "disabled_widow")
+   const claimSpecs =
+  scenario === "survivor" || scenario === "disabled_widow"
+    ? [
+        { key: "62", mo: disabledWidow ? 50 * 12 : 60 * 12, label: disabledWidow ? "Age 50 (Disabled)" : "Age 60" },
+        { key: "fra", mo: 63 * 12, label: "Age 63" },
+        { key: "70", mo: fraMo, label: `Full Age (${Math.floor(fraMo / 12)}y)` }
+      ]
+    : scenario === "dac"
       ? [
-          { key: "62", mo: disabledWidow ? 50 * 12 : 60 * 12, label: disabledWidow ? "Age 50 (Disabled)" : "Age 60" },
-          { key: "fra", mo: 63 * 12, label: "Age 63" },
-          { key: "70", mo: fraMo, label: `Full Age (${Math.floor(fraMo/12)}y)` }
+          { key: "62", mo: startBaseAge * 12, label: "Current DAC" },
+          { key: "fra", mo: fraMo, label: "Parent FRA / Living" },
+          { key: "70", mo: fraMo, label: "Survivor DAC (75%)" }
         ]
-      : (scenario === "dac"
-        ? [
-            { key: "62", mo: startBaseAge * 12, label: "Current DAC" },
-            { key: "fra", mo: fraMo, label: "Parent FRA / Living" },
-            { key: "70", mo: fraMo, label: "Survivor DAC (75%)" }
-          ]
-      : (scenario === "ssdi"
+      : scenario === "ssdi"
         ? [
             { key: "62", mo: startBaseAge * 12, label: "Current Check" },
             { key: "fra", mo: startBaseAge * 12, label: "Protected / Trial Work" },
@@ -3690,7 +3691,7 @@
           ]
         : [
             { key: "62", mo: 62 * 12, label: "Age 62" },
-            { key: "fra", mo: fraMo, label: `Full Age (${Math.floor(fraMo/12)}y)` },
+            { key: "fra", mo: fraMo, label: `Full Age (${Math.floor(fraMo / 12)}y)` },
             { key: "70", mo: 70 * 12, label: "Age 70" }
           ];
 
