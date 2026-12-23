@@ -626,6 +626,7 @@
   .ssdi-conversion-banner .banner-item .s { font-size: 0.76rem; color: var(--muted); }
   .ssdi-active #proj-chart-card { display: none !important; }
   .ssdi-active #proj-schedule-card { display: none !important; }
+  .ssi-active #proj-cards { display: none !important; }
 
   tr.ssdi-oasi-row td { background: #ecfdf5 !important; border-top: 2px solid #047857; border-bottom: 2px solid #047857; }
   .oasi-badge {
@@ -643,8 +644,8 @@
 
   <nav class="tabs" role="tablist">
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="pia">PIA Calc</button>
-    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="optimizer">Claiming Optimizer</button>
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="projections">Project Future Benefits</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="optimizer">Claiming Optimizer</button>
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="projections">Project Future Benefits</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="windex">WINDEX</button>
   </nav>
 
@@ -652,10 +653,10 @@
     <!-- TAB 1: RETIREMENT PIA CALCULATOR (Full vs. Quick) -->
     <div id="tab-pia" class="panel">
       <div class="mode-toggle" role="group" aria-label="PIA calculation mode">
-        <button type="button" class="mode-btn" id="tab-full" aria-selected="false" data-fixed-full="1">
+        <button type="button" class="mode-btn active" id="tab-full" aria-selected="false" data-fixed-full="1">
           Detailed Year-by-Year Estimate
         </button>
-        <button type="button" class="mode-btn active" id="tab-quick" data-fixed-quick="1" aria-selected="true">
+        <button type="button" class="mode-btn" id="tab-quick" data-fixed-quick="1" aria-selected="true">
           Quick Estimate (From Known Monthly Average)
         </button>
       </div>
@@ -687,7 +688,7 @@
           </div>
           <div>
             <label for="eligYear">Year You Turn 62 (Formula Brackets)</label>
-            <select id="eligYear"><option value=""></option><option value="2027">2027 ($1,340 &amp; $8,077 Bend Points)</option><option value="2026">2026 ($1,286 &amp; $7,749 Bend Points)</option><option value="2025">2025 ($1,226 &amp; $7,391 Bend Points)</option><option value="2024">2024 ($1,174 &amp; $7,078 Bend Points)</option><option value="2023">2023 ($1,115 &amp; $6,721 Bend Points)</option><option value="2022">2022 ($1,024 &amp; $6,172 Bend Points)</option><option value="2021">2021 ($996 &amp; $6,002 Bend Points)</option><option value="2020">2020 ($960 &amp; $5,785 Bend Points)</option><option value="2019">2019 ($926 &amp; $5,583 Bend Points)</option><option value="2018">2018 ($895 &amp; $5,397 Bend Points)</option><option value="2017">2017 ($885 &amp; $5,336 Bend Points)</option><option value="2016">2016 ($856 &amp; $5,157 Bend Points)</option><option value="2015">2015 ($826 &amp; $4,980 Bend Points)</option><option value="2014">2014 ($816 &amp; $4,917 Bend Points)</option><option value="2013">2013 ($791 &amp; $4,768 Bend Points)</option><option value="2012">2012 ($767 &amp; $4,624 Bend Points)</option><option value="2011">2011 ($749 &amp; $4,517 Bend Points)</option><option value="2010">2010 ($761 &amp; $4,586 Bend Points)</option><option value="2009">2009 ($748 &amp; $4,505 Bend Points)</option><option value="2008">2008 ($711 &amp; $4,288 Bend Points)</option><option value="2007">2007 ($680 &amp; $4,100 Bend Points)</option><option value="2006">2006 ($656 &amp; $3,955 Bend Points)</option><option value="2005">2005 ($627 &amp; $3,779 Bend Points)</option><option value="2004">2004 ($612 &amp; $3,689 Bend Points)</option><option value="2003">2003 ($606 &amp; $3,653 Bend Points)</option><option value="2002">2002 ($592 &amp; $3,567 Bend Points)</option><option value="2001">2001 ($561 &amp; $3,381 Bend Points)</option><option value="2000">2000 ($531 &amp; $3,202 Bend Points)</option></select>
+            <select id="eligYear"><option value="2027">2027 ($1,340 &amp; $8,077 Bend Points)</option><option value="2026">2026 ($1,286 &amp; $7,749 Bend Points)</option><option value="2025">2025 ($1,226 &amp; $7,391 Bend Points)</option><option value="2024">2024 ($1,174 &amp; $7,078 Bend Points)</option><option value="2023">2023 ($1,115 &amp; $6,721 Bend Points)</option><option value="2022">2022 ($1,024 &amp; $6,172 Bend Points)</option><option value="2021">2021 ($996 &amp; $6,002 Bend Points)</option><option value="2020">2020 ($960 &amp; $5,785 Bend Points)</option><option value="2019">2019 ($926 &amp; $5,583 Bend Points)</option><option value="2018">2018 ($895 &amp; $5,397 Bend Points)</option><option value="2017">2017 ($885 &amp; $5,336 Bend Points)</option><option value="2016">2016 ($856 &amp; $5,157 Bend Points)</option><option value="2015">2015 ($826 &amp; $4,980 Bend Points)</option><option value="2014">2014 ($816 &amp; $4,917 Bend Points)</option><option value="2013">2013 ($791 &amp; $4,768 Bend Points)</option><option value="2012">2012 ($767 &amp; $4,624 Bend Points)</option><option value="2011">2011 ($749 &amp; $4,517 Bend Points)</option><option value="2010">2010 ($761 &amp; $4,586 Bend Points)</option><option value="2009">2009 ($748 &amp; $4,505 Bend Points)</option><option value="2008">2008 ($711 &amp; $4,288 Bend Points)</option><option value="2007">2007 ($680 &amp; $4,100 Bend Points)</option><option value="2006">2006 ($656 &amp; $3,955 Bend Points)</option><option value="2005">2005 ($627 &amp; $3,779 Bend Points)</option><option value="2004">2004 ($612 &amp; $3,689 Bend Points)</option><option value="2003">2003 ($606 &amp; $3,653 Bend Points)</option><option value="2002">2002 ($592 &amp; $3,567 Bend Points)</option><option value="2001">2001 ($561 &amp; $3,381 Bend Points)</option><option value="2000">2000 ($531 &amp; $3,202 Bend Points)</option></select>
             <span class="hint">Social Security locks your benefit formula brackets to the year you turn 62.</span>
           </div>
           <div>
@@ -699,14 +700,14 @@
             <span class="hint">Choose "Base check only" to see your unadjusted starting amount.</span>
           </div>
         </div>
-        <div id="quickAimeWrap" class="" style="margin-top:0.75rem; max-width:340px;">
+        <div id="quickAimeWrap" class="hidden" style="margin-top:0.75rem; max-width:340px;">
           <label for="manualAime">Average Monthly Earnings (Inflation-Adjusted) ($)</label>
           <input type="number" id="manualAime" inputmode="numeric" value="" min="0" step="1">
           <span class="hint">Rounded down to nearest whole dollar.</span>
         </div>
       </div>
 
-      <div class="card hidden" id="fullEarningsCard">
+      <div class="card" id="fullEarningsCard">
         <h2>2. Top 35 Earning Years &amp; Yearly History</h2>
         <div class="grid-2">
           <div>
@@ -781,14 +782,14 @@
         <h2>3. Estimated Monthly Check</h2>
         <div class="result-box">
           <div class="label" id="outLabel">Estimated Monthly Benefit at full retirement age (post-eligibility COLAs compounded through 2027, incl. 3.6%)</div>
-          <div class="amount" id="outFinal">$3,583.40</div>
-          <div style="font-size:0.86rem; color:#065f46;" id="outSub">Base PIA: $3,364.70 • AIME: $8,677 • Household cap: $6,270.30</div>
+          <div class="amount" id="outFinal">$0.00</div>
+          <div style="font-size:0.86rem; color:#065f46;" id="outSub">Base PIA: $0.00 • AIME: $0 • Household cap: $0.00</div>
         </div>
 
         <div class="kpi-grid" style="margin-top:0.9rem;">
-          <div class="kpi"><div class="lbl">Claim Early (Age 62)</div><div class="val" id="kpi62">$2,508.30</div><div class="muted" id="kpi62Sub">Reduced • Age 62y 0m</div></div>
-          <div class="kpi"><div class="lbl">At Full Retirement Age</div><div class="val" id="kpiFra">$3,583.40</div><div class="muted" id="kpiFraSub">Full retirement age • Age 67y 0m</div></div>
-          <div class="kpi"><div class="lbl">Delay to Age 70</div><div class="val" id="kpi70">$4,443.40</div><div class="muted" id="kpi70Sub">Delayed credits • Age 70y 0m</div></div>
+          <div class="kpi"><div class="lbl">Claim Early (Age 62)</div><div class="val" id="kpi62">$0.00</div><div class="muted" id="kpi62Sub">Reduced • Age 62y 0m</div></div>
+          <div class="kpi"><div class="lbl">At Full Retirement Age</div><div class="val" id="kpiFra">$0.00</div><div class="muted" id="kpiFraSub">Age 67y 0m</div></div>
+          <div class="kpi"><div class="lbl">Delay to Age 70</div><div class="val" id="kpi70">$0.00</div><div class="muted" id="kpi70Sub">Delayed credits • Age 70y 0m</div></div>
         </div>
 
         <div class="btn-row" style="justify-content:center; margin-bottom:0.75rem;">
@@ -798,21 +799,21 @@
 
         <table>
           <tbody>
-            <tr><td>Computation Period</td><td class="num" id="tblYears">Top 35 of 35 entered years (divided by 420 mo)</td></tr>
-            <tr><td>Average Monthly Earnings (Rounded Down)</td><td class="num" id="tblAime">$8,677</td></tr>
-            <tr><td id="tblBp1Label">90% of first formula tier ($1,286)</td><td class="num" id="tblBp1">$1,157.40</td></tr>
-            <tr><td id="tblBp2Label">32% between $1,286 and $7,749</td><td class="num" id="tblBp2">$2,068.16</td></tr>
-            <tr><td id="tblBp3Label">15% over $7,749</td><td class="num" id="tblBp3">$139.20</td></tr>
-            <tr><td>Base monthly check (rounded down to the next dime)</td><td class="num" id="tblBasePia">$3,364.70</td></tr>
+            <tr><td>Computation Period</td><td class="num" id="tblYears">Top 0 of 0 entered years (divided by 420 mo)</td></tr>
+            <tr><td>Average Monthly Earnings (Rounded Down)</td><td class="num" id="tblAime">$0</td></tr>
+            <tr><td id="tblBp1Label">90% of first formula tier ($1,286)</td><td class="num" id="tblBp1">$0.00</td></tr>
+            <tr><td id="tblBp2Label">32% between $1,286 and $7,749</td><td class="num" id="tblBp2">$0.00</td></tr>
+            <tr><td id="tblBp3Label">15% over $7,749</td><td class="num" id="tblBp3">$0.00</td></tr>
+            <tr><td>Base monthly check (rounded down to the next dime)</td><td class="num" id="tblBasePia">$0.00</td></tr>
             <tr><td>Cost-of-living adjustment applied</td><td class="num" id="tblCola">1.0650x (+6.5% post-eligibility)</td></tr>
-            <tr><td><strong>Final Estimated Monthly Benefit at FRA</strong></td><td class="num" id="tblFinal">$3,583.40</td></tr>
+            <tr><td><strong>Final Estimated Monthly Benefit at FRA</strong></td><td class="num" id="tblFinal">$0.00</td></tr>
           </tbody>
         </table>
         <details id="pia-stage-audit" style="margin-top:0.9rem; border-top:1px solid var(--border); padding-top:0.65rem;">
           <summary style="cursor:pointer; font-size:0.88rem; font-weight:600; color:var(--primary);">Inspect Pure Engine Stages &amp; Rounding Boundaries</summary>
           <pre id="pia-stage-audit-json" style="margin:0.55rem 0 0; padding:0.7rem 0.85rem; background:var(--bg); border:1px solid var(--border); border-radius:6px; font-size:0.78rem; line-height:1.4; max-height:280px; overflow:auto; white-space:pre-wrap;">{
   "meta": {
-    "engineVersion": "1.0.0-pure",
+    "engineVersion": "1.0.1-pure",
     "refYear": 2026,
     "tablesUsed": {
       "bendPointYear": 2026,
@@ -834,49 +835,49 @@
   "stages": {
     "fraMonths": 804,
     "aime": {
-      "rawAime": 8677.3432,
-      "roundedAime": 8677,
+      "rawAime": 0,
+      "roundedAime": 0,
       "rule": "AIME floored down to nearest whole dollar (sumTop35 / 420)"
     },
     "bendPoints": {
       "bp1": 1286,
       "bp2": 7749,
-      "part1": 1157.4,
-      "part2": 2068.16,
-      "part3": 139.2,
-      "basePiaRaw": 3364.76,
-      "basePiaDime": 3364.7
+      "part1": 0,
+      "part2": 0,
+      "part3": 0,
+      "basePiaRaw": 0,
+      "basePiaDime": 0
     },
     "cola": {
       "multiplier": 1.065008,
-      "appliedPiaRaw": 3583.4324,
-      "appliedPiaDime": 3583.4
+      "appliedPiaRaw": 0,
+      "appliedPiaDime": 0
     },
     "mfb": {
-      "mfbBase": 5887.6,
-      "mfbFinal": 6270.3
+      "mfbBase": 0,
+      "mfbFinal": 0
     },
     "claimingAges": {
       "age62": {
         "factor": 0.7,
-        "raw": 2508.38,
-        "rounded": 2508.3
+        "raw": 0,
+        "rounded": 0
       },
       "age70": {
         "factor": 1.24,
-        "raw": 4443.416,
-        "rounded": 4443.4
+        "raw": 0,
+        "rounded": 0
       }
     }
   },
   "final": {
-    "aime": 8677,
-    "basePia": 3364.7,
-    "appliedPia": 3583.4,
-    "appliedPiaWholeDollar": 3583,
-    "mfb": 6270.3,
-    "early62": 2508.3,
-    "delayed70": 4443.4
+    "aime": 0,
+    "basePia": 0,
+    "appliedPia": 0,
+    "appliedPiaWholeDollar": 0,
+    "mfb": 0,
+    "early62": 0,
+    "delayed70": 0
   }
 }</pre>
         </details>
@@ -921,11 +922,11 @@
         </div>
         <table>
           <tbody>
-            <tr><td>Room Left Under Family Cap (Cap minus Your Check)</td><td class="num" id="auxPool">$2,686.90</td></tr>
+            <tr><td>Room Left Under Family Cap (Cap minus Your Check)</td><td class="num" id="auxPool">$0.00</td></tr>
             <tr><td>Total Family Checks Before Cap</td><td class="num" id="auxGross">$0.00</td></tr>
             <tr><td>Share Paid After Family Cap</td><td class="num" id="auxFactor">100.0%</td></tr>
             <tr><td>Estimated Family Checks Paid</td><td class="num" id="auxPayable">$0.00</td></tr>
-            <tr><td><strong>Estimated Household Total</strong></td><td class="num" id="auxTotalHh">$3,583.40</td></tr>
+            <tr><td><strong>Estimated Household Total</strong></td><td class="num" id="auxTotalHh">$0.00</td></tr>
           </tbody>
         </table>
         <div id="spouseBreakdownCards" class="sp-breakdown-grid" aria-label="Spousal benefit differentiation">
@@ -936,13 +937,13 @@
           </div>
           <div class="sp-breakdown-card">
             <div class="k"><span class="sp-pill full-spousal">Spousal</span> Spousal Entitlement</div>
-            <div class="v" id="spEntitlementVal">$1,791.70/mo</div>
-            <div class="s" id="spEntitlementSub">50% FRA is $1,791.70/mo at selected rate</div>
+            <div class="v" id="spEntitlementVal">$0.00/mo</div>
+            <div class="s" id="spEntitlementSub">50% FRA is $0.00/mo at selected rate</div>
           </div>
           <div class="sp-breakdown-card">
             <div class="k"><span class="sp-pill topup">Top-up</span> Spousal Top-Up</div>
-            <div class="v" id="spTopUpVal">$1,791.70/mo</div>
-            <div class="s" id="spTopUpSub">Total spouse check: $1,791.70/mo (own + top-up)</div>
+            <div class="v" id="spTopUpVal">$0.00/mo</div>
+            <div class="s" id="spTopUpSub">Own benefit only — $0 top-up</div>
           </div>
         </div>
         <div id="spouseTopUpNotice" class="spouse-notice hidden" role="status" aria-live="polite"></div>
@@ -950,7 +951,7 @@
     </div>
 
     <!-- TAB 2: CLAIMING OPTIMIZER -->
-    <div id="tab-optimizer" class="panel active"><div id="estimator-validation-msg" class="note-box hidden" role="status" aria-live="polite"></div>
+    <div id="tab-optimizer" class="panel"><div id="estimator-validation-msg" class="note-box hidden" role="status" aria-live="polite"></div>
       <div class="card">
         <h2>Try a Sample Scenario</h2>
         <p class="muted" style="margin-top:0;">Not sure what to type yet? Pick an example below to fill in the boxes—or use the buttons on the <strong>PIA Calc</strong> tab to send your calculated check here.</p>
@@ -1039,7 +1040,7 @@
             </div>
             
           </div>
-          <div id="d-status-note" class="muted" style="margin-top:6px;">Standard married-couple rules apply.</div>
+          <div id="d-status-note" class="muted" style="margin-top:6px;">Marriage under 10 years: divorced-spouse benefits do not apply.</div>
         </details>
       </div>
 
@@ -1381,7 +1382,7 @@
     </div>
 
     <!-- TAB: PROJECTIONS & SCENARIOS (COMPREHENSIVE) -->
-    <div id="tab-projections" class="panel">
+    <div id="tab-projections" class="panel active ssdi-active">
       <div class="card">
         <h2 style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <span>Economic Outlook &amp; Scenario Mode</span>
@@ -1404,11 +1405,12 @@
               <option value="survivor">Survivor / Widow(er) Benefit (Age 60+)</option>
               <option value="disabled_widow">Disabled Widow(er) Benefit (Ages 50–59)</option>
               <option value="dac">Disabled Adult Child (DAC)</option>
+              <option value="ssi">Supplemental Security Income (SSI)</option>
             </select>
             <span class="hint">Switch to compare early widow(er) checks vs. waiting.</span>
           </div>
           <div>
-            <label for="proj-pia" id="proj-pia-label" title="Full monthly check at full retirement age">Base monthly benefit at full age ($)</label>
+            <label for="proj-pia" id="proj-pia-label" title="Full monthly check at full retirement age">Current SSDI benefit amount ($)</label>
             <input type="number" id="proj-pia" min="0" step="10" value="" data-v19-bound="1">
             <span class="hint">Your full monthly check before early or late changes.</span>
           </div>
@@ -1421,10 +1423,10 @@
 
         <div class="grid-3" style="margin-top:0.75rem;">
           <div>
-            <label for="proj-life-exp" id="proj-life-exp-label">Plan through age</label>
+            <label for="proj-life-exp" id="proj-life-exp-label">Plan through age (default 67)</label>
             <input type="number" id="proj-life-exp" min="65" max="100" value="" data-v19-bound="1">
-            <span class="hint" id="proj-life-exp-hint">How far ahead to run totals.</span>
-            <div id="proj-ssdi-horizon-wrap" class="hidden" style="margin-top:0.35rem;">
+            <span class="hint" id="proj-life-exp-hint">SSDI converts to retirement at full retirement age; pick a review window above or set a custom age.</span>
+            <div id="proj-ssdi-horizon-wrap" class="" style="margin-top:0.35rem;">
               <label for="proj-ssdi-horizon" style="font-size:0.76rem;">Project Through</label>
               <select id="proj-ssdi-horizon" style="padding:0.35rem 0.5rem; font-size:0.84rem;" data-v19-bound="1"><option value=""></option>
                 <option value="fra">Until Full Retirement Age (handoff)</option>
@@ -1501,7 +1503,7 @@
           </div>
         </div>
         <div class="grid-3" style="margin-top:0.65rem;">
-          <div class="">
+          <div class="hidden">
             <label for="proj-actual-benefit">Late Spouse's Actual Check ($/mo)</label>
             <input type="number" id="proj-actual-benefit" min="0" step="10" placeholder="Auto (uses PIA floor)" data-v19-bound="1">
             <span class="hint">Caps survivor checks if the late spouse took a reduced benefit.</span>
@@ -1528,10 +1530,10 @@
         </div>
         <div class="grid-2" style="margin-top:0.5rem;">
           <label class="check-line"><input type="checkbox" id="proj-include-spouse" data-v19-bound="1"> Include spouse or ex-spouse check in household total</label>
-          <label class="check-line"><input type="checkbox" id="proj-survivor" data-v19-bound="1"> Step up surviving spouse's check after death (82.5% floor)</label>
+          <label class="check-line hidden"><input type="checkbox" id="proj-survivor" data-v19-bound="1"> Step up surviving spouse's check after death (82.5% floor)</label>
         </div>
         <div class="grid-2" style="margin-top:0.3rem;">
-          <label class="check-line"><input type="checkbox" id="proj-disabled-widow" data-v19-bound="1"> Surviving spouse has a disability (can claim at ages 50–59)</label>
+          <label class="check-line hidden"><input type="checkbox" id="proj-disabled-widow" data-v19-bound="1"> Surviving spouse has a disability (can claim at ages 50–59)</label>
           <span class="muted" id="proj-mfb-summary" style="align-self:center; font-weight:600;">Household cap: $0/mo (Room for family checks: $0/mo)</span>
         <div class="muted" id="proj-spousal-diff-note" style="font-size:0.8rem; margin-top:0.25rem;">
           <strong>How spouse checks are differentiated:</strong> (1) <em>Own benefit</em> = spouse's own PIA; (2) <em>Spousal</em> = up to 50% of primary's PIA (before reductions); (3) <em>Spousal top-up</em> = max(0, spousal share − own benefit).
@@ -1539,7 +1541,7 @@
         </div>
       </div>
 
-      <div class="card hidden" id="proj-ssdi-work-card">
+      <div class="card" id="proj-ssdi-work-card">
         <h2>SSDI Work Incentives &amp; Offset Check</h2>
         <div class="grid-3">
           <div>
@@ -1575,10 +1577,58 @@
             <input type="number" id="proj-ssdi-avg-ace" min="0" step="50" placeholder="Auto-estimated from your check" data-v19-bound="1">
           </div>
         </div>
-        <div class="callout" id="proj-ssdi-work-summary" style="margin-top:0.75rem;"><strong>Work check estimate:</strong> Countable pay is <strong>$0/mo</strong> (after $0/mo disability costs). In your 9-month test window — your full check stays on even if earnings pass the limit. Estimated worker check: <strong>$3,583/mo</strong>.</div>
+        <div class="callout" id="proj-ssdi-work-summary" style="margin-top:0.75rem;"><strong>Work check estimate:</strong> Countable pay is <strong>$0/mo</strong> (after $0/mo disability costs). In your 9-month test window — your full check stays on even if earnings pass the limit. Estimated worker check: <strong>$0/mo</strong>.</div>
       </div>
 
-            <div class="ssdi-conversion-banner hidden" id="proj-ssdi-conversion-banner" role="region" aria-label="SSDI to Retirement Conversion Summary">
+        <div class="card" id="proj-ssi-card" style="display:none; margin-top:0.85rem;">
+          <h3>SSI Mode Settings (Federal Benefit Rate &amp; Income Rules)</h3>
+          <p class="muted" style="margin-top:0.2rem; font-size:0.85rem;">
+            Projects federal SSI payments using 2026 ($994 individual / $1,491 couple) and 2027 ($1,029 individual / $1,544 couple) benchmarks, then compounds your selected COLA.
+          </p>
+          <div class="grid-3">
+            <div>
+              <label for="proj-ssi-filing">SSI Filing Status</label>
+              <select id="proj-ssi-filing">
+                <option value="individual" selected>Individual (Eligible Person)</option>
+                <option value="couple">Eligible Couple (Both Spouses)</option>
+              </select>
+            </div>
+            <div>
+              <label for="proj-ssi-state-supp">Monthly State Supplement ($)</label>
+              <input type="number" id="proj-ssi-state-supp" min="0" step="5" value="0">
+              <span class="hint">Optional state top-up added when federal SSI &gt; $0.</span>
+            </div>
+            <div>
+              <label for="proj-ssi-unearned">Monthly Unearned Income ($)</label>
+              <input type="number" id="proj-ssi-unearned" min="0" step="10" value="0">
+              <span class="hint">e.g., SSDI, retirement, VA, pensions ($20 general exclusion).</span>
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:0.65rem;">
+            <div>
+              <label for="proj-ssi-earned">Monthly Gross Earned Wages ($)</label>
+              <input type="number" id="proj-ssi-earned" min="0" step="25" value="0">
+              <span class="hint">$65 exclusion + 50% of remaining wages after general exclusion.</span>
+            </div>
+            <div>
+              <label for="proj-ssi-resources">Countable Resources ($)</label>
+              <input type="number" id="proj-ssi-resources" min="0" step="100" value="0">
+              <span class="hint">Resource limits: $2,000 individual / $3,000 couple.</span>
+            </div>
+            <div>
+              <label for="proj-ssi-student">Student Earned Income (SEIE)</label>
+              <select id="proj-ssi-student">
+                <option value="no" selected>No</option>
+                <option value="yes">Yes (Under 22, regularly attending school)</option>
+              </select>
+              <span class="hint">2026: $2,410/mo ($9,730/yr) · 2027: $2,500/mo ($10,080/yr).</span>
+            </div>
+          </div>
+          <div class="callout" id="proj-ssi-summary" style="margin-top:0.75rem;"></div>
+        </div>
+
+
+            <div class="ssdi-conversion-banner" id="proj-ssdi-conversion-banner" role="region" aria-label="SSDI to Retirement Conversion Summary">
         <div class="banner-top">
           <span class="banner-title">SSDI to Retirement Conversion</span>
           <span class="proj-badge" id="proj-ssdi-banner-date">Conversion: Aug 2032 (Age 67)</span>
@@ -1589,23 +1639,23 @@
           <div class="banner-item"><div class="k">Post-FRA Check</div><div class="v" id="proj-ssdi-banner-post">$0/mo</div><div class="s" id="proj-ssdi-banner-lift">$0/mo</div></div>
         </div>
       </div>
-      <div class="proj-cards" id="proj-cards">
+      <div class="proj-cards ssdi-mode" id="proj-cards">
         <div class="proj-card c62" id="proj-card-1-wrap">
-          <div class="lbl" id="proj-card-1-lbl">Current SSDI Check</div>
+          <div class="lbl" id="proj-card-1-lbl">Current Check</div>
           <div class="amt" id="proj-card-1-hh">$0/mo</div>
           <div class="line"><span id="proj-card-1-wlbl">Worker check</span><strong id="proj-card-1-w">$0/mo</strong></div>
           <div class="line"><span id="proj-card-1-flbl">Spouse / aux check</span><strong id="proj-card-1-f">$0/mo</strong></div>
           <div class="muted" id="proj-card-1-sub" style="margin-top:0.35rem; font-size:0.78rem;">Projected monthly total</div>
         </div>
-        <div class="proj-card cfra" id="proj-card-2-wrap">
-          <div class="lbl" id="proj-card-2-lbl">Projection Option 2</div>
+        <div class="proj-card cfra hidden" id="proj-card-2-wrap">
+          <div class="lbl" id="proj-card-2-lbl">Protected / Trial Work</div>
           <div class="amt" id="proj-card-2-hh">$0/mo</div>
           <div class="line"><span id="proj-card-2-wlbl">Worker check</span><strong id="proj-card-2-w">$0/mo</strong></div>
           <div class="line"><span id="proj-card-2-flbl">Spouse / aux check</span><strong id="proj-card-2-f">$0/mo</strong></div>
           <div class="muted" id="proj-card-2-sub" style="margin-top:0.35rem; font-size:0.78rem;">Projected monthly total</div>
         </div>
         <div class="proj-card c70" id="proj-card-3-wrap">
-          <div class="lbl" id="proj-card-3-lbl">Conversion to Retirement (67y)</div>
+          <div class="lbl" id="proj-card-3-lbl">Conversion to retirement at 67</div>
           <div class="amt" id="proj-card-3-hh">$0/mo</div>
           <div class="line"><span id="proj-card-3-wlbl">Worker check</span><strong id="proj-card-3-w">$0/mo</strong></div>
           <div class="line"><span id="proj-card-3-flbl">Spouse / aux check</span><strong id="proj-card-3-f">$0/mo</strong></div>
@@ -1624,16 +1674,23 @@
               <tr>
                 <th>Age</th>
                 <th class="proj-extra">Year</th>
-                <th class="num" id="proj-th-a1">Age 62 Yr</th>
-                <th class="num proj-ssdi-mid" id="proj-th-a2">FRA Yr</th>
-                <th class="num" id="proj-th-a3">Age 70 Yr</th>
-                <th class="num" id="proj-th-c1">Age 62 Total</th>
-                <th class="num proj-ssdi-mid" id="proj-th-c2">FRA Total</th>
-                <th class="num" id="proj-th-c3">Age 70 Total</th>
+                <th class="num" id="proj-th-a1">Current Check Yr</th>
+                <th class="num proj-ssdi-mid" id="proj-th-a2">Protected / Trial Work Yr</th>
+                <th class="num" id="proj-th-a3">Conversion to retirement at 67 Yr</th>
+                <th class="num" id="proj-th-c1">Current Check Total</th>
+                <th class="num proj-ssdi-mid" id="proj-th-c2">Protected / Trial Work Total</th>
+                <th class="num" id="proj-th-c3">Conversion to retirement at 67 Total</th>
                 <th class="proj-extra">Leader</th>
               </tr>
             </thead>
-            <tbody id="proj-tbody"></tbody>
+            <tbody id="proj-tbody">
+      <tr>
+        <td>67</td><td class="proj-extra">2032</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+        <td class="proj-extra"><strong>Conversion to retirement at 67</strong></td>
+      </tr>
+    </tbody>
           </table>
         </div>
       </div><div id="proj-bottom-summary" class="callout" style="margin-top: 0.75rem;"><strong>Scenario (ssdi):</strong> Enter a benefit amount above or click <em>Use check from calculator</em> to generate totals.</div>
@@ -1693,7 +1750,7 @@
           <div class="kpi">
             <div class="lbl">WINDEX Indexing Year</div>
             <div class="val" id="windex-out-year">2018</div>
-            <div class="muted" id="windex-out-ratio">AWI Ratio: 1.0000x</div>
+            <div class="muted" id="windex-out-ratio">AWI Ratio: 1.0668x</div>
           </div>
           <div class="kpi">
             <div class="lbl">WINDEX PIA</div>
@@ -1707,7 +1764,7 @@
           </div>
         </div>
 
-        <div class="callout" id="windex-out-explain" style="margin-top:0.75rem;">Deceased spouse died around age 54 (before 60). Indexing to 2018 yields a 1.0000x ratio and a WINDEX PIA of $0.00/mo.</div>
+        <div class="callout" id="windex-out-explain" style="margin-top:0.75rem;">Deceased spouse died around age 54 (before 60). Indexing to 2018 yields a 1.0668x ratio and a WINDEX PIA of $0.00/mo.</div>
       </div>
     </div>
   </div>
@@ -4297,7 +4354,12 @@
         const actualWrap = actualBen.parentElement;
         if (actualWrap) actualWrap.classList.toggle("hidden", isSsdi);
       }
-      if ($("proj-pia-label")) $("proj-pia-label").textContent = isSsdi ? "Current SSDI benefit amount ($)" : "Base monthly benefit at full age ($)";
+      if ($("proj-pia-label")) {
+        const isSsiMode = scenario === "ssi";
+        $("proj-pia-label").textContent = isSsiMode
+          ? "Amount of SSI Check ($)"
+          : (isSsdi ? "Current SSDI benefit amount ($)" : "Base monthly benefit at full age ($)");
+      }
       if ($("proj-life-exp-label")) $("proj-life-exp-label").textContent = isSsdi ? "Plan through age (default 67)" : "Plan through age";
       if ($("proj-life-exp-hint")) $("proj-life-exp-hint").textContent = isSsdi ? "SSDI converts to retirement at full retirement age; pick a review window above or set a custom age." : "How far ahead to run totals.";
       const by = parseInt($("proj-birth-year") && $("proj-birth-year").value, 10) || 1965;
@@ -4948,5 +5010,166 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
 
 
 
+
+
+
+<script>
+(function initSsiProjectionMode() {
+  function $(id) { return document.getElementById(id); }
+
+  function getFbrForYear(year, isCouple, colaPct) {
+    const cola = Math.max(0, Number(colaPct) || 0) / 100;
+    if (year <= 2026) {
+      const base2026 = isCouple ? 1491 : 994;
+      if (year === 2026) return base2026;
+      return Math.round(base2026 / Math.pow(1 + cola, 2026 - year));
+    }
+    const base2027 = isCouple ? 1544 : 1029;
+    if (year === 2027) return base2027;
+    return Math.round(base2027 * Math.pow(1 + cola, year - 2027));
+  }
+
+  function getSeieCaps(year) {
+    if (year <= 2026) return { monthly: 2410, annual: 9730 };
+    return { monthly: 2500, annual: 10080 };
+  }
+
+  function computeSsiMonthly(opts) {
+    const isCouple = !!opts.isCouple;
+    const fbr = getFbrForYear(opts.year, isCouple, opts.colaPct);
+    const resourceLimit = isCouple ? 3000 : 2000;
+    const overResources = (Number(opts.resources) || 0) > resourceLimit;
+
+    let earned = Math.max(0, Number(opts.earned) || 0);
+    if (opts.isStudent) {
+      const caps = getSeieCaps(opts.year);
+      const seieApplied = Math.min(earned, caps.monthly, caps.annual);
+      earned = Math.max(0, earned - seieApplied);
+    }
+
+    const unearned = Math.max(0, Number(opts.unearned) || 0);
+    const genExcl = Math.min(20, unearned);
+    const remUnearned = Math.max(0, unearned - genExcl);
+    const leftoverGen = Math.max(0, 20 - genExcl);
+    const earnAfterExcl = Math.max(0, earned - leftoverGen - 65);
+    const countableEarned = earnAfterExcl * 0.5;
+    const countableIncome = remUnearned + countableEarned;
+
+    const federalSsi = overResources ? 0 : Math.max(0, fbr - countableIncome);
+    const stateSupp = Math.max(0, Number(opts.stateSupplement) || 0);
+    const totalMonthly = federalSsi > 0 ? federalSsi + stateSupp : 0;
+
+    return { fbr, countableIncome, federalSsi, stateSupp, totalMonthly, overResources, resourceLimit };
+  }
+
+  function formatUsd(n) {
+    return "$" + Math.round(Number(n) || 0).toLocaleString("en-US");
+  }
+
+  function updateSsiUi() {
+    const sel = $("proj-scenario");
+    const card = $("proj-ssi-card");
+    if (!sel || !card) return;
+    const isSsi = sel.value === "ssi";
+    card.style.display = isSsi ? "" : "none";
+
+    const ssdiCard = $("proj-ssdi-work-card");
+    const ssdiBanner = $("proj-ssdi-conversion-banner");
+    const projCards = $("proj-cards");
+    const piaLabel = $("proj-pia-label");
+    const tabProj = $("tab-projections");
+    if (tabProj) tabProj.classList.toggle("ssi-active", isSsi);
+    if (isSsi) {
+      if (ssdiCard) ssdiCard.style.display = "none";
+      if (ssdiBanner) ssdiBanner.style.display = "none";
+      if (projCards) projCards.classList.add("hidden");
+      if (piaLabel) {
+        if (!piaLabel.dataset.origLabel) piaLabel.dataset.origLabel = piaLabel.textContent;
+        piaLabel.textContent = "Amount of SSI Check ($)";
+      }
+    } else {
+      if (projCards) projCards.classList.remove("hidden");
+      if (piaLabel && piaLabel.dataset.origLabel) {
+        piaLabel.textContent = piaLabel.dataset.origLabel;
+      }
+    }
+
+    const isCouple = ($("proj-ssi-filing") && $("proj-ssi-filing").value) === "couple";
+    const stateSupp = Number($("proj-ssi-state-supp") && $("proj-ssi-state-supp").value) || 0;
+    const unearned = Number($("proj-ssi-unearned") && $("proj-ssi-unearned").value) || 0;
+    const earned = Number($("proj-ssi-earned") && $("proj-ssi-earned").value) || 0;
+    const resources = Number($("proj-ssi-resources") && $("proj-ssi-resources").value) || 0;
+    const isStudent = ($("proj-ssi-student") && $("proj-ssi-student").value) === "yes";
+    const colaPct = Number($("proj-cola") && $("proj-cola").value);
+    const effectiveCola = Number.isFinite(colaPct) && $("proj-cola").value !== "" ? colaPct : 3.6;
+
+    const r26 = computeSsiMonthly({ year: 2026, isCouple, colaPct: effectiveCola, stateSupplement: stateSupp, unearned, earned, resources, isStudent });
+    const r27 = computeSsiMonthly({ year: 2027, isCouple, colaPct: effectiveCola, stateSupplement: stateSupp, unearned, earned, resources, isStudent });
+
+    if ($("proj-ssi-summary")) {
+      const resNote = r26.overResources
+        ? ` <strong>Resource alert:</strong> Countable resources exceed the ${formatUsd(r26.resourceLimit)} limit, so federal SSI projects to $0.`
+        : ` Within ${formatUsd(r26.resourceLimit)} resource limit.`;
+      $("proj-ssi-summary").innerHTML =
+        `<strong>2026 Estimate:</strong> Federal SSI ${formatUsd(r26.federalSsi)}/mo (FBR ${formatUsd(r26.fbr)}, countable income ${formatUsd(r26.countableIncome)}/mo; total w/ state supp. ${formatUsd(r26.totalMonthly)}/mo). ` +
+        `<strong>2027 Estimate:</strong> Federal SSI ${formatUsd(r27.federalSsi)}/mo (FBR ${formatUsd(r27.fbr)}; total ${formatUsd(r27.totalMonthly)}/mo).` + resNote;
+    }
+
+    if (!isSsi) return;
+
+    const by = parseInt($("proj-birth-year") && $("proj-birth-year").value, 10) || 1965;
+    const lifeExp = parseInt($("proj-life-exp") && $("proj-life-exp").value, 10) || 90;
+    const startAge = Math.max(18, 2026 - by);
+    const endAge = Math.max(startAge, lifeExp);
+
+    const rows = [];
+    for (let age = startAge; age <= endAge; age++) {
+      const yr = by + age;
+      const calc = computeSsiMonthly({ year: yr, isCouple, colaPct: effectiveCola, stateSupplement: stateSupp, unearned, earned, resources, isStudent });
+      rows.push({ age, yr, ...calc });
+    }
+
+    const first = rows[0] || r26;
+    const second = rows[1] || r27;
+    const last = rows[rows.length - 1] || r27;
+
+    if ($("proj-card-1-lbl")) $("proj-card-1-lbl").textContent = `SSI (${first.yr}, Age ${first.age})`;
+    if ($("proj-card-1-hh")) $("proj-card-1-hh").textContent = `${formatUsd(first.totalMonthly)}/mo`;
+    if ($("proj-card-2-wrap")) $("proj-card-2-wrap").classList.remove("hidden");
+    if ($("proj-card-2-lbl")) $("proj-card-2-lbl").textContent = `SSI (${second.yr}, Age ${second.age})`;
+    if ($("proj-card-2-hh")) $("proj-card-2-hh").textContent = `${formatUsd(second.totalMonthly)}/mo`;
+    if ($("proj-card-3-lbl")) $("proj-card-3-lbl").textContent = `Projected (${last.yr}, Age ${last.age})`;
+    if ($("proj-card-3-hh")) $("proj-card-3-hh").textContent = `${formatUsd(last.totalMonthly)}/mo`;
+
+    const tbody = $("proj-table") && $("proj-table").querySelector("tbody");
+    if (tbody) {
+      tbody.innerHTML = rows.map(r => (
+        `<tr><td>${r.age}</td><td>${r.yr}</td><td>${formatUsd(r.fbr)}</td><td>${formatUsd(r.countableIncome)}</td><td>${formatUsd(r.federalSsi)}</td><td>${formatUsd(r.totalMonthly)}</td></tr>`
+      )).join("");
+    }
+
+    if ($("proj-bottom-summary")) {
+      $("proj-bottom-summary").innerHTML =
+        `<strong>SSI Projection Summary:</strong> ${isCouple ? "Eligible Couple" : "Individual"} filing status · ` +
+        `Federal SSI starts at ${formatUsd(first.federalSsi)}/mo (${formatUsd(first.totalMonthly)}/mo total) and reaches ${formatUsd(last.federalSsi)}/mo (${formatUsd(last.totalMonthly)}/mo total) by age ${last.age}.`;
+    }
+  }
+
+  const ids = [
+    "proj-scenario", "proj-cola", "proj-birth-year", "proj-life-exp",
+    "proj-ssi-filing", "proj-ssi-state-supp", "proj-ssi-unearned",
+    "proj-ssi-earned", "proj-ssi-resources", "proj-ssi-student"
+  ];
+  ids.forEach(id => {
+    const el = $(id);
+    if (el) {
+      el.addEventListener("change", updateSsiUi);
+      el.addEventListener("input", updateSsiUi);
+    }
+  });
+  document.addEventListener("DOMContentLoaded", updateSsiUi);
+  setTimeout(updateSsiUi, 150);
+})();
+</script>
 
 </body></html>
