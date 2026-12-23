@@ -5950,7 +5950,64 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
   }, 180);
 })();
 </script>
+<script>
+(function fixScenarioBottomNumbers() {
+  const $ = (id) => document.getElementById(id);
 
+  // 1. Add a visible bottom readout on Projections tab (works for SSDI & all scenarios)
+  const projTab = $("tab-projections");
+  if (projTab && !$("proj-bottom-summary")) {
+    const box = document.createElement("div");
+    box.id = "proj-bottom-summary";
+    box.className = "callout";
+    box.style.marginTop = "0.75rem";
+    const anchor = $("proj-schedule-card") || $("proj-cards");
+    if (anchor && anchor.parentNode) {
+      anchor.insertAdjacentElement("afterend", box);
+    }
+  }
+
+  function updateProjectionsBottomSummary() {
+    const box = $("proj-bottom-summary");
+    if (!box) return;
+    const scen = $("proj-scenario")?.value || "retirement";
+    const pia = parseFloat(($("proj-pia")?.value || "").replace(/[^0-9.-]/g, ""));
+    const c1 = $("proj-card-1-hh")?.textContent || "$0/mo";
+    const c3 = $("proj-card-3-hh")?.textContent || "$0/mo";
+
+    if (!Number.isFinite(pia) || pia <= 0) {
+      box.innerHTML = `<strong>Scenario (${scen}):</strong> Enter a benefit amount above or click <em>Use check from calculator</em> to generate totals.`;
+      return;
+    }
+    if (scen === "ssdi") {
+      const conv = $("proj-ssdi-banner-date")?.textContent || "FRA";
+      box.innerHTML = `<strong>SSDI Summary:</strong> Current <strong>${c1}</strong> → Post-conversion <strong>${c3}</strong> (${conv}).`;
+    } else {
+      const c2 = $("proj-card-2-hh")?.textContent || "$0/mo";
+      box.innerHTML = `<strong>${scen} Summary:</strong> Option 1 <strong>${c1}</strong> · Option 2 <strong>${c2}</strong> · Option 3 <strong>${c3}</strong>.`;
+    }
+  }
+
+  // 2. Refresh Optimizer survivor numbers + scroll/highlight when a preset is chosen
+  document.addEventListener("click", (e) => {
+    const presetBtn = e.target?.closest?.("[data-preset]");
+    if (presetBtn) {
+      setTimeout(() => {
+        if (typeof window.executeOptimizer === "function") window.executeOptimizer();
+        if (typeof window.renderOptBreakEvenAndNotes === "function") window.renderOptBreakEvenAndNotes();
+        $("btn-surv")?.click();
+      }, 120);
+    }
+    if (e.target?.closest?.("[data-proj-preset], #proj-run-scenario, #proj-reset-preset")) {
+      setTimeout(updateProjectionsBottomSummary, 80);
+    }
+  }, true);
+
+  $("proj-scenario")?.addEventListener("change", () => setTimeout(updateProjectionsBottomSummary, 80));
+  $("proj-pia")?.addEventListener("input", () => setTimeout(updateProjectionsBottomSummary, 80));
+  setTimeout(updateProjectionsBottomSummary, 200);
+})();
+</script>
 
 
 </body></html>
