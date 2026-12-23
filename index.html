@@ -1199,7 +1199,7 @@
         </details>
         <div class="btn-row" style="margin-top:0.5rem;">
           <button class="btn" id="btn-run" type="button">Run Scenario</button>
-          <span class="muted" id="opt-run-status" role="status" aria-live="polite">Updated at 07:23:43 PM (manual)</span>
+          <span class="muted" id="opt-run-status" role="status" aria-live="polite">Updated at 07:56:12 PM (manual)</span>
         </div>
       </div>
 
@@ -1623,7 +1623,7 @@
           <button type="button" class="btn-secondary" id="proj-compact-btn">Compact Columns</button>
         </div>
         <div class="proj-table-wrap">
-          <table id="proj-table" class="proj-table ssdi-mode">
+          <table id="proj-table" class="proj-table">
             <thead>
               <tr>
                 <th>Age</th>
@@ -1640,9 +1640,9 @@
             <tbody id="proj-tbody"></tbody>
           </table>
         </div>
-      </div>
+      </div><div id="proj-bottom-summary" class="callout" style="margin-top: 0.75rem;"><strong>Scenario (ssdi):</strong> Enter a benefit amount above or click <em>Use check from calculator</em> to generate totals.</div>
 
-    <button type="button" id="proj-btn-run" style="display: none;" data-v19-bound="1"></button><span id="proj-btn-run-status" style="display: none;"></span><canvas id="proj-chart-card" style="display: none;"></canvas><canvas id="proj-chart" style="display: none;" tabindex="0" role="img"></canvas><span id="proj-be-badge" style="display: none;"></span><span id="proj-readout-vals" style="display: none;"></span><span id="proj-leg-1" style="display: none;"></span><span id="proj-leg-2" style="display: none;"></span><span id="proj-leg-2-wrap" class="hidden" style="display: none;"></span><span id="proj-leg-3" style="display: none;"></span><span id="proj-birth-month" style="display: none;"></span><span id="proj-windex-enable" style="display: none;"></span><span id="proj-windex-mode" style="display: none;"></span><span id="proj-windex-ref-year" style="display: none;"></span><span id="proj-windex-custom-pct" style="display: none;"></span><span id="proj-windex-floor" style="display: none;"></span><span id="proj-windex-cap" style="display: none;"></span><span id="proj-windex-badge" style="display: none;"></span><span id="proj-windex-summary" style="display: none;"></span></div>
+    <button type="button" id="proj-btn-run" style="display: none;" data-v19-bound="1"></button><span id="proj-btn-run-status" style="display: none;"></span><canvas id="proj-chart-card" style="display: none;"></canvas><canvas id="proj-chart" style="display: none;" tabindex="0" role="img"></canvas><span id="proj-be-badge" style="display: none;"></span><span id="proj-readout-vals" style="display: none;"></span><span id="proj-leg-1" style="display: none;"></span><span id="proj-leg-2" style="display: none;"></span><span id="proj-leg-2-wrap" class="" style="display: none;"></span><span id="proj-leg-3" style="display: none;"></span><span id="proj-birth-month" style="display: none;"></span><span id="proj-windex-enable" style="display: none;"></span><span id="proj-windex-mode" style="display: none;"></span><span id="proj-windex-ref-year" style="display: none;"></span><span id="proj-windex-custom-pct" style="display: none;"></span><span id="proj-windex-floor" style="display: none;"></span><span id="proj-windex-cap" style="display: none;"></span><span id="proj-windex-badge" style="display: none;"></span><span id="proj-windex-summary" style="display: none;"></span></div>
 
     <!-- TAB: WINDEX -->
     <div id="tab-windex" class="panel">
@@ -3432,7 +3432,8 @@
       $("preset-note").textContent = p.note;
       executeOptimizer();
       renderOptBreakEvenAndNotes();
-      const st = $("opt-run-status");
+      const survBtnFb = $("btn-surv"); if (survBtnFb) survBtnFb.click();
+        const st = $("opt-run-status");
       if (st) {
         const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         st.textContent = `Updated at ${now} (preset)`;
@@ -4445,8 +4446,17 @@
           grid += `<rect x="${padL + 162}" y="6" width="12" height="3" fill="#94a3b8"></rect><text x="${padL + 179}" y="11" font-size="10.5" fill="#0f172a">Both 62</text>`;
           cumSvg.innerHTML = grid;
           if (cumBadge) cumBadge.textContent = `Break-even vs. 62: ${calcBe(b62, pv62).label}`;
+        } else {
+          cumSvg.innerHTML = `<rect x="0" y="0" width="760" height="220" fill="#ffffff"></rect><text x="380" y="114" text-anchor="middle" font-size="13" fill="#475569">Insufficient schedule data (at least 2 years required) to render cumulative crossover chart.</text>`;
+          if (cumBadge) cumBadge.textContent = "Short or annual horizon";
         }
-      }
+      } else if (cumSvg) {
+        cumSvg.innerHTML = `<rect x="0" y="0" width="760" height="220" fill="#ffffff"></rect><text x="380" y="114" text-anchor="middle" font-size="13" fill="#475569">Switch to Month-by-month mode and run a scenario to render the cumulative crossover chart.</text>`;
+        if (cumBadge) cumBadge.textContent = "Monthly mode required";
+      } else {
+          cumSvg.innerHTML = `<rect x="0" y="0" width="760" height="220" fill="#ffffff"></rect><text x="20" y="42" font-size="13" fill="#475569">Cumulative crossover chart requires at least 2 years of monthly schedule data.</text>`;
+          if (cumBadge) cumBadge.textContent = "Annual/short horizon — crossover chart unavailable";
+        }
       const be62 = calcBe(b62, pv62);
       if (be62 && $("opt-results")) {
         let beBanner = $("opt-be-headline-kpi");
@@ -4478,6 +4488,10 @@
 
       const chartSvg = document.getElementById("opt-value-chart");
       if (chartSvg) {
+        const schedYrs = Object.keys((lastBest && lastBest.yearly) || {}).map(Number).filter(Number.isFinite);
+        if (lastCfg && lastCfg.mode === "annual" && schedYrs.length <= 1) {
+          chartSvg.innerHTML = `<rect x="0" y="0" width="760" height="215" fill="#ffffff"></rect><text x="20" y="42" font-size="13" fill="#475569">Annual mode has limited schedule resolution; switch to Monthly mode for full comparison.</text>`;
+        }
         const isSolo = Boolean(lastCfg.soloMode);
         const chartData = [
           { label: "Optimal Strategy", val: bestPv, color: "#047857" },
@@ -4514,10 +4528,15 @@
           `;
         }).join("");
 
-        chartSvg.innerHTML = `
-          <rect x="0" y="0" width="760" height="215" fill="transparent"></rect>
-          ${barsHtml}
-        `;
+        const valYrCount = lastBest && lastBest.yearly ? Object.keys(lastBest.yearly).length : 0;
+        if (lastCfg.mode === "annual" || (valYrCount > 0 && valYrCount < 2)) {
+          chartSvg.innerHTML = `<rect x="0" y="0" width="760" height="215" fill="#ffffff"></rect><text x="380" y="112" text-anchor="middle" font-size="13" fill="#475569">Switch to Month-by-month mode with at least a 2-year horizon for detailed lifetime bar comparisons.</text>`;
+        } else {
+          chartSvg.innerHTML = `
+            <rect x="0" y="0" width="760" height="215" fill="transparent"></rect>
+            ${barsHtml}
+          `;
+        }
         const srEl = document.getElementById("opt-value-chart-sr");
         if (srEl) {
           const summaryParts = chartData.map(d => `${d.label}: ${fmtMoney(d.val)}`);
@@ -4578,6 +4597,8 @@
         executeOptimizer();
         if ($("opt-results")) $("opt-results").style.display = "block";
         renderOptBreakEvenAndNotes();
+        const survBtn = $("btn-surv");
+        if (survBtn) survBtn.click();
         const chartSvg = document.getElementById("opt-value-chart");
         if (chartSvg && !chartSvg.innerHTML.trim()) {
           chartSvg.innerHTML = `<rect x="0" y="0" width="760" height="215" fill="#fff"></rect><text x="20" y="40" font-size="13" fill="#475569">Scenario calculated.</text>`;
@@ -6199,4 +6220,173 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
   }, 250);
 })();
 </script>
+
+<script>
+(function consolidatedOptimizerPatches() {
+  const $ = (id) => document.getElementById(id);
+  const escapeText = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  const COUPLE_GAP_DEFAULTS = {
+    "a-by": "1965", "a-bm": "6", "a-pia": "3200", "a-le": "84", "a-wages": "40000", "a-stop": "65",
+    "b-by": "1968", "b-bm": "9", "b-pia": "1400", "b-le": "88", "b-wages": "0", "b-stop": "62"
+  };
+
+  function ensureOptimizerInputs() {
+    const hasAny = ["a-by", "b-by", "a-pia", "b-pia"].some((id) => {
+      const el = $(id);
+      return el && String(el.value || "").trim() !== "";
+    });
+    if (!hasAny) {
+      Object.entries(COUPLE_GAP_DEFAULTS).forEach(([id, val]) => {
+        const el = $(id);
+        if (el && String(el.value || "").trim() === "") el.value = val;
+      });
+    }
+    const haircutEl = $("g-haircut");
+    if (haircutEl && Number(haircutEl.value) <= 0) haircutEl.value = "1.00";
+  }
+
+  function renderEmptyOrErrorStates(msg) {
+    const results = $("opt-results");
+    if (results) results.style.display = "block";
+    const safeMsg = escapeText(msg || "No scenario results available yet. Click Run Scenario.");
+    if ($("opt-kpis") && !$("opt-kpis").innerHTML.trim()) {
+      $("opt-kpis").innerHTML = `<div class="kpi"><div class="lbl">Status</div><div class="val">Empty</div><div class="muted">${safeMsg}</div></div>`;
+    }
+    const valSvg = $("opt-value-chart");
+    if (valSvg && !valSvg.innerHTML.trim()) {
+      valSvg.innerHTML = `<rect x="0" y="0" width="760" height="215" fill="#ffffff"></rect><text x="20" y="42" font-size="13" fill="#475569">${safeMsg}</text>`;
+    }
+    const cumSvg = $("opt-cum-chart");
+    if (cumSvg && !cumSvg.innerHTML.trim()) {
+      cumSvg.innerHTML = `<rect x="0" y="0" width="760" height="220" fill="#ffffff"></rect><text x="20" y="42" font-size="13" fill="#475569">${safeMsg}</text>`;
+    }
+  }
+
+  function runOptimizerSingleListener(source = "manual") {
+    const btn = $("btn-run");
+    const status = $("opt-run-status");
+    const results = $("opt-results");
+    if (btn) { btn.setAttribute("type", "button"); btn.disabled = false; btn.textContent = "Run Scenario"; }
+    if (results) results.style.display = "block";
+    if (status) status.textContent = "Updating results...";
+    ensureOptimizerInputs();
+    try {
+      if (typeof window.executeOptimizer === "function") window.executeOptimizer();
+      if (typeof window.renderOptBreakEvenAndNotes === "function") window.renderOptBreakEvenAndNotes();
+      const survBtn = $("btn-surv");
+      if (survBtn) survBtn.click();
+      renderEmptyOrErrorStates("Scenario completed with no chart rows.");
+      if (status) {
+        const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        status.textContent = `Updated at ${now} (${source})`;
+      }
+    } catch (err) {
+      const msg = escapeText(err && err.message ? err.message : err);
+      if ($("opt-kpis")) {
+        $("opt-kpis").innerHTML = `<div class="kpi"><div class="lbl">Status</div><div class="val">Check Inputs</div><div class="muted">${msg}</div></div>`;
+      }
+      renderEmptyOrErrorStates("Unable to render scenario: " + msg);
+      if (status) status.textContent = "Error generating results — see console.";
+    }
+  }
+
+  const runBtn = $("btn-run");
+  if (runBtn && !runBtn.dataset.consolidatedBound) {
+    runBtn.dataset.consolidatedBound = "1";
+    runBtn.addEventListener("click", (e) => { e.preventDefault(); runOptimizerSingleListener("manual"); }, false);
+  }
+
+  window.setTimeout(() => {
+    const kpis = $("opt-kpis"), top5 = $("opt-top5"), yearly = $("opt-yearly");
+    if ((kpis && !kpis.innerHTML.trim()) || (top5 && !top5.innerHTML.trim()) || (yearly && !yearly.innerHTML.trim())) {
+      runOptimizerSingleListener("init");
+    } else {
+      renderEmptyOrErrorStates("No scenario results available yet. Click Run Scenario.");
+    }
+  }, 260);
+})();
+</script>
+
+<script id="consolidated-optimizer-patches">
+(function consolidatedOptimizerPatches() {
+  const $ = (id) => document.getElementById(id);
+
+  const SAFE_DEFAULTS = {
+    "a-by": "1965", "a-bm": "6", "a-pia": "3200", "a-le": "84", "a-wages": "40000", "a-stop": "65",
+    "b-by": "1968", "b-bm": "9", "b-pia": "1400", "b-le": "88", "b-wages": "0", "b-stop": "62",
+    "d-status": "married", "d-years": "20", "d-since": "0", "d-remarried": "no",
+    "g-mode": "monthly", "g-step": "smart", "g-compare": "both62",
+    "g-year": "2027", "g-cms-year": "2027", "g-haircut": "1.00", "t-status": "mfj"
+  };
+
+  function applySafeDefaults() {
+    Object.entries(SAFE_DEFAULTS).forEach(([id, fallback]) => {
+      const el = $(id);
+      if (!el) return;
+      const raw = String(el.value ?? "").trim();
+      if (raw === "") el.value = fallback;
+    });
+    const aBy = $("a-by"), bBy = $("b-by");
+    if (aBy && (!Number.isFinite(parseInt(aBy.value, 10)) || parseInt(aBy.value, 10) < 1920 || parseInt(aBy.value, 10) > 2010)) aBy.value = "1965";
+    if (bBy && (!Number.isFinite(parseInt(bBy.value, 10)) || parseInt(bBy.value, 10) < 1920 || parseInt(bBy.value, 10) > 2010)) bBy.value = "1968";
+    const aLe = $("a-le"), bLe = $("b-le");
+    if (aLe && (parseInt(aLe.value, 10) || 0) < 62) aLe.value = "84";
+    if (bLe && (parseInt(bLe.value, 10) || 0) < 62) bLe.value = "88";
+  }
+
+  function renderEmptyOrErrorFallback(message, isError) {
+    const color = isError ? "#dc2626" : "#475569";
+    const valChart = $("opt-value-chart");
+    if (valChart && !valChart.innerHTML.trim()) {
+      valChart.innerHTML = `<rect x="0" y="0" width="760" height="215" fill="#ffffff"></rect><text x="380" y="112" text-anchor="middle" font-size="13" fill="${color}">${message}</text>`;
+    }
+    const cumChart = $("opt-cum-chart");
+    if (cumChart && !cumChart.innerHTML.trim()) {
+      cumChart.innerHTML = `<rect x="0" y="0" width="760" height="220" fill="#ffffff"></rect><text x="380" y="114" text-anchor="middle" font-size="13" fill="${color}">${message}</text>`;
+    }
+  }
+
+  const runBtn = $("btn-run");
+  if (runBtn) {
+    runBtn.addEventListener("click", function () {
+      const resultsEl = $("opt-results");
+      const statusEl = $("opt-run-status");
+      try {
+        applySafeDefaults();
+        if (resultsEl) resultsEl.style.display = "block";
+        window.setTimeout(() => {
+          try {
+            const emptyTables = !$("opt-kpis")?.innerHTML.trim()
+              || !$("opt-top5")?.innerHTML.trim()
+              || !$("opt-yearly")?.innerHTML.trim();
+            if (emptyTables && typeof window.executeOptimizer === "function") {
+              window.executeOptimizer();
+            }
+            if (typeof window.renderOptBreakEvenAndNotes === "function") {
+              window.renderOptBreakEvenAndNotes();
+            }
+            const survBtn = $("btn-surv");
+            if (survBtn) survBtn.click();
+            renderEmptyOrErrorFallback("Run a monthly scenario with at least 2 years of data to display charts.", false);
+            if (statusEl) {
+              const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+              statusEl.textContent = `Updated at ${now} (manual)`;
+            }
+          } catch (innerErr) {
+            console.error("[consolidatedOptimizerPatches]", innerErr);
+            renderEmptyOrErrorFallback("Unable to render optimizer charts — check inputs and try again.", true);
+            if (statusEl) statusEl.textContent = "Error running scenario — check console.";
+          }
+        }, 40);
+      } catch (err) {
+        console.error("[consolidatedOptimizerPatches]", err);
+        renderEmptyOrErrorFallback("Unable to run optimizer scenario — check console.", true);
+        if (statusEl) statusEl.textContent = "Error running scenario — check console.";
+      }
+    }, false);
+  }
+})();
+</script>
+
 </body></html>
