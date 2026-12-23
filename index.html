@@ -3647,7 +3647,7 @@
     const totalKids = children + dacChildren;
     const childYears = Math.max(0, parseInt($("proj-child-years").value, 10) || 0);
     const divorced = Math.max(0, parseInt($("proj-divorced").value, 10) || 0);
-    const disabledWidow = $("proj-disabled-widow").checked || scenario === "disabled_widow";
+     disabledWidow = $("proj-disabled-widow").checked || scenario === "disabled_widow";
 
     const badge = $("proj-mode-badge");
     if (projMode === "custom") {
