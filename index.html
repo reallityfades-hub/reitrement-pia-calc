@@ -3621,7 +3621,7 @@
     }
     const curAgeEst = Math.max(18, Math.min(99, REF_YEAR - by));
     const fraYears = Math.floor(fraMo / 12);
-    const disabledWidow = $("proj-disabled-widow").checked || scenario === "disabled_widow";
+    disabledWidow = $("proj-disabled-widow").checked || scenario === "disabled_widow";
     const startBaseAge = (scenario === "survivor" || scenario === "disabled_widow")
       ? (disabledWidow ? 50 : 60)
       : (scenario === "dac" ? Math.max(18, Math.min(curAgeEst, fraYears))
@@ -4671,8 +4671,7 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   const r = (Number(ratePct) || 0) / 100;
   if (!r || yearsOrMonths <= 0) return 1;
   return mode === 'month' ? Math.pow(1 + r, yearsOrMonths / 12) : Math.pow(1 + r, yearsOrMonths);
-}
-</script>
+}</script>
 
 
 
