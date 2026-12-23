@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -961,7 +960,7 @@
           <button type="button" class="btn-secondary" data-preset="working_early" data-fixed-preset="1">Working Before Full Retirement</button>
           <button type="button" class="btn-secondary" data-preset="divorced_ex" data-fixed-preset="1">Divorced Ex-Spouse (15 yrs)</button>
         </div>
-        <div id="preset-note" class="muted" style="margin-top:8px;">Example: Both spouses earned similar amounts.</div>
+        <div id="preset-note" class="muted" style="margin-top:8px;">Example: One spouse has a much higher benefit than the other.</div>
       </div>
 
       <div class="grid">
@@ -1200,7 +1199,7 @@
         </details>
         <div class="btn-row" style="margin-top:0.5rem;">
           <button class="btn" id="btn-run" type="button">Run Scenario</button>
-          <span class="muted" id="opt-run-status" role="status" aria-live="polite">Updated at 09:51:16 AM (preset)</span>
+          <span class="muted" id="opt-run-status" role="status" aria-live="polite">Updated at 07:23:43 PM (manual)</span>
         </div>
       </div>
 
@@ -1355,14 +1354,14 @@
             <h4 style="margin:0; font-size:0.95rem; color:var(--primary, #1e3a8a);">Lifetime Value Comparison (Today's $)</h4>
             <span class="muted" id="opt-chart-diff-badge">Optimal is <strong>+$54,950</strong> vs. both at 62</span>
           </div>
-          <svg id="opt-value-chart" viewBox="0 0 760 215" style="width:100%; height:auto; display:block;" role="img" aria-label="Lifetime value comparison bar chart"></svg>
+          <svg id="opt-value-chart" viewBox="0 0 760 215" style="width:100%; min-height:180px; height:auto; display:block;" role="img" aria-label="Lifetime value comparison bar chart"></svg>
         </div>
         <div id="opt-cum-chart-wrap" style="margin-top:12px; padding:0.95rem 1rem; background:var(--bg, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px;">
           <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
             <h4 style="margin:0; font-size:0.95rem; color:var(--primary, #1e3a8a);">Cumulative Lifetime Crossover (Optimal vs. Baseline Claiming Ages)</h4>
             <span class="muted" id="opt-cum-chart-badge">Runs automatically with scenario</span>
           </div>
-          <svg id="opt-cum-chart" viewBox="0 0 760 220" style="width:100%; height:auto; display:block;" role="img" aria-label="Cumulative lifetime benefit crossover chart"></svg>
+          <svg id="opt-cum-chart" viewBox="0 0 760 220" style="width:100%; min-height:180px; height:auto; display:block;" role="img" aria-label="Cumulative lifetime benefit crossover chart"></svg>
         </div>
         <h3 style="margin-top:18px;">Step-by-Step Filing Plan</h3>
         <ul class="timeline" id="filing-timeline"></ul>
@@ -1371,12 +1370,16 @@
           <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Check If One Spouse Passes Away First</summary>
           <div class="row-3" style="margin-top:8px;">
             <div><label>Partner's Actual Monthly Check ($/mo)</label><input id="m-actual" type="number" value=""></div>
-            <div><label>Partner's Age When Claiming (Years)</label><input id="m-wage" type="number" step="0.25" value="" data-exact-months="816"></div>
+            <div><label>Partner's Age When Claiming (Years)</label><input id="m-wage" type="number" step="0.25" value="" data-exact-months="804"></div>
             <div><label>Partner's Full Retirement Age (Years)</label><input id="m-wfra" type="number" step="0.0833" value="" data-exact-months="804"></div>
           </div>
           <label class="check-line" style="margin-bottom:10px;"><input id="m-died-under62" type="checkbox"> Partner died before age 62 (shows alternate computation note)</label>
           <button class="btn-secondary" id="btn-surv">Check Surviving Partner Limit</button>
-          <div class="kpi-grid" id="surv-kpis" style="margin-top:12px;"></div>
+          <div class="kpi-grid" id="surv-kpis" style="margin-top:12px;">
+      <div class="kpi"><div class="lbl">Highest Surviving Check Allowed</div><div class="val">$3,200.00</div><div class="muted">Higher of 82.5% of base check or actual check</div></div>
+      <div class="kpi"><div class="lbl">Survivor Benefit</div><div class="val">$3,200.00</div><div class="muted">At claiming age 67.00</div></div>
+      
+    </div>
         </details>
       <span id="opt-annual-caveat" style="display: none;"></span></div>
     </div>
@@ -5343,6 +5346,18 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
         sel.value = "2026";
       } else if (sel.id === "colaMode") {
         sel.value = "with";
+      } else if (sel.id === "g-mode") {
+        sel.value = "monthly";
+      } else if (sel.id === "g-step") {
+        sel.value = "smart";
+      } else if (sel.id === "g-compare") {
+        sel.value = "both62";
+      } else if (sel.id === "g-year" || sel.id === "g-cms-year") {
+        sel.value = "2027";
+      } else if (sel.id === "g-haircut") {
+        sel.value = "1.00";
+      } else if (sel.id === "t-status") {
+        sel.value = "mfj";
       } else if (sel.querySelector('option[value=""]')) {
         sel.value = "";
       } else {
@@ -5499,6 +5514,17 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
     } catch (_) {}
     if (!restored) {
       clearAllFieldsBlank();
+      const defaults = {
+        "a-by": "1965", "a-bm": "6", "a-pia": "3200", "a-le": "84", "a-wages": "40000", "a-stop": "65",
+        "b-by": "1968", "b-bm": "9", "b-pia": "1400", "b-le": "88", "b-wages": "0", "b-stop": "62",
+        "d-status": "married", "d-years": "20", "d-since": "0", "d-remarried": "no",
+        "g-mode": "monthly", "g-step": "smart", "g-compare": "both62",
+        "g-year": "2027", "g-cms-year": "2027", "g-haircut": "1.00", "t-status": "mfj"
+      };
+      Object.entries(defaults).forEach(([id, val]) => {
+        const el = $(id);
+        if (el) el.value = val;
+      });
     }
     if (typeof window.renderProjectionsTab === "function") {
       window.renderProjectionsTab();
@@ -5515,6 +5541,18 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
       if (outEl && maVal > 0) {
         const tr = window.SSEngine.computePiaBreakdown({ mode: "quick", birthYear: byVal, eligYear: eligVal, colaMode: colaVal, manualAime: maVal });
         outEl.textContent = "$" + Number(tr.final.appliedPia || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+    }
+    const hasCouple = ["a-by", "b-by", "a-pia", "b-pia"].some((id) => {
+      const el = $(id);
+      return el && String(el.value || "").trim() !== "";
+    });
+    if (hasCouple) {
+      if (typeof window.executeOptimizer === "function") window.executeOptimizer();
+      if (typeof window.renderOptBreakEvenAndNotes === "function") window.renderOptBreakEvenAndNotes();
+      const runBtn = $("btn-run");
+      if (runBtn && !runBtn.disabled && (!$("opt-top5")?.innerHTML.trim() || !$("opt-yearly")?.innerHTML.trim())) {
+        runBtn.click();
       }
     }
   }
@@ -5865,8 +5903,10 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
     // then guarantee rendering + #surv-kpis population even on edge cases.
     window.setTimeout(() => {
       try {
-        const kpisEmpty = !document.getElementById("opt-kpis")?.innerHTML.trim();
-        if (kpisEmpty && typeof window.executeOptimizer === "function") {
+        const tablesEmpty = !document.getElementById("opt-kpis")?.innerHTML.trim()
+          || !document.getElementById("opt-top5")?.innerHTML.trim()
+          || !document.getElementById("opt-yearly")?.innerHTML.trim();
+        if (tablesEmpty && typeof window.executeOptimizer === "function") {
           window.executeOptimizer();
         }
         if (typeof window.renderOptBreakEvenAndNotes === "function") {
@@ -5910,6 +5950,7 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
   }, 180);
 })();
 </script>
+
 
 
 </body></html>
