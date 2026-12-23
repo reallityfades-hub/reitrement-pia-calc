@@ -951,7 +951,7 @@
     </div>
 
     <!-- TAB 2: CLAIMING OPTIMIZER -->
-    <div id="tab-optimizer" class="panel active">
+    <div id="tab-optimizer" class="panel active"><div id="estimator-validation-msg" class="note-box hidden" role="status" aria-live="polite"></div>
       <div class="card">
         <h2>Try a Sample Scenario</h2>
         <p class="muted" style="margin-top:0;">Not sure what to type yet? Pick an example below to fill in the boxes—or use the buttons on the <strong>PIA Calc</strong> tab to send your calculated check here.</p>
@@ -961,7 +961,7 @@
           <button type="button" class="btn-secondary" data-preset="working_early" data-fixed-preset="1">Working Before Full Retirement</button>
           <button type="button" class="btn-secondary" data-preset="divorced_ex" data-fixed-preset="1">Divorced Ex-Spouse (15 yrs)</button>
         </div>
-        <div id="preset-note" class="muted" style="margin-top:8px;">Example: Both spouses earned similar amounts.</div>
+        <div id="preset-note" class="muted" style="margin-top:8px;">Example: Spouse A claims early while still working.</div>
       </div>
 
       <div class="grid">
@@ -1200,7 +1200,7 @@
         </details>
         <div class="btn-row" style="margin-top:0.5rem;">
           <button class="btn" id="btn-run" type="button" data-opt-fix-bound="1" data-force-opt-bound="1" data-consolidated-bound="1">Run Scenario</button>
-          <span class="muted" id="opt-run-status" role="status" aria-live="polite">Updated at 08:35:15 PM (manual)</span>
+          <span class="muted" id="opt-run-status" role="status" aria-live="polite">Updated at 09:48:04 AM (preset)</span>
         </div>
       </div>
 
@@ -1272,7 +1272,7 @@
       </div>
       <div class="card" id="opt-results" style="display: block;">
         <h2 id="opt-results-title">Optimal Strategy Summary (Monthly Engine — Recommended)</h2>
-        <div class="kpi-grid" id="opt-kpis"></div>
+        <div class="kpi-grid" id="opt-kpis"><div class="callout" style="grid-column:1 / -1; margin:0;">True blank mode — select a sample scenario or enter values and click Run Scenario.</div></div>
         <div class="callout" id="opt-be-headline-kpi" style="margin-top: 0.25rem;"><strong>Break-Even vs. Both at 62:</strong> Year 2034 (Ages 68 / 67) (+$54,950 lifetime diff)</div>
         <h3>Top 5 Claiming Pairs (Value in Today's Dollars)</h3>
         <div class="opt-table-wrap">
@@ -1376,11 +1376,7 @@
           </div>
           <label class="check-line" style="margin-bottom:10px;"><input id="m-died-under62" type="checkbox"> Partner died before age 62 (shows alternate computation note)</label>
           <button class="btn-secondary" id="btn-surv">Check Surviving Partner Limit</button>
-          <div class="kpi-grid" id="surv-kpis" style="margin-top:12px;">
-      <div class="kpi"><div class="lbl">Highest Surviving Check Allowed</div><div class="val">$3,200.00</div><div class="muted">Higher of 82.5% of base check or actual check</div></div>
-      <div class="kpi"><div class="lbl">Survivor Benefit</div><div class="val">$2,600.00</div><div class="muted">At claiming age 67.00</div></div>
-      
-    </div>
+          <div class="kpi-grid" id="surv-kpis" style="margin-top:12px;"></div>
         </details>
       <span id="opt-annual-caveat" style="display: none;"></span></div>
     </div>
@@ -3598,7 +3594,7 @@
     }
     const curAgeEst = Math.max(18, Math.min(99, REF_YEAR - by));
     const fraYears = Math.floor(fraMo / 12);
-    disabledWidow = $("proj-disabled-widow").checked || scenario === "disabled_widow";
+    let disabledWidow = $("proj-disabled-widow").checked || scenario === "disabled_widow";
     const startBaseAge = (scenario === "survivor" || scenario === "disabled_widow")
       ? (disabledWidow ? 50 : 60)
       : (scenario === "dac" ? Math.max(18, Math.min(curAgeEst, fraYears))
@@ -3626,7 +3622,7 @@
     const totalKids = children + dacChildren;
     const childYears = Math.max(0, parseInt($("proj-child-years").value, 10) || 0);
     const divorced = Math.max(0, parseInt($("proj-divorced").value, 10) || 0);
-     disabledWidow = $("proj-disabled-widow").checked || scenario === "disabled_widow";
+     let disabledWidow = $("proj-disabled-widow").checked || scenario === "disabled_widow";
 
     const badge = $("proj-mode-badge");
     if (projMode === "custom") {
@@ -3747,7 +3743,7 @@
      const decWorker = Math.min(toDime(decActual), decCap);
      stats[s.key] = { worker: decWorker, aux: 0, kids: 0, tempKids: 0, hh: decWorker, ageYr: startBaseAge };
         
-        t marrStartYr = $("v102-marr-start") ? (+$("v102-marr-start").value || 0) : 0;
+        const marrStartYr = $("v102-marr-start") ? (+$("v102-marr-start").value || 0) : 0;
         const marrEndYr = $("v102-marr-end") ? (+$("v102-marr-end").value || 0) : 0;
         const marrMonths = marrStartYr > 0 ? Math.max(0, ((marrEndYr || (by + deathAge)) - marrStartYr) * 12) : 999;
         const dStatus = $("d-status") ? $("d-status").value : "married";
@@ -3980,7 +3976,6 @@
     piaEl.value = String(Math.round(nextVal));
     piaEl.dispatchEvent(new Event("input", { bubbles: true }));
     piaEl.dispatchEvent(new Event("change", { bubbles: true }));
-  }
   }
   function applyProjPreset(key) {
     const p = PROJ_PRESETS[key];
@@ -4952,6 +4947,7 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   }
 })();
 </script>
+
 
 
 </body></html>
