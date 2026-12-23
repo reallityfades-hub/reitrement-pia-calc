@@ -1272,7 +1272,7 @@
       </div>
       <div class="card" id="opt-results" style="display: block;">
         <h2 id="opt-results-title">Optimal Strategy Summary (Monthly Engine — Recommended)</h2>
-        <div class="kpi-grid" id="opt-kpis"><div class="kpi"><div class="lbl">Status</div><div class="val">Empty</div><div class="muted">Scenario completed with no chart rows.</div></div></div>
+        <div class="kpi-grid" id="opt-kpis"></div>
         <div class="callout" id="opt-be-headline-kpi" style="margin-top: 0.25rem;"><strong>Break-Even vs. Both at 62:</strong> Year 2034 (Ages 68 / 67) (+$54,950 lifetime diff)</div>
         <h3>Top 5 Claiming Pairs (Value in Today's Dollars)</h3>
         <div class="opt-table-wrap">
@@ -1350,19 +1350,19 @@
           </table>
         </div>
         <div id="opt-value-chart-wrap" style="margin-top:14px; padding:0.95rem 1rem; background:var(--bg, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px;">
-          <p id="opt-value-chart-sr" class="muted" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap;" aria-live="polite">Lifetime value comparison in today's dollars. Optimal Strategy: $1,011,640; Both claim at 70: $1,001,040; Both claim at FRA: $1,002,000; Both claim at 62: $956,690. Optimal vs both at 62: +$54,950.</p>
+          <p id="opt-value-chart-sr" class="muted" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap;" aria-live="polite">True blank mode — select a sample scenario or enter values and click Run Scenario.</p>
           <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
             <h4 style="margin:0; font-size:0.95rem; color:var(--primary, #1e3a8a);">Lifetime Value Comparison (Today's $)</h4>
             <span class="muted" id="opt-chart-diff-badge">Optimal is <strong>+$54,950</strong> vs. both at 62</span>
           </div>
-          <svg id="opt-value-chart" viewBox="0 0 760 215" style="width:100%; min-height:180px; height:auto; display:block;" role="img" aria-label="Lifetime value comparison bar chart"><rect x="0" y="0" width="760" height="215" fill="#ffffff"></rect><text x="20" y="42" font-size="13" fill="#475569">Scenario completed with no chart rows.</text></svg>
+          <svg id="opt-value-chart" viewBox="0 0 760 215" style="width:100%; min-height:180px; height:auto; display:block;" role="img" aria-label="Lifetime value comparison bar chart"></svg>
         </div>
         <div id="opt-cum-chart-wrap" style="margin-top:12px; padding:0.95rem 1rem; background:var(--bg, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px;">
           <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
             <h4 style="margin:0; font-size:0.95rem; color:var(--primary, #1e3a8a);">Cumulative Lifetime Crossover (Optimal vs. Baseline Claiming Ages)</h4>
             <span class="muted" id="opt-cum-chart-badge">Runs automatically with scenario</span>
           </div>
-          <svg id="opt-cum-chart" viewBox="0 0 760 220" style="width:100%; min-height:180px; height:auto; display:block;" role="img" aria-label="Cumulative lifetime benefit crossover chart"><rect x="0" y="0" width="760" height="220" fill="#ffffff"></rect><text x="20" y="42" font-size="13" fill="#475569">Scenario completed with no chart rows.</text></svg>
+          <svg id="opt-cum-chart" viewBox="0 0 760 220" style="width:100%; min-height:180px; height:auto; display:block;" role="img" aria-label="Cumulative lifetime benefit crossover chart"></svg>
         </div>
         <h3 style="margin-top:18px;">Step-by-Step Filing Plan</h3>
         <ul class="timeline" id="filing-timeline"></ul>
@@ -3419,30 +3419,7 @@
     working_early: { note: "Example: Spouse A claims early while still working.", a: { by: 1965, bm: 4, pia: 2800, le: 83, wages: 52000, stop: 66, suspend: false }, b: { by: 1966, bm: 11, pia: 1600, le: 87, wages: 18000, stop: 64, suspend: false }, div: { status: "married", years: 18, since: 0, remarried: "no" } },
     divorced_ex: { note: "Example: Divorced after 15 years of marriage.", a: { by: 1963, bm: 2, pia: 3400, le: 82, wages: 0, stop: 62, suspend: false }, b: { by: 1966, bm: 8, pia: 1100, le: 87, wages: 0, stop: 62, suspend: false }, div: { status: "divorced", years: 15, since: 4, remarried: "no" } }
   };
-  document.querySelectorAll("[data-preset]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const p = PRESETS[btn.dataset.preset];
-      if (!p) return;
-      ["by","bm","pia","le","wages","stop"].forEach(k => { $("a-" + k).value = p.a[k]; $("b-" + k).value = p.b[k]; });
-      $("a-suspend").checked = p.a.suspend; $("b-suspend").checked = p.b.suspend;
-      $("d-status").value = p.div.status; $("d-years").value = p.div.years; $("d-since").value = p.div.since; $("d-remarried").value = p.div.remarried;
-      if ($("cc-enable")) { $("cc-enable").checked = false; if ($("cc-panel")) $("cc-panel").classList.add("hidden"); }
-      if ($("cc-kids")) $("cc-kids").value = "0";
-      if ($("cc-cic")) $("cc-cic").value = "0";
-      if ($("cc-mfb-pool")) $("cc-mfb-pool").value = "1";
-      if ($("m-died-under62")) $("m-died-under62").checked = false;
-      updateDivorceNote();
-      $("preset-note").textContent = p.note;
-      executeOptimizer();
-      renderOptBreakEvenAndNotes();
-      const survBtnFb = $("btn-surv"); if (survBtnFb) survBtnFb.click();
-        const st = $("opt-run-status");
-      if (st) {
-        const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        st.textContent = `Updated at ${now} (preset)`;
-      }
-    });
-  });
+  // [data-preset] handled by delegated listener in #ssa-consolidated-init
 
   function activateTopTab(tabKey) {
     const targetPanel = $("tab-" + tabKey);
@@ -4449,10 +4426,12 @@
           grid += `<rect x="${padL + 162}" y="6" width="12" height="3" fill="#94a3b8"></rect><text x="${padL + 179}" y="11" font-size="10.5" fill="#0f172a">Both 62</text>`;
           cumSvg.innerHTML = grid;
           if (cumBadge) cumBadge.textContent = `Break-even vs. 62: ${calcBe(b62, pv62).label}`;
-        }
-      } else {
+        } else {
           cumSvg.innerHTML = `<rect x="0" y="0" width="760" height="220" fill="#ffffff"></rect><text x="20" y="42" font-size="13" fill="#475569">Cumulative crossover chart requires at least 2 years of monthly schedule data.</text>`;
           if (cumBadge) cumBadge.textContent = "Annual/short horizon — crossover chart unavailable";
+        }
+      } else if (cumBadge) {
+          cumBadge.textContent = "Monthly schedule unavailable";
         }
       const be62 = calcBe(b62, pv62);
       if (be62 && $("opt-results")) {
@@ -4645,12 +4624,7 @@
     /* preserved prior optimizer results during edits; user can click Run Scenario to refresh */
     if (st) st.textContent = "Draft changes — click Run Scenario to recalculate";
   }
-  if (origRunBtn) {
-    origRunBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      runOptimizerWithFeedback("manual");
-    });
-  }
+  // #btn-run handled by delegated listener in #ssa-consolidated-init
   const optPanel = $("tab-optimizer");
   if (optPanel) {
     optPanel.querySelectorAll("input, select, textarea").forEach(el => {
@@ -4778,16 +4752,20 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   function clearStaleOptimizerOutputs(message) {
     lastOptBest = null;
     lastOptCfg = null;
-    if ($("opt-kpis")) $("opt-kpis").innerHTML = "";
+    const msg = message || "No optimizer run yet.";
+    if ($("opt-kpis")) {
+      $("opt-kpis").innerHTML = `<div class="callout" style="grid-column:1 / -1; margin:0;">${msg}</div>`;
+    }
     if ($("opt-top5")) $("opt-top5").innerHTML = "";
     if ($("opt-yearly")) $("opt-yearly").innerHTML = "";
     if ($("opt-breakeven")) $("opt-breakeven").innerHTML = "";
     if ($("filing-timeline")) $("filing-timeline").innerHTML = "";
     if ($("checklist-note")) $("checklist-note").innerHTML = "";
+    if ($("surv-kpis")) $("surv-kpis").innerHTML = "";
     if ($("opt-value-chart")) $("opt-value-chart").innerHTML = "";
     if ($("opt-cum-chart")) $("opt-cum-chart").innerHTML = "";
     const sr = $("opt-value-chart-sr");
-    if (sr) sr.textContent = message || "No optimizer run yet.";
+    if (sr) sr.textContent = msg;
   }
 
   function hasSavedLocalStorage() {
@@ -4811,6 +4789,7 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
     try {
       if (typeof window.executeOptimizer === "function") window.executeOptimizer();
       if (typeof window.renderOptBreakEvenAndNotes === "function") window.renderOptBreakEvenAndNotes();
+      if ($("btn-surv") && $("m-actual") && $("m-actual").value !== "") $("btn-surv").click();
       if ($("opt-results")) $("opt-results").style.display = "block";
       if (st) {
         const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -4853,8 +4832,15 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
       if ($("d-years")) $("d-years").value = p.div.years;
       if ($("d-since")) $("d-since").value = p.div.since;
       if ($("d-remarried")) $("d-remarried").value = p.div.remarried;
+      if ($("cc-enable")) { $("cc-enable").checked = false; if ($("cc-panel")) $("cc-panel").classList.add("hidden"); }
+      if ($("cc-kids")) $("cc-kids").value = "0";
+      if ($("cc-cic")) $("cc-cic").value = "0";
+      if ($("cc-mfb-pool")) $("cc-mfb-pool").value = "1";
+      if ($("m-died-under62")) $("m-died-under62").checked = false;
       if ($("preset-note")) $("preset-note").textContent = p.note;
       runOptimizerOnce("preset");
+      const survBtn = $("btn-surv");
+      if (survBtn) survBtn.click();
       return;
     }
 
@@ -4929,5 +4915,6 @@ function inflationFactor(ratePct, yearsOrMonths, mode = 'year') {
   }
 })();
 </script>
+
 
 </body></html>
