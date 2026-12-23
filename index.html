@@ -2214,13 +2214,17 @@
     const m1 = stats["62"].worker + stats["62"].aux;
     const m2 = stats.fra.worker + stats.fra.aux;
     const m3 = stats["70"].worker + stats["70"].aux;
+    const hasBySsdi = ($("proj-birth-year")?.value || "").trim() !== "";
+    const yearsToFraSsdi = (scenario === "ssdi" && hasBySsdi) ? Math.max(0, fraYears - curAgeEst) : 0;
+    const netGrowthRate = (1 + colaPct / 100) / (1 + discPct / 100);
+    const ssdiConvMo = scenario === "ssdi" ? Math.round(pia * Math.pow(netGrowthRate, yearsToFraSsdi)) : m2;
     const cum = { "62": 0, fra: 0, "70": 0 };
     const rows = [];
     for (let age = startBaseAge; age <= Math.max(startBaseAge + 1, lifeExp); age++) {
       const t = age - startBaseAge;
-      const mult = Math.pow(1 + colaPct / 100, t) / Math.pow(1 + discPct / 100, t);
+      const mult = Math.pow(netGrowthRate, t);
       const a62 = m1 * 12 * mult;
-      const afra = m2 * 12 * mult;
+      const afra = (scenario === "ssdi" ? ssdiConvMo : m2) * 12 * mult;
       const a70 = m3 * 12 * mult;
       cum["62"] += a62; cum.fra += afra; cum["70"] += a70;
       rows.push({ age, yr: by + age, a62, afra, a70, c62: cum["62"], cfra: cum.fra, c70: cum["70"], lead: claimSpecs[2].label });
@@ -2234,14 +2238,10 @@
     if (bannerEl) {
       bannerEl.classList.toggle("hidden", scenario !== "ssdi");
       if ($("proj-ssdi-banner-cur")) $("proj-ssdi-banner-cur").textContent = `${fmtMoney(pia)}/mo`;
-      if ($("proj-ssdi-banner-fra")) $("proj-ssdi-banner-fra").textContent = `${fraYears}y ${fraMo % 12}m`;
+      if ($("proj-ssdi-banner-fra")) $("proj-ssdi-banner-fra").textContent = `${fraYears}y ${fraMo % 12}m (${fmtMoney(ssdiConvMo)}/mo)`;
       if ($("proj-ssdi-banner-post")) {
-        const hasBy = ($("proj-birth-year")?.value || "").trim() !== "";
-        const yearsToFra = (scenario === "ssdi" && hasBy) ? Math.max(0, fraYears - curAgeEst) : 0;
         const lastRowForBanner = rows[rows.length - 1];
-        const horizonYears = Math.max(1, (lastRowForBanner ? lastRowForBanner.age : lifeExp) - startBaseAge);
-        const compoundYears = yearsToFra > 0 ? yearsToFra : horizonYears;
-        const postFraMo = Math.floor(pia * Math.pow(1 + colaPct / 100, compoundYears));
+        const postFraMo = lastRowForBanner ? Math.round(lastRowForBanner.afra / 12) : ssdiConvMo;
         $("proj-ssdi-banner-post").textContent = `${fmtMoney(postFraMo)}/mo`;
       }
     }
@@ -2283,8 +2283,8 @@
       if ($("proj-card-2-f")) $("proj-card-2-f").textContent = `${fmtMoney(stats.fra.aux)}/mo`;
 
       if ($("proj-card-3-lbl")) $("proj-card-3-lbl").textContent = `Conversion / Horizon (Age ${projAge})`;
-      if ($("proj-card-3-hh")) $("proj-card-3-hh").textContent = `${fmtMoney(Math.max(convMo, horizonMo))}/mo`;
-      if ($("proj-card-3-w")) $("proj-card-3-w").textContent = `${fmtMoney(Math.max(convMo, horizonMo))}/mo`;
+      if ($("proj-card-3-hh")) $("proj-card-3-hh").textContent = `${fmtMoney(Math.max(ssdiConvMo, projMo2))}/mo`;
+      if ($("proj-card-3-w")) $("proj-card-3-w").textContent = `${fmtMoney(Math.max(ssdiConvMo, projMo2))}/mo`;
       if ($("proj-card-3-f")) $("proj-card-3-f").textContent = `${fmtMoney(stats["70"].aux)}/mo`;
     } else {
       if ($("proj-card-1-lbl")) $("proj-card-1-lbl").textContent = `${claimSpecs[0].label} (Proj. Age ${projAge})`;
@@ -2330,14 +2330,30 @@
         svg.innerHTML = `<rect x="0" y="0" width="${W}" height="${H}" fill="#fff" />${grid}${line("c62", "#c05621")}${line("cfra", "#1e3a8a")}${line("c70", "#047857")}${legend}<line id="proj-hover-line" x1="${pL}" y1="${pT}" x2="${pL}" y2="${H - pB}" stroke="#64748b" stroke-dasharray="4 3" opacity="0" />`;
       } else {
         const baseRows = rows.map((r, idx) => ({ age: r.age, baseCum: pia * 12 * (idx + 1) }));
-        const basePoly = baseRows.map(r => `${x(r.age).toFixed(1)},${y(r.baseCum).toFixed(1)}`).join(" ");
+        const originPt = `${x(startBaseAge).toFixed(1)},${y(0).toFixed(1)}`;
+        const basePoly = originPt + " " + baseRows.map(r => `${x(r.age).toFixed(1)},${y(r.baseCum).toFixed(1)}`).join(" ");
+        const projPoly = originPt + " " + rows.map(r => `${x(r.age).toFixed(1)},${y(r.cfra).toFixed(1)}`).join(" ");
+        const firstR = rows[0];
+        const lastR = rows[rows.length - 1];
+        const modePrefix = scenario === "dac" ? "DAC" : (scenario === "survivor" || scenario === "disabled_widow") ? "Survivor" : "SSDI";
+        const anchors = firstR && lastR
+          ? (scenario === "ssdi"
+              ? `<circle cx="${x(firstR.age).toFixed(1)}" cy="${y(firstR.cfra).toFixed(1)}" r="5" fill="#1e3a8a" />` +
+                `<text x="${(x(firstR.age) + 8).toFixed(1)}" y="${Math.max(pT + 26, y(firstR.cfra) - 6).toFixed(1)}" font-size="11" font-weight="700" fill="#1e3a8a">FRA ${fmtMoney(ssdiConvMo)}/mo</text>`
+              : `<circle cx="${x(firstR.age).toFixed(1)}" cy="${y(firstR.cfra).toFixed(1)}" r="4.5" fill="#1e3a8a" />` +
+                `<text x="${(x(firstR.age) + 8).toFixed(1)}" y="${Math.max(pT + 26, y(firstR.cfra) - 6).toFixed(1)}" font-size="11" font-weight="700" fill="#1e3a8a">Start ${fmtMoney(Math.round(firstR.afra / 12))}/mo</text>`) +
+            `<circle cx="${x(lastR.age).toFixed(1)}" cy="${y(lastR.cfra).toFixed(1)}" r="5" fill="#047857" />` +
+            `<text x="${Math.min(W - pR - 95, x(lastR.age) - 85).toFixed(1)}" y="${Math.max(pT + 26, y(lastR.cfra) - 10).toFixed(1)}" font-size="11" font-weight="700" fill="#047857">Final ${fmtMoney(Math.round(lastR.afra / 12))}/mo</text>`
+          : "";
+        const flatLabel = scenario === "ssdi" ? `Start SSDI Flat (${fmtMoney(pia)}/mo)` : `Flat ${modePrefix} (${fmtMoney(pia)}/mo)`;
+        const projLabel = scenario === "ssdi" ? "Post-FRA Conversion &amp; Final Growth" : `${modePrefix} Projected Growth (Cumulative)`;
         const legend =
           `<g font-size="11" fill="#334155">` +
           `<line x1="${pL + 8}" y1="13" x2="${pL + 26}" y2="13" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4" />` +
-          `<text x="${pL + 31}" y="17">Flat Benefit (No Growth)</text>` +
-          `<line x1="${pL + 195}" y1="13" x2="${pL + 213}" y2="13" stroke="#047857" stroke-width="2.5" />` +
-          `<text x="${pL + 218}" y="17">Projected Growth (Cumulative)</text></g>`;
-        svg.innerHTML = `<rect x="0" y="0" width="${W}" height="${H}" fill="#fff" />${grid}<polyline fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4" points="${basePoly}" />${line("cfra", "#047857")}${legend}<line id="proj-hover-line" x1="${pL}" y1="${pT}" x2="${pL}" y2="${H - pB}" stroke="#64748b" stroke-dasharray="4 3" opacity="0" />`;
+          `<text x="${pL + 31}" y="17">${flatLabel}</text>` +
+          `<line x1="${pL + 215}" y1="13" x2="${pL + 233}" y2="13" stroke="#047857" stroke-width="2.5" />` +
+          `<text x="${pL + 238}" y="17">${projLabel}</text></g>`;
+        svg.innerHTML = `<rect x="0" y="0" width="${W}" height="${H}" fill="#fff" />${grid}<polyline fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4" points="${basePoly}" /><polyline fill="none" stroke="#047857" stroke-width="2.75" points="${projPoly}" />${anchors}${legend}<line id="proj-hover-line" x1="${pL}" y1="${pT}" x2="${pL}" y2="${H - pB}" stroke="#64748b" stroke-dasharray="4 3" opacity="0" />`;
       }
     }
 
@@ -2348,7 +2364,10 @@
         $("proj-readout-vals").innerHTML = `Age ${lastR.age} (${lastR.yr}): <strong>Age 62</strong> ${fmtMoney(lastR.c62)} · <strong>Full Age (${fraYears}y)</strong> ${fmtMoney(lastR.cfra)} · <strong>Age 70</strong> ${fmtMoney(lastR.c70)}`;
       } else {
         const modeLabel = scenario === "dac" ? "DAC" : (scenario === "survivor" || scenario === "disabled_widow") ? "Survivor" : "SSDI";
-        $("proj-readout-vals").innerHTML = `${modeLabel} (${firstR.yr}–${lastR.yr}): <strong>Start</strong> ${fmtMoney(m2)}/mo → <strong>End</strong> ${fmtMoney(Math.round(lastR.afra / 12))}/mo · <strong>Cumulative</strong> ${fmtMoney(lastR.cfra)}`;
+        const flatCumEnd = pia * 12 * rows.length;
+        const diffCum = Math.round(lastR.cfra - flatCumEnd);
+        const diffStr = diffCum >= 0 ? `+${fmtMoney(diffCum)}` : fmtMoney(diffCum);
+        $("proj-readout-vals").innerHTML = `${modeLabel} (${firstR.yr}–${lastR.yr}): <strong>Start</strong> ${fmtMoney(m2)}/mo → <strong>End</strong> ${fmtMoney(Math.round(lastR.afra / 12))}/mo · <strong>Cumulative</strong> ${fmtMoney(lastR.cfra)} (${diffStr} vs. flat)`;
       }
     }
     if ($("proj-tbody")) {
@@ -2359,12 +2378,9 @@
       const lastR = rows[rows.length - 1];
       const endMo = Math.round(lastR.afra / 12);
       if (scenario === "ssdi") {
-        const hasBy = ($("proj-birth-year")?.value || "").trim() !== "";
-        const yearsToFra = hasBy ? Math.max(0, fraYears - curAgeEst) : 0;
-        const convMo = Math.floor(pia * Math.pow(1 + colaPct / 100, yearsToFra));
         $("proj-bottom-summary").innerHTML =
-          `<strong>SSDI Projection Summary:</strong> Current SSDI ${fmtMoney(pia)}/mo · Automatic FRA conversion (${fraYears}y ${fraMo % 12}m) est. ${fmtMoney(convMo)}/mo · ` +
-          `Reaches ${fmtMoney(endMo)}/mo by age ${lastR.age} (${fmtMoney(lastR.cfra)} cumulative).`;
+          `<strong>SSDI Projection Summary:</strong> Start SSDI ${fmtMoney(pia)}/mo · FRA conversion (${fraYears}y ${fraMo % 12}m): ${fmtMoney(ssdiConvMo)}/mo · ` +
+          `Final projected check at age ${lastR.age}: ${fmtMoney(endMo)}/mo (${fmtMoney(lastR.cfra)} cumulative).`;
       } else if (scenario === "dac") {
         $("proj-bottom-summary").innerHTML =
           `<strong>DAC Projection Summary:</strong> Starts at ${fmtMoney(m2)}/mo (${firstR.yr}) · ` +
@@ -2611,6 +2627,14 @@
         }
         const todayPoly = pts.map(p => `${x(p.age).toFixed(1)},${y(p.baseAnn).toFixed(1)}`).join(" ");
         const futurePoly = pts.map(p => `${x(p.age).toFixed(1)},${y(p.ann).toFixed(1)}`).join(" ");
+        const firstP = pts[0];
+        const lastP = pts[pts.length - 1];
+        const ssiAnchors = firstP && lastP
+          ? `<circle cx="${x(firstP.age).toFixed(1)}" cy="${y(firstP.ann).toFixed(1)}" r="4.5" fill="#1e3a8a" />` +
+            `<text x="${(x(firstP.age) + 8).toFixed(1)}" y="${Math.max(pT + 26, y(firstP.ann) - 6).toFixed(1)}" font-size="11" font-weight="700" fill="#1e3a8a">Start ${fmtMoney(firstP.mo)}/mo</text>` +
+            `<circle cx="${x(lastP.age).toFixed(1)}" cy="${y(lastP.ann).toFixed(1)}" r="5" fill="#047857" />` +
+            `<text x="${Math.min(W - pR - 95, x(lastP.age) - 85).toFixed(1)}" y="${Math.max(pT + 26, y(lastP.ann) - 10).toFixed(1)}" font-size="11" font-weight="700" fill="#047857">Final ${fmtMoney(lastP.mo)}/mo</text>`
+          : "";
         const legend =
           `<g font-size="11" fill="#334155">` +
           `<line x1="${pL + 8}" y1="13" x2="${pL + 26}" y2="13" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4" />` +
@@ -2618,7 +2642,7 @@
           `<line x1="${pL + 188}" y1="13" x2="${pL + 206}" y2="13" stroke="#047857" stroke-width="2.5" />` +
           `<text x="${pL + 211}" y="17">Future Dollars (Annual)</text></g>`;
         ssiSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-        ssiSvg.innerHTML = `<rect x="0" y="0" width="${W}" height="${H}" fill="#fff" />${grid}<polyline fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4" points="${todayPoly}" /><polyline fill="none" stroke="#047857" stroke-width="2.5" points="${futurePoly}" />${legend}<line id="proj-hover-line" x1="${pL}" y1="${pT}" x2="${pL}" y2="${H - pB}" stroke="#64748b" stroke-dasharray="4 3" opacity="0" />`;
+        ssiSvg.innerHTML = `<rect x="0" y="0" width="${W}" height="${H}" fill="#fff" />${grid}<polyline fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4" points="${todayPoly}" /><polyline fill="none" stroke="#047857" stroke-width="2.5" points="${futurePoly}" />${ssiAnchors}${legend}<line id="proj-hover-line" x1="${pL}" y1="${pT}" x2="${pL}" y2="${H - pB}" stroke="#64748b" stroke-dasharray="4 3" opacity="0" />`;
         syncProjChartMeta({ rows, specs: [], geom: { W, H, pL, pR, pT, pB, startBaseAge: minA, lifeExp: maxA, mode: "ssi" } });
 
         if ($("proj-readout-vals")) {
