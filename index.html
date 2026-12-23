@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- saved from url=(0056)https://reallityfades-hub.github.io/retirement-pia-calc/ -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1198,7 +1199,7 @@
           </div>
         </details>
         <div class="btn-row" style="margin-top:0.5rem;">
-          <button class="btn" id="btn-run" type="button">Run Scenario</button>
+          <button class="btn" id="btn-run" type="button" data-opt-fix-bound="1" data-force-opt-bound="1">Run Scenario</button>
           <span class="muted" id="opt-run-status" role="status" aria-live="polite">Updated at 07:56:12 PM (manual)</span>
         </div>
       </div>
@@ -3646,6 +3647,7 @@
     const totalKids = children + dacChildren;
     const childYears = Math.max(0, parseInt($("proj-child-years").value, 10) || 0);
     const divorced = Math.max(0, parseInt($("proj-divorced").value, 10) || 0);
+    const disabledWidow = $("proj-disabled-widow").checked || scenario === "disabled_widow";
 
     const badge = $("proj-mode-badge");
     if (projMode === "custom") {
@@ -4445,13 +4447,7 @@
           grid += `<rect x="${padL + 162}" y="6" width="12" height="3" fill="#94a3b8"></rect><text x="${padL + 179}" y="11" font-size="10.5" fill="#0f172a">Both 62</text>`;
           cumSvg.innerHTML = grid;
           if (cumBadge) cumBadge.textContent = `Break-even vs. 62: ${calcBe(b62, pv62).label}`;
-        } else {
-          cumSvg.innerHTML = `<rect x="0" y="0" width="760" height="220" fill="#ffffff"></rect><text x="380" y="114" text-anchor="middle" font-size="13" fill="#475569">Insufficient schedule data (at least 2 years required) to render cumulative crossover chart.</text>`;
-          if (cumBadge) cumBadge.textContent = "Short or annual horizon";
         }
-      } else if (cumSvg) {
-        cumSvg.innerHTML = `<rect x="0" y="0" width="760" height="220" fill="#ffffff"></rect><text x="380" y="114" text-anchor="middle" font-size="13" fill="#475569">Switch to Month-by-month mode and run a scenario to render the cumulative crossover chart.</text>`;
-        if (cumBadge) cumBadge.textContent = "Monthly mode required";
       } else {
           cumSvg.innerHTML = `<rect x="0" y="0" width="760" height="220" fill="#ffffff"></rect><text x="20" y="42" font-size="13" fill="#475569">Cumulative crossover chart requires at least 2 years of monthly schedule data.</text>`;
           if (cumBadge) cumBadge.textContent = "Annual/short horizon — crossover chart unavailable";
@@ -4527,15 +4523,10 @@
           `;
         }).join("");
 
-        const valYrCount = lastBest && lastBest.yearly ? Object.keys(lastBest.yearly).length : 0;
-        if (lastCfg.mode === "annual" || (valYrCount > 0 && valYrCount < 2)) {
-          chartSvg.innerHTML = `<rect x="0" y="0" width="760" height="215" fill="#ffffff"></rect><text x="380" y="112" text-anchor="middle" font-size="13" fill="#475569">Switch to Month-by-month mode with at least a 2-year horizon for detailed lifetime bar comparisons.</text>`;
-        } else {
-          chartSvg.innerHTML = `
-            <rect x="0" y="0" width="760" height="215" fill="transparent"></rect>
-            ${barsHtml}
-          `;
-        }
+        chartSvg.innerHTML = `
+          <rect x="0" y="0" width="760" height="215" fill="transparent"></rect>
+          ${barsHtml}
+        `;
         const srEl = document.getElementById("opt-value-chart-sr");
         if (srEl) {
           const summaryParts = chartData.map(d => `${d.label}: ${fmtMoney(d.val)}`);
@@ -4596,8 +4587,6 @@
         executeOptimizer();
         if ($("opt-results")) $("opt-results").style.display = "block";
         renderOptBreakEvenAndNotes();
-        const survBtn = $("btn-surv");
-        if (survBtn) survBtn.click();
         const chartSvg = document.getElementById("opt-value-chart");
         if (chartSvg && !chartSvg.innerHTML.trim()) {
           chartSvg.innerHTML = `<rect x="0" y="0" width="760" height="215" fill="#fff"></rect><text x="20" y="40" font-size="13" fill="#475569">Scenario calculated.</text>`;
@@ -6306,86 +6295,4 @@ PASS — SSDI projection computes &gt; $0 when PIA entered (got $2800)</pre>
   }, 260);
 })();
 </script>
-
-<script id="consolidated-optimizer-patches">
-(function consolidatedOptimizerPatches() {
-  const $ = (id) => document.getElementById(id);
-
-  const SAFE_DEFAULTS = {
-    "a-by": "1965", "a-bm": "6", "a-pia": "3200", "a-le": "84", "a-wages": "40000", "a-stop": "65",
-    "b-by": "1968", "b-bm": "9", "b-pia": "1400", "b-le": "88", "b-wages": "0", "b-stop": "62",
-    "d-status": "married", "d-years": "20", "d-since": "0", "d-remarried": "no",
-    "g-mode": "monthly", "g-step": "smart", "g-compare": "both62",
-    "g-year": "2027", "g-cms-year": "2027", "g-haircut": "1.00", "t-status": "mfj"
-  };
-
-  function applySafeDefaults() {
-    Object.entries(SAFE_DEFAULTS).forEach(([id, fallback]) => {
-      const el = $(id);
-      if (!el) return;
-      const raw = String(el.value ?? "").trim();
-      if (raw === "") el.value = fallback;
-    });
-    const aBy = $("a-by"), bBy = $("b-by");
-    if (aBy && (!Number.isFinite(parseInt(aBy.value, 10)) || parseInt(aBy.value, 10) < 1920 || parseInt(aBy.value, 10) > 2010)) aBy.value = "1965";
-    if (bBy && (!Number.isFinite(parseInt(bBy.value, 10)) || parseInt(bBy.value, 10) < 1920 || parseInt(bBy.value, 10) > 2010)) bBy.value = "1968";
-    const aLe = $("a-le"), bLe = $("b-le");
-    if (aLe && (parseInt(aLe.value, 10) || 0) < 62) aLe.value = "84";
-    if (bLe && (parseInt(bLe.value, 10) || 0) < 62) bLe.value = "88";
-  }
-
-  function renderEmptyOrErrorFallback(message, isError) {
-    const color = isError ? "#dc2626" : "#475569";
-    const valChart = $("opt-value-chart");
-    if (valChart && !valChart.innerHTML.trim()) {
-      valChart.innerHTML = `<rect x="0" y="0" width="760" height="215" fill="#ffffff"></rect><text x="380" y="112" text-anchor="middle" font-size="13" fill="${color}">${message}</text>`;
-    }
-    const cumChart = $("opt-cum-chart");
-    if (cumChart && !cumChart.innerHTML.trim()) {
-      cumChart.innerHTML = `<rect x="0" y="0" width="760" height="220" fill="#ffffff"></rect><text x="380" y="114" text-anchor="middle" font-size="13" fill="${color}">${message}</text>`;
-    }
-  }
-
-  const runBtn = $("btn-run");
-  if (runBtn) {
-    runBtn.addEventListener("click", function () {
-      const resultsEl = $("opt-results");
-      const statusEl = $("opt-run-status");
-      try {
-        applySafeDefaults();
-        if (resultsEl) resultsEl.style.display = "block";
-        window.setTimeout(() => {
-          try {
-            const emptyTables = !$("opt-kpis")?.innerHTML.trim()
-              || !$("opt-top5")?.innerHTML.trim()
-              || !$("opt-yearly")?.innerHTML.trim();
-            if (emptyTables && typeof window.executeOptimizer === "function") {
-              window.executeOptimizer();
-            }
-            if (typeof window.renderOptBreakEvenAndNotes === "function") {
-              window.renderOptBreakEvenAndNotes();
-            }
-            const survBtn = $("btn-surv");
-            if (survBtn) survBtn.click();
-            renderEmptyOrErrorFallback("Run a monthly scenario with at least 2 years of data to display charts.", false);
-            if (statusEl) {
-              const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-              statusEl.textContent = `Updated at ${now} (manual)`;
-            }
-          } catch (innerErr) {
-            console.error("[consolidatedOptimizerPatches]", innerErr);
-            renderEmptyOrErrorFallback("Unable to render optimizer charts — check inputs and try again.", true);
-            if (statusEl) statusEl.textContent = "Error running scenario — check console.";
-          }
-        }, 40);
-      } catch (err) {
-        console.error("[consolidatedOptimizerPatches]", err);
-        renderEmptyOrErrorFallback("Unable to run optimizer scenario — check console.", true);
-        if (statusEl) statusEl.textContent = "Error running scenario — check console.";
-      }
-    }, false);
-  }
-})();
-</script>
-
 </body></html>
